@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NÁZEV · NOXGAMES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/deck.css">
+<style>
+/* deck-specific additions only */
+</style>
+<script>window.DECK = { parts: [['A', 'Část A'], ['B', 'Část B']] };</script>
+</head>
+<body>
+<div class="viewport"><div class="stage" id="stage">
+
+<section class="slide title" data-part="" data-who="david">
+  <h1>Titulek</h1>
+  <p class="sub">Podtitul.</p>
+  <img class="big-logo" src="/assets/noxgames-logo.png" alt="NOXGAMES">
+  <aside class="notes">Poznámky řečníka (klávesa N).</aside>
+</section>
+
+<section class="slide end" data-part="B" data-who="david">
+  <h2>Otázky?</h2>
+</section>
+
+</div></div>
+<button class="navbtn prev" aria-label="Předchozí slide"></button><button class="navbtn next" aria-label="Další slide"></button>
+<div class="hud"><i id="bar"></i></div>
+<div class="help">← → listování · N poznámky · F celá obrazovka</div>
+<div class="notes-panel" id="notes" aria-live="polite"></div>
+<script src="/assets/deck.js"></script>
+</body>
+</html>

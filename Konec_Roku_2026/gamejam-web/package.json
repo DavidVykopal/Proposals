@@ -1,0 +1,18 @@
+{
+  "name": "nox-gamejam",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "content": "node scripts/content.mjs",
+    "check": "npm run content && tsc --noEmit",
+    "test": "npm run content && node --experimental-strip-types --test src/*.test.ts",
+    "cf:preview": "npm run content && wrangler dev",
+    "cf:deploy": "npm run content && wrangler deploy && npm run cf:deploy:play",
+    "cf:deploy:play": "wrangler deploy -c play/wrangler.jsonc",
+    "cf:migrate": "wrangler d1 migrations apply nox-gamejam --remote",
+    "cf:migrate:local": "wrangler d1 migrations apply nox-gamejam --local",
+    "cf:secrets": "wrangler secret put JAM_CODE"
+  },
+  "dependencies": { "fflate": "^0.8.2" },
+  "devDependencies": { "@cloudflare/workers-types": "^5.20261127.1", "typescript": "^7.0.2", "wrangler": "^4.157.0" }
+}

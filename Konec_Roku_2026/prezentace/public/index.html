@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konec roku 2026 · NOXGAMES</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; --navy: #001a33; --deep: #000f1f; --cyan: #00d2ff; --amber: #ffbd4a; --ink: #f2f8ff; --muted: #a3c4e4; --faint: #7f9fc0; --line: rgba(0, 210, 255, 0.16); --ease: cubic-bezier(0.16, 1, 0.3, 1); }
+* { box-sizing: border-box; }
+html { background: var(--deep); }
+body { margin: 0; min-height: 100vh; color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+  background: radial-gradient(1000px 640px at 88% -10%, rgba(0, 123, 255, 0.26), transparent 70%), linear-gradient(180deg, #002244 0, var(--navy) 560px, var(--deep) 1200px) no-repeat var(--deep); }
+::selection { background: var(--cyan); color: var(--navy); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 6px; }
+main { max-width: 1080px; margin: 0 auto; padding: 56px 16px 80px; }
+.logo { height: 30px; width: auto; margin-bottom: 64px; display: block; }
+h1 { font: 900 clamp(48px, 9vw, 112px)/0.9 Montserrat, sans-serif; letter-spacing: -0.04em; margin: 0 0 20px; }
+h1 span { color: var(--cyan); }
+.lead { font-size: clamp(17px, 1.8vw, 21px); color: var(--muted); max-width: 46ch; margin: 0 0 56px; }
+ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+li a { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 8px 32px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding 0.35s var(--ease); }
+li a:hover { padding-left: 12px; }
+li a:hover b { color: var(--cyan); }
+time { font: 800 18px Montserrat, sans-serif; color: var(--muted); }
+time small { display: block; font: 500 14px Inter, sans-serif; color: var(--faint); }
+b { display: block; font: 800 clamp(22px, 2.6vw, 30px)/1.15 Montserrat, sans-serif; letter-spacing: -0.02em; transition: color 0.2s; }
+li span { color: var(--muted); }
+.n { font-size: 14px; color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.jam { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; color: var(--muted); }
+.jam a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: var(--cyan); color: var(--navy); font: 800 16px Montserrat, sans-serif; text-decoration: none; }
+.keys { margin-top: 56px; font-size: 14px; color: var(--faint); }
+kbd { font: 600 13px Inter, sans-serif; padding: 2px 7px; border-radius: 5px; border: 1px solid var(--line); color: var(--muted); }
+@media (max-width: 720px) { li a { grid-template-columns: 1fr; gap: 4px; } .n { order: -1; } }
+@media (prefers-reduced-motion: reduce) { li a { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/assets/noxgames-logo.png" alt="NOXGAMES">
+  <h1>Konec roku <span>2026</span></h1>
+  <p class="lead">Prezentace na ceremonii, den přednášek a GameJam. Otevři deck, pak listuj šipkami.</p>
+  <ol>
+    <li><a href="/year-review/"><time>po 7. 12.<small>13:00 ceremonie</small></time><div><b>Rok 2026 a směr 2027</b><span>Shrnutí roku, čísla, hry, tým, první pohled na strategii 2027 a vyhodnocení GameJamu 18. 12.</span></div><span class="n">30 slajdů</span></a></li>
+    <li><a href="/gamejam/"><time>po 7. 12.<small>ceremonie a start jamu</small></time><div><b>GameJam 2026</b><span>Pravidla, témata, web jamu a MCP, hlasování a bonus pro vítěze.</span></div><span class="n">19 slajdů</span></a></li>
+    <li><a href="/state-of-ai/"><time>út 8. 12.<small>10:00 přednášky</small></time><div><b>State of AI</b><span>Co se v AI děje, co už ve firmě máme, Skills, MCP, computer use a ukázka Remotion.</span></div><span class="n">32 slajdů</span></a></li>
+    <li><a href="/sgb-noxengine/"><time>út 8. 12.<small>přednášky</small></time><div><b>SharedBackend a NoxEngine</b><span>Proč vznikají, co umí, kam rostou a jak s enginem začít na jamu.</span></div><span class="n">32 slajdů</span></a></li>
+  </ol>
+  <div class="jam"><a href="https://nox-gamejam.studio-0b0.workers.dev" rel="noopener">Web GameJamu</a><span>účty, týmy, odevzdání, MCP, hlasování</span></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> listování · <kbd>N</kbd> poznámky řečníka · <kbd>F</kbd> celá obrazovka</p>
+</main>
+</body>
+</html>

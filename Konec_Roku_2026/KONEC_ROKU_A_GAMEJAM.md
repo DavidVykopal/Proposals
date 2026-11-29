@@ -204,4 +204,4 @@ Jam má vlastní web. Přes něj se všechno přihlašuje, odevzdává a hodnot�
 | ~~K4~~ | ~~UGC implementované do konce roku: kapacita kodérů~~ **Rozhodnuto 6. 11.:** UGC v testu do 11. 12. jako bonus, kapacitu nesou Mirek, Kubík a David | David, Mirek | uzavřeno |
 | K5 | Budget jamu: Claude účty, Higgsfield, asset packy | Jirka, DJ | 1. 12. |
 | K6 | Pohotovost na live ops přes svátky | Martin V., Aldy | 11. 12. |
-| K7 | Web jamu: účty, info o enginu, odevzdání, MCP, hlasování | David (+ Czode dokumentace NoxEngine) | běží 7. 12. |
+| ~~K7~~ | Web jamu: **hotovo 29. 11.**, https://nox-gamejam.studio-0b0.workers.dev (účty, týmy, odevzdání, MCP, galerie, hlasování, admin), viz `README.md` | David | hotovo |

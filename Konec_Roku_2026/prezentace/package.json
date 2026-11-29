@@ -1,0 +1,11 @@
+{
+  "name": "nox-konec-roku",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cf:preview": "wrangler dev",
+    "cf:deploy": "wrangler deploy",
+    "cf:password": "wrangler secret put SITE_PASSWORD"
+  },
+  "devDependencies": { "wrangler": "^4.157.0" }
+}

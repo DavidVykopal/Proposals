@@ -1,0 +1,47 @@
+# Konec roku 2026: web GameJamu a prezentace
+
+Pro lidi i AI agenty. Zdroj pravdy pro termíny: `KONEC_ROKU_A_GAMEJAM.md` (kapitola 2). Pravidla jamu: `PRAVIDLA_GAMEJAMU.md`.
+
+| Co | Kde | Adresa |
+|---|---|---|
+| Web GameJamu (účty, týmy, odevzdání, MCP, galerie, hlasování, admin) | `gamejam-web/` | https://nox-gamejam.studio-0b0.workers.dev |
+| Hraní nahraných buildů (oddělená doména, veřejná) | `gamejam-web/play/` | https://nox-gamejam-play.studio-0b0.workers.dev |
+| Prezentace za heslem (rozcestník + 4 decky) | `prezentace/` | https://nox-konec-roku.studio-0b0.workers.dev |
+
+Obě aplikace jsou Cloudflare Workers na účtu NOXGAMES (`CF_PROFILE=nox`).
+
+## Tajné hodnoty (macOS Keychain, ne v gitu)
+
+- Kód jamu pro registraci: `security find-generic-password -a david -s nox-gamejam-code -w` (Worker secret `JAM_CODE`, změna: `cd gamejam-web && npm run cf:secrets`). Je i na slajdu 13 decku GameJamu.
+- Heslo k prezentacím: `security find-generic-password -a david -s nox-konec-roku-heslo -w` (Worker secret `SITE_PASSWORD`, změna: `cd prezentace && npm run cf:password`).
+
+## Web GameJamu (`gamejam-web/`)
+
+```
+npm install
+npm run check          # zkopíruje obsah (pravidla + dokumentace NoxEngine) a typecheck
+npm run cf:deploy      # produkce: hlavní Worker i play Worker
+npm run cf:migrate     # D1 migrace (nox-gamejam)
+```
+
+- `scripts/content.mjs` vloží `../PRAVIDLA_GAMEJAMU.md`, `content/ENGINE_QUICKSTART.md` a dokumentaci z `Experiments/NoxEngine/docs` do `src/content.generated.ts` (necommituje se). **Po změně pravidel nebo dokumentace enginu znovu `npm run cf:deploy`.**
+- Data: D1 `nox-gamejam` (users, sessions, mcp_tokens, projects, members, votes, upload_tokens, settings), R2 `nox-gamejam` (`builds/<projekt>/<verze>/…`, `covers/<projekt>/…`).
+- **Admin:** uživatelé z `ADMIN_USERS` ve `wrangler.jsonc` (dnes `david`) vidí `/admin`: přepínání fází, účastníci, projekty, průběžné výsledky. David se musí zaregistrovat s loginem `david`.
+- **Fáze:** registrace → jam → uzavřeno → hlasování → výsledky. Přepíná je admin ručně. Nahrávání buildů se otevře samo v `JAM_START` (st 9. 12. 10:00) a zavře v `JAM_DEADLINE` (čt 17. 12. 18:00). Admini mohou nahrávat vždy (testování).
+- **Hlasování** 18. 12.: v adminu přepnout na Hlasování, po skončení na Výsledky. Každý dá 3, 2 a 1 bod (méně her = méně bodů), ne vlastní hře. Hlasovat se dá jen pro hry s jednostránkou nebo buildem. Při shodě rozhoduje exekutiva.
+- **MCP:** `POST /mcp`, JSON-RPC přes HTTP, osobní token z Profilu (`Authorization: Bearer gj_…`). Nástroje: `jam_info`, `jam_rules`, `jam_themes`, `engine_docs`, `my_project`, `create_project`, `join_team`, `leave_project`, `update_submission`, `get_build_upload_url`, `get_cover_upload_url`, `list_projects`. Upload jde přes jednorázovou adresu `PUT /upload/<build|cover>/<token>` (30 min).
+- **Build:** ZIP obsahu `<hra>/.nox/web` z `nox build web`, do 80 MB. Web ho rozbalí do R2, hraje se z play domény (oddělený origin, aby nahraný kód neviděl session cookies webu jamu).
+- Zapomenuté heslo: smazat uživatele nebo přepsat `pw` v D1 (`npx wrangler d1 execute nox-gamejam --remote --command "…"`), uživatel se zaregistruje znovu.
+- Lokálně: `.dev.vars` s `JAM_CODE=…`, `npm run cf:migrate:local`, `npx wrangler dev`. Session cookie je `Secure`, takže curl na http ji neposílá, posílej ji ručně hlavičkou. Dev server po testu vypni.
+
+## Prezentace (`prezentace/`)
+
+```
+npm install
+npm run cf:deploy      # nasadí public/ za heslo
+```
+
+- `public/index.html` rozcestník, decky v `public/<deck>/index.html`: `year-review` (ceremonie 7. 12. + vyhodnocení jamu 18. 12.), `gamejam`, `state-of-ai`, `sgb-noxengine`.
+- Sdílený engine decků: `public/assets/deck.css` + `deck.js` (stage 1920×1080, `window.DECK.parts`, `data-part`, `data-who`). Ovládání: šipky, `N` poznámky řečníka, `F` celá obrazovka, `#číslo` v URL = slajd. Tisk do PDF z prohlížeče (1 slajd = 1 strana).
+- Pravidla psaní decků pro agenty: `prezentace/BRIEF.md`. Nový deck: zkopírovat `public/_template.html` (na web se nenasazuje).
+- **Year review má místa `[doplnit]`** (prosinec, zisk za rok od DJ, OKR po poradě 3. 12., výsledky jamu 18. 12.): `grep -n doplnit prezentace/public/year-review/index.html`.

@@ -1,0 +1,98 @@
+# NOXGAMES GameJam 2026: pravidla
+
+> **Stav:** 29. 11. 2026, návrh Davida. Body označené (ke schválení) potvrdí exekutiva na poradě 3. 12.
+> **Pro AI agenty:** tento soubor je zdroj pravdy pro web jamu (`gamejam-web/`, stránka Pravidla a MCP nástroj `jam_rules`) i pro prezentaci GameJamu. Při změně upravit všechna tři místa.
+
+## 1. V kostce
+
+- **Kdy:** od st 9. 12. 10:00 do čt 17. 12. 18:00. Vyhodnocení v pá 18. 12. na vánočním večírku.
+- **Kdo:** celá firma. Můžete jít sami, nebo v týmu **až 3 lidí**.
+- **Jak pracovat:** jakkoliv a s čímkoliv. AI, asset packy, Blender, papír, cokoliv vám pomůže.
+- **Jediná tvrdá podmínka:** výsledná hra **běží v NoxEngine**.
+- **Téma:** čím blíž produktové strategii 2027, tím líp: obnova Hexu, strategické hry, reskiny a twisty MF-branch.
+- **Odevzdání:** přes web jamu nebo přes jeho MCP z Claude Code. Hratelný build + jedna stránka o hře.
+- **Výhra:** vítěz nebo vítězný tým získá **bonus 5 až 10 tis. Kč** (ke schválení) a nejlepší hry dostanou v lednu slot v CPI pipeline.
+
+## 2. Harmonogram
+
+| Kdy | Co |
+|---|---|
+| po 7. 12. 13:00 | ceremonie konce roku: představení jamu, témat a webu |
+| út 8. 12. od 10:00 | den přednášek: State of AI, SharedBackend + NoxEngine, AI workflow; založení účtů, týmy, nastavení MCP |
+| **st 9. 12. 10:00** | **start jamu** |
+| 9. až 17. 12. | vývoj; průběžně můžete nahrávat verze, platí poslední |
+| **čt 17. 12. 18:00** | **uzávěrka odevzdání**, web pak nové verze nepřijme |
+| pá 18. 12. | ukázky her a hlasování na vánočním večírku, vyhlášení vítězů |
+
+## 3. Účast a týmy
+
+- Každý si na webu jamu založí **vlastní účet** (jméno, heslo a kód jamu, který zazní na ceremonii).
+- **Jednotlivec** si založí vlastní projekt. **Tým** založí jeden člen a ostatní se přidají kódem týmu. Tým má nejvýš 3 lidi, každý člověk patří jen do jednoho týmu.
+- Účastnit se může kdokoliv z firmy, i lidé mimo vývoj (marketing, UA, operations). Návrh: vývoj a grafika naplno, marketing a UA podle provozu (ke schválení).
+- **Provoz běží dál.** Hotfixy po releasech 4. 12. drží určení lidé (návrh: Milan a Čoud, ke schválení), exekutiva má 10. a 11. 12. porady. Release freeze platí celý jam.
+
+## 4. Co se smí a co musí
+
+**Smí se všechno, co pomůže:**
+- AI nástroje (Claude Code, Higgsfield, generování obrázků, zvuků, 3D modelů), asset packy, vlastní kresby, Blender.
+- Stavět na existujících ukázkách NoxEngine (Warcamp, `samples/hexapolis`, `samples/sector_defense`, merge hry, `nox new` šablona). V jednostránce napište, co je nové.
+- Pracovat odkudkoliv, i remote.
+
+**Musí se:**
+- **Hra běží v NoxEngine.** Prototyp v Unity, Godotu nebo čistém webu se do soutěže nepočítá. Nástroje kolem (návrh v Claude, assety z Higgsfieldu) jsou v pořádku.
+- **Hratelný build:** ideálně web build (`nox build web <hra>`), aby si ho všichni zahráli v prohlížeči přímo na webu jamu. APK nebo video záznam jako doplněk.
+- **Jedna stránka:** co to je, pro koho, jak se hraje, proč by to dávalo smysl v roce 2027 a na co z produktové strategie navazuje.
+- **Vlastní nebo licencované assety.** Asset packy jen s licencí pro komerční použití. **Žádné cizí IP:** žádné kopie existujících her, postav, log ani chráněných značek (pozor u kostičkových stylů na tvar figurek a značku LEGO).
+- Hra vznikne během jamu. Příprava nápadu a skicy předem jsou v pořádku.
+
+## 5. Témata
+
+Téma je volné, ale **body navíc dostane hra, která je blízko produktové strategii 2027.** Strategii poprvé zběžně ukážeme na ceremonii 7. 12.
+
+| Téma | Příklad směru | Na co navazuje |
+|---|---|---|
+| **Obnova Hexu** | tweak formule Hexapolisu: jiná mapa, kratší partie, PvP twist, nová frakce, City V2 v Hexu | obnova Hexu, Hexapolis 2 |
+| **Strategické hry** | rychlá strategie s PvP přesahem, hry mezi Hexem a MF, lane battler, idle strategie | strategická větev, Warcamp |
+| **Reskiny a twisty MF-branch** | nový žánrový háček na metě MF nebo Sector Defense, jiné téma, nový styl grafiky | reskiny MF a Sector Defense |
+| **Low CPI styly** | cartoon a doodle grafika, kostičkový styl, casual meta (nápady z pizza planningu 30. 11.) | CPI testy 2027 |
+| **Volné** | cokoliv, co obhájí přínos pro rok 2027 | |
+
+## 6. Odevzdání
+
+Na webu jamu (nebo přes MCP, kapitola 8) u svého projektu vyplníte:
+
+| Pole | Povinné | Poznámka |
+|---|---|---|
+| Název hry a téma | ano | téma z tabulky v kapitole 5 |
+| Jednostránka | ano | Markdown, stačí 10 až 20 řádků |
+| Web build | doporučené | ZIP složky `.nox/web` z `nox build web`, web ho rozbalí a hra jde hrát v prohlížeči |
+| Odkaz na APK nebo video | volitelné | |
+| Obrázek nebo screenshot | doporučené | náhled v galerii |
+
+Verze můžete nahrávat průběžně, platí ta poslední před uzávěrkou **čt 17. 12. 18:00**.
+
+## 7. Hlasování a výhra
+
+- **Hlasuje celá firma na webu jamu** během večírku 18. 12., po ukázkách. Hlasovat může každý s účtem, i ten, kdo nic neodevzdal.
+- Každý rozdá **3 hlasy: 3 body, 2 body a 1 bod** třem různým hrám. Pro vlastní hru hlasovat nejde.
+- Při hlasování myslete na: **zábavu, napojení na strategii 2027, proveditelnost a potenciál pro CPI test**.
+- **Vyhrává hra s nejvíc body.** Při shodě rozhoduje exekutiva.
+- **Výhra:** bonus **5 až 10 tis. Kč** pro vítěze, tým si ho dělí rovným dílem (ke schválení exekutivou). Nejlepší hry dostanou v lednu slot v CPI pipeline včetně kreativ a o jejich pokračování rozhodne exekutiva.
+- Ukázka každé hry na večírku trvá **nejvýš 3 minuty** (návrh).
+
+## 8. Web jamu a MCP
+
+- **Web jamu:** účty, týmy, pravidla, témata, harmonogram, dokumentace NoxEngine a SharedBackendu, odevzdání, galerie her a hlasování.
+- **MCP:** každý si na webu v profilu vygeneruje osobní token a přidá MCP server do Claude Code. Agent pak umí číst pravidla, témata a dokumentaci enginu, spravovat tým a projekt, nahrát build a jednostránku a zkontrolovat stav odevzdání. Přesný příkaz je na webu v profilu.
+- **NoxEngine** má vlastní MCP (174 příkazů), takže agent ovládá engine i hru. Návod je na webu jamu v sekci Engine.
+
+## 9. Budget a pomoc
+
+| Položka | Kolik |
+|---|---|
+| Extra účty Claude | 1 až 2 účty na dobu jamu (ke schválení) |
+| Kredity Higgsfield | obrázky, 3D modely, zvuky (ke schválení) |
+| Asset pack | do **50 USD na člověka**, jen na požádání (nejvýš 800 USD celkem) |
+
+- **Pomoc s NoxEngine a AI nástroji:** David a Čoud, průběžně celý jam.
+- **Všechno, co během jamu vznikne, patří NOXGAMES** a může se použít v dalších projektech.
