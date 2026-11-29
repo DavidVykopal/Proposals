@@ -6,9 +6,9 @@
 ## 1. V kostce
 
 - **Kdy:** od st 9. 12. 10:00 do čt 17. 12. 18:00. Vyhodnocení v pá 18. 12. na vánočním večírku.
-- **Kdo:** celá firma. Můžete jít sami, nebo v týmu **až 3 lidí**.
-- **Jak pracovat:** jakkoliv a s čímkoliv. AI, asset packy, Blender, papír, cokoliv vám pomůže.
-- **Jediná tvrdá podmínka:** výsledná hra **běží v NoxEngine**.
+- **Kdo:** celá firma. Můžeš jít sám, nebo v týmu **až 3 lidí**.
+- **Jak pracovat:** jakkoliv a s čímkoliv. AI, asset packy, Blender, papír, cokoliv ti pomůže.
+- **Jediná technická podmínka:** výsledná hra **běží v NoxEngine**.
 - **Téma:** čím blíž produktové strategii 2027, tím líp: obnova Hexu, strategické hry, reskiny a twisty MF-branch.
 - **Odevzdání:** přes web jamu nebo přes jeho MCP z Claude Code. Hratelný build + jedna stránka o hře.
 - **Výhra:** vítěz nebo vítězný tým získá **bonus 5 až 10 tis. Kč** (ke schválení) a nejlepší hry dostanou v lednu slot v CPI pipeline.
@@ -20,7 +20,7 @@
 | po 7. 12. 13:00 | ceremonie konce roku: představení jamu, témat a webu |
 | út 8. 12. od 10:00 | den přednášek: State of AI, SharedBackend + NoxEngine, AI workflow; založení účtů, týmy, nastavení MCP |
 | **st 9. 12. 10:00** | **start jamu** |
-| 9. až 17. 12. | vývoj; průběžně můžete nahrávat verze, platí poslední |
+| 9. až 17. 12. | vývoj; průběžně můžeš nahrávat verze, platí poslední |
 | **čt 17. 12. 18:00** | **uzávěrka odevzdání**, web pak nové verze nepřijme |
 | pá 18. 12. | ukázky her a hlasování na vánočním večírku, vyhlášení vítězů |
 
@@ -35,7 +35,7 @@
 
 **Smí se všechno, co pomůže:**
 - AI nástroje (Claude Code, Higgsfield, generování obrázků, zvuků, 3D modelů), asset packy, vlastní kresby, Blender.
-- Stavět na existujících ukázkách NoxEngine (Warcamp, `samples/hexapolis`, `samples/sector_defense`, merge hry, `nox new` šablona). V jednostránce napište, co je nové.
+- Stavět na existujících ukázkách NoxEngine (Warcamp, `samples/hexapolis`, `samples/sector_defense`, merge hry, `nox new` šablona). V jednostránce napiš, co je nové.
 - Pracovat odkudkoliv, i remote.
 
 **Musí se:**
@@ -47,7 +47,7 @@
 
 ## 5. Témata
 
-Téma je volné, ale **body navíc dostane hra, která je blízko produktové strategii 2027.** Strategii poprvé zběžně ukážeme na ceremonii 7. 12.
+Téma je volné, ale **napojení na produktovou strategii 2027 je jedno z kritérií hlasování** (kapitola 7). Strategii poprvé zběžně ukážeme na ceremonii 7. 12.
 
 | Téma | Příklad směru | Na co navazuje |
 |---|---|---|
@@ -59,7 +59,7 @@ Téma je volné, ale **body navíc dostane hra, která je blízko produktové st
 
 ## 6. Odevzdání
 
-Na webu jamu (nebo přes MCP, kapitola 8) u svého projektu vyplníte:
+Na webu jamu (nebo přes MCP, kapitola 8) u svého projektu vyplníš:
 
 | Pole | Povinné | Poznámka |
 |---|---|---|
@@ -69,13 +69,13 @@ Na webu jamu (nebo přes MCP, kapitola 8) u svého projektu vyplníte:
 | Odkaz na APK nebo video | volitelné | |
 | Obrázek nebo screenshot | doporučené | náhled v galerii |
 
-Verze můžete nahrávat průběžně, platí ta poslední před uzávěrkou **čt 17. 12. 18:00**.
+Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **čt 17. 12. 18:00**.
 
 ## 7. Hlasování a výhra
 
 - **Hlasuje celá firma na webu jamu** během večírku 18. 12., po ukázkách. Hlasovat může každý s účtem, i ten, kdo nic neodevzdal.
 - Každý rozdá **3 hlasy: 3 body, 2 body a 1 bod** třem různým hrám. Pro vlastní hru hlasovat nejde.
-- Při hlasování myslete na: **zábavu, napojení na strategii 2027, proveditelnost a potenciál pro CPI test**.
+- Při hlasování mysli na: **zábavu, napojení na strategii 2027, proveditelnost a potenciál pro CPI test**.
 - **Vyhrává hra s nejvíc body.** Při shodě rozhoduje exekutiva.
 - **Výhra:** bonus **5 až 10 tis. Kč** pro vítěze, tým si ho dělí rovným dílem (ke schválení exekutivou). Nejlepší hry dostanou v lednu slot v CPI pipeline včetně kreativ a o jejich pokračování rozhodne exekutiva.
 - Ukázka každé hry na večírku trvá **nejvýš 3 minuty** (návrh).

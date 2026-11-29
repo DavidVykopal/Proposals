@@ -125,6 +125,20 @@
     Object.keys(links).forEach(function (id) { var h = document.getElementById(id); if (h) io.observe(h); });
   }
 
+  var player = document.querySelector('.player[data-src]');
+  if (player && window.matchMedia('(max-width: 640px)').matches) {
+    var frame = player.querySelector('iframe');
+    if (frame) frame.remove();
+    var start = document.createElement('button');
+    start.type = 'button'; start.className = 'player-start'; start.textContent = 'Spustit hru';
+    start.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = player.dataset.src; f.title = player.dataset.title || 'Hra'; f.allow = 'fullscreen; autoplay; gamepad';
+      start.remove(); player.appendChild(f);
+    });
+    player.appendChild(start);
+  }
+
   document.querySelectorAll('[data-fullscreen]').forEach(function (btn) {
     var el = document.getElementById(btn.getAttribute('data-fullscreen'));
     if (!el || !el.requestFullscreen) { btn.hidden = true; return; }

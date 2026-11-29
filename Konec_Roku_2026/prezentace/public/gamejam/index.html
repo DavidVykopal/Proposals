@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GameJam 2026 · NOXGAMES</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/deck.css">
 <style>
 /* gamejam deck */
-.gj-tbc { display: inline-block; vertical-align: middle; font: 700 16px Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; padding: 5px 11px; border-radius: 8px; background: rgba(255, 189, 74, 0.16); color: var(--amber); margin-left: 10px; white-space: nowrap; }
+.gj-tbc { font: 500 22px/1.4 Inter, sans-serif; color: var(--faint); letter-spacing: 0; }
 .gj-code { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.slide li, .slide p { text-wrap: pretty; }
 
 /* title */
 .gj-title h1 { font-size: 172px; }
 .gj-title h1 .cyan { display: block; }
-.gj-title .sub { max-width: 900px; }
 .gj-phones { position: absolute; right: 130px; top: 170px; display: flex; gap: 20px; }
 .gj-phones img { width: 210px; height: 455px; object-fit: cover; border-radius: 26px; border: 1px solid rgba(0, 210, 255, 0.35); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6); }
 .gj-phones img:nth-child(2) { margin-top: 110px; }
@@ -47,20 +47,23 @@
 
 /* submission */
 .gj-sub { margin-top: 56px; display: grid; max-width: 1660px; }
-.gj-sub .r { display: grid; grid-template-columns: 420px 190px 1fr; gap: 30px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); font-size: 27px; }
+.gj-sub .r { display: grid; grid-template-columns: 420px 190px 1fr; gap: 30px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--line); font-size: 27px; }
 .gj-sub .r:first-child { border-top: 1px solid var(--line); }
 .gj-sub .r b { font: 800 32px Montserrat, sans-serif; }
 .gj-sub .r .s { font: 700 18px Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; padding: 6px 12px; border-radius: 8px; justify-self: start; white-space: nowrap; }
+.gj-sub .r .s.dec { background: rgba(0, 210, 255, 0.14); color: var(--cyan); }
 .gj-sub .r em { font-style: normal; color: var(--muted); line-height: 1.4; }
 .gj-sub .r em code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; color: #e3f1ff; }
 
 /* themes overview */
-.gj-tt { margin-top: 50px; display: grid; }
+.gj-tt { margin-top: 44px; display: grid; }
 .gj-tt .r { display: grid; grid-template-columns: 470px 1fr 420px; gap: 34px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); font-size: 26px; line-height: 1.35; }
-.gj-tt .r:first-child { border-top: 1px solid var(--line); }
+.gj-tt .r.h { padding: 0 0 14px; font: 600 20px Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); }
+.gj-tt .r.h span:first-child { padding-left: 36px; }
 .gj-tt .r b { font: 800 34px Montserrat, sans-serif; display: flex; align-items: center; gap: 18px; }
 .gj-tt .r b::before { content: ''; width: 18px; height: 18px; border-radius: 5px; background: var(--k, var(--faint)); flex: none; }
-.gj-tt .r span { color: var(--muted); }
+.gj-tt .r > span { color: var(--muted); }
+.gj-tt .r.h > span { color: var(--faint); }
 .gj-tt .r i { font-style: normal; color: var(--k, var(--faint)); font-weight: 600; }
 .c-cpi { --k: var(--c-kuba); } .c-free { --k: var(--faint); }
 
@@ -75,43 +78,44 @@
 .gj-theme .link { margin-top: 44px; display: flex; gap: 14px; align-items: center; font-size: 24px; flex-wrap: wrap; }
 .gj-theme .link > span:first-child { color: var(--faint); margin-right: 4px; }
 .gj-theme .link .pill { border-color: color-mix(in srgb, var(--k) 55%, transparent); background: color-mix(in srgb, var(--k) 12%, transparent); }
-.gj-shots { display: flex; gap: 22px; align-self: start; margin-top: -10px; }
+.gj-theme .free { margin-top: 40px; font-size: 24px; line-height: 1.45; color: var(--muted); max-width: 820px; }
+.gj-theme .free b { color: #fff; }
+.gj-media { align-self: start; margin-top: -10px; }
+.gj-cap { margin: 14px 0 0; font-size: 22px; color: var(--faint); text-align: right; }
+.gj-shots { display: flex; gap: 22px; }
 .gj-shots img { width: 339px; height: 734px; object-fit: cover; object-position: top; border-radius: 24px; border: 1px solid color-mix(in srgb, var(--k) 45%, transparent); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.65); display: block; }
-.gj-shots.wide img { width: 700px; height: 371px; object-fit: cover; }
-.gj-shots.stack { flex-direction: column; }
+.gj-shots.mf { display: grid; grid-template-columns: 339px 339px; grid-template-rows: 300px 412px; }
+.gj-shots.mf img { width: 100%; height: 100%; }
+.gj-shots.mf img:first-child { grid-column: 1 / 3; object-position: center; }
+.gj-shots.mf img:not(:first-child) { object-position: center 58%; }
+.gj-shots.cpi { display: grid; grid-template-columns: 220px 458px; grid-template-rows: 356px 356px; }
+.gj-shots.cpi img { width: 100%; height: 100%; object-position: center; }
+.gj-shots.cpi img:first-child { grid-row: 1 / 3; }
 
-/* low cpi */
-.gj-row { display: flex; gap: 22px; margin-top: 48px; align-items: flex-start; }
-.gj-row img { height: 520px; width: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.65); display: block; }
-.gj-row .free { flex: 1; align-self: stretch; padding: 34px 38px; border-radius: 22px; border: 1px dashed rgba(163, 196, 228, 0.4); display: flex; flex-direction: column; justify-content: center; }
-.gj-row .free b { font: 900 52px Montserrat, sans-serif; display: block; margin-bottom: 14px; }
-.gj-row .free p { font-size: 27px; line-height: 1.45; color: var(--muted); margin: 0; }
+/* web */
+.gj-web .top { display: grid; grid-template-columns: 1fr auto; gap: 80px; align-items: start; margin-top: 34px; }
+.gj-url { font: 700 46px 'JetBrains Mono', monospace; color: var(--cyan); letter-spacing: -0.01em; }
+.gj-jam { margin-top: 44px; }
+.gj-jam span { display: block; font: 600 22px Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); margin-bottom: 8px; }
+.gj-jam b { display: block; font: 800 120px/1 'JetBrains Mono', monospace; letter-spacing: 0.02em; color: #fff; }
+.gj-qr { display: block; width: 270px; height: 270px; padding: 18px; border-radius: 20px; background: #fff; }
+.gj-qr svg { display: block; width: 100%; height: 100%; }
+.gj-qrcap { margin: 12px 0 0; font-size: 22px; color: var(--faint); text-align: center; }
+.gj-web .loop { margin-top: 64px; }
+.gj-web .loop .s p { font-size: 26px; }
+.gj-web .loop .s p b { font-size: 34px; margin-bottom: 8px; }
 
-/* web + mcp */
-.gj-url { margin-top: 30px; font: 700 46px 'JetBrains Mono', monospace; color: var(--cyan); letter-spacing: -0.01em; }
-.gj-web .loop { margin-top: 120px; }
-.gj-web .loop .s p { font-size: 28px; }
-.gj-web .loop .s p b { font-size: 36px; margin-bottom: 10px; }
-.gj-web .rules { margin-top: 120px; font-size: 30px; }
-.gj-term { margin-top: 44px; padding: 36px 44px; border-radius: 20px; background: #000f1f; border: 1px solid rgba(0, 210, 255, 0.35); font: 500 31px/1.6 'JetBrains Mono', monospace; color: #e3f1ff; white-space: pre; }
-.gj-term .p { color: var(--faint); user-select: none; }
-.gj-term .k { color: var(--cyan); }
-.gj-term .t { color: var(--amber); }
-.gj-term .c { color: var(--faint); }
-.gj-mcp { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; margin-top: 50px; }
-.gj-mcp h3 { font: 800 34px Montserrat, sans-serif; margin: 0 0 18px; color: var(--cyan); }
-.gj-mcp ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 14px; }
-.gj-mcp ol li { counter-increment: s; font-size: 26px; line-height: 1.4; color: var(--muted); padding-left: 52px; position: relative; }
-.gj-mcp ol li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--cyan); display: grid; place-items: center; font: 800 18px Montserrat, sans-serif; color: #fff; }
-.gj-mcp ol li b { color: #fff; font-weight: 600; }
-.gj-mcp .pills { display: flex; flex-wrap: wrap; gap: 12px; font-size: 23px; }
-
-/* engine */
-.gj-eng { display: grid; grid-template-columns: 1fr 760px; gap: 60px; margin-top: 40px; align-items: start; }
-.gj-eng .gj-term { margin-top: 0; font-size: 27px; padding: 30px 36px; }
-.gj-eng img { width: 760px; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.65); display: block; }
+/* claude code + engine */
+.gj-cc h2 { max-width: none; }
+.gj-cc .gj-eng { margin-top: 44px; }
+.gj-eng { display: grid; grid-template-columns: 1fr 740px; gap: 80px; margin-top: 50px; align-items: start; }
+.gj-eng h3 { font: 800 36px Montserrat, sans-serif; margin: 0 0 14px; color: var(--cyan); }
+.gj-eng p { font-size: 29px; line-height: 1.45; color: var(--muted); margin: 0; }
+.gj-eng p b { color: #fff; font-weight: 600; }
+.gj-eng .blk + .blk { margin-top: 48px; padding-top: 44px; border-top: 1px solid var(--line); }
+.gj-eng img { width: 740px; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.65); display: block; }
 .gj-eng .cap { font-size: 22px; color: var(--faint); margin-top: 14px; }
-.gj-eng .band { margin-top: 30px; font-size: 22px; }
+.gj-eng + .lesson { margin-top: 44px; }
 
 /* voting */
 .gj-vote { display: grid; grid-template-columns: 820px 1fr; gap: 90px; margin-top: 50px; align-items: end; }
@@ -134,19 +138,26 @@
 .gj-prize .n small { font-size: 0.34em; letter-spacing: -0.01em; color: #fff; margin-left: 14px; }
 .gj-prize .l { font: 800 36px Montserrat, sans-serif; margin-top: 30px; }
 .gj-prize p { font-size: 28px; line-height: 1.45; color: var(--muted); margin: 12px 0 0; }
+.gj-prize p.gj-tbc { font-size: 22px; color: var(--faint); margin-top: 22px; }
 .gj-prize .cpi { padding-left: 60px; border-left: 2px solid var(--line); }
 .gj-prize .cpi .big { font: 900 104px/0.95 Montserrat, sans-serif; letter-spacing: -0.03em; color: var(--cyan); }
-.gj-prize + .lesson { margin-top: 130px; font-size: 38px; padding: 34px 40px; }
+.gj-prize + .lesson { margin-top: 110px; font-size: 38px; padding: 34px 40px; }
 
 /* budget */
 .gj-budget .facts b small { font: 600 22px Inter, sans-serif; color: var(--muted); display: block; margin-top: 6px; }
+.gj-budget .facts p.gj-tbc { font-size: 22px; color: var(--faint); }
 .gj-budget .duo { margin-top: 60px; }
 
 /* end */
 .gj-end h2 { font-size: 200px; line-height: 0.92; }
 .gj-end h2 .cyan { display: block; }
-.gj-end .where { flex-wrap: wrap; font-size: 28px; }
+.gj-end .where { flex-wrap: wrap; font-size: 28px; max-width: 1280px; }
 .gj-end .where .gj-code { font-size: 26px; }
+.gj-end .where .jam { font: 800 30px 'JetBrains Mono', monospace; color: #fff; border-color: rgba(0, 210, 255, 0.45); }
+.gj-end .next { margin-top: 40px; font-size: 32px; color: var(--muted); }
+.gj-end .next b { color: #fff; }
+.gj-end .qrbox { position: absolute; right: 130px; top: 50%; transform: translateY(-50%); }
+.gj-end .gj-qr { width: 330px; height: 330px; padding: 22px; }
 </style>
 <script>window.DECK = { parts: [['A', 'Jam'], ['B', 'Pravidla'], ['C', 'Témata'], ['D', 'Jak na to'], ['E', 'Výhra']] };</script>
 </head>
@@ -156,24 +167,24 @@
 <!-- 1 -->
 <section class="slide title gj-title" data-part="" data-who="david">
   <h1>GameJam <span class="cyan">2026</span></h1>
-  <p class="sub">Devět dní, celá firma, jedna podmínka. Start ve středu 9. 12. v 10:00.</p>
+  <p class="sub">Devět dní, celá firma, jedna podmínka. Start ve středu 9. 12. v&nbsp;10:00.</p>
   <div class="gj-phones" aria-hidden="true">
     <img src="pvp_pair.jpg" alt="">
     <img src="hexapolis_final_mid.jpg" alt="">
     <img src="doodle_legions.jpg" alt="">
   </div>
-  <aside class="notes">Na konci roku nebudeme jen uklízet. Od středy 9. 12. děláme GameJam pro celou firmu. Za patnáct minut budete vědět, kdy, jak, s čím a o co se hraje.</aside>
+  <aside class="notes">Na konci roku nebudeme jen uklízet. Od středy 9. 12. do čtvrtka 17. 12. děláme GameJam pro celou firmu, devět dní. Za patnáct minut budete vědět, kdy, jak, s čím a o co se hraje.</aside>
 </section>
 
 <!-- 2 -->
 <section class="slide" data-part="A" data-who="david">
-  <h2>Týden na vlastní hru</h2>
+  <h2>Devět dní na vlastní hru</h2>
   <div class="gj-why">
-    <div><b>Celý cyklus s AI</b><p>Nápad, design, prototyp, assety, build. Každý si ho projde sám nebo v malém týmu.</p></div>
-    <div><b>Test NoxEngine</b><p>Náš agent-first engine je letos experiment. Na jamu ho rozšíříme a prověříme v praxi.</p></div>
-    <div class="hot"><b>Základ pro 2027</b><p>Plán roku 2027 počítá s pěti novými tituly. Titul #5 může být koncept z tohohle jamu.</p></div>
+    <div><b>Celý cyklus s&nbsp;AI</b><p>Nápad, design, prototyp, assety, build. Každý si ho projde sám nebo v&nbsp;malém týmu.</p></div>
+    <div><b>Test NoxEngine</b><p>Náš agent-first engine je letos experiment. Na jamu ho rozšíříme a&nbsp;prověříme v&nbsp;praxi.</p></div>
+    <div class="hot"><b>Základ pro 2027</b><p>V&nbsp;plánu roku 2027 je až pět nových titulů. Titul #5 může být koncept z&nbsp;tohohle jamu.</p></div>
   </div>
-  <aside class="notes">Proč to děláme. Za prvé, každý si zkusí celý vývojový cyklus s AI, ne jen svůj kousek. Za druhé, NoxEngine je experiment Čouda a mě a jam je nejlepší zátěžový test. A hlavně: ve strategii 2027 je titul číslo pět, který může vzejít právě z GameJamu. Tohle není jen zábava, je to konkurz na příští rok.</aside>
+  <aside class="notes">Proč to děláme. Za prvé, každý si zkusí celý vývojový cyklus s AI, ne jen svůj kousek. Za druhé, NoxEngine je experiment Čouda a mě a jam je nejlepší zátěžový test. A hlavně: strategie 2027 počítá až s pěti novými tituly a titul číslo pět může vzejít právě z GameJamu. Tohle není jen zábava, je to konkurz na příští rok.</aside>
 </section>
 
 <!-- 3 -->
@@ -181,61 +192,61 @@
   <h2>Harmonogram</h2>
   <div class="gates">
     <div class="gate"><div class="dot">7</div><h3>po 7. 12.</h3><p><b>13:00 ceremonie</b>jam, témata, web</p></div>
-    <div class="gate"><div class="dot">8</div><h3>út 8. 12.</h3><p><b>den přednášek</b>účty, týmy, MCP</p></div>
+    <div class="gate"><div class="dot">8</div><h3>út 8. 12.</h3><p><b>od 10:00 přednášky</b>účty, týmy, MCP</p></div>
     <div class="gate go"><div class="dot">9</div><h3>st 9. 12.</h3><p><b>10:00 start</b>jam běží</p></div>
     <div class="gate"><div class="dot">17</div><h3>čt 17. 12.</h3><p><b>18:00 uzávěrka</b>pak web nic nepřijme</p></div>
     <div class="gate end"><div class="dot">18</div><h3>pá 18. 12.</h3><p><b>vánoční večírek</b>ukázky, hlasování</p></div>
   </div>
   <div class="lesson">Verze nahrávej průběžně. <b>Platí poslední před čtvrtkem 17. 12. 18:00.</b></div>
-  <aside class="notes">Dnes jam představujeme, zítra na dni přednášek si všichni založí účty, týmy a nastaví MCP. Ve středu v deset startujeme. Uzávěrka je ve čtvrtek 17. v šest večer, pak web nové verze nepřijme. V pátek na večírku hry ukážeme a hlasujeme.</aside>
+  <aside class="notes">Dnes jam představujeme, zítra od deseti je den přednášek a všichni si založí účty, týmy a nastaví MCP. Ve středu v deset startujeme. Uzávěrka je ve čtvrtek 17. v šest večer, pak web nové verze nepřijme. V pátek na večírku hry ukážeme a hlasujeme.</aside>
 </section>
 
 <!-- 4 -->
 <section class="slide" data-part="A" data-who="david">
   <h2>Sám, nebo až ve třech</h2>
   <div class="duo">
-    <div><h3>Jednotlivec</h3><ul><li>Založíš si <b>vlastní účet</b> a vlastní projekt.</li><li>Všechno rozhoduješ sám, odevzdáváš sám.</li></ul></div>
+    <div><h3>Jednotlivec</h3><ul><li>Založíš si <b>vlastní účet</b> a&nbsp;vlastní projekt.</li><li>Všechno rozhoduješ sám, odevzdáváš sám.</li></ul></div>
     <div><h3>Tým do 3 lidí</h3><ul><li>Jeden člen tým založí, ostatní se přidají <b>kódem týmu</b>.</li><li>Každý patří <b>jen do jednoho</b> týmu.</li></ul></div>
   </div>
   <div class="band"><span>Hrát může každý:</span><span class="pill">vývoj</span><span class="pill">grafika</span><span class="pill">marketing</span><span class="pill">UA</span><span class="pill">operations</span></div>
-  <p class="rules"><b>Provoz běží dál.</b> Release freeze platí celý jam, hotfixy drží Milan a Čoud<span class="gj-tbc">ke schválení</span></p>
+  <p class="rules"><b>Provoz běží dál.</b> Release freeze platí celý jam, hotfixy drží Milan a&nbsp;Čoud <span class="gj-tbc">(ke schválení)</span></p>
   <aside class="notes">Můžeš jít sám, nebo v týmu nejvýš tří lidí. Tým založí jeden a ostatní se přidají kódem. Hrát může úplně každý, i marketing, UA nebo operations, nápad je víc než kód. Releasy jsou zmražené, hotfixy hlídají určení lidé, ostatní se můžou soustředit.</aside>
 </section>
 
 <!-- 5 -->
 <section class="slide" data-part="B" data-who="david">
-  <h2>Jakkoliv a s čímkoliv</h2>
+  <h2>Jakkoliv a&nbsp;s&nbsp;čímkoliv</h2>
   <div class="duo">
     <div><h3>Smí se všechno, co pomůže</h3><ul>
       <li><b>AI nástroje:</b> Claude Code, Higgsfield, obrázky, zvuky, 3D modely.</li>
       <li>Asset packy, Blender, vlastní kresby, papír.</li>
-      <li>Stavět na ukázkách NoxEngine. V jednostránce napiš, co je nové.</li>
-      <li>Pracovat odkudkoliv, i remote.</li></ul></div>
+      <li>Stavět na ukázkách NoxEngine. V&nbsp;jednostránce napiš, co je nové.</li>
+      <li>Pracovat odkudkoliv, i&nbsp;remote.</li></ul></div>
     <div><h3>Jen fér</h3><ul>
-      <li>Assety vlastní, nebo s <b>licencí pro komerční použití</b>.</li>
-      <li><b>Žádné cizí IP:</b> kopie her, postavy, loga, značky. U kostiček pozor na figurky a LEGO.</li>
-      <li>Hra vznikne během jamu. Nápad a skici předem jsou v pořádku.</li></ul></div>
+      <li>Assety vlastní, nebo s&nbsp;<b>licencí pro komerční použití</b>.</li>
+      <li><b>Žádné cizí IP:</b> kopie her, postavy, loga, značky. U&nbsp;kostiček pozor na figurky a&nbsp;LEGO.</li>
+      <li>Hra vznikne během jamu. Nápad a&nbsp;skici předem jsou v&nbsp;pořádku.</li></ul></div>
   </div>
   <aside class="notes">Pravidla jsou schválně volná. Použij cokoliv, co ti pomůže: AI, asset packy, Blender, klidně papír. Můžeš stavět na Warcampu nebo jiné ukázce, jen napiš, co je tvoje. Jediné, co hlídáme, jsou licence a cizí IP. A hru děláš během jamu, nápad si ale klidně připrav dopředu.</aside>
 </section>
 
 <!-- 6 -->
 <section class="slide gj-rule" data-part="B" data-who="david">
-  <p class="lead">Jediná tvrdá podmínka:</p>
-  <h2>Hra běží v <span class="cyan">NoxEngine</span>.</h2>
-  <p class="sub">Nápad v Claude, assety z Higgsfieldu, modely z Blenderu: všechno v pořádku. Výsledná hra ale běží v enginu.</p>
-  <div class="not"><span>Do soutěže se nepočítá</span><span class="pill">prototyp v Unity</span><span class="pill">Godot</span><span class="pill">čistý web</span></div>
-  <aside class="notes">Tohle si zapamatujte, je to jediné pravidlo, které nejde obejít. Hra musí běžet v NoxEngine. Prototyp v Unity, Godotu nebo čistém webu se nepočítá, ani kdyby byl skvělý. Nástroje kolem jsou úplně jedno.</aside>
+  <p class="lead">Jediná technická podmínka:</p>
+  <h2>Hra běží v&nbsp;<span class="cyan">NoxEngine</span>.</h2>
+  <p class="sub">Nápad v&nbsp;Claude, assety z&nbsp;Higgsfieldu, modely z&nbsp;Blenderu: všechno v&nbsp;pořádku. Výsledná hra ale běží v&nbsp;enginu.</p>
+  <div class="not"><span>Do soutěže se nepočítá</span><span class="pill">prototyp v&nbsp;Unity</span><span class="pill">Godot</span><span class="pill">čistý web</span></div>
+  <aside class="notes">Tohle si zapamatujte, je to jediné technické pravidlo a nejde obejít. Hra musí běžet v NoxEngine. Prototyp v Unity, Godotu nebo čistém webu se nepočítá, ani kdyby byl skvělý. Nástroje kolem jsou úplně jedno.</aside>
 </section>
 
 <!-- 7 -->
 <section class="slide" data-part="B" data-who="david">
   <h2>Co odevzdáš</h2>
   <div class="gj-sub">
-    <div class="r"><b>Název hry a téma</b><span class="s dec">povinné</span><em>téma z nabídky, kterou ukážu za chvíli</em></div>
-    <div class="r"><b>Jednostránka</b><span class="s dec">povinné</span><em>Markdown, 10 až 20 řádků: co to je, pro koho, jak se hraje, proč v 2027, na co navazuje</em></div>
-    <div class="r"><b>Web build</b><span class="s grow">doporučené</span><em>ZIP složky <code>.nox/web</code> z <code>nox build web</code>, hra jde hrát přímo na webu jamu</em></div>
-    <div class="r"><b>Screenshot</b><span class="s grow">doporučené</span><em>náhled v galerii</em></div>
+    <div class="r"><b>Název hry a&nbsp;téma</b><span class="s dec">povinné</span><em>téma z&nbsp;nabídky, kterou ukážu za chvíli</em></div>
+    <div class="r"><b>Jednostránka</b><span class="s dec">povinné</span><em>Markdown, 10 až 20 řádků: co to je, pro koho, jak se hraje, proč v&nbsp;roce 2027, na co navazuje</em></div>
+    <div class="r"><b>Web build</b><span class="s grow">doporučené</span><em>ZIP složky <code>.nox/web</code> z&nbsp;<code>nox build web</code>, hra jde hrát přímo na webu jamu</em></div>
+    <div class="r"><b>Screenshot</b><span class="s grow">doporučené</span><em>náhled v&nbsp;galerii</em></div>
     <div class="r"><b>APK nebo video</b><span class="s hold">volitelné</span><em>odkaz jako doplněk</em></div>
   </div>
   <aside class="notes">Odevzdává se přes web jamu nebo přes MCP z Claude Code. Povinný je název, téma a jednostránka. Velmi doporučuju web build, protože si hru pak všichni zahrají v prohlížeči a hlasuje se mnohem líp. Screenshot dělá náhled v galerii.</aside>
@@ -243,15 +254,16 @@
 
 <!-- 8 -->
 <section class="slide" data-part="C" data-who="david">
-  <h2>Téma je volné. Body navíc za strategii 2027.</h2>
+  <h2>Téma je volné. Strategie 2027 je jedno z&nbsp;kritérií hlasování.</h2>
   <div class="gj-tt">
-    <div class="r c-hex"><b>Obnova Hexu</b><span>jiná mapa, kratší partie, PvP twist, nová frakce, City V2 v Hexu</span><i>obnova Hexu, Hexapolis 2</i></div>
-    <div class="r c-str"><b>Strategické hry</b><span>rychlá strategie s PvP, mezi Hexem a MF, lane battler, idle strategie</span><i>strategická větev, Warcamp</i></div>
-    <div class="r c-mf"><b>Reskiny a twisty MF</b><span>nový žánrový háček na metě MF nebo Sector Defense, jiné téma, nový styl</span><i>reskiny MF a Sector Defense</i></div>
-    <div class="r c-cpi"><b>Low CPI styly</b><span>cartoon a doodle grafika, kostičkový styl, casual meta</span><i>CPI testy 2027</i></div>
+    <div class="r h"><span>Téma</span><span>Příklad směru</span><span>Navazuje na</span></div>
+    <div class="r c-hex"><b>Obnova Hexu</b><span>jiná mapa, kratší partie, PvP twist, nová frakce, City V2 v&nbsp;Hexu</span><i>obnova Hexu, Hexapolis 2</i></div>
+    <div class="r c-str"><b>Strategické hry</b><span>rychlá strategie s&nbsp;PvP, mezi Hexem a&nbsp;MF, lane battler, idle strategie</span><i>strategická větev, Warcamp</i></div>
+    <div class="r c-mf"><b>Reskiny a&nbsp;twisty MF</b><span>nový žánrový háček na metě MF nebo Sector Defense, jiné téma, nový styl</span><i>reskiny MF a&nbsp;Sector Defense</i></div>
+    <div class="r c-cpi"><b>Low CPI styly</b><span>cartoon a&nbsp;doodle grafika, kostičkový styl, casual meta</span><i>CPI testy 2027</i></div>
     <div class="r c-free"><b>Volné</b><span>cokoliv, co obhájí přínos pro rok 2027</span><i>&nbsp;</i></div>
   </div>
-  <aside class="notes">Téma si vybíráte sami. Ale čím blíž je hra naší strategii na rok 2027, tím víc bodů od ostatních nejspíš dostane, protože to je jedno z kritérií hlasování. Strategii jsme dnes poprvé zběžně viděli: tři větve plus CPI testy. Projdeme je rychle s ukázkami.</aside>
+  <aside class="notes">Téma si vybíráte sami. Napojení na naši strategii 2027 je ale jedno z kritérií hlasování, takže čím blíž jí hra bude, tím víc bodů od ostatních nejspíš dostane. Strategii jsme dnes poprvé zběžně viděli: tři větve plus CPI testy. Projdeme je rychle s ukázkami.</aside>
 </section>
 
 <!-- 9 -->
@@ -263,12 +275,15 @@
       <ul>
         <li><b>Jiná mapa</b> nebo kratší partie na pět minut.</li>
         <li><b>PvP twist</b>: dva hráči, jedna mapa.</li>
-        <li><b>Nová frakce</b> s vlastním stylem hraní.</li>
+        <li><b>Nová frakce</b> s&nbsp;vlastním stylem hraní.</li>
         <li><b>City V2</b>: stavění města mezi zápasy.</li>
       </ul>
       <div class="link"><span>Navazuje na</span><span class="pill">obnova Hexu</span><span class="pill">Hexapolis 2</span></div>
     </div>
-    <div class="gj-shots"><img src="hexapolis_final_mid.jpg" alt="Hexapolis v NoxEngine"><img src="hexapolis_final_winter_mid.jpg" alt="Hexapolis v NoxEngine, zimní mapa"></div>
+    <div class="gj-media">
+      <div class="gj-shots"><img src="hexapolis_final_mid.jpg" alt="Hexapolis v NoxEngine, rozehraná partie"><img src="hexapolis_final_early.jpg" alt="Hexapolis v NoxEngine, začátek partie"></div>
+      <p class="gj-cap">Vše na obrázcích běží v&nbsp;NoxEngine</p>
+    </div>
   </div>
   <aside class="notes">Obnova Hexu je jedna ze tří větví. Do původního Hexu přidáváme PvP, City V2 a UGC. Na jamu můžete zkusit, jak by vypadal Hex s kratší partií, PvP nebo novou frakcí. Tyhle screenshoty jsou Hexapolis přepsaný do NoxEngine, ukázka je v samples/hexapolis.</aside>
 </section>
@@ -280,13 +295,16 @@
       <h2>Strategické hry</h2>
       <p class="sub">Hexapolis je moc složitý, Mecha Fortress moc jednoduchý. Mezi nimi je prostor.</p>
       <ul>
-        <li><b>Rychlá strategie</b> s PvP přesahem.</li>
+        <li><b>Rychlá strategie</b> s&nbsp;PvP přesahem.</li>
         <li><b>Lane battler</b> ve stylu Mechabellum nebo Clash Royale.</li>
-        <li><b>Idle strategie</b> s většími rozhodnutími.</li>
+        <li><b>Idle strategie</b> s&nbsp;většími rozhodnutími.</li>
       </ul>
       <div class="link"><span>Navazuje na</span><span class="pill">strategická větev</span><span class="pill">Warcamp</span></div>
     </div>
-    <div class="gj-shots"><img src="pvp_pair.jpg" alt="Warcamp, PvP lane battler v NoxEngine" style="object-position: left top"><img src="city.jpg" alt="Warcamp, City meta"></div>
+    <div class="gj-media">
+      <div class="gj-shots"><img src="pvp_pair.jpg" alt="Warcamp, PvP lane battler v NoxEngine" style="object-position: left top"><img src="city.jpg" alt="Warcamp, City meta"></div>
+      <p class="gj-cap">Vše na obrázcích běží v&nbsp;NoxEngine</p>
+    </div>
   </div>
   <aside class="notes">Strategická větev je nová a v roce 2027 z ní chceme aspoň dva tituly. Víc idle než MF, ale s většími rozhodnutími a PvP tam, kde sedí. Warcamp je první prototyp na NoxEngine, PvP lane battler s metou jako MF. Vím, že řada z vás chce dělat něco ve stylu Mechabellum. Tady je to místo.</aside>
 </section>
@@ -295,8 +313,8 @@
 <section class="slide c-mf" data-part="C" data-who="david">
   <div class="gj-theme">
     <div>
-      <h2>Reskiny a twisty MF</h2>
-      <p class="sub">Recept MF máme ověřený. V 2027 vydáme tři reskiny. Jaké téma vyhraje?</p>
+      <h2>Twisty MF</h2>
+      <p class="sub">Recept MF máme ověřený. V&nbsp;2027 vydáme tři reskiny. Jaké téma vyhraje?</p>
       <ul>
         <li><b>Nový žánrový háček</b> na metě MF nebo Sector Defense.</li>
         <li><b>Jiné téma</b>: fantasy, zombie, piráti, něco, co nikdo nečeká.</li>
@@ -304,20 +322,32 @@
       </ul>
       <div class="link"><span>Navazuje na</span><span class="pill">reskiny MF</span><span class="pill">Sector Defense</span></div>
     </div>
-    <div class="gj-shots stack wide"><img src="lobbies_four.jpg" alt="Čtyři skiny Warcampu"><img src="sector_final_battle_a.jpg" alt="Sector Defense v NoxEngine" style="object-position: center 40%"></div>
+    <div class="gj-media">
+      <div class="gj-shots mf"><img src="lobbies_four.jpg" alt="Čtyři skiny Warcampu"><img src="sector_final_battle_b.jpg" alt="Sector Defense v NoxEngine, bitva"><img src="sector_final_arctic_battle_b.jpg" alt="Sector Defense v NoxEngine, stejná bitva v arktickém skinu"></div>
+      <p class="gj-cap">Vše na obrázcích běží v&nbsp;NoxEngine</p>
+    </div>
   </div>
-  <aside class="notes">MF-branch je větev, kde gameplay neměníme, měníme témata. Tři reskiny v 2027 a témata vybíráme přes CPI testy. Nahoře vidíte čtyři skiny jedné hry, dole Sector Defense v NoxEngine. Přineste téma nebo háček, který by vyhrál CPI test.</aside>
+  <aside class="notes">MF-branch je větev, kde gameplay neměníme, měníme témata. Tři reskiny v 2027 a témata vybíráme přes CPI testy. Nahoře vidíte čtyři skiny jedné hry, dole Sector Defense v NoxEngine, stejná bitva ve dvou prostředích. Přineste téma nebo háček, který by vyhrál CPI test.</aside>
 </section>
 
 <!-- 12 -->
 <section class="slide c-cpi" data-part="C" data-who="david">
-  <h2>Low CPI styly</h2>
-  <p class="sub">Cartoon, doodle, kostičky, casual meta. Nápady z pizza planningu 30. 11.</p>
-  <div class="gj-row">
-    <img src="doodle_defense.jpg" alt="Doodle Defense v NoxEngine">
-    <img src="doodle_legions.jpg" alt="Doodle Legions v NoxEngine">
-    <img src="truck.jpg" alt="Merge Truck v NoxEngine">
-    <div class="free"><b>Nebo volné</b><p>Cokoliv jiného, co obhájí přínos pro rok 2027. Obhajobu napiš do jednostránky.</p></div>
+  <div class="gj-theme">
+    <div>
+      <h2>Low CPI styly</h2>
+      <p class="sub">Cartoon, doodle, kostičky, casual meta. Nápady z&nbsp;pizza planningu 30. 11.</p>
+      <ul>
+        <li><b>Cartoon a&nbsp;doodle</b> grafika jako na ukázkách vpravo.</li>
+        <li><b>Kostičkový styl</b>, jen bez cizích figurek a&nbsp;značek.</li>
+        <li><b>Casual meta</b> na jednoduchém gameplayi.</li>
+      </ul>
+      <div class="link"><span>Navazuje na</span><span class="pill">CPI testy 2027</span></div>
+      <p class="free"><b>Nebo volné téma:</b> cokoliv jiného, co obhájí přínos pro rok 2027. Obhajobu napiš do jednostránky.</p>
+    </div>
+    <div class="gj-media">
+      <div class="gj-shots cpi"><img src="truck.jpg" alt="Merge Truck v NoxEngine"><img src="doodle_defense.jpg" alt="Doodle Defense v NoxEngine"><img src="doodle_legions.jpg" alt="Doodle Legions v NoxEngine"></div>
+      <p class="gj-cap">Vše na obrázcích běží v&nbsp;NoxEngine</p>
+    </div>
   </div>
   <aside class="notes">Čtvrté téma jsou styly s levným CPI: cartoon, doodle, kostičky a casual meta. To jsou nápady z pizza planningu. Všechno na obrázcích běží v NoxEngine. A když nic z toho nesedí, téma je volné, jen v jednostránce obhajte, proč by to dávalo smysl v roce 2027.</aside>
 </section>
@@ -325,74 +355,59 @@
 <!-- 13 -->
 <section class="slide gj-web" data-part="D" data-who="david">
   <h2>Web jamu</h2>
-  <div class="gj-url">nox-gamejam.studio-0b0.workers.dev</div>
+  <div class="top">
+    <div>
+      <div class="gj-url">nox-gamejam.studio-0b0.workers.dev</div>
+      <div class="gj-jam"><span>Kód jamu pro registraci</span><b>JAM-YXSK</b></div>
+    </div>
+    <div>
+      <div class="gj-qr" role="img" aria-label="QR kód webu jamu"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"><path stroke="#001a33" d="M0 0.5h7m4 0h1m2 0h1m1 0h1m2 0h2m1 0h7M0 1.5h1m5 0h1m5 0h2m1 0h2m5 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h3m3 0h1m3 0h2M0 8.5h1m1 0h5m4 0h1m1 0h1m3 0h1m2 0h1m1 0h5M1 9.5h1m1 0h1m3 0h1m1 0h1m1 0h3m2 0h9m3 0h1M3 10.5h4m1 0h1m1 0h1m1 0h4m2 0h1m4 0h2M3 11.5h3m1 0h1m2 0h2m7 0h2m1 0h2m1 0h1m1 0h1M1 12.5h2m2 0h5m2 0h6m1 0h1m5 0h2M0 13.5h4m4 0h1m7 0h4m1 0h2m1 0h1m3 0h1M0 14.5h1m3 0h1m1 0h3m1 0h2m2 0h4m2 0h2m2 0h3M1 15.5h2m2 0h1m2 0h4m4 0h1m3 0h1m6 0h1M1 16.5h3m2 0h2m1 0h1m3 0h2m2 0h3m3 0h1m1 0h2M0 17.5h1m1 0h1m1 0h2m1 0h2m7 0h9m1 0h1m1 0h1M0 18.5h1m5 0h3m1 0h3m1 0h3m3 0h1m1 0h2m2 0h1M0 19.5h1m3 0h1m2 0h1m3 0h2m1 0h1m1 0h1m6 0h1m3 0h1M0 20.5h1m1 0h2m1 0h3m1 0h2m2 0h6m1 0h5m1 0h3M8 21.5h2m4 0h1m1 0h1m3 0h1m3 0h5M0 22.5h7m5 0h4m2 0h3m1 0h1m1 0h3M0 23.5h1m5 0h1m1 0h5m3 0h1m1 0h3m3 0h1m2 0h2M0 24.5h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h1m2 0h5m1 0h3M0 25.5h1m1 0h3m1 0h1m1 0h2m1 0h3m4 0h1m1 0h1m4 0h4M0 26.5h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h1m1 0h2m1 0h8M0 27.5h1m5 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1M0 28.5h7m1 0h1m1 0h2m1 0h7m3 0h1m2 0h1"/></svg></div>
+      <p class="gj-qrcap">Naskenuj a&nbsp;jsi na webu</p>
+    </div>
+  </div>
   <div class="loop">
-    <div class="s"><div class="n">1</div><p><b>Účet</b>jméno, heslo a kód jamu</p></div>
+    <div class="s"><div class="n">1</div><p><b>Účet</b>jméno, heslo a&nbsp;kód jamu</p></div>
     <div class="s"><div class="n">2</div><p><b>Tým</b>založ, nebo se přidej kódem týmu</p></div>
     <div class="s"><div class="n">3</div><p><b>Info</b>pravidla, témata, dokumentace NoxEngine</p></div>
-    <div class="s"><div class="n">4</div><p><b>Odevzdání</b>ZIP s web buildem a jednostránka</p></div>
-    <div class="s"><div class="n">5</div><p><b>Galerie</b>hraní a hlasování 18.&nbsp;12.</p></div>
+    <div class="s"><div class="n">4</div><p><b>Odevzdání</b>ZIP s&nbsp;web buildem a&nbsp;jednostránka</p></div>
+    <div class="s"><div class="n">5</div><p><b>Galerie</b>hraní a&nbsp;hlasování 18. 12.</p></div>
   </div>
-  <p class="rules"><b>Kód jamu:</b> <code>JAM-YXSK</code> &nbsp;·&nbsp; v profilu si vygeneruješ osobní token pro Claude Code</p>
-  <aside class="notes">Všechno se točí kolem webu jamu. Založíte si účet se jménem, heslem a kódem jamu, který vidíte dole. Pak tým, pravidla a dokumentace k enginu. Na konci tam nahrajete build a jednostránku a v pátek tam v galerii hry hrajeme a hlasujeme.</aside>
+  <aside class="notes">Všechno se točí kolem webu jamu. QR kód vás vezme rovnou na něj. Založíte si účet se jménem, heslem a kódem jamu, který tu vidíte velkým písmem. Pak tým, pravidla a dokumentace k enginu. Na konci tam nahrajete build a jednostránku a v pátek 18. tam v galerii hry hrajeme a hlasujeme.</aside>
 </section>
 
 <!-- 14 -->
-<section class="slide" data-part="D" data-who="david">
-  <h2>Jam přímo z Claude Code</h2>
-  <div class="gj-term"><span class="p">$ </span><span class="k">claude mcp add</span> --transport http gamejam \
-    https://nox-gamejam.studio-0b0.workers.dev/mcp \
-    --header <span class="t">"Authorization: Bearer &lt;token z profilu&gt;"</span></div>
-  <div class="gj-mcp">
-    <div><h3>Jak na to</h3><ol>
-      <li>Na webu jamu otevři <b>profil</b> a vygeneruj token.</li>
-      <li>Spusť příkaz výše s vlastním tokenem.</li>
-      <li>Token je osobní, <b>nesdílej ho</b>.</li></ol></div>
-    <div><h3>Co agent umí</h3><div class="pills">
-      <span class="pill">číst pravidla a témata</span><span class="pill">dokumentace enginu</span><span class="pill">spravovat tým a projekt</span><span class="pill">nahrát build a jednostránku</span><span class="pill">stav odevzdání</span></div></div>
-  </div>
-  <aside class="notes">Web má vlastní MCP server. V profilu si vygenerujete token a jedním příkazem ho přidáte do Claude Code. Agent pak sám přečte pravidla a dokumentaci enginu, nahraje build i jednostránku a zkontroluje, že odevzdání sedí. Přesný příkaz i s vaším tokenem najdete v profilu. Zítra to nastavíme společně.</aside>
-</section>
-
-<!-- 15 -->
-<section class="slide" data-part="D" data-who="david czode">
-  <h2>NoxEngine za pět minut</h2>
+<section class="slide gj-cc" data-part="D" data-who="david">
+  <h2>Jam z&nbsp;Claude Code a&nbsp;NoxEngine</h2>
   <div class="gj-eng">
     <div>
-      <div class="gj-term"><span class="c"># github.com/NoxgamesStudio/NoxEngine</span>
-<span class="p">$ </span><span class="k">git clone</span> https://github.com/
-    NoxgamesStudio/NoxEngine
-<span class="p">$ </span><span class="k">./run.sh</span> nox
-<span class="p">$ </span><span class="k">target/nox/nox new</span> moje_hra
-<span class="p">$ </span><span class="k">target/nox/nox run</span> moje_hra --editor
-<span class="p">$ </span><span class="k">target/nox/nox build web</span> moje_hra
-<span class="c">  → moje_hra/.nox/web → ZIP na web</span></div>
-      <div class="band"><span>Stav na:</span><span class="pill">Warcamp</span><span class="pill">hexapolis</span><span class="pill">sector_defense</span><span class="pill">merge hry</span></div>
+      <div class="blk"><h3>MCP jamu</h3><p>Agent přečte pravidla, témata a&nbsp;dokumentaci, spravuje tvůj tým a&nbsp;projekt, <b>nahraje build s&nbsp;jednostránkou</b> a&nbsp;zkontroluje odevzdání.</p></div>
+      <div class="blk"><h3>MCP NoxEngine</h3><p>Přes vlastní MCP enginu se 174 příkazy agent <b>ovládá editor i&nbsp;běžící hru</b>.</p></div>
     </div>
     <div>
       <img src="editor_scene.jpg" alt="Editor NoxEngine se scénou Warcampu">
-      <p class="cap">Editor: Play a Stop, hierarchie, inspektor, Assistant. Engine má vlastní MCP se 174 příkazy, agent ovládá engine i hru.</p>
+      <p class="cap">Editor NoxEngine: Play a&nbsp;Stop, hierarchie, inspektor, Assistant.</p>
     </div>
   </div>
-  <aside class="notes">Rychlý start. Naklonujete repo, run.sh nox postaví nástroj nox a editor, nox new vám založí hru, která hned běží, nox run s přepínačem editor otevře editor podobný Unity. MCP nové hry běží na portu 27500. Nox build web udělá web build a jeho složku zazipujete na web jamu. První build trvá zhruba tři minuty. Podrobně to s Čoudem ukážeme zítra na přednášce.</aside>
+  <div class="lesson">Návod krok za krokem <b>zítra na přednášce a&nbsp;na webu jamu</b>.</div>
+  <aside class="notes">Web jamu má vlastní MCP server. Agent v Claude Code pak sám přečte pravidla a dokumentaci, nahraje build i jednostránku a zkontroluje, že odevzdání sedí. A NoxEngine má svoje MCP se 174 příkazy, takže agent ovládá editor i hru. Jak to nastavit, ukážeme zítra na přednášce a návod je na webu jamu.</aside>
 </section>
 
-<!-- 16 -->
+<!-- 15 -->
 <section class="slide gj-budget" data-part="D" data-who="david">
-  <h2>Pomoc a budget</h2>
+  <h2>Pomoc a&nbsp;budget</h2>
   <div class="facts">
-    <div><b>Extra účty Claude<small>1 až 2 účty na dobu jamu</small></b><p><span class="gj-tbc" style="margin-left:0">ke schválení</span></p></div>
-    <div><b>Kredity Higgsfield<small>obrázky, 3D modely, zvuky</small></b><p><span class="gj-tbc" style="margin-left:0">ke schválení</span></p></div>
+    <div><b>Extra účty Claude<small>1 až 2 účty na dobu jamu</small></b><p class="gj-tbc">ke schválení 3. 12.</p></div>
+    <div><b>Kredity Higgsfield<small>obrázky, 3D modely, zvuky</small></b><p class="gj-tbc">ke schválení 3. 12.</p></div>
     <div><b>Asset pack<small>do 50 USD na člověka</small></b><p>jen na požádání, nejvýš 800 USD celkem</p></div>
   </div>
   <div class="duo">
-    <div><h3>Kdo pomůže</h3><ul><li><b>David a Čoud</b> s NoxEngine a AI nástroji, průběžně celý jam.</li></ul></div>
-    <div><h3>Komu to patří</h3><ul><li>Všechno, co na jamu vznikne, <b>patří NOXGAMES</b> a může jít do dalších projektů.</li></ul></div>
+    <div><h3>Kdo pomůže</h3><ul><li><b>David a&nbsp;Čoud</b> pomáhají s&nbsp;NoxEngine a&nbsp;AI nástroji po celý jam.</li></ul></div>
+    <div><h3>Komu to patří</h3><ul><li>Co na jamu vznikne, <b>patří NOXGAMES</b> a&nbsp;může jít do dalších projektů.</li></ul></div>
   </div>
   <aside class="notes">Firma přidá nástroje: extra účty Claude, kredity do Higgsfieldu a na požádání asset pack do padesáti dolarů na člověka. Když se zaseknete s enginem nebo AI, pište mně nebo Čoudovi. A férově: co vznikne, patří firmě, takže z dobré hry může být projekt.</aside>
 </section>
 
-<!-- 17 -->
+<!-- 16 -->
 <section class="slide" data-part="E" data-who="david">
   <h2>Hlasuje celá firma</h2>
   <div class="gj-vote">
@@ -402,39 +417,42 @@
       <div><i class="grow-y" style="height:230px;--i:2"><b>1</b><span>bod</span></i></div>
     </div>
     <ul>
-      <li>Každý s účtem rozdá <b>3 hlasy třem různým hrám</b>, i ten, kdo nic neodevzdal.</li>
+      <li>Každý s&nbsp;účtem rozdá <b>3 hlasy třem různým hrám</b>, i&nbsp;ten, kdo nic neodevzdal.</li>
       <li>Pro <b>vlastní hru</b> hlasovat nejde.</li>
       <li>Ukázka hry na večírku: <b>nejvýš 3 minuty</b>.</li>
       <li>Vyhrává nejvíc bodů. Při shodě rozhodne exekutiva.</li>
     </ul>
   </div>
   <div class="band"><span>Mysli na:</span><span class="pill">zábavu</span><span class="pill">napojení na strategii 2027</span><span class="pill">proveditelnost</span><span class="pill">potenciál pro CPI test</span></div>
-  <aside class="notes">V pátek 18. na večírku každý tým ukáže hru, maximálně tři minuty. Pak hlasujete na webu: tři body, dva body a jeden bod třem různým hrám, pro svou hlasovat nejde. Hlasuje každý s účtem. Hodnotíme zábavu, napojení na strategii, proveditelnost a potenciál pro CPI test.</aside>
+  <aside class="notes">V pátek 18. na večírku ukážeme každý projekt, maximálně tři minuty. Pak hlasujete na webu: tři body, dva body a jeden bod třem různým hrám, pro svou hlasovat nejde. Hlasuje každý s účtem. Hodnotíme zábavu, napojení na strategii, proveditelnost a potenciál pro CPI test.</aside>
 </section>
 
-<!-- 18 -->
+<!-- 17 -->
 <section class="slide" data-part="E" data-who="david">
-  <h2>O co se hraje</h2>
+  <h2>O&nbsp;co se hraje</h2>
   <div class="gj-prize">
     <div>
       <div class="n">5 až 10<small>tis. Kč</small></div>
-      <div class="l">bonus pro vítěze<span class="gj-tbc">ke schválení</span></div>
+      <div class="l">bonus pro vítěze</div>
       <p>Tým si ho dělí rovným dílem.</p>
+      <p class="gj-tbc">Výši bonusu potvrdí exekutiva 3. 12.</p>
     </div>
     <div class="cpi">
-      <div class="big">Slot v CPI pipeline</div>
-      <p>Nejlepší hry jdou v lednu do CPI testu i s kreativami. O pokračování rozhodne exekutiva.</p>
+      <div class="big">Slot v&nbsp;CPI pipeline</div>
+      <p>Nejlepší hry jdou v&nbsp;lednu do CPI testu i&nbsp;s&nbsp;kreativami. O&nbsp;pokračování rozhodne exekutiva.</p>
     </div>
   </div>
-  <div class="lesson">Pátý titul roku 2027 může být <b>tvoje hra z tohohle jamu</b>.</div>
+  <div class="lesson">Pátý titul roku 2027 může být <b>tvoje hra z&nbsp;tohohle jamu</b>.</div>
   <aside class="notes">A teď to hlavní. Vítěz nebo vítězný tým dostane bonus pět až deset tisíc korun, tým si ho dělí. Ale větší cena je vpravo: nejlepší hry dostanou v lednu slot v CPI pipeline včetně kreativ. Když test vyjde, může z vaší jamové hry být jeden z pěti titulů roku 2027.</aside>
 </section>
 
-<!-- 19 -->
+<!-- 18 -->
 <section class="slide end gj-end" data-part="E" data-who="david">
   <h2>Středa 9. 12.<span class="cyan">10:00 start.</span></h2>
-  <div class="where"><span class="pill gj-code">nox-gamejam.studio-0b0.workers.dev</span><span class="pill">jediná podmínka: běží v NoxEngine</span><span class="pill">uzávěrka čt 17. 12. 18:00</span></div>
-  <aside class="notes">Shrnutí: zítra účty a MCP, ve středu v deset start, ve čtvrtek 17. v šest uzávěrka, v pátek hlasování. Jediná podmínka je NoxEngine. Otázky?</aside>
+  <div class="where"><span class="pill gj-code">nox-gamejam.studio-0b0.workers.dev</span><span class="pill jam">JAM-YXSK</span><span class="pill">jediná podmínka: běží v&nbsp;NoxEngine</span><span class="pill">uzávěrka čt 17. 12. 18:00</span></div>
+  <p class="next"><b>Zítra 10:00:</b> přednášky, účty, MCP</p>
+  <div class="qrbox"><div class="gj-qr" role="img" aria-label="QR kód webu jamu"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"><path stroke="#001a33" d="M0 0.5h7m4 0h1m2 0h1m1 0h1m2 0h2m1 0h7M0 1.5h1m5 0h1m5 0h2m1 0h2m5 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h3m3 0h1m3 0h2M0 8.5h1m1 0h5m4 0h1m1 0h1m3 0h1m2 0h1m1 0h5M1 9.5h1m1 0h1m3 0h1m1 0h1m1 0h3m2 0h9m3 0h1M3 10.5h4m1 0h1m1 0h1m1 0h4m2 0h1m4 0h2M3 11.5h3m1 0h1m2 0h2m7 0h2m1 0h2m1 0h1m1 0h1M1 12.5h2m2 0h5m2 0h6m1 0h1m5 0h2M0 13.5h4m4 0h1m7 0h4m1 0h2m1 0h1m3 0h1M0 14.5h1m3 0h1m1 0h3m1 0h2m2 0h4m2 0h2m2 0h3M1 15.5h2m2 0h1m2 0h4m4 0h1m3 0h1m6 0h1M1 16.5h3m2 0h2m1 0h1m3 0h2m2 0h3m3 0h1m1 0h2M0 17.5h1m1 0h1m1 0h2m1 0h2m7 0h9m1 0h1m1 0h1M0 18.5h1m5 0h3m1 0h3m1 0h3m3 0h1m1 0h2m2 0h1M0 19.5h1m3 0h1m2 0h1m3 0h2m1 0h1m1 0h1m6 0h1m3 0h1M0 20.5h1m1 0h2m1 0h3m1 0h2m2 0h6m1 0h5m1 0h3M8 21.5h2m4 0h1m1 0h1m3 0h1m3 0h5M0 22.5h7m5 0h4m2 0h3m1 0h1m1 0h3M0 23.5h1m5 0h1m1 0h5m3 0h1m1 0h3m3 0h1m2 0h2M0 24.5h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h1m2 0h5m1 0h3M0 25.5h1m1 0h3m1 0h1m1 0h2m1 0h3m4 0h1m1 0h1m4 0h4M0 26.5h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h1m1 0h2m1 0h8M0 27.5h1m5 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1M0 28.5h7m1 0h1m1 0h2m1 0h7m3 0h1m2 0h1"/></svg></div></div>
+  <aside class="notes">Shrnutí: zítra v deset přednášky, účty a MCP, ve středu v deset start, ve čtvrtek 17. v šest uzávěrka, v pátek hlasování. Jediná technická podmínka je NoxEngine. QR kód a kód jamu tu nechám. Otázky?</aside>
 </section>
 
 </div></div>
