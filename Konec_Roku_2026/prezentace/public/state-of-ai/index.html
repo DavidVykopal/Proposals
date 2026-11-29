@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/assets/deck.css">
 <style>
 /* state-of-ai deck additions */
-.sai-src { position: absolute; left: 130px; right: 130px; bottom: 92px; margin: 0; font-size: 18px; line-height: 1.4; color: var(--faint); }
+.sai-src { position: absolute; left: 130px; right: 130px; bottom: 92px; margin: 0; font-size: 20px; line-height: 1.4; color: var(--faint); }
 .sai-src b { color: var(--muted); font-weight: 600; }
 .sai-h3 { font: 800 34px Montserrat, sans-serif; margin: 0 0 14px; }
 .sai-code { font: 500 23px/1.5 ui-monospace, "SF Mono", Menlo, monospace; background: rgba(0, 10, 22, 0.72); border: 1px solid var(--line); border-radius: 16px; padding: 26px 30px; margin: 0; color: #d7ebff; white-space: pre; overflow: hidden; }
@@ -20,32 +20,30 @@
 .sai-list li { font-size: 29px; line-height: 1.4; color: var(--muted); padding-left: 34px; position: relative; }
 .sai-list li::before { content: ''; position: absolute; left: 0; top: 17px; width: 16px; height: 4px; border-radius: 2px; background: var(--cyan); }
 .sai-list li b { color: #fff; font-weight: 600; }
+.sai-list.sm { gap: 16px; } .sai-list.sm li { font-size: 26px; } .sai-list.sm li::before { top: 15px; }
+.sai-list q { color: #fff; quotes: '„' '“'; }
 .sai-diagram { margin-top: 40px; display: block; width: 100%; }
 .sai-diagram text { font-family: Inter, sans-serif; fill: #fff; }
 .sai-diagram .t-h { font: 800 30px Montserrat, sans-serif; }
-.sai-diagram .t-s { font-size: 22px; fill: var(--muted); }
+.sai-diagram .t-s { font-size: 23px; fill: var(--muted); }
 .sai-diagram .box { fill: rgba(0, 77, 153, 0.28); stroke: rgba(0, 210, 255, 0.45); stroke-width: 2; }
 .sai-diagram .hub { fill: var(--cyan); }
 .sai-diagram .hub-t { fill: var(--navy); font: 900 34px Montserrat, sans-serif; }
 .sai-diagram .wire { stroke: var(--cyan); stroke-width: 3; fill: none; opacity: 0.7; }
 .sai-diagram .wire.dash { stroke-dasharray: 10 10; }
-.sai-vid { margin-top: 40px; display: grid; gap: 50px; align-items: center; }
-.sai-vid video { display: block; width: 100%; border-radius: 22px; border: 1px solid rgba(0, 210, 255, 0.45); background: #000; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
-.sai-vid.full video { height: 620px; object-fit: cover; }
-.sai-vid.tall { grid-template-columns: 360px 1fr; }
-.sai-vid.tall video { height: 640px; object-fit: cover; }
+.sai-diagram .wire.ok { stroke: var(--ok); opacity: 1; }
+.sai-diagram .lab { font: 700 23px Inter, sans-serif; fill: var(--cyan); }
+.sai-diagram .lab.ok { fill: var(--ok); }
 .sai-flow { margin-top: 70px; display: grid; grid-template-columns: repeat(6, 1fr); }
 .sai-flow .s { position: relative; padding-right: 26px; }
 .sai-flow .s .n { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--cyan); display: grid; place-items: center; font: 900 26px Montserrat, sans-serif; margin-bottom: 20px; background: var(--navy); position: relative; z-index: 1; }
 .sai-flow .s:last-child .n { background: var(--cyan); color: var(--navy); }
 .sai-flow .s::before { content: ''; position: absolute; left: 64px; right: 0; top: 31px; height: 3px; background: var(--line); }
 .sai-flow .s:last-child::before { display: none; }
-.sai-flow .s p { font-size: 23px; line-height: 1.4; color: var(--muted); margin: 0; }
+.sai-flow .s p { font-size: 24px; line-height: 1.4; color: var(--muted); margin: 0; }
 .sai-flow .s p b { display: block; color: #fff; font: 800 27px Montserrat, sans-serif; margin-bottom: 6px; }
 .sai-inline { white-space: nowrap; }
 .sai-flow .s p code, .sai-inline { font: 500 0.9em ui-monospace, Menlo, monospace; color: var(--cyan); }
-.sai-big { font: 900 120px/0.95 Montserrat, sans-serif; letter-spacing: -0.04em; margin: 40px 0 0; max-width: 1600px; text-wrap: balance; }
-.sai-big span { color: var(--cyan); }
 .sai-tools { margin-top: 50px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 70px; }
 .sai-tools div { padding: 24px 0; border-bottom: 1px solid var(--line); }
 .sai-tools b { display: block; font: 800 32px Montserrat, sans-serif; margin-bottom: 8px; }
@@ -53,8 +51,153 @@
 .sai-tools em { font-style: normal; color: var(--cyan); font-weight: 600; }
 .sai-ex { margin-top: 30px; font-size: 27px; line-height: 1.45; color: var(--muted); max-width: 1600px; }
 .sai-ex b { color: #fff; }
+.sai-agenda { margin-top: 50px; }
+.sai-agenda .row { grid-template-columns: 80px 1fr 640px 120px; padding: 18px 0; font-size: 34px; }
+.sai-agenda .row .muted { font-size: 27px; }
+.sai-mx { margin-top: 46px; display: grid; grid-template-columns: 230px repeat(3, 1fr); column-gap: 44px; }
+.sai-mx > div { padding: 17px 0; border-top: 1px solid var(--line); font-size: 25px; line-height: 1.38; color: var(--muted); }
+.sai-mx > .h { border-top: 0; padding: 0 0 18px; }
+.sai-mx > .h .n { display: block; font: 900 24px Montserrat, sans-serif; color: var(--cyan); margin-bottom: 4px; }
+.sai-mx > .h b { display: block; font: 800 36px/1.08 Montserrat, sans-serif; color: #fff; }
+.sai-mx > .h small { display: block; margin-top: 8px; font-size: 22px; color: var(--faint); }
+.sai-mx > .l { color: #fff; font-weight: 600; }
+.sai-mx b { color: #fff; font-weight: 600; }
+.sai-mx q { color: #fff; quotes: '„' '“'; }
+.sai-gl { margin-top: 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 80px; }
+.sai-gl div { padding: 22px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 240px 1fr; gap: 26px; align-items: baseline; }
+.sai-gl b { font: 800 29px/1.15 Montserrat, sans-serif; color: var(--cyan); }
+.sai-gl p { margin: 0; font-size: 25px; line-height: 1.4; color: var(--muted); }
+.sai-gl p em { font-style: normal; color: #fff; }
+/* the key slide: five parts of a brief */
+.slide.sai-key { background: radial-gradient(1100px 700px at 50% 0%, rgba(0, 210, 255, 0.22), transparent 70%), linear-gradient(180deg, #002a52 0%, var(--navy) 70%); }
+.sai-eyebrow { font: 800 24px Montserrat, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); margin: 0 0 16px; }
+.sai-five { margin-top: 56px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; }
+.sai-five > div { border-top: 6px solid var(--cyan); padding-top: 22px; }
+.sai-five .n { font: 900 26px Montserrat, sans-serif; color: var(--cyan); }
+.sai-five h3 { font: 900 54px/1 Montserrat, sans-serif; margin: 8px 0 14px; letter-spacing: -0.02em; }
+.sai-five p { font-size: 25px; line-height: 1.4; color: var(--muted); margin: 0 0 18px; }
+.sai-five q { display: block; font-size: 24px; line-height: 1.4; color: #d7ebff; quotes: '„' '“'; padding: 14px 18px; border-radius: 12px; background: rgba(0, 10, 22, 0.55); border: 1px solid var(--line); }
+/* the hard rule: full-bleed amber statement (amber is reserved for rules) */
+.slide.sai-rule { background: var(--amber); color: var(--navy); display: flex; flex-direction: column; justify-content: center; }
+.slide.sai-rule::before { display: none; }
+.sai-rule .rail span, .sai-rule .foot { color: rgba(0, 26, 51, 0.7); }
+.sai-rule .rail span.on { background: var(--navy); color: var(--amber); }
+.sai-rule .rail span.past { color: rgba(0, 26, 51, 0.7); border-color: rgba(0, 26, 51, 0.25); }
+.sai-rule .rail img { filter: brightness(0) saturate(100%) invert(9%) sepia(41%) saturate(2700%) hue-rotate(194deg); }
+.sai-rule .who { color: var(--navy); background: rgba(0, 26, 51, 0.08); border-color: rgba(0, 26, 51, 0.2); }
+.sai-rule .kicker { font: 800 30px Montserrat, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 24px; }
+.sai-rule h2 { font-size: 150px; line-height: 0.95; letter-spacing: -0.04em; max-width: 1600px; }
+.sai-rule .sub { color: var(--navy); font-size: 36px; max-width: 1400px; margin-top: 40px; }
+/* media next to text */
+.sai-media { margin-top: 44px; display: grid; grid-template-columns: 1fr auto; gap: 64px; align-items: start; }
+.sai-fig { margin: 0; display: grid; gap: 12px; }
+.sai-fig img, .sai-fig video { display: block; border-radius: 16px; border: 1px solid rgba(0, 210, 255, 0.45); background: #000; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); }
+.sai-fig figcaption { font-size: 22px; line-height: 1.35; color: var(--faint); }
+.sai-fig figcaption b { color: #fff; font-weight: 600; }
+.sai-figs { display: flex; gap: 26px; align-items: flex-start; }
+.sai-ba { margin-top: 40px; display: grid; grid-template-columns: 420px 1fr; gap: 56px; align-items: start; }
+.sai-ba h3 { font: 800 34px Montserrat, sans-serif; margin: 0 0 18px; }
+.sai-ba .bad { font-size: 34px; color: #fff; padding: 24px 28px; border-radius: 16px; border: 1px solid rgba(247, 93, 93, 0.5); background: rgba(247, 93, 93, 0.08); margin: 0 0 24px; }
+.sai-ba .po { display: grid; grid-template-columns: 1fr 210px; gap: 32px; align-items: start; }
+.sai-ba dl { margin: 0; padding: 22px 28px; border-radius: 16px; border: 1px solid rgba(0, 210, 255, 0.45); background: rgba(0, 10, 22, 0.6); display: grid; grid-template-columns: 136px 1fr; gap: 12px 20px; }
+.sai-ba dt { font: 800 23px/1.45 Montserrat, sans-serif; color: var(--cyan); }
+.sai-ba dd { margin: 0; font-size: 23px; line-height: 1.45; color: #e3f1ff; }
+.sai-ten { margin-top: 46px; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(5, auto); gap: 0 70px; }
+.sai-ten div { display: grid; grid-template-columns: 54px 1fr; gap: 18px; padding: 17px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.sai-ten .n { font: 900 32px Montserrat, sans-serif; color: var(--cyan); }
+.sai-ten p { margin: 0; font-size: 25px; line-height: 1.4; color: var(--muted); }
+.sai-ten p b { color: #fff; font-weight: 600; }
+.sai-ten p i { font-style: normal; font: 700 22px Montserrat, sans-serif; color: var(--faint); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 10px; }
+.sai-ten q { color: #fff; quotes: '„' '“'; }
+/* trailer: the video is the slide */
+.slide.sai-film { padding-top: 124px; }
+.sai-film video { display: block; width: 1408px; height: 792px; margin: 0 auto; object-fit: contain; border-radius: 18px; border: 1px solid rgba(0, 210, 255, 0.45); background: #000; }
+.sai-film .cap { width: 1408px; margin: 18px auto 0; font-size: 22px; color: var(--faint); }
+.sai-film .cap b { color: #fff; font: 800 24px Montserrat, sans-serif; margin-right: 12px; }
+/* QR + URL */
+.sai-qr { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.sai-qr svg { display: block; width: 300px; height: 300px; border-radius: 14px; }
+.sai-qr.sm svg { width: 190px; height: 190px; border-radius: 10px; }
+.sai-qr .url { font: 600 22px ui-monospace, Menlo, monospace; color: var(--cyan); line-height: 1.35; white-space: nowrap; }
+.sai-setup { margin-top: 44px; display: grid; grid-template-columns: 1fr 640px 330px; gap: 50px; align-items: start; }
+.sai-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: st; }
+.sai-steps li { counter-increment: st; display: grid; grid-template-columns: 52px 1fr; gap: 14px; font-size: 26px; line-height: 1.35; color: var(--muted); }
+.sai-steps li::before { content: counter(st); width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--cyan); display: grid; place-items: center; font: 900 22px Montserrat, sans-serif; color: #fff; }
+.sai-steps li b { color: #fff; font-weight: 600; }
+.sai-setup .sai-code { font-size: 22px; padding: 22px 26px; }
+.sai-np { margin-top: 26px; font-size: 25px; line-height: 1.4; color: #fff; padding: 18px 22px; border-radius: 14px; background: rgba(0, 210, 255, 0.1); border: 1px solid rgba(0, 210, 255, 0.4); }
+.sai-tag { display: inline-block; font: 800 22px Montserrat, sans-serif; color: var(--navy); background: var(--cyan); padding: 4px 12px; border-radius: 8px; margin-right: 8px; }
+/* proportional timeline */
+.sai-tl { position: relative; height: 470px; margin-top: 40px; }
+.sai-tl::before { content: ''; position: absolute; left: 140px; right: 140px; top: 225px; height: 4px; background: var(--line); }
+.sai-tl .g { position: absolute; top: 185px; width: 260px; margin-left: -130px; text-align: center; }
+.sai-tl .g .dot { width: 84px; height: 84px; margin: 0 auto; border-radius: 50%; background: var(--navy); border: 4px solid var(--cyan); display: grid; place-items: center; font: 900 26px Montserrat, sans-serif; }
+.sai-tl .g.go .dot { background: var(--cyan); color: var(--navy); }
+.sai-tl .g .t { position: absolute; left: 0; right: 0; }
+.sai-tl .g.dn .t { top: 104px; } .sai-tl .g.up .t { bottom: 104px; }
+.sai-tl h3 { font: 800 32px Montserrat, sans-serif; margin: 0 0 6px; }
+.sai-tl p { font-size: 23px; color: var(--muted); margin: 0; line-height: 1.35; }
+.sai-tl p b { display: block; color: #fff; font-weight: 600; }
+.sai-tl .wk { position: absolute; top: 250px; font-size: 22px; color: var(--faint); transform: translateX(-50%); white-space: nowrap; }
+/* end slide */
+.slide.sai-endslide { display: flex; flex-direction: column; justify-content: center; }
+.sai-endslide h2 { font-size: 86px; line-height: 1.02; max-width: 1500px; }
+.sai-endslide .sai-qr svg { width: 360px; height: 360px; }
+.sai-endslide .sai-check li { font-size: 34px; } .sai-endslide .sai-check { gap: 16px; } .sai-endslide .sai-np { margin-top: 22px; } .sai-endslide .sai-q { margin-top: 26px; } .sai-endslide .sai-end { margin-top: 30px; }
+.sai-end { display: grid; grid-template-columns: 1fr 360px; gap: 80px; align-items: center; margin-top: 40px; }
+.sai-check { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.sai-check li { display: grid; grid-template-columns: 58px 1fr; gap: 18px; align-items: center; font-size: 34px; line-height: 1.3; color: #fff; }
+.sai-check li::before { content: ''; width: 46px; height: 46px; border-radius: 10px; border: 3px solid var(--cyan); }
+.sai-check li small { display: block; font-size: 24px; color: var(--muted); margin-top: 4px; }
+.sai-q { margin-top: 44px; font: 800 34px Montserrat, sans-serif; color: var(--muted); }
+.sai-q span { color: var(--cyan); }
+.sai-endslide .sai-lead { font: 800 30px Montserrat, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); margin: 0 0 22px; }
+/* levels as a ladder */
+.sai-ladder { margin-top: 34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 20px; align-items: end; height: 500px; }
+.sai-ladder .st { border-top: 5px solid var(--cyan); padding: 26px 32px 0; }
+.sai-ladder .st:nth-child(1) { height: 380px; background: rgba(0, 77, 153, 0.16); }
+.sai-ladder .st:nth-child(2) { height: 440px; background: rgba(0, 77, 153, 0.28); }
+.sai-ladder .st:nth-child(3) { height: 500px; background: rgba(0, 77, 153, 0.42); }
+.sai-ladder .n { font: 900 22px Montserrat, sans-serif; color: var(--cyan); letter-spacing: 0.06em; text-transform: uppercase; }
+.sai-ladder h3 { font: 800 40px/1.05 Montserrat, sans-serif; margin: 6px 0 4px; }
+.sai-ladder small { display: block; font-size: 22px; color: var(--faint); margin-bottom: 18px; }
+.sai-ladder dl { margin: 0; display: grid; grid-template-columns: 128px 1fr; gap: 12px 16px; }
+.sai-ladder dt { font-size: 21px; line-height: 1.45; color: var(--faint); }
+.sai-ladder dd { margin: 0; font-size: 24px; line-height: 1.38; color: #e3f1ff; }
+.sai-ladder q { color: #fff; quotes: '„' '“'; }
+.sai-ladder-axis { margin-top: 14px; display: flex; justify-content: space-between; font: 700 22px Montserrat, sans-serif; color: var(--faint); letter-spacing: 0.04em; text-transform: uppercase; }
+.sai-ladder-axis span:last-child { color: var(--cyan); }
+/* typographic statement instead of a picture */
+.sai-big { margin: 110px 0 0; font: 900 88px/1.08 Montserrat, sans-serif; letter-spacing: -0.02em; color: #fff; max-width: 1660px; }
+.sai-big span { color: var(--cyan); }
+.sai-rule .more { color: var(--navy); font-size: 28px; font-weight: 600; margin-top: 26px; opacity: 0.85; }
+/* before/after outcomes */
+.sai-ba2 { margin-top: 40px; display: grid; grid-template-columns: 560px 1fr; gap: 64px; align-items: start; }
+.sai-ba2 h3 { font: 800 34px Montserrat, sans-serif; margin: 0 0 18px; }
+.sai-ba2 .bad { font-size: 34px; color: #fff; padding: 24px 28px; border-radius: 16px; border: 1px solid rgba(247, 93, 93, 0.5); background: rgba(247, 93, 93, 0.08); margin: 0; }
+.sai-ba2 dl { margin: 0; padding: 22px 28px; border-radius: 16px; border: 1px solid rgba(0, 210, 255, 0.45); background: rgba(0, 10, 22, 0.6); display: grid; grid-template-columns: 136px 1fr; gap: 12px 20px; }
+.sai-ba2 dt { font: 800 23px/1.45 Montserrat, sans-serif; color: var(--cyan); }
+.sai-ba2 dd { margin: 0; font-size: 24px; line-height: 1.45; color: #e3f1ff; }
+.sai-out { margin: 26px 0 0; font-size: 27px; line-height: 1.42; color: var(--muted); }
+.sai-out b { display: block; font: 800 22px Montserrat, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
+/* jam MCPs in the hub diagram */
+.sai-diagram .box.jam { fill: rgba(0, 210, 255, 0.2); stroke: var(--cyan); stroke-width: 4; }
+.sai-diagram .wire.jam { stroke-width: 6; opacity: 1; }
+.sai-diagram .tag { font: 800 21px Montserrat, sans-serif; fill: var(--navy); letter-spacing: 0.06em; }
+.sai-diagram .tag-bg { fill: var(--cyan); }
+/* timeline states */
+.sai-tl .g .dot { border-color: rgba(255, 255, 255, 0.35); color: var(--muted); }
+.sai-tl .g.done .dot { background: var(--cyan); border-color: var(--cyan); color: var(--navy); }
+.sai-tl .g.now .dot { border: 6px solid var(--cyan); color: #fff; box-shadow: 0 0 0 10px rgba(0, 210, 255, 0.16); }
+.sai-tl .g.now h3 { color: var(--cyan); }
+.sai-tl .g { width: 240px; margin-left: -120px; }
+.sai-legend { position: absolute; left: 130px; bottom: 150px; display: flex; gap: 44px; font-size: 22px; color: var(--muted); }
+.sai-legend span { display: inline-flex; align-items: center; gap: 12px; }
+.sai-legend i { width: 26px; height: 26px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.35); }
+.sai-legend i.done { background: var(--cyan); border-color: var(--cyan); }
+.sai-legend i.now { border: 5px solid var(--cyan); box-shadow: 0 0 0 5px rgba(0, 210, 255, 0.16); }
 </style>
-<script>window.DECK = { parts: [['A', 'Co se děje'], ['B', 'Co už máme'], ['C', 'Pojmy'], ['D', 'Remotion'], ['E', 'GameJam']] };</script>
+<script>window.DECK = { parts: [['A', 'Co se děje'], ['B', 'Co už máme'], ['C', 'Pojmy'], ['D', 'Zadání a kontrola'], ['E', 'Ukázka'], ['F', 'GameJam']] };</script>
 </head>
 <body>
 <div class="viewport"><div class="stage" id="stage">
@@ -62,302 +205,329 @@
 <!-- 1 -->
 <section class="slide title" data-part="" data-who="david">
   <h1>State<br>of <span class="cyan">AI</span></h1>
-  <p class="sub">Co se letos v AI stalo, co z toho už ve firmě používáme a jak to zítra nasadit na GameJamu.</p>
+  <p class="sub">Co se letos v&nbsp;AI stalo, co z&nbsp;toho už ve firmě používáme a&nbsp;jak to zítra nasadit na GameJamu.</p>
   <p class="note">Den přednášek · út 8. 12. 2026</p>
   <img class="big-logo" src="/assets/noxgames-logo.png" alt="NOXGAMES">
-  <aside class="notes">Vítejte na dni přednášek. Tohle je první ze tří přednášek a má jeden cíl: abyste zítra v 10:00 na startu jamu věděli, co AI umí, co už máme a jak s tím pracovat. Nebude to přednáška pro programátory, je pro všechny.</aside>
+  <aside class="notes">Vítejte na dni přednášek. Tohle je první ze tří přednášek a&nbsp;má jeden cíl: abyste zítra v&nbsp;10:00 na startu jamu věděli, co AI umí, co už máme a&nbsp;jak s&nbsp;tím pracovat. Nebude to přednáška pro programátory, je pro všechny.</aside>
 </section>
 
 <!-- 2 -->
 <section class="slide" data-part="" data-who="david">
   <h2>Kudy půjdeme</h2>
-  <div class="agenda">
-    <div class="row"><span class="l">A</span><b>Co se v AI letos děje</b><span class="muted">modely, agenti, obrázky, video, hry</span><span class="t">10 min</span></div>
-    <div class="row"><span class="l">B</span><b>Co už máme ve firmě</b><span class="muted">nástroje a interní systémy</span><span class="t">7 min</span></div>
-    <div class="row"><span class="l">C</span><b>Pojmy</b><span class="muted">agent, skill, MCP, computer use</span><span class="t">8 min</span></div>
-    <div class="row"><span class="l">D</span><b>Ukázka: Remotion</b><span class="muted">z kódu a gameplaye video</span><span class="t">7 min</span></div>
-    <div class="row"><span class="l">E</span><b>Jak to použít na GameJamu</b><span class="muted">workflow, tipy, pasti, pomoc</span><span class="t">8 min</span></div>
+  <div class="agenda sai-agenda">
+    <div class="row"><span class="l">A</span><b>Co se v&nbsp;AI letos děje</b><span class="muted">tři úrovně AI, modely, assety, hry</span><span class="t">10 min</span></div>
+    <div class="row"><span class="l">B</span><b>Co už máme ve firmě</b><span class="muted">nástroje a&nbsp;interní systémy</span><span class="t">5 min</span></div>
+    <div class="row"><span class="l">C</span><b>Pojmy a&nbsp;tři cesty</b><span class="muted">skill, MCP, computer use</span><span class="t">8 min</span></div>
+    <div class="row"><span class="l">D</span><b>Jak zadávat a&nbsp;kontrolovat</b><span class="muted">zadání v&nbsp;pěti částech, kritik</span><span class="t">9 min</span></div>
+    <div class="row"><span class="l">E</span><b>Ukázka: z&nbsp;enginu video</b><span class="muted">trailer, pipeline, Remotion, skiny</span><span class="t">5 min</span></div>
+    <div class="row"><span class="l">F</span><b>Jak to použít na GameJamu</b><span class="muted">workflow, nastavení, pasti, pomoc</span><span class="t">8 min</span></div>
   </div>
-  <aside class="notes">Pět částí, zhruba čtyřicet minut. Nejdřív svět, pak my, pak pár pojmů, které budete na jamu potřebovat, ukázka a nakonec praktický návod. Otázky klidně průběžně.</aside>
+  <aside class="notes">Šest částí, zhruba pětačtyřicet minut. Nejdřív svět a&nbsp;tři úrovně, na kterých AI dnes funguje, pak co už máme. Potom pár pojmů a&nbsp;hlavně jak AI zadávat práci, protože to rozhoduje víc než výběr modelu. Ukázka a&nbsp;nakonec praktický návod na jam. Otázky klidně průběžně.</aside>
 </section>
 
-<!-- 3 A -->
-<section class="slide" data-part="A" data-who="david">
-  <h2>2026: AI přestala jen odpovídat a začala pracovat</h2>
-  <div class="split" style="align-items:start">
-    <div>
-      <div class="hero-n num cyan" style="font-size:160px">90 %<small>vývojářů</small></div>
-      <p class="sub">používá AI coding agenty v práci aspoň jednou týdně, 68 % denně.</p>
-    </div>
-    <div>
-      <div class="hero-n num" style="font-size:160px">40 %<small>herní obor</small></div>
-      <p class="sub">používá generativní AI v práci. Rok předtím 36 %.</p>
-    </div>
+<!-- 3 -->
+<section class="slide" data-part="" data-who="david">
+  <h2>Pojmy, které dnes uslyšíš</h2>
+  <div class="sai-gl">
+    <div><b>Agent</b><p>AI, která dostane úkol a&nbsp;pracuje, dokud není hotovo.</p></div>
+    <div><b>MCP</b><p>Jednotná zásuvka, přes kterou agent ovládá nástroje. <em>NoxEngine, web jamu.</em></p></div>
+    <div><b>Skill</b><p>Návod ve složce, který si agent načte, když se hodí.</p></div>
+    <div><b>CLAUDE.md</b><p>Soubor v&nbsp;repu, který agent čte vždy první. <em>Co to je a&nbsp;jak to buildit.</em></p></div>
+    <div><b>Subagent</b><p>Pomocník s&nbsp;čistou hlavou a&nbsp;jedním úkolem. <em>Třeba kritik.</em></p></div>
+    <div><b>Kontext</b><p>Co agent právě vidí. Má omezenou paměť.</p></div>
+    <div><b>Computer use</b><p>Agent kliká na obrazovce jako člověk. Pomalejší než MCP.</p></div>
+    <div><b>API klíč</b><p>Heslo k&nbsp;placené službě. <em>Nikdy do chatu ani do gitu.</em></p></div>
   </div>
-  <p class="sai-src">Zdroje: <b>JetBrains Research</b>, průzkum AI coding agentů, 18. 8. 2026 (data květen až červenec 2026) · <b>GDC State of the Industry</b>, přes GamingOnLinux, 13. 11. 2026 (2 600+ respondentů)</p>
-  <aside class="notes">Pokud si z první části zapamatujete jednu věc, tak tuhle: letos se AI posunula z chatu, kde se ptáte a ona odpovídá, k agentům, kteří sami dělají práci. Vývojáři to už berou jako běžný nástroj. V herním průmyslu je to pomalejší, ale roste to.</aside>
+  <aside class="notes">Osm pojmů, které dnes padnou, ať je máte na začátku. Nemusíte si je pamatovat, k&nbsp;slajdu se vrátíme. Nejdůležitější jsou agent a&nbsp;MCP. CLAUDE.md nebo AGENTS.md je soubor, který si agent vždycky přečte jako první, takže tam na jamu patří, co je vaše hra a&nbsp;jak se builduje. Subagent je pomocník na jeden úkol, nejužitečnější je kritik, který neviděl, jak práce vznikala. A&nbsp;API klíč je jako platební karta: nikdy do chatu ani do gitu.</aside>
 </section>
 
 <!-- 4 -->
+<section class="slide" data-part="A" data-who="david">
+  <h2>2026: AI přestala jen odpovídat a&nbsp;začala pracovat</h2>
+  <div class="split" style="align-items:start;margin-top:70px">
+    <div>
+      <div class="hero-n num cyan" style="font-size:220px">90 %</div>
+      <p class="sub" style="font-size:38px">vývojářů používá AI coding agenty v&nbsp;práci aspoň jednou týdně, 68 % denně.</p>
+    </div>
+    <div>
+      <div class="hero-n num cyan" style="font-size:220px">40 %</div>
+      <p class="sub" style="font-size:38px">lidí z&nbsp;herního oboru používá generativní AI v&nbsp;práci. Rok předtím 36 %.</p>
+    </div>
+  </div>
+  <p class="sai-src">Zdroje: <b>JetBrains Research</b>, AI coding agenti, 18. 8. 2026 · <b>GDC State of the Industry</b> přes GamingOnLinux, 13. 11. 2026</p>
+  <aside class="notes">Pokud si z&nbsp;první části zapamatujete jednu věc, tak tuhle: letos se AI posunula z&nbsp;chatu, kde se ptáte a&nbsp;ona odpovídá, k&nbsp;agentům, kteří sami dělají práci. Vývojáři to už berou jako běžný nástroj. V&nbsp;herním oboru je to pomalejší, ale roste to.</aside>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-part="A" data-who="david">
+  <h2>Tři úrovně práce s&nbsp;AI</h2>
+  <div class="sai-ladder">
+    <div class="st"><span class="n">Úroveň 1</span><h3>Chat</h3><small>Claude, ChatGPT, Gemini</small>
+      <dl><dt>Kdo řídí</dt><dd>Ty, každý krok.</dd><dt>Jak dlouho</dt><dd>Otázka, odpověď.</dd><dt>U&nbsp;nás</dt><dd><q>Jaká byla D1 retence Tank Areny?</q> Odpoví NOX AMA.</dd><dt>Riziko</dt><dd>Vymyšlená fakta.</dd></dl></div>
+    <div class="st"><span class="n">Úroveň 2</span><h3>Agent na počítači</h3><small>Claude Code, Codex</small>
+      <dl><dt>Kdo řídí</dt><dd>Ty zadáš, agent dotáhne.</dd><dt>Jak dlouho</dt><dd>Minuty až hodiny.</dd><dt>U&nbsp;nás</dt><dd><q>Vyhodnoť A/B test a&nbsp;založ úkol v&nbsp;NoxHubu.</q></dd><dt>Riziko</dt><dd>Mění tvoje soubory.</dd></dl></div>
+    <div class="st"><span class="n">Úroveň 3</span><h3>Autonomní agent</h3><small>běží sám na serveru</small>
+      <dl><dt>Kdo řídí</dt><dd>Agent sám, ty dáváš mantinely.</dd><dt>Jak dlouho</dt><dd>Dny a&nbsp;týdny.</dd><dt>U&nbsp;nás</dt><dd><q>Každé ráno zkontroluj CPI testy a&nbsp;ozvi se.</q></dd><dt>Riziko</dt><dd>Chce pravidla a&nbsp;dohled.</dd></dl></div>
+  </div>
+  <div class="sai-ladder-axis"><span>Méně samostatnosti</span><span>Víc samostatnosti, víc pravidel</span></div>
+  <div class="lesson"><b>Pravidlo:</b> čím víc samostatnosti, tím víc pravidel a&nbsp;kontroly.</div>
+  <aside class="notes">Tohle je mapa na celou přednášku. Úroveň jedna je chat: ptáte se a&nbsp;řídíte každý krok, u&nbsp;nás třeba AMA bot, který odpoví z&nbsp;BigQuery. Úroveň dvě je agent na vašem počítači: Claude Code dostane úkol, vytáhne data přes MCP, napíše report a&nbsp;úkol, vy schválíte. Na téhle úrovni bude celý jam. Úroveň tři je agent, který běží sám a&nbsp;dlouho, třeba hlídá CPI testy každé ráno; tam míříme s&nbsp;NoxEngine a&nbsp;SGB. Rozhodnutí na všech třech úrovních zůstává u&nbsp;člověka.</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-part="A" data-who="david">
+  <h2>Jak agent pracuje: smyčka</h2>
+  <svg class="sai-diagram" viewBox="0 0 1660 420" aria-label="Agent ve smyčce: přemýšlí, použije nástroj, podívá se a ověří. Když není hotovo, jde znovu. Když je, končí.">
+    <rect class="box" x="0" y="120" width="300" height="150" rx="20"/>
+    <text class="t-h" x="36" y="185">Zadání</text><text class="t-s" x="36" y="225">„přidej boss vlnu“</text>
+    <rect class="box" x="400" y="20" width="330" height="150" rx="20"/>
+    <text class="t-h" x="436" y="85">Přemýšlí</text><text class="t-s" x="436" y="125">co udělat dál</text>
+    <rect class="box" x="880" y="20" width="360" height="150" rx="20"/>
+    <text class="t-h" x="916" y="85">Použije nástroj</text><text class="t-s" x="916" y="125">soubor, engine, web</text>
+    <rect class="box" x="640" y="255" width="440" height="150" rx="20"/>
+    <text class="t-h" x="676" y="320">Podívá se, ověří</text><text class="t-s" x="676" y="360">výsledek, chyba, screenshot</text>
+    <rect x="1340" y="255" width="320" height="150" rx="20" fill="rgba(39,185,120,0.16)" stroke="#27b978" stroke-width="2"/>
+    <text class="t-h" x="1376" y="320">Hotovo</text><text class="t-s" x="1376" y="360">a&nbsp;ověřeno</text>
+    <path class="wire" d="M300 195 H350 V95 H390"/><path d="M386 85 L401 95 L386 105Z" fill="#00d2ff"/>
+    <path class="wire" d="M730 95 H870"/><path d="M866 85 L881 95 L866 105Z" fill="#00d2ff"/>
+    <path class="wire" d="M1000 170 V245"/><path d="M990 241 L1000 256 L1010 241Z" fill="#00d2ff"/>
+    <path class="wire dash" d="M640 330 H565 V180"/><path d="M555 184 L565 169 L575 184Z" fill="#00d2ff"/>
+    <text class="lab" x="420" y="300">ještě ne</text>
+    <path class="wire ok" d="M1080 330 H1330"/><path d="M1326 320 L1341 330 L1326 340Z" fill="#27b978"/>
+    <text class="lab ok" x="1150" y="312">funguje</text>
+  </svg>
+  <p class="sai-ex"><b>Chat</b> odpoví a&nbsp;čeká na tebe. <b>Agent</b> točí tuhle smyčku sám, dokud práci neověří. Je to kolega, kterému dáš úkol a&nbsp;složku.</p>
+  <aside class="notes">Co se děje uvnitř úrovně dvě. Chat odpoví a&nbsp;skončí. Agent dostane úkol a&nbsp;točí smyčku: přemýšlí, použije nástroj, podívá se na výsledek. Když to nefunguje, jde znovu. Skončí, až výsledek ověří. Všechny další pojmy, skills, MCP a&nbsp;computer use, jsou jen způsoby, jak téhle smyčce dát víc znalostí a&nbsp;víc nástrojů.</aside>
+</section>
+
+<!-- 7 -->
 <section class="slide" data-part="A" data-who="david">
   <h2>Velké modely na podzim 2026</h2>
   <div class="tl">
     <div class="m">
       <h3>Anthropic · Claude</h3>
       <ul>
-        <li><b>Fable 5.2</b> a Mythos 5.2 vyšly 9. 11.</li>
-        <li>o 30 % rychlejší výstup, o 20 % levnější než 5.1</li>
-        <li>Mythos jen pro ověřené firmy kvůli kyberbezpečnosti</li>
+        <li><b>Fable 5.2</b> a&nbsp;Mythos 5.2 vyšly 9. 11.</li>
+        <li>o&nbsp;30 % rychlejší, o&nbsp;20 % levnější než 5.1</li>
       </ul>
     </div>
     <div class="m">
       <h3>OpenAI · GPT</h3>
       <ul>
         <li><b>GPT-6 Astra</b> vyšel 3. 9.</li>
-        <li>OpenAI ho prodává jako generační skok</li>
-        <li>nejdřív jen pro firmy, od října verze Sol a Luna v ChatGPT</li>
+        <li>od října verze Sol a&nbsp;Luna v&nbsp;ChatGPT</li>
       </ul>
     </div>
     <div class="m">
       <h3>Google · Gemini</h3>
       <ul>
-        <li><b>Gemini 4</b> je v post-trainingu</li>
-        <li>Google chce vydat co nejdřív, ještě letos</li>
-        <li class="hot">zatím bez veřejného data a cen</li>
+        <li><b>Gemini 4</b> je v&nbsp;post-trainingu</li>
+        <li>Google chce vydat ještě letos</li>
       </ul>
     </div>
   </div>
-  <div class="lesson"><b>Co z toho plyne:</b> špička se mění každé dva až tři měsíce. Nevázat se na jeden model, stavět na nástrojích, které model vyměnit umí.</div>
+  <div class="lesson"><b>Co z&nbsp;toho plyne:</b> špička se mění každé dva až tři měsíce. Stavět na nástrojích, které model vyměnit umí.</div>
   <p class="sai-src">Zdroje: <b>CNBC</b>, 9. 11. 2026 · <b>Axios</b>, 3. 9. 2026 · <b>OpenAI</b>, GPT-6 for everyone, 7. 10. 2026 · <b>9to5Google</b>, 24. 9. 2026</p>
-  <aside class="notes">Tři velcí hráči, tři velké modely. Detaily nejsou důležité, důležitý je rytmus: každých pár měsíců je nový nejlepší model. Proto u nás LLM voláme přes OpenRouter, kde model vyměníme jedním řádkem.</aside>
+  <aside class="notes">Tři velcí hráči, tři velké modely. Detaily nejsou důležité, důležitý je rytmus: každých pár měsíců je nový nejlepší model. Mythos je kvůli kyberbezpečnosti jen pro ověřené firmy, OpenAI prodává GPT-6 jako generační skok a Gemini 4 zatím nemá datum ani ceny. Proto u&nbsp;nás LLM voláme přes OpenRouter, kde model vyměníme jedním řádkem.</aside>
 </section>
 
-<!-- 5 -->
+<!-- 8 -->
 <section class="slide" data-part="A" data-who="david">
-  <h2>Coding agenti: za půl roku dvojnásobek</h2>
-  <p class="sub">Podíl vývojářů, kteří nástroj používají v práci. Leden 2026 proti květnu až červenci 2026.</p>
+  <h2>Coding agenti rostou nejrychleji</h2>
+  <p class="sub">Podíl vývojářů, kteří nástroj používají v&nbsp;práci. Claude Code za půl roku dvakrát víc, Codex zhruba pětkrát.</p>
   <div class="rows">
     <div class="r"><span>Claude Code, leden</span><div class="bar"><i class="rc grow-x" style="width:18%;--i:0"></i></div><b>18 %</b></div>
     <div class="r"><span>Claude Code, léto</span><div class="bar"><i class="grow-x" style="width:39%;--i:1"></i></div><b>39 %</b></div>
     <div class="r"><span>Codex, leden</span><div class="bar"><i class="rc grow-x" style="width:3%;--i:2"></i></div><b>3 %</b></div>
     <div class="r"><span>Codex, léto</span><div class="bar"><i class="grow-x" style="width:16%;--i:3"></i></div><b>16 %</b></div>
   </div>
-  <p class="sai-ex"><b>Coding agent</b> není našeptávač kódu. Dostane úkol, sám si přečte projekt, napíše kód, spustí testy a opraví chyby.</p>
-  <p class="sai-src">Zdroj: <b>JetBrains Research</b>, AI coding agent adoption 2026, 18. 8. 2026</p>
-  <aside class="notes">Claude Code je nástroj, který používáme my. Za půl roku se jeho používání v práci zdvojnásobilo. Důležitý rozdíl: dřív AI doplňovala řádky kódu, dnes dostane celý úkol a dotáhne ho. Na jamu ho budete mít všichni, i negrafici a neprogramátoři.</aside>
-</section>
-
-<!-- 6 -->
-<section class="slide" data-part="A" data-who="david">
-  <h2>Obrázky: Nano Banana 2</h2>
-  <div class="sai-two">
-    <ul class="sai-list">
-      <li><b>Google, 26. 2. 2026.</b> Kvalita verze Pro, ale rychlost a cena modelu Flash.</li>
-      <li>Výstup <b>od 512 px do 4K</b>, víc poměrů stran.</li>
-      <li>Drží <b>až 5 postav konzistentních</b> a až 14 objektů v jednom workflow.</li>
-      <li>Umí <b>text přímo v obrázku</b>, i přeložený do jiných jazyků.</li>
-      <li>4K obrázek zhruba za <b>0,15 USD</b>.</li>
-    </ul>
-    <div>
-      <h3 class="sai-h3 cyan">Proč nás to zajímá</h3>
-      <p class="sai-ex" style="margin-top:0">Tenhle model je u nás výchozí pro obrázky: <b>Replicate, model google/nano-banana-2</b>. Konzistentní postavy znamenají, že jedna jednotka vypadá stejně na ikoně, v kartě i v reklamě.</p>
-    </div>
-  </div>
-  <p class="sai-src">Zdroje: <b>Google blog</b>, Nano Banana 2, 26. 2. 2026 · <b>TechCrunch</b>, 26. 2. 2026</p>
-  <aside class="notes">Obrázky se letos posunuly hlavně v konzistenci. Dřív jste dostali pokaždé jinou postavu, dnes umí model držet stejnou postavu přes víc obrázků. To je pro hry zásadní. Nano Banana 2 je přesně ten model, který používáme přes Replicate.</aside>
-</section>
-
-<!-- 7 -->
-<section class="slide" data-part="A" data-who="david">
-  <h2>Video: obraz i zvuk v jednom průchodu</h2>
-  <div class="tl">
-    <div class="m"><h3>Kling 3.0</h3><ul><li>Kuaishou, 5. 2. 2026</li><li><b>nativní 4K</b>, vícejazyčný zvuk</li></ul></div>
-    <div class="m"><h3>Seedance 2.0</h3><ul><li>ByteDance, 12. 2. 2026</li><li>chválí ho i producent hry <b>Black Myth: Wukong</b></li></ul></div>
-    <div class="m"><h3>Veo 3.1</h3><ul><li>Google, 4K update v únoru</li><li>levná verze Lite od 0,05 USD za sekundu</li></ul></div>
-  </div>
-  <div class="lesson"><b>A naopak:</b> API pro Sora 2 od OpenAI skončilo 24. 9. 2026. Modely přicházejí a odcházejí rychle, proto video generujeme přes Higgsfield, který jich má víc pod jednou střechou.</div>
-  <p class="sai-src">Zdroje: <b>WaveSpeed</b>, AI video generation news 2026 · <b>Magic Hour</b>, AI video model release tracker 2026 (stav listopad 2026)</p>
-  <aside class="notes">Video letos udělalo velký skok: model vygeneruje obraz i zvuk najednou, ve 4K. Pro marketing a UA to znamená rychlejší kreativy. Zároveň vidíte, že i velký hráč jako OpenAI svůj video model po roce stáhl. Proto nestavíme workflow na jednom modelu.</aside>
-</section>
-
-<!-- 8 -->
-<section class="slide" data-part="A" data-who="david">
-  <h2>3D a celé světy z promptu</h2>
-  <div class="sai-two">
-    <div>
-      <h3 class="sai-h3">Project Genie · Google DeepMind</h3>
-      <ul class="sai-list">
-        <li>Interaktivní svět z textu nebo obrázku, dá se v něm chodit.</li>
-        <li>Zatím <b>60 sekund</b>, 720p, 20 až 24 snímků za sekundu.</li>
-        <li>TechCrunch: někdy úžasné, jindy úplně mimo.</li>
-      </ul>
-    </div>
-    <div>
-      <h3 class="sai-h3">3D modely pro hry</h3>
-      <ul class="sai-list">
-        <li><b>Tripo, Meshy, Rodin, Hunyuan3D</b>: model z obrázku nebo textu, s texturami.</li>
-        <li>Některé umí i rigging, tedy kostru pro animaci.</li>
-        <li>My máme 3D přes <b>Higgsfield</b>.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="lesson"><b>Realita pro jam:</b> 3D props, ikony a pozadí z AI ano. Hotovou hru z jednoho promptu zatím ne, tu postavíte v enginu.</div>
-  <p class="sai-src">Zdroje: <b>Google blog</b>, Project Genie, 29. 1. 2026 · <b>TechCrunch</b>, 29. 1. 2026 · <b>Tech Insider</b>, srovnání 3D generátorů, 4. 11. 2026</p>
-  <aside class="notes">Genie je fascinující, ale je to výzkumná hračka na minutu. Pro nás jsou mnohem užitečnější 3D generátory: z obrázku udělají model s texturou. Na jamu tím ušetříte hodiny modelování drobností.</aside>
+  <p class="sai-ex"><b>Coding agent</b> není našeptávač kódu. Sám si přečte projekt, napíše kód, spustí testy a&nbsp;opraví chyby.</p>
+  <p class="sai-src">Zdroj: <b>JetBrains Research</b>, AI coding agent adoption 2026, 18. 8. 2026 (leden 2026 proti květnu až červenci 2026)</p>
+  <aside class="notes">Claude Code je nástroj, který používáme my. Za půl roku se jeho používání v&nbsp;práci zdvojnásobilo, Codex rostl z&nbsp;malého základu ještě rychleji. Důležitý rozdíl: dřív AI doplňovala řádky kódu, dnes dostane celý úkol a&nbsp;dotáhne ho. Na jamu ho budete mít všichni, i&nbsp;negrafici a&nbsp;neprogramátoři.</aside>
 </section>
 
 <!-- 9 -->
 <section class="slide" data-part="A" data-who="david">
-  <h2>Herní průmysl: používá, ale bojí se</h2>
+  <h2>Obrázky: Nano Banana 2</h2>
+  <div class="sai-media">
+    <div>
+      <ul class="sai-list">
+        <li><b>Google, 26. 2. 2026.</b> Kvalita verze Pro, rychlost a&nbsp;cena Flash.</li>
+        <li>Drží <b>až 5 postav konzistentních</b>. Jedna jednotka vypadá stejně na ikoně i&nbsp;v&nbsp;reklamě.</li>
+        <li>Umí <b>text přímo v&nbsp;obrázku</b>. 4K zhruba za 0,15 USD.</li>
+      </ul>
+      <div class="lesson">U&nbsp;nás výchozí model pro obrázky: <b>Replicate, google/nano-banana-2</b>.</div>
+    </div>
+    <figure class="sai-fig" style="width:420px">
+      <img src="bs-victoria.jpg" alt="Kapitánka Victoria, pirátka na palubě lodi v bouři" style="width:420px;height:563px">
+      <figcaption>Kapitánka Victoria pro CPI test <b>Black Sails</b>. Nano Banana 2 přes Higgsfield.</figcaption>
+    </figure>
+  </div>
+  <p class="sai-src">Zdroje: <b>Google blog</b>, Nano Banana 2, 26. 2. 2026 · <b>TechCrunch</b>, 26. 2. 2026 · Obrázek: <b>CPI/_FINAL/BlackSails/build/v2/AI-ASSETS.md</b> (16. 6. 2026)</p>
+  <aside class="notes">Obrázky se letos posunuly hlavně v&nbsp;konzistenci. Dřív jste dostali pokaždé jinou postavu, dnes model drží stejnou postavu přes víc obrázků. To je pro hry zásadní. Vpravo je kapitánka Victoria z&nbsp;našeho CPI testu Black Sails, vygenerovaná v&nbsp;červnu přes Higgsfield modelem Nano Banana 2; stejný model voláme i&nbsp;přes Replicate. Pozor jen na jedno: AI ráda kreslí cizí IP, k&nbsp;tomu se vrátíme u&nbsp;pastí.</aside>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-part="A" data-who="david">
+  <h2>Video: obraz i&nbsp;zvuk najednou</h2>
+  <div class="sai-media">
+    <div>
+      <ul class="sai-list">
+        <li><b>Kling 3.0</b> (Kuaishou, 5. 2.): nativní 4K a&nbsp;vícejazyčný zvuk.</li>
+        <li><b>Seedance 2.0</b> (ByteDance, 12. 2.): chválí ho i&nbsp;producent Black Myth: Wukong.</li>
+        <li><b>Veo 3.1</b> (Google): 4K, verze Lite od 0,05 USD za sekundu.</li>
+      </ul>
+      <div class="lesson"><b>A&nbsp;naopak:</b> API pro Sora 2 skončilo 24. 9. 2026. Proto video generujeme přes Higgsfield, který má modelů víc.</div>
+    </div>
+    <figure class="sai-fig" style="width:640px">
+      <video src="bs-kraken-kling.mp4" poster="bs-kraken-kling-poster.jpg" muted loop playsinline preload="auto" aria-label="Pirátská loď bojuje s krakenem, AI video" style="width:640px;height:356px"></video>
+      <figcaption><b>Kling 2.6</b> přes Higgsfield: 5 s z&nbsp;jednoho obrázku, bez zvuku. Landing page CPI testu Black Sails.</figcaption>
+    </figure>
+  </div>
+  <p class="sai-src">Zdroje: <b>WaveSpeed</b>, AI video generation news 2026 · <b>Magic Hour</b>, AI video model release tracker 2026 (listopad 2026) · Video: <b>CPI Black Sails, AI-ASSETS.md</b></p>
+  <aside class="notes">Video letos udělalo velký skok: model vygeneruje obraz i&nbsp;zvuk najednou, ve 4K. Pro marketing a&nbsp;UA to znamená rychlejší kreativy. Zároveň i&nbsp;OpenAI svůj video model po roce stáhl, proto nestavíme workflow na jednom modelu. Vpravo je skutečně vygenerované video z&nbsp;našeho CPI testu Black Sails: Kling 2.6 přes Higgsfield udělal z&nbsp;jednoho obrázku pětisekundový záběr, za zhruba pět kreditů. Je to starší model bez zvuku, ale na landing page stačil.</aside>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-part="A" data-who="david">
+  <h2>3D a&nbsp;celé světy z&nbsp;promptu</h2>
+  <div class="sai-two" style="margin-top:50px">
+    <div>
+      <h3 class="sai-h3">Project Genie · Google DeepMind</h3>
+      <ul class="sai-list sm">
+        <li>Svět z&nbsp;textu, dá se v&nbsp;něm chodit.</li>
+        <li>Zatím <b>60 sekund</b> v&nbsp;720p. Výzkum, ne nástroj.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sai-h3">3D modely pro hry</h3>
+      <ul class="sai-list sm">
+        <li><b>Tripo, Meshy, Rodin, Hunyuan3D</b>: model s&nbsp;texturou z&nbsp;obrázku, některé i&nbsp;s&nbsp;kostrou.</li>
+        <li>My máme 3D přes <b>Higgsfield</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="sai-big">Props, ikony a&nbsp;pozadí z&nbsp;AI <span>ano.</span><br>Hru z&nbsp;jednoho promptu ne.</p>
+  <p class="sai-src">Zdroje: <b>Google blog</b>, Project Genie, 29. 1. 2026 · <b>TechCrunch</b>, 29. 1. 2026 · <b>Tech Insider</b>, srovnání 3D generátorů, 4. 11. 2026</p>
+  <aside class="notes">Genie je fascinující, ale je to výzkumná hračka na minutu; TechCrunch píše, že je někdy úžasná a&nbsp;jindy úplně mimo. Pro nás jsou užitečnější 3D generátory: z&nbsp;obrázku udělají model s&nbsp;texturou. Vlastní 3D model z&nbsp;AI zatím nemáme čím ukázat, proto tu žádný obrázek není; kdo na jamu nějaký vygeneruje, ukáže ho na večírku. Na jamu tím ušetříte hodiny modelování drobností, hru ale postavíte v&nbsp;enginu.</aside>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-part="A" data-who="david">
+  <h2>Herní obor: používá, ale bojí se</h2>
   <div class="duo">
     <div>
       <h3>Používá</h3>
       <ul>
-        <li><b>40 %</b> lidí z herního průmyslu používá generativní AI v práci (rok předtím 36 %).</li>
-        <li>Nejvíc v <b>provozu a businessu (63 %)</b>, <b>marketingu a PR (51 %)</b> a <b>programování (48 %)</b>.</li>
-        <li>Ve free-to-play a mobilu je používání vyšší než průměr.</li>
+        <li>Nejvíc v <b>provozu a&nbsp;businessu (63 %)</b>, <b>marketingu (51 %)</b> a <b>programování (48 %)</b>.</li>
+        <li>Ve free-to-play a&nbsp;na mobilu víc než průměr.</li>
       </ul>
     </div>
     <div>
       <h3>Bojí se</h3>
       <ul>
-        <li><b>52 %</b> si myslí, že generativní AI průmyslu škodí. O rok dřív 30 %.</li>
-        <li>Jen <b>7 %</b> říká, že je pro průmysl dobrá.</li>
-        <li>Negativní názor roste už třetí rok: 18 %, 30 %, 52 %.</li>
+        <li><b>52 %</b> si myslí, že generativní AI oboru škodí. O&nbsp;rok dřív 30 %.</li>
+        <li>Jen <b>7 %</b> říká, že je pro obor dobrá.</li>
       </ul>
     </div>
   </div>
-  <div class="lesson"><b>Náš postoj:</b> AI bereme na nudnou a opakovanou práci, aby lidi měli čas na to, co dělá hru dobrou. Rozhoduje a podepisuje se pod tím vždycky člověk.</div>
-  <p class="sai-src">Zdroje: <b>GDC State of the Industry</b>, přes GamingOnLinux, 13. 11. 2026 · <b>GDC 2026 State of the Game Industry</b>, leden 2026 (2 300+ respondentů), přes TechSpot a 80.lv</p>
-  <aside class="notes">Tohle je férový obrázek: lidé v herním průmyslu AI používají čím dál víc a zároveň se jí čím dál víc bojí. Obojí je pochopitelné. U nás je AI nástroj, ne náhrada lidí. Ten, kdo s ní umí, je prostě rychlejší.</aside>
-</section>
-
-<!-- 10 -->
-<section class="slide" data-part="A" data-who="david">
-  <h2>MCP se stalo standardem celého oboru</h2>
-  <div class="sai-two wide-l">
-    <ul class="sai-list">
-      <li><b>MCP</b> je společný jazyk, kterým AI agent mluví s nástroji. Vymyslel ho Anthropic.</li>
-      <li>V prosinci 2025 ho daroval nové <b>Agentic AI Foundation</b> pod Linux Foundation.</li>
-      <li>Spoluzakladatelé Anthropic, OpenAI a Block, podporují Google, Microsoft, AWS a Cloudflare.</li>
-    </ul>
-    <div>
-      <h3 class="sai-h3 cyan">Proč nás to zajímá</h3>
-      <p class="sai-ex" style="margin-top:0">Všechny naše interní nástroje mluví MCP. Když za rok přijde jiný agent, <b>naše nástroje budou fungovat dál</b>. Víc v části C.</p>
-    </div>
-  </div>
-  <p class="sai-src">Zdroje: <b>Anthropic</b>, Donating the Model Context Protocol, 9. 12. 2025 · <b>Linux Foundation</b>, Agentic AI Foundation, prosinec 2025</p>
-  <aside class="notes">Tohle je méně viditelná, ale pro nás nejdůležitější zpráva. MCP je standard, na kterém stojí naše NoxHub, backend i NoxEngine. Když ho podporují všichni velcí, víme, že sázíme na správného koně.</aside>
-</section>
-
-<!-- 11 -->
-<section class="slide" data-part="A" data-who="david">
-  <h2>Tři věci z části A</h2>
-  <div class="prio">
-    <div class="p"><span class="n">1</span><div><h3>Agenti místo chatu</h3><p>AI dnes dostane úkol a dotáhne ho, ne jen odpoví.</p></div></div>
-    <div class="p"><span class="n">2</span><div><h3>Modely se točí rychle</h3><p>Nejlepší model za tři měsíce bude jiný. Stavět na nástrojích, ne na jednom modelu.</p></div></div>
-    <div class="p"><span class="n">3</span><div><h3>Assety jsou levné, hra ne</h3><p>Obrázky, video a 3D jsou na pár kliknutí. Zábavnou hru pořád dělá člověk.</p></div></div>
-  </div>
-  <aside class="notes">Shrnutí první části. Agenti, rychlá výměna modelů a levné assety. A ta třetí věc je přesně důvod, proč děláme jam: nástroje máme, teď potřebujeme vaše nápady.</aside>
-</section>
-
-<!-- 12 B -->
-<section class="slide" data-part="B" data-who="david">
-  <h2>Náš AI stack</h2>
-  <div class="sai-tools">
-    <div><b>Claude Code</b><p>Agent v terminálu. Píše kód, ovládá engine, backend a naše nástroje. <em>Hlavní nástroj na jam.</em></p></div>
-    <div><b>OpenRouter</b><p>Jedna brána ke všem jazykovým modelům. Model vyměníme jedním řádkem.</p></div>
-    <div><b>Replicate</b><p>Obrázky a další modely přes API. Výchozí obrázkový model <em>google/nano-banana-2</em>.</p></div>
-    <div><b>Higgsfield</b><p>Obrázky, video, 3D modely a zvuky na jednom místě. Má vlastní MCP.</p></div>
-    <div><b>Powermove</b><p>Video editor, který ovládá agent. Střih, titulky a export přes MCP.</p></div>
-    <div><b>Remotion</b><p>Video jako React kód. Z něj děláme trailery a CPI reklamy. Ukázka v části D.</p></div>
-  </div>
-  <aside class="notes">Tohle je stack, který používáme. Claude Code je střed všeho. Jazykové modely voláme přes OpenRouter, obrázky přes Replicate, a Higgsfield pokrývá obrázky, video, 3D i zvuk. Powermove a Remotion jsou na video.</aside>
+  <div class="lesson"><b>Náš postoj:</b> AI bereme na nudnou a&nbsp;opakovanou práci, aby lidi měli čas na to, co dělá hru dobrou. Rozhoduje vždycky člověk.</div>
+  <p class="sai-src">Zdroje: <b>GDC State of the Industry</b>, přes GamingOnLinux, 13. 11. 2026 · <b>GDC 2026 State of the Game Industry</b>, leden 2026 (2 300+ respondentů), přes TechSpot a&nbsp;80.lv</p>
+  <aside class="notes">Tohle je férový obrázek: lidé v&nbsp;herním oboru AI používají čím dál víc a&nbsp;zároveň se jí čím dál víc bojí. Negativní názor roste už třetí rok: 18, 30 a&nbsp;teď 52 procent. Obojí je pochopitelné. U&nbsp;nás je AI nástroj, ne náhrada lidí. Kdo s&nbsp;ní umí, je prostě rychlejší.</aside>
 </section>
 
 <!-- 13 -->
-<section class="slide" data-part="B" data-who="david">
-  <h2>Interní nástroje: data a dokumenty</h2>
-  <div class="facts">
-    <div><b>NOX AMA</b><p>Zeptáš se lidsky, třeba na retenci nebo tržby, a bot odpoví z BigQuery, tabulek a dokumentů. Funguje i na Discordu.</p></div>
-    <div><b>NoxHub + research MCP</b><p>Wiki, úkoly, A/B testy, sprinty a data. Přes MCP to Claude umí číst i zapisovat, třeba naplánovat sprint z přepisu porady.</p></div>
-    <div><b>Návrhy 2027</b><p>Portál s návrhy na příští rok, komentáře k odstavcům, chatbot a MCP. Agent v něm umí hledat a odpovídat na komentáře.</p></div>
+<section class="slide" data-part="A" data-who="david">
+  <h2>Tři věci z&nbsp;části A</h2>
+  <div class="prio">
+    <div class="p"><span class="n">1</span><div><h3>Agenti místo chatu</h3><p>AI dnes dostane úkol a&nbsp;dotáhne ho. Jam je celý na úrovni 2.</p></div></div>
+    <div class="p"><span class="n">2</span><div><h3>Modely se točí rychle</h3><p>Nejlepší model za tři měsíce bude jiný. Stavět na nástrojích.</p></div></div>
+    <div class="p"><span class="n">3</span><div><h3>Assety jsou levné, hra ne</h3><p>Obrázky, video a&nbsp;3D jsou na pár kliknutí. Zábavnou hru dělá člověk.</p></div></div>
   </div>
-  <p class="sai-ex">Společné mají jedno: <b>neotevíráš deset záložek</b>, zeptáš se agenta a ten si data dojde vytáhnout sám.</p>
-  <aside class="notes">Tři nástroje, které už běží. AMA je náš datový asistent, NoxHub je hub s wiki a úkoly a Návrhy 2027 je portál, kde teď exekutiva komentuje strategii. Všechny mají MCP, takže je umí používat i agent.</aside>
+  <aside class="notes">Shrnutí první části. Agenti, rychlá výměna modelů a&nbsp;levné assety. A&nbsp;ta třetí věc je přesně důvod, proč děláme jam: zábavnou hru za nás AI neudělá.</aside>
 </section>
 
 <!-- 14 -->
 <section class="slide" data-part="B" data-who="david">
-  <h2>Interní nástroje: hry a reklamy</h2>
-  <div class="facts">
-    <div><b>Gen Studio</b><p>Součást SharedGameBackendu. Generuje AI assety pro CPI testy přes Replicate.</p></div>
-    <div><b>Map Studio AI</b><p>Editor map pro Hexapolis v prohlížeči. Mapu umí navrhnout z textového zadání.</p></div>
-    <div><b>CPI MCP</b><p>Agent sám založí prototyp, nahraje assety, spustí CPI test a stáhne výsledky.</p></div>
+  <h2>Náš AI stack</h2>
+  <div class="sai-tools">
+    <div><b>Claude Code</b><p>Agent v&nbsp;terminálu. Píše kód, ovládá engine, backend a&nbsp;naše nástroje. <em>Hlavní nástroj na jam.</em></p></div>
+    <div><b>OpenRouter</b><p>Jedna brána ke všem jazykovým modelům. Model vyměníme jedním řádkem.</p></div>
+    <div><b>Replicate</b><p>Obrázky a&nbsp;další modely přes API. Výchozí obrázkový model <em>google/nano-banana-2</em>.</p></div>
+    <div><b>Higgsfield</b><p>Obrázky, video, 3D modely a&nbsp;zvuky na jednom místě. Má vlastní MCP.</p></div>
+    <div><b>Powermove</b><p>Video editor, který ovládá agent. Střih, titulky a&nbsp;export přes MCP.</p></div>
+    <div><b>Remotion</b><p>Video jako React kód. Z&nbsp;něj děláme trailery a&nbsp;CPI reklamy.</p></div>
   </div>
-  <div class="facts" style="margin-top:26px">
-    <div><b>PlayablesExtractor</b><p>Z cizí playable reklamy vytáhne assety nebo ji rozbalí na projekt k úpravám.</p></div>
-    <div style="grid-column:span 2"><b>NoxEngine</b><p>Náš vlastní engine postavený pro agenty. Hra na jamu musí běžet v něm, proto má další slide celý pro sebe.</p></div>
-  </div>
-  <aside class="notes">Na backendu máme Gen Studio na assety, Map Studio, kde AI navrhne mapu, a CPI MCP, přes které agent připraví celý CPI test. PlayablesExtractor pomáhá s playable reklamami. A pak NoxEngine.</aside>
+  <aside class="notes">Tohle je stack, který používáme. Claude Code je střed všeho. Jazykové modely voláme přes OpenRouter, obrázky přes Replicate, a&nbsp;Higgsfield pokrývá obrázky, video, 3D i&nbsp;zvuk. Powermove a&nbsp;Remotion jsou na video, Remotion ukážu v&nbsp;části E.</aside>
 </section>
 
 <!-- 15 -->
-<section class="slide" data-part="B" data-who="david czode">
-  <h2>NoxEngine: engine, který ovládá agent</h2>
-  <div class="sai-two">
-    <div>
-      <div class="hero-n num cyan">174<small>MCP příkazů</small></div>
-      <ul class="sai-list" style="margin-top:36px">
-        <li>Rust engine, nápad <b>Čouda</b>. První hra: <b>Warcamp</b>.</li>
-        <li>Agent hru spustí, klikne, udělá screenshot, upraví data a ověří, že to funguje.</li>
-        <li>Web build jedním příkazem, hraje se rovnou v prohlížeči.</li>
-      </ul>
-    </div>
-    <div>
-      <h3 class="sai-h3">Gauntlet loop: kvalita bez sebechvály</h3>
-      <svg class="sai-diagram" viewBox="0 0 760 470" aria-label="Builder udělá část, čerstvý kritik ji porovná s referencí, řekne OURS nebo BAR a největší mezeru, builder opraví">
-        <rect class="box" x="10" y="20" width="300" height="130" rx="18"/>
-        <text class="t-h" x="40" y="75">Builder</text><text class="t-s" x="40" y="112">udělá jednu část</text>
-        <rect class="box" x="450" y="20" width="300" height="130" rx="18"/>
-        <text class="t-h" x="480" y="75">Čerstvý kritik</text><text class="t-s" x="480" y="112">porovná s referencí</text>
-        <rect x="230" y="300" width="300" height="140" rx="18" fill="rgba(0,210,255,0.14)" stroke="#00d2ff" stroke-width="2"/>
-        <text class="t-h" x="262" y="358">OURS / BAR</text><text class="t-s" x="262" y="396">+ největší mezera</text>
-        <path class="wire" d="M310 85 H440"/><path d="M440 75 L455 85 L440 95Z" fill="#00d2ff"/>
-        <path class="wire" d="M600 150 V370 H540"/><path d="M545 360 L530 370 L545 380Z" fill="#00d2ff"/>
-        <path class="wire dash" d="M230 370 H160 V160"/><path d="M150 165 L160 150 L170 165Z" fill="#00d2ff"/>
-      </svg>
-    </div>
+<section class="slide" data-part="B" data-who="david">
+  <h2>Interní nástroje: data a&nbsp;dokumenty</h2>
+  <div class="facts">
+    <div><b>NOX AMA</b><p>Zeptáš se lidsky, třeba na retenci nebo tržby, a&nbsp;bot odpoví z&nbsp;BigQuery a&nbsp;dokumentů. I&nbsp;na Discordu.</p></div>
+    <div><b>NoxHub + research MCP</b><p>Wiki, úkoly, A/B testy, sprinty a&nbsp;data. Claude je umí číst i&nbsp;zapisovat.</p></div>
+    <div><b>Návrhy 2027</b><p>Portál s&nbsp;návrhy na příští rok. Agent v&nbsp;něm umí hledat a&nbsp;odpovídat na komentáře.</p></div>
   </div>
-  <p class="sai-src">Zdroj: repo NoxEngine (README, docs/GAUNTLET_LOOP.md), pravidla GameJamu</p>
-  <aside class="notes">NoxEngine je engine, kde každá věc jde ovládat přes MCP, celkem 174 příkazů. Agent tedy nepíše kód naslepo, ale hru si sám zahraje a podívá se na ni. Gauntlet loop je náš způsob kontroly kvality: práci hodnotí vždy čerstvý kritik, který neviděl, jak vznikala, a řekne jen naše nebo reference. Čoud k enginu řekne víc v další přednášce.</aside>
+  <p class="sai-ex">Společné mají jedno: <b>neotevíráš deset záložek</b>, zeptáš se agenta a&nbsp;ten si data vytáhne sám.</p>
+  <aside class="notes">Tři nástroje, které už běží. AMA je náš datový asistent, NoxHub je hub s&nbsp;wiki a&nbsp;úkoly, kde třeba Claude naplánuje sprint z&nbsp;přepisu porady, a&nbsp;Návrhy 2027 je portál, kde teď exekutiva komentuje strategii. Všechny mají MCP, takže je umí používat i&nbsp;agent.</aside>
 </section>
 
-<!-- 16 C -->
-<section class="slide" data-part="C" data-who="david">
-  <h2>Chat versus agent</h2>
-  <svg class="sai-diagram" viewBox="0 0 1660 420" aria-label="Agent ve smyčce: přemýšlí, použije nástroj, podívá se na výsledek, opakuje, dokud není hotovo">
-    <rect class="box" x="0" y="120" width="300" height="150" rx="20"/>
-    <text class="t-h" x="40" y="185">Zadání</text><text class="t-s" x="40" y="225">„přidej boss vlnu“</text>
-    <rect class="box" x="420" y="20" width="330" height="150" rx="20"/>
-    <text class="t-h" x="460" y="85">Přemýšlí</text><text class="t-s" x="460" y="125">co udělat dál</text>
-    <rect class="box" x="900" y="20" width="330" height="150" rx="20"/>
-    <text class="t-h" x="940" y="85">Použije nástroj</text><text class="t-s" x="940" y="125">soubor, engine, web</text>
-    <rect class="box" x="620" y="250" width="420" height="150" rx="20"/>
-    <text class="t-h" x="660" y="315">Podívá se</text><text class="t-s" x="660" y="355">výsledek, chyba, screenshot</text>
-    <rect x="1360" y="120" width="300" height="150" rx="20" fill="rgba(39,185,120,0.16)" stroke="#27b978" stroke-width="2"/>
-    <text class="t-h" x="1400" y="185">Hotovo</text><text class="t-s" x="1400" y="225">a ověřeno</text>
-    <path class="wire" d="M300 195 H360 V95 H410"/><path d="M405 85 L420 95 L405 105Z" fill="#00d2ff"/>
-    <path class="wire" d="M750 95 H890"/><path d="M885 85 L900 95 L885 105Z" fill="#00d2ff"/>
-    <path class="wire" d="M1100 170 V325 H1050"/><path d="M1055 315 L1040 325 L1055 335Z" fill="#00d2ff"/>
-    <path class="wire dash" d="M620 325 H585 V180"/><path d="M575 185 L585 170 L595 185Z" fill="#00d2ff"/>
-    <path class="wire" d="M1230 95 H1300 V195 H1350"/><path d="M1345 185 L1360 195 L1345 205Z" fill="#27b978"/>
-  </svg>
-  <p class="sai-ex"><b>Chat</b> odpoví a čeká na tebe. <b>Agent</b> točí tuhle smyčku sám, dokud úkol není hotový. Všechny další pojmy jsou jen způsoby, jak agentovi dát víc znalostí a víc nástrojů.</p>
-  <aside class="notes">Základní pojem. Chat odpoví a skončí. Agent dostane úkol a točí smyčku: přemýšlí, použije nástroj, podívá se na výsledek a znovu. Skončí, až je hotovo. Skills, MCP a computer use jsou jen způsoby, jak tu smyčku udělat chytřejší.</aside>
+<!-- 16 -->
+<section class="slide" data-part="B" data-who="david">
+  <h2>Interní nástroje: hry a&nbsp;reklamy</h2>
+  <div class="facts">
+    <div><b>Gen Studio</b><p>Součást SharedGameBackendu. Generuje AI assety pro CPI testy přes Replicate.</p></div>
+    <div><b>Map Studio AI</b><p>Editor map pro Hexapolis v&nbsp;prohlížeči. Mapu navrhne z&nbsp;textu.</p></div>
+    <div><b>CPI MCP</b><p>Agent založí prototyp, nahraje assety, spustí CPI test a&nbsp;stáhne výsledky.</p></div>
+  </div>
+  <div class="facts" style="margin-top:26px">
+    <div><b>PlayablesExtractor</b><p>Interní nástroj: rozebere naše playable reklamy na assety.</p></div>
+    <div style="grid-column:span 2"><b>NoxEngine</b><p>Náš vlastní engine postavený pro agenty. Hra na jamu musí běžet v&nbsp;něm.</p></div>
+  </div>
+  <div class="lesson" style="margin-top:56px"><b>Společné:</b> všechny mají MCP nebo API, takže je agent umí použít sám.</div>
+  <aside class="notes">Na backendu máme Gen Studio na assety, Map Studio, kde AI navrhne mapu, a&nbsp;CPI MCP, přes které agent připraví celý CPI test. PlayablesExtractor rozebere naše playable reklamy na assety, když je chceme předělat. A&nbsp;pak NoxEngine, kterému dám celý další slajd.</aside>
 </section>
 
 <!-- 17 -->
+<section class="slide" data-part="B" data-who="david czode">
+  <h2>NoxEngine ovládá agent</h2>
+  <div class="sai-media" style="grid-template-columns:auto 1fr">
+    <figure class="sai-fig" style="width:900px">
+      <img src="noxengine-editor.jpg" alt="Editor NoxEngine s běžícím Warcampem a konzolí MCP příkazů" style="width:900px;height:569px">
+      <figcaption>Editor NoxEngine s <b>Warcampem</b>. Dole konzole: příkazy, které poslal agent.</figcaption>
+    </figure>
+    <div>
+      <div class="hero-n num cyan" style="font-size:120px">174<small>MCP příkazů</small></div>
+      <ul class="sai-list sm" style="margin-top:30px">
+        <li>Rust engine, nápad <b>Čouda</b>.</li>
+        <li>Agent hru spustí, klikne, udělá <b>screenshot</b> a&nbsp;ověří, že funguje.</li>
+        <li>Web build jedním příkazem.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="sai-src">Zdroj: repo NoxEngine (README, docs/guides), pravidla GameJamu</p>
+  <aside class="notes">NoxEngine je engine, kde každá věc jde ovládat přes MCP, celkem 174 příkazů. Na screenshotu je editor s&nbsp;Warcampem, první hrou v&nbsp;enginu, a&nbsp;dole konzole s&nbsp;příkazy, které poslal agent. Agent tedy nepíše kód naslepo, ale hru si sám zahraje a&nbsp;podívá se na ni. Čoud k&nbsp;enginu řekne víc v&nbsp;další přednášce.</aside>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-part="C" data-who="david">
+  <h2>Tři cesty, jak AI něco vytvoří</h2>
+  <div class="sai-mx">
+    <div class="h"></div>
+    <div class="h"><span class="n">Cesta A</span><b>Vygenerovat</b><small>Nano Banana 2, Higgsfield</small></div>
+    <div class="h"><span class="n">Cesta B</span><b>Napsat kód</b><small>Claude Code, Codex</small></div>
+    <div class="h"><span class="n">Cesta C</span><b>Ovládat program</b><small>MCP, computer use</small></div>
+    <div class="l">Jak</div><div>Model namaluje obraz, video, zvuk.</div><div>Agent napíše kód, ten se spustí.</div><div>Agent pracuje v&nbsp;programu za tebe.</div>
+    <div class="l">Text a&nbsp;čísla</div><div>Pletou se.</div><div>Přesně.</div><div>Přesně.</div>
+    <div class="l">Oprava</div><div>Nový los, změní se i&nbsp;zbytek.</div><div>Změní se jen to, co řekneš.</div><div>Běžný soubor, upravíš i&nbsp;sám.</div>
+    <div class="l">U&nbsp;nás</div><div>Concept art, ikony, 3D props, zvuky.</div><div>Playable, nástroje, Remotion video.</div><div>Hra v&nbsp;NoxEngine, Blender, Powermove.</div>
+  </div>
+  <div class="lesson"><b>Nejlíp funguje kombinace:</b> gameplay natočí engine, střih je kód, ilustraci vygeneruješ.</div>
+  <aside class="notes">Když chcete něco vytvořit, máte tři cesty. Cesta A, vygenerovat, je nejrychlejší, ale text a&nbsp;čísla se pletou a&nbsp;každá oprava je nový los. Cesta B, kód, drží přesnost a&nbsp;mění se jen to, co řeknete. Cesta C je nechat agenta ovládat program, přes MCP nebo přes obrazovku. Na jamu budete používat všechny tři: assety vygenerujete, logiku napíše agent a&nbsp;hru v&nbsp;NoxEngine ovládá přes MCP. Třeba CPI reklama: gameplay natočí engine, střih a&nbsp;titulky jsou kód a&nbsp;ilustraci na end card vygenerujete.</aside>
+</section>
+
+<!-- 19 -->
 <section class="slide" data-part="C" data-who="david">
   <h2>Skill: návod, který si agent přečte sám</h2>
   <div class="sai-two">
@@ -374,275 +544,365 @@
 <span class="k">---</span></pre>
     </div>
     <ul class="sai-list">
-      <li><b>Skill = složka s návodem.</b> Agent vidí jen název a popis. Celý návod si načte, až když se hodí.</li>
-      <li>Je to <b>zapsané know-how</b>: jak u nás buildíme playable, jak nasazujeme, jak píšeme česky.</li>
-      <li>Naše skills: <span class="sai-inline">noxgames</span> (Unity), <span class="sai-inline">playable-build</span>, <span class="sai-inline">cf-deploy</span>, <span class="sai-inline">remotion-best-practices</span>, <span class="sai-inline">impeccable</span> (design).</li>
+      <li><b>Skill = složka s&nbsp;návodem.</b> Agent vidí jen název a&nbsp;popis, celý návod si načte, až když se hodí.</li>
+      <li>Je to <b>zapsané know-how</b>: jak buildíme playable, jak nasazujeme.</li>
+      <li>Naše: <span class="sai-inline">noxgames</span>, <span class="sai-inline">playable-build</span>, <span class="sai-inline">cf-deploy</span>, <span class="sai-inline">impeccable</span>.</li>
     </ul>
   </div>
-  <aside class="notes">Skill je složka s návodem v obyčejném textu. Agent na začátku zná jen jeho název a popis, a když narazí na úkol, který sedí, přečte si celý postup. Je to způsob, jak jednou sepsat, jak se u nás věci dělají, a agent se toho pak drží. Na jam si můžete napsat vlastní skill pro svoji hru.</aside>
-</section>
-
-<!-- 18 -->
-<section class="slide" data-part="C" data-who="david">
-  <h2>MCP: jak se agent připojí k našim nástrojům</h2>
-  <svg class="sai-diagram" style="height:500px;width:auto;margin:30px auto 0" viewBox="0 0 1660 600" aria-label="Claude Code uprostřed, MCP spoje k NoxEngine, webu jamu, SharedGameBackendu, NoxHubu, Návrhům 2027 a Higgsfieldu">
-    <path class="wire" d="M830 300 L420 90"/><path class="wire" d="M830 300 L420 300"/><path class="wire" d="M830 300 L420 510"/>
-    <path class="wire" d="M830 300 L1240 90"/><path class="wire" d="M830 300 L1240 300"/><path class="wire" d="M830 300 L1240 510"/>
-    <circle class="hub" cx="830" cy="300" r="130"/>
-    <text class="hub-t" x="830" y="292" text-anchor="middle">Claude</text><text class="hub-t" x="830" y="334" text-anchor="middle">Code</text>
-    <rect class="box" x="0" y="30" width="420" height="120" rx="18"/><text class="t-h" x="30" y="80">NoxEngine</text><text class="t-s" x="30" y="118">spusť hru, klikni, screenshot</text>
-    <rect class="box" x="0" y="240" width="420" height="120" rx="18"/><text class="t-h" x="30" y="290">Web jamu</text><text class="t-s" x="30" y="328">pravidla, tým, odevzdání</text>
-    <rect class="box" x="0" y="450" width="420" height="120" rx="18"/><text class="t-h" x="30" y="500">SharedGameBackend</text><text class="t-s" x="30" y="538">CPI testy, mapy, assety</text>
-    <rect class="box" x="1240" y="30" width="420" height="120" rx="18"/><text class="t-h" x="1270" y="80">NoxHub</text><text class="t-s" x="1270" y="118">wiki, úkoly, data, A/B testy</text>
-    <rect class="box" x="1240" y="240" width="420" height="120" rx="18"/><text class="t-h" x="1270" y="290">Návrhy 2027</text><text class="t-s" x="1270" y="328">hledání, komentáře</text>
-    <rect class="box" x="1240" y="450" width="420" height="120" rx="18"/><text class="t-h" x="1270" y="500">Higgsfield</text><text class="t-s" x="1270" y="538">obrázky, video, 3D, zvuk</text>
-  </svg>
-  <p class="sai-ex">MCP je <b>USB-C pro AI</b>: jeden konektor, a agent umí používat jakýkoliv nástroj, který ho má. Na jamu přidáš dva: NoxEngine a web jamu.</p>
-  <aside class="notes">MCP si představte jako USB-C. Každý nástroj, který MCP umí, se do agenta zapojí stejně. Agent pak vidí jeho funkce jako svoje nástroje. Na jamu budete mít zapojené dva: NoxEngine, abyste ovládali hru, a web jamu, abyste odevzdávali.</aside>
-</section>
-
-<!-- 19 -->
-<section class="slide" data-part="C" data-who="david">
-  <h2>Computer use: agent vidí obrazovku a kliká</h2>
-  <div class="sai-two">
-    <div>
-      <h3 class="sai-h3">Jak to funguje</h3>
-      <ul class="sai-list">
-        <li>Agent udělá <b>screenshot</b>, pozná tlačítka a texty.</li>
-        <li>Pohne myší, klikne, napíše text, podívá se znovu.</li>
-        <li><b>Browser use</b> je totéž v prohlížeči: vyplní formulář, projde web, zkontroluje build.</li>
-      </ul>
-    </div>
-    <div>
-      <h3 class="sai-h3">U nás</h3>
-      <ul class="sai-list">
-        <li><b>Claude in Chrome</b>: agent otevře web jamu a zahraje si tvůj web build.</li>
-        <li><b>NoxEngine</b> má oči vestavěné: screenshot a klikání přes MCP, bez myši.</li>
-        <li>Pomalejší a dražší než MCP. Použij, když <b>nástroj MCP nemá</b>.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="lesson"><b>Pravidlo:</b> MCP, když existuje. Computer use, když ne. Výsledek vždycky zkontroluj sám.</div>
-  <aside class="notes">Computer use znamená, že agent ovládá počítač jako člověk: dívá se na screenshoty a kliká. Browser use je totéž v prohlížeči. Funguje to, ale je to pomalé, takže kde máme MCP, používáme MCP. NoxEngine má screenshoty a klikání přímo v MCP, takže tohle řešit nemusíte.</aside>
+  <aside class="notes">Skill je složka s&nbsp;návodem v&nbsp;obyčejném textu. Agent na začátku zná jen jeho název a&nbsp;popis, a&nbsp;když narazí na úkol, který sedí, přečte si celý postup. Je to způsob, jak jednou sepsat, jak se u&nbsp;nás věci dělají, a&nbsp;agent se toho pak drží. Máme třeba skill na Unity, na playable, na nasazení a&nbsp;na design. Na jam si můžete napsat vlastní skill pro svoji hru.</aside>
 </section>
 
 <!-- 20 -->
 <section class="slide" data-part="C" data-who="david">
-  <h2>Subagenti: víc agentů najednou</h2>
-  <svg class="sai-diagram" viewBox="0 0 1660 430" aria-label="Hlavní agent rozdělí práci na tři subagenty a čerstvého kritika, výsledky se vrátí zpět">
-    <rect x="610" y="0" width="440" height="120" rx="20" fill="rgba(0,210,255,0.14)" stroke="#00d2ff" stroke-width="2"/>
-    <text class="t-h" x="830" y="55" text-anchor="middle">Hlavní agent</text><text class="t-s" x="830" y="92" text-anchor="middle">rozdělí práci, poskládá výsledek</text>
-    <path class="wire" d="M830 120 V180 H205 V250"/><path class="wire" d="M830 180 H625 V250"/><path class="wire" d="M830 180 H1035 V250"/><path class="wire dash" d="M830 180 H1455 V250"/>
-    <rect class="box" x="30" y="250" width="350" height="150" rx="18"/><text class="t-h" x="60" y="310">Rešerše</text><text class="t-s" x="60" y="350">co dělá konkurence</text>
-    <rect class="box" x="450" y="250" width="350" height="150" rx="18"/><text class="t-h" x="480" y="310">Kód</text><text class="t-s" x="480" y="350">nová mechanika</text>
-    <rect class="box" x="860" y="250" width="350" height="150" rx="18"/><text class="t-h" x="890" y="310">Assety</text><text class="t-s" x="890" y="350">ikony přes Higgsfield</text>
-    <rect x="1280" y="250" width="350" height="150" rx="18" fill="rgba(255,189,74,0.12)" stroke="#ffbd4a" stroke-width="2"/><text class="t-h" x="1310" y="310">Kritik</text><text class="t-s" x="1310" y="350">čerstvé oči, bez kontextu</text>
+  <h2>MCP: jak se agent připojí k&nbsp;našim nástrojům</h2>
+  <svg class="sai-diagram" style="margin-top:34px" viewBox="0 0 1660 470" aria-label="Claude Code uprostřed, MCP spoje k NoxEngine, webu jamu, SharedGameBackendu, NoxHubu, Návrhům 2027 a Higgsfieldu">
+    <path class="wire jam" d="M830 235 L440 55"/><path class="wire jam" d="M830 235 L440 235"/><path class="wire" d="M830 235 L440 415"/>
+    <path class="wire" d="M830 235 L1220 55"/><path class="wire" d="M830 235 L1220 235"/><path class="wire" d="M830 235 L1220 415"/>
+    <circle class="hub" cx="830" cy="235" r="120"/>
+    <text class="hub-t" x="830" y="227" text-anchor="middle">Claude</text><text class="hub-t" x="830" y="269" text-anchor="middle">Code</text>
+    <rect class="box jam" x="0" y="5" width="440" height="100" rx="18"/><rect class="tag-bg" x="304" y="22" width="118" height="34" rx="17"/><text class="tag" x="363" y="46" text-anchor="middle">NA JAMU</text><text class="t-h" x="28" y="50">NoxEngine</text><text class="t-s" x="28" y="86">spusť hru, klikni, screenshot</text>
+    <rect class="box jam" x="0" y="185" width="440" height="100" rx="18"/><rect class="tag-bg" x="304" y="202" width="118" height="34" rx="17"/><text class="tag" x="363" y="226" text-anchor="middle">NA JAMU</text><text class="t-h" x="28" y="230">Web jamu</text><text class="t-s" x="28" y="266">pravidla, tým, odevzdání</text>
+    <rect class="box" x="0" y="365" width="440" height="100" rx="18"/><text class="t-h" x="28" y="410">SharedGameBackend</text><text class="t-s" x="28" y="446">CPI testy, mapy, assety</text>
+    <rect class="box" x="1220" y="5" width="440" height="100" rx="18"/><text class="t-h" x="1248" y="50">NoxHub</text><text class="t-s" x="1248" y="86">wiki, úkoly, data, A/B testy</text>
+    <rect class="box" x="1220" y="185" width="440" height="100" rx="18"/><text class="t-h" x="1248" y="230">Návrhy 2027</text><text class="t-s" x="1248" y="266">hledání, komentáře</text>
+    <rect class="box" x="1220" y="365" width="440" height="100" rx="18"/><text class="t-h" x="1248" y="410">Higgsfield</text><text class="t-s" x="1248" y="446">obrázky, video, 3D, zvuk</text>
   </svg>
-  <p class="sai-ex"><b>Proč:</b> každý subagent má čistou hlavu a jeden úkol, běží paralelně. <b>Pozor:</b> každý stojí tokeny. Na jamu stačí jeden agent a občas jeden kritik.</p>
-  <aside class="notes">Hlavní agent může práci rozdělit mezi subagenty, kteří běží současně. Každý má jeden úkol a čistou hlavu. Nejužitečnější je kritik: nový agent, který neviděl, jak práce vznikala, a proto ji posoudí poctivě. To je přesně Gauntlet loop z NoxEngine.</aside>
+  <p class="sai-ex">MCP je <b>USB-C pro AI</b>: jeden konektor pro každý nástroj, standard celého oboru (Linux Foundation, podporují ho OpenAI, Google i&nbsp;Microsoft). <b>Na jamu zapojíš dva: NoxEngine a&nbsp;web jamu.</b></p>
+  <aside class="notes">MCP si představte jako USB-C. Každý nástroj, který MCP umí, se do agenta zapojí stejně a&nbsp;agent pak vidí jeho funkce jako svoje nástroje. Anthropic ho v&nbsp;prosinci 2025 daroval nadaci Agentic AI Foundation pod Linux Foundation, takže když za rok přijde jiný agent, naše nástroje budou fungovat dál. Na jamu zapojíte dva: NoxEngine, abyste ovládali hru, a&nbsp;web jamu, abyste odevzdávali.</aside>
 </section>
 
-<!-- 21 D -->
-<section class="slide" data-part="D" data-who="david">
-  <h2>Remotion: video napsané jako kód</h2>
-  <div class="sai-two wide-l">
-    <pre class="sai-code"><span class="k">const</span> Caption = ({ text }) =&gt; {
-  <span class="k">const</span> f = <span class="k">useCurrentFrame</span>(); <span class="c">// číslo snímku</span>
-  <span class="k">const</span> p = ease(f, 2, 12);        <span class="c">// 0 až 1</span>
-  <span class="k">return</span> (
-    &lt;div style={{
-      opacity: p,
-      transform: <span class="s">`scale(${0.7 + 0.3 * p})`</span>,
-    }}&gt;{text}&lt;/div&gt;
-  );
-};</pre>
-    <ul class="sai-list">
-      <li><b>Remotion</b> renderuje React komponenty snímek po snímku do MP4.</li>
-      <li>Každý snímek je <b>funkce času</b>. Animace je jen výpočet z čísla snímku.</li>
-      <li>Protože je to kód, <b>agent ho umí psát a měnit</b>. Video se pak přerenderuje jedním příkazem.</li>
-    </ul>
+<!-- 21 -->
+<section class="slide" data-part="C" data-who="david">
+  <h2>Computer use: agent vidí obrazovku a&nbsp;kliká</h2>
+  <div class="sai-two" style="grid-template-columns:0.85fr 1.15fr;margin-top:44px">
+    <div>
+      <h3 class="sai-h3">Jak to funguje</h3>
+      <ul class="sai-list sm">
+        <li>Udělá <b>screenshot</b>, pozná tlačítka, klikne, podívá se znovu.</li>
+        <li>V&nbsp;prohlížeči: <b>Claude in Chrome</b>. AI vidí stránku, na které jsi.</li>
+        <li>Pomalejší než MCP. <b>MCP, když existuje.</b></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sai-h3">Na co to používat</h3>
+      <ul class="sai-list sm">
+        <li><q>Najdi nejlevnější letenky a&nbsp;vyplň údaje.</q> Zaplatíš ty.</li>
+        <li><q>Projdi top 20 strategií na Google Play a&nbsp;udělej tabulku.</q></li>
+        <li><q>Otevři web jamu, zahraj si můj build a&nbsp;napiš, co nefunguje.</q></li>
+      </ul>
+    </div>
   </div>
-  <p class="sai-src">Kód: zkráceno z <b>Experiments/NoxEngine/media/video/src/CpiAd.tsx</b></p>
-  <aside class="notes">Remotion je knihovna, kde video píšete jako webovou stránku v Reactu. Každý snímek je výsledek funkce, která dostane číslo snímku. Pro agenta je to ideální: video je text, který umí číst a upravit. Tenhle kousek kódu je skutečně z našich CPI reklam.</aside>
+  <div class="lesson"><b>Klikání dělá AI, rozhodnutí ty.</b> Cizí stránka může agentovi podstrčit pokyny, k&nbsp;citlivým účtům ho nepouštěj.</div>
+  <aside class="notes">Computer use znamená, že agent ovládá počítač jako člověk: dívá se na screenshoty a&nbsp;kliká. V&nbsp;prohlížeči je to nejužitečnější a&nbsp;dá se to použít hned, i&nbsp;mimo jam: najít letenky, porovnat konkurenci na Google Play, vybrat testovací telefony. Agent udělá otravné porovnávání, ale platbu a&nbsp;rozhodnutí dělám vždycky já. Pozor: stránka může agentovi podstrčit vlastní pokyny, proto žádné citlivé účty. Kde máme MCP, třeba NoxEngine, používáme MCP, je rychlejší a&nbsp;spolehlivější.</aside>
 </section>
 
 <!-- 22 -->
-<section class="slide" data-part="D" data-who="david">
-  <h2>Z enginu do filmu</h2>
-  <div class="sai-flow" style="grid-template-columns:repeat(5,1fr)">
-    <div class="s"><div class="n">1</div><p><b>Recept</b>JSON se záběry: co se má ve hře stát a co natočit.</p></div>
-    <div class="s"><div class="n">2</div><p><b>Natáčení</b><code>record.py</code> pustí hru bez okna a řídí ji MCP příkazy.</p></div>
-    <div class="s"><div class="n">3</div><p><b>Footage</b>Klipy v 60 fps, pokaždé stejné díky determinismu.</p></div>
-    <div class="s"><div class="n">4</div><p><b>Remotion</b>Střih, titulky, hudba a zvuky jako React kompozice.</p></div>
-    <div class="s"><div class="n">5</div><p><b>MP4</b><code>render_videos.sh</code> a <code>cpi_render.sh</code> vyrenderují finální videa.</p></div>
+<section class="slide sai-key" data-part="D" data-who="david">
+  <p class="sai-eyebrow">Jestli si máš zapamatovat jednu věc</p>
+  <h2>Dobré zadání má pět částí</h2>
+  <div class="sai-five" style="zoom:1.13">
+    <div><span class="n">1</span><h3>Cíl</h3><p>Co má na konci existovat.</p><q>Hratelný prototyp, jedna mapa, tři věže.</q></div>
+    <div><span class="n">2</span><h3>Kontext</h3><p>Na čem stavíš, pro koho.</p><q>NoxEngine, základ Sector Defense.</q></div>
+    <div><span class="n">3</span><h3>Omezení</h3><p>Co nedělat, na co nesahat.</p><q>Zatím bez grafiky. Engine neměň.</q></div>
+    <div><span class="n">4</span><h3>Výstup</h3><p>V&nbsp;jaké podobě to chceš.</p><q>Web build a&nbsp;pět vět, co se změnilo.</q></div>
+    <div><span class="n">5</span><h3>Kontrola</h3><p>Jak agent dokáže, že je hotovo.</p><q>Zahraj dvě vlny přes MCP, pošli screenshot.</q></div>
   </div>
-  <div class="lesson"><b>Výsledek:</b> trailer Warcampu, intro NoxEngine a 24 CPI reklam ve formátech 9:16, 4:5 a 1:1. Nikdo nestříhal ručně.</div>
-  <p class="sai-src">Zdroj: repo NoxEngine, <b>tools/record.py</b>, <b>tools/render_videos.sh</b>, <b>tools/cpi_render.sh</b>, <b>media/cpi/</b></p>
-  <aside class="notes">Tady je celá pipeline. Agent napíše recept, co se má ve hře stát. Skript pustí hru bez okna, přes MCP ji řídí a natáčí. Protože engine je deterministický, záběr vyjde pokaždé stejně. Remotion pak klipy sestříhá a vyrenderuje. Tak vzniklo 24 CPI reklam bez ručního střihu.</aside>
+  <div class="lesson"><b>Co nenapíšeš, rozhodne za tebe model.</b> A&nbsp;rozhoduje pořád stejně průměrně.</div>
+  <aside class="notes">Tohle je asi nejdůležitější slajd přednášky. Rozdíl mezi špatným a&nbsp;dobrým výsledkem je skoro vždycky v&nbsp;zadání, ne v&nbsp;modelu. Pět částí: cíl, kontext, omezení, výstup a&nbsp;kontrola. Ta poslední se nejčastěji zapomíná, a&nbsp;přitom je to jediný způsob, jak agent pozná, že je opravdu hotovo, a&nbsp;ne jen že si to myslí.</aside>
 </section>
 
 <!-- 23 -->
 <section class="slide" data-part="D" data-who="david">
-  <h2>Warcamp trailer</h2>
-  <div class="sai-vid full">
-    <video src="warcamp-trailer.mp4" poster="warcamp-trailer-poster.jpg" muted loop playsinline preload="auto"></video>
+  <h2>Před a&nbsp;po</h2>
+  <div class="sai-ba2" style="zoom:1.12">
+    <div>
+      <h3>Před</h3>
+      <p class="bad">„Udělej strategii.“</p>
+      <p class="sai-out"><b>Co dostaneš</b>Žánr, mapu, styl i&nbsp;obtížnost vybere model. Agent napíše „hotovo“, i&nbsp;když hru ani nespustil.</p>
+    </div>
+    <div>
+      <h3 class="cyan">Po</h3>
+      <dl>
+        <dt>Cíl</dt><dd>Kratší Hexapolis: menší mapa, partie do 5 minut.</dd>
+        <dt>Kontext</dt><dd>NoxEngine, ukázka <span class="sai-inline">samples/hexapolis</span>, téma Obnova Hexu.</dd>
+        <dt>Omezení</dt><dd>Pravidla boje nech, měň jen mapu a&nbsp;délku tahu.</dd>
+        <dt>Výstup</dt><dd>Web build a&nbsp;jednostránka pro web jamu.</dd>
+        <dt>Kontrola</dt><dd>Odehraj celou partii proti AI, pošli screenshot konce.</dd>
+      </dl>
+      <p class="sai-out"><b>Co dostaneš</b>Hratelnou partii, kterou jde dohrát, a&nbsp;důkaz, že ji agent opravdu dohrál.</p>
+    </div>
   </div>
-  <p class="sai-src">43 s, 1920×1080, gameplay natočený enginem, střih v Remotion. Ukázka bez zvuku.</p>
-  <aside class="notes">Tohle je trailer Warcampu. Každý záběr natočil engine sám podle receptu, střih, titulky i zvuky jsou kód v Remotion. Kritik ho hodnotil ve třech kolech a po každém kole agent opravil největší výtku.</aside>
+  <div class="band"><span>Triky navíc</span><span class="pill">„Nejdřív se mě zeptej.“</span><span class="pill">„Nejdřív plán, kód až po mém OK.“</span><span class="pill">„Najdi tři slabá místa.“</span></div>
+  <aside class="notes">Stejný úkol, dvě zadání, schválně jiný příklad než na minulém slajdu: obnova Hexu. První věta nechá všechno na modelu a&nbsp;nikdo neví, kdy je hotovo. Druhé zadání je delší o&nbsp;minutu psaní a&nbsp;ušetří hodinu oprav, a&nbsp;hlavně víte předem, co dostanete a&nbsp;jak to zkontrolovat. A&nbsp;tři triky: nechte se agentem vyzpovídat, chtějte nejdřív plán a&nbsp;nechte ho hledat slabá místa vlastního návrhu. Jednostránka, kterou na jam stejně odevzdáváte, je přesně ten kontext.</aside>
 </section>
 
 <!-- 24 -->
 <section class="slide" data-part="D" data-who="david">
-  <h2>Jeden střih, víc skinů</h2>
-  <div class="sai-vid tall">
-    <video src="cpi-doodle-9x16.mp4" poster="cpi-doodle-poster.jpg" muted loop playsinline preload="auto"></video>
+  <h2>Kritik místo sebechvály</h2>
+  <div class="sai-media" style="grid-template-columns:1fr auto;margin-top:30px">
     <div>
-      <pre class="sai-code"><span class="c">// media/cpi/ads.json (zkráceno)</span>
-<span class="s">"beats"</span>: [
-  { <span class="s">"clip"</span>: <span class="s">"clash"</span>, <span class="s">"dur"</span>: 54,
-    <span class="s">"caption"</span>: <span class="s">"CAN YOU *WIN* THIS?"</span>,
-    <span class="s">"zoom"</span>: [1.18, 1.3] },
-  { <span class="s">"clip"</span>: <span class="s">"open"</span>, <span class="s">"dur"</span>: 80,
-    <span class="s">"caption"</span>: <span class="s">"BUILD YOUR *BASE*"</span> }
-]</pre>
-      <p class="sai-ex">Střih je popsaný daty. Pro nový skin se změní jen <b>footage, název, font a barva</b>. Agent to upraví v JSONu a přerenderuje všechny formáty.</p>
+      <svg class="sai-diagram" style="margin-top:10px;width:760px" viewBox="0 0 760 450" aria-label="Builder udělá část, čerstvý kritik ji porovná s referencí, řekne naše nebo reference a největší mezeru, builder opraví">
+        <rect class="box" x="10" y="20" width="310" height="130" rx="18"/>
+        <text class="t-h" x="40" y="75">Agent</text><text class="t-s" x="40" y="112">udělá jednu část</text>
+        <rect class="box" x="440" y="20" width="310" height="130" rx="18"/>
+        <text class="t-h" x="470" y="75">Čerstvý kritik</text><text class="t-s" x="470" y="112">porovná s&nbsp;referencí</text>
+        <rect x="200" y="290" width="360" height="140" rx="18" fill="rgba(0,210,255,0.14)" stroke="#00d2ff" stroke-width="2"/>
+        <text class="t-h" x="230" y="348">naše / reference</text><text class="t-s" x="230" y="386">+ největší mezera</text>
+        <path class="wire" d="M320 85 H430"/><path d="M426 75 L441 85 L426 95Z" fill="#00d2ff"/>
+        <path class="wire" d="M595 150 V360 H570"/><path d="M574 350 L559 360 L574 370Z" fill="#00d2ff"/>
+        <path class="wire dash" d="M200 360 H150 V160"/><path d="M140 165 L150 150 L160 165Z" fill="#00d2ff"/>
+        <text class="lab" x="20" y="260">oprava</text>
+      </svg>
+      <div class="lesson" style="margin-top:20px"><b>Tvoje role:</b> zadat, co chceš, a&nbsp;na konci rozhodnout, jestli je to dobré.</div>
+    </div>
+    <div class="sai-figs">
+      <figure class="sai-fig" style="width:360px"><img src="critic-r1-zoom.jpg" alt="Warcamp kolo 1, výřez střetu: armády se dotknou bez efektu zásahu" style="width:360px;height:360px"><figcaption><b>Kolo 1.</b> Armády do sebe narazí a&nbsp;nic: žádný záblesk ani prach. Kritik: zásahy nemají odezvu.</figcaption></figure>
+      <figure class="sai-fig" style="width:360px"><img src="critic-r12-zoom.jpg" alt="Warcamp kolo 12, výřez střetu: záblesky zásahů a sloučená čísla 55 krát 5" style="width:360px;height:360px"><figcaption><b>Kolo 12.</b> Záblesky zásahů a&nbsp;čísla sloučená do „55 ×5“. Verdikt: naše.</figcaption></figure>
     </div>
   </div>
-  <p class="sai-src">Ukázka: CPI reklama Doodle Legions 9:16, vyrenderováno přes <b>tools/cpi_render.sh</b></p>
-  <aside class="notes">Tohle je CPI reklama na doodle styl. Střih je popsaný v JSONu: který klip, jak dlouho, jaký titulek. Pro jiný skin se mění jen pár hodnot. Proto umíme otestovat několik témat najednou, aniž by kdokoliv seděl ve střižně.</aside>
+  <p class="sai-src">Zdroj: <b>gauntlets/G1_battle/GAUNTLET_LEDGER.md</b> (Warcamp, skin tribal, kola 1 a&nbsp;12, výřez místa střetu)</p>
+  <aside class="notes">Tohle je Gauntlet loop, náš způsob kontroly kvality. Agent udělá část, pak ji hodnotí čerstvý kritik, který neviděl, jak vznikala. Porovná ji s&nbsp;referenční hrou, řekne jen naše nebo reference a&nbsp;pojmenuje největší mezeru. Agent ji opraví a&nbsp;jde se znovu. Vpravo výřezy ze skutečných snímků Warcampu, kroužek ukazuje místo střetu: v&nbsp;prvním kole se armády jen dotknou a&nbsp;kritik řekl, že zásahy nemají žádnou odezvu; ve dvanáctém kole jsou vidět záblesky zásahů a&nbsp;sloučená čísla poškození a&nbsp;verdikt zní naše. Stejně to funguje u&nbsp;videa: u&nbsp;traileru, který uvidíte za chvíli, kritik napsal, že hra je moc malá, protože 7 z&nbsp;8 záběrů byl jen malý telefon. Vy zadáváte a&nbsp;schvalujete.</aside>
 </section>
 
 <!-- 25 -->
-<section class="slide" data-part="D" data-who="david">
-  <h2>Prompt, kód, video, kritik</h2>
-  <div class="tl">
-    <div class="m"><h3>1 · Prompt</h3><ul><li>„Udělej 9:16 reklamu na doodle skin: otevření, tři karty, velká bitva, end card.“</li></ul></div>
-    <div class="m"><h3>2 · Kód a render</h3><ul><li>Agent natočí klipy, upraví <b>ads.json</b> a kompozici, spustí render.</li><li>Sám si video projde po snímcích.</li></ul></div>
-    <div class="m"><h3>3 · Kritik</h3><ul><li>Čerstvý subagent: „Hra je moc malá, 7 z 8 záběrů je jen malý telefon.“</li><li class="hot">Agent opraví a renderuje znovu.</li></ul></div>
-  </div>
-  <div class="lesson"><b>Tvoje role:</b> zadat, co chceš, a na konci rozhodnout, jestli je to dobré. Mezitím pracuje agent.</div>
-  <p class="sai-src">Výtka kritika parafrázuje záznam z <b>media/videos/VIDEO_LEDGER.md</b> (warcamp_trailer, kolo 1)</p>
-  <aside class="notes">Takhle vypadá workflow v praxi. Napíšete, co chcete. Agent natočí, napíše kód a vyrenderuje. Pak přijde kritik a řekne, co je nejhorší. Tahle výtka o malé hře je skutečná, z našeho záznamu. Vy zadáváte a schvalujete.</aside>
+<section class="slide sai-film" data-part="E" data-who="david">
+  <video src="warcamp-trailer.mp4" poster="warcamp-trailer-poster.jpg" muted loop playsinline preload="auto" aria-label="Warcamp trailer"></video>
+  <p class="cap"><b>Warcamp trailer</b>43 s, 1280×720, gameplay natočený enginem, střih v&nbsp;Remotion. Bez zvukové stopy.</p>
+  <aside class="notes">Nejdřív výsledek, pak jak vznikl. Tohle je trailer Warcampu. Každý záběr natočil engine sám podle receptu, střih a&nbsp;titulky jsou kód v&nbsp;Remotion. Kritik ho hodnotil ve třech kolech a&nbsp;po každém kole agent opravil největší výtku, přesně jako na slajdu s&nbsp;kritikem.</aside>
 </section>
 
-<!-- 26 E -->
+<!-- 26 -->
 <section class="slide" data-part="E" data-who="david">
-  <h2>Jam workflow v šesti krocích</h2>
-  <div class="sai-flow">
-    <div class="s"><div class="n">1</div><p><b>Nápad</b>Téma ze strategie 2027. Probrat s Claude, ať ho rozbije.</p></div>
-    <div class="s"><div class="n">2</div><p><b>Jednostránka</b>Co, pro koho, jak se hraje. Zároveň zadání pro agenta.</p></div>
-    <div class="s"><div class="n">3</div><p><b>Prototyp</b>Claude Code + NoxEngine MCP. Začni ze šablony nebo ukázky.</p></div>
-    <div class="s"><div class="n">4</div><p><b>Assety</b>Higgsfield nebo Replicate. Obrázky, 3D, zvuky.</p></div>
-    <div class="s"><div class="n">5</div><p><b>Build</b><code>nox build web</code> a zahrát si ho v prohlížeči.</p></div>
-    <div class="s"><div class="n">6</div><p><b>Odevzdání</b>Přes MCP webu jamu: build, jednostránka, screenshot.</p></div>
+  <h2>Z&nbsp;enginu do filmu</h2>
+  <div class="sai-flow" style="grid-template-columns:repeat(5,1fr);zoom:1.15;margin-top:90px">
+    <div class="s"><div class="n">1</div><p><b>Recept</b>JSON se záběry: co se má ve hře stát.</p></div>
+    <div class="s"><div class="n">2</div><p><b>Natáčení</b><code>record.py</code> pustí hru bez okna a&nbsp;řídí ji přes MCP.</p></div>
+    <div class="s"><div class="n">3</div><p><b>Footage</b>Klipy v&nbsp;60 fps, pokaždé stejné.</p></div>
+    <div class="s"><div class="n">4</div><p><b>Remotion</b>Střih a&nbsp;titulky jako React kompozice.</p></div>
+    <div class="s"><div class="n">5</div><p><b>MP4</b>Skript vyrenderuje všechny formáty.</p></div>
   </div>
-  <div class="lesson"><b>Hratelné dřív než hezké.</b> Ve čtvrtek 10. 12. má hra běžet, i s krabicemi místo postav. Grafika přijde, až je jasné, že to baví.</div>
-  <aside class="notes">Tohle je postup, který doporučuju. Nápad si nechte rozcupovat od Clauda. Jednostránka, kterou stejně musíte odevzdat, je zároveň nejlepší zadání pro agenta. Pak prototyp v enginu, assety, build a odevzdání. A hlavní rada: nejdřív ať to je hratelné, teprve pak hezké.</aside>
+  <div class="lesson" style="margin-top:70px"><b>Výsledek:</b> trailer Warcampu, intro NoxEngine a&nbsp;24 CPI reklam ve formátech 9:16, 4:5 a&nbsp;1:1. Nikdo nestříhal ručně.</div>
+  <p class="sai-src">Zdroj: repo NoxEngine, <b>tools/record.py</b>, <b>tools/render_videos.sh</b>, <b>tools/cpi_render.sh</b>, <b>media/cpi/</b></p>
+  <aside class="notes">Jak trailer vznikl: tady je celá pipeline. Agent napíše recept, co se má ve hře stát. Skript record.py pustí hru bez okna, přes MCP ji řídí a&nbsp;natáčí. Protože engine je deterministický, záběr vyjde pokaždé stejně. Remotion pak klipy sestříhá a&nbsp;skripty render_videos a&nbsp;cpi_render vyrenderují finální videa. Tak vzniklo 24 CPI reklam bez ručního střihu.</aside>
 </section>
 
 <!-- 27 -->
 <section class="slide" data-part="E" data-who="david">
-  <h2>Dnes odpoledne si připrav</h2>
-  <div class="sai-two">
-    <pre class="sai-code"><span class="c"># 1. engine (první build cca 3 minuty)</span>
-./run.sh editor
-
-<span class="c"># 2. NoxEngine do Claude Code</span>
-claude mcp add --transport http \
-  noxengine http://127.0.0.1:27530/mcp
-
-<span class="c"># 3. web jamu: příkaz s tokenem</span>
-<span class="c">#    najdeš v profilu na webu jamu</span>
-
-<span class="c"># 4. nová hra</span>
-target/nox/nox new <span class="s">moje_hra</span></pre>
-    <ul class="sai-list">
-      <li>Účet na <b>webu jamu</b> a tým, nejvýš 3 lidi.</li>
-      <li><b>Claude Code</b> nainstalovaný a přihlášený.</li>
-      <li>NoxEngine se spustí a agent udělá <b>screenshot hry</b>. Když tohle funguje, máš hotovo.</li>
-      <li>Přesné příkazy jsou na webu jamu v sekci Engine.</li>
-    </ul>
+  <h2>Remotion: střih je kód</h2>
+  <div class="sai-media" style="grid-template-columns:1fr auto;margin-top:50px">
+    <div>
+      <pre class="sai-code" style="font-size:27px"><span class="k">const</span> f = <span class="k">useCurrentFrame</span>(); <span class="c">// číslo snímku</span>
+<span class="k">const</span> p = ease(f, 2, 12);      <span class="c">// 0 až 1</span>
+<span class="k">return</span> &lt;div style={{ opacity: p }}&gt;{text}&lt;/div&gt;;</pre>
+      <ul class="sai-list" style="margin-top:44px">
+        <li><b>Remotion</b> renderuje React komponenty snímek po snímku do MP4.</li>
+        <li>Animace je jen <b>výpočet z&nbsp;čísla snímku</b>.</li>
+        <li>Je to text, takže <b>agent ho umí psát a&nbsp;měnit</b>.</li>
+      </ul>
+    </div>
+    <figure class="sai-fig"><video src="cpi-doodle-9x16.mp4" poster="cpi-doodle-poster.jpg" muted loop playsinline preload="auto" aria-label="CPI reklama Warcampu, skin doodle" style="width:340px;height:604px"></video><figcaption><b>Výsledek:</b> CPI reklama 9:16, skin doodle</figcaption></figure>
   </div>
-  <p class="sai-src">Zdroj: README NoxEngine, pravidla GameJamu kapitola 8</p>
-  <aside class="notes">Dnešní odpoledne je na nastavení. Cíl je jednoduchý: na konci dne vám agent udělá screenshot běžící hry přes MCP. Pak zítra v deset neztrácíte čas instalací. Přesné příkazy jsou na webu jamu, tady je jen přehled.</aside>
+  <p class="sai-src">Kód: zkráceno z <b>Experiments/NoxEngine/media/video/src/CpiAd.tsx</b> · Video: <b>tools/cpi_render.sh</b></p>
+  <aside class="notes">Tohle je cesta B z&nbsp;části C, napsat kód, ukázaná na videu. Remotion je knihovna, kde video píšete jako webovou stránku v&nbsp;Reactu. Každý snímek je výsledek funkce, která dostane číslo snímku. Pro agenta je to ideální: video je text, který umí číst a&nbsp;upravit, a&nbsp;přerenderuje se jedním příkazem. Tenhle kousek kódu je zkrácený z&nbsp;našich CPI reklam: titulek se podle čísla snímku plynule objeví a&nbsp;zvětší. Vpravo je reklama, která z&nbsp;takového kódu vyšla.</aside>
 </section>
 
 <!-- 28 -->
 <section class="slide" data-part="E" data-who="david">
-  <h2>Tipy, které ušetří den</h2>
-  <div class="duo">
+  <h2>Jedna bitva, víc skinů</h2>
+  <div class="sai-media" style="grid-template-columns:auto 1fr;margin-top:40px">
+    <div class="sai-figs">
+      <figure class="sai-fig"><img src="skin-tribal.jpg" alt="Warcamp, skin tribal, čas 3:09" style="width:270px;height:584px"><figcaption><b>Tribal</b>, čas bitvy 3:09</figcaption></figure>
+      <figure class="sai-fig"><img src="skin-mecha.jpg" alt="Warcamp, skin mecha, stejná mapa, čas 3:08" style="width:270px;height:584px"><figcaption><b>Mecha</b>, čas bitvy 3:08</figcaption></figure>
+    </div>
     <div>
-      <h3>Jak zadávat</h3>
+      <p class="sai-ex" style="margin-top:0">Stejná mapa, stejné budovy, stejná chvíle bitvy. Engine vymění jen <b>modely, barvy a&nbsp;HUD</b>.</p>
+      <pre class="sai-code" style="font-size:26px;margin-top:36px"><span class="c">// media/cpi/ads.json</span>
+{ <span class="s">"clip"</span>: <span class="s">"clash"</span>,
+  <span class="s">"dur"</span>: 54,
+  <span class="s">"caption"</span>:
+    <span class="s">"CAN YOU *WIN* THIS?"</span> }</pre>
+      <p class="sai-ex">I&nbsp;střih reklamy je popsaný daty. Pro nový skin se mění jen <b>footage, název, font a&nbsp;barva</b>, agent přerenderuje všechny formáty.</p>
+    </div>
+  </div>
+  <p class="sai-src">Všechno je Warcamp v&nbsp;NoxEngine. Skiny: <b>docs/guides/img</b> · Střih: <b>media/cpi/ads.json</b>, <b>tools/cpi_render.sh</b></p>
+  <aside class="notes">Dva skiny jedné hry, Warcampu, ve stejné chvíli stejné bitvy: stejná mapa, stejné budovy, čas se liší o&nbsp;sekundu. Engine vymění jen modely, barvy a&nbsp;HUD. A&nbsp;protože i&nbsp;střih CPI reklamy je popsaný v&nbsp;JSONu, který klip, jak dlouho, jaký titulek, pro jiný skin se mění jen pár hodnot a&nbsp;agent přerenderuje všechny formáty. Proto umíme otestovat několik témat najednou, aniž by kdokoliv seděl ve střižně.</aside>
+</section>
+
+<!-- 29 -->
+<section class="slide" data-part="F" data-who="david">
+  <h2>Jam workflow v&nbsp;šesti krocích</h2>
+  <div class="sai-flow">
+    <div class="s"><div class="n">1</div><p><b>Nápad</b>Téma ze strategie 2027. Nech ho Clauda rozbít.</p></div>
+    <div class="s"><div class="n">2</div><p><b>Jednostránka</b>Co, pro koho, jak se hraje. Zároveň zadání.</p></div>
+    <div class="s"><div class="n">3</div><p><b>Prototyp</b>Claude Code a&nbsp;NoxEngine MCP, start z&nbsp;ukázky.</p></div>
+    <div class="s"><div class="n">4</div><p><b>Assety</b>Higgsfield nebo Replicate.</p></div>
+    <div class="s"><div class="n">5</div><p><b>Build</b>Web build a&nbsp;zahrát si ho v&nbsp;prohlížeči.</p></div>
+    <div class="s"><div class="n">6</div><p><b>Odevzdání</b>Na webu jamu nebo přes jeho MCP.</p></div>
+  </div>
+  <div class="lesson"><b>Hratelné dřív než hezké.</b> Ve čtvrtek 10. 12. má hra běžet, i&nbsp;s&nbsp;krabicemi místo postav.</div>
+  <aside class="notes">Tohle je postup, který doporučuju. Nápad si nechte rozcupovat od Clauda. Jednostránka, kterou stejně musíte odevzdat, je zároveň nejlepší zadání pro agenta. Pak prototyp v&nbsp;enginu, assety, build příkazem target/nox/nox build web a&nbsp;odevzdání buildu, jednostránky a&nbsp;screenshotu přes MCP webu jamu. A&nbsp;hlavní rada: nejdřív ať to je hratelné, teprve pak hezké. Grafika přijde, až je jasné, že to baví.</aside>
+</section>
+
+<!-- 30 -->
+<section class="slide sai-rule" data-part="F" data-who="david">
+  <p class="kicker">Podmínka číslo jedna</p>
+  <h2>Hra musí běžet v&nbsp;NoxEngine.</h2>
+  <p class="sub">Prototyp v&nbsp;Unity, Godotu nebo čistém webu se do soutěže nepočítá.</p>
+  <p class="more">Dál musí: hratelný build, jednostránka, vlastní nebo licencované assety.</p>
+  <p class="sai-src" style="color:rgba(0,26,51,0.75)">Zdroj: pravidla GameJamu, kapitola 4</p>
+  <aside class="notes">Podmínka číslo jedna, a&nbsp;ta není doporučení, ale pravidlo: hra musí běžet v&nbsp;NoxEngine. Prototyp v&nbsp;Unity, Godotu nebo čistém webu se do soutěže nepočítá. Dál pravidla chtějí hratelný build, jednostránku a&nbsp;vlastní nebo licencované assety, to všechno je na webu jamu v&nbsp;kapitole 4. Proto dnes odpoledne všichni rozchodíte engine.</aside>
+</section>
+
+<!-- 31 -->
+<section class="slide" data-part="F" data-who="david czode">
+  <h2>Dnes odpoledne si připrav</h2>
+  <div class="sai-setup">
+    <div>
+      <ol class="sai-steps">
+        <li><span><b>Účet a&nbsp;tým</b> na webu jamu, nejvýš 3 lidi.</span></li>
+        <li><span><b>Claude Code</b> nainstalovaný a&nbsp;přihlášený, <b>přístup do repa NoxEngine</b> (řekni si Davidovi nebo Čoudovi).</span></li>
+        <li><span><b>NoxEngine MCP + MCP webu jamu</b> (token z&nbsp;profilu na webu).</span></li>
+        <li><span>Agent udělá <b>screenshot</b> tvé běžící hry. Hotovo.</span></li>
+      </ol>
+      <p class="sai-np">Neprogramuješ? Stačí první dva kroky, zbytek s&nbsp;tebou nastaví Čoud nebo David.</p>
+    </div>
+    <pre class="sai-code"><span class="c"># engine: git + rustup, první build cca 3 min</span>
+git clone https://github.com/\
+  NoxgamesStudio/NoxEngine.git
+cd NoxEngine &amp;&amp; ./run.sh nox
+target/nox/nox new <span class="s">moje_hra</span>
+target/nox/nox run <span class="s">moje_hra</span> --editor
+
+<span class="c"># NoxEngine do Claude Code</span>
+<span class="c"># nová hra 27500, Warcamp 27530</span>
+claude mcp add --transport http \
+  noxengine http://127.0.0.1:27500/mcp
+
+<span class="c"># web jamu: příkaz s tokenem</span>
+<span class="c"># najdeš v profilu na webu</span></pre>
+    <div class="sai-qr">
+      <svg role="img" aria-label="QR kód na web jamu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h31v31H0z"/><path stroke="#000000" d="M1 1.5h7m4 0h1m2 0h1m1 0h1m2 0h2m1 0h7M1 2.5h1m5 0h1m5 0h2m1 0h2m5 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h3m3 0h1m3 0h2M1 9.5h1m1 0h5m4 0h1m1 0h1m3 0h1m2 0h1m1 0h5M2 10.5h1m1 0h1m3 0h1m1 0h1m1 0h3m2 0h9m3 0h1M4 11.5h4m1 0h1m1 0h1m1 0h4m2 0h1m4 0h2M4 12.5h3m1 0h1m2 0h2m7 0h2m1 0h2m1 0h1m1 0h1M2 13.5h2m2 0h5m2 0h6m1 0h1m5 0h2M1 14.5h4m4 0h1m7 0h4m1 0h2m1 0h1m3 0h1M1 15.5h1m3 0h1m1 0h3m1 0h2m2 0h4m2 0h2m2 0h3M2 16.5h2m2 0h1m2 0h4m4 0h1m3 0h1m6 0h1M2 17.5h3m2 0h2m1 0h1m3 0h2m2 0h3m3 0h1m1 0h2M1 18.5h1m1 0h1m1 0h2m1 0h2m7 0h9m1 0h1m1 0h1M1 19.5h1m5 0h3m1 0h3m1 0h3m3 0h1m1 0h2m2 0h1M1 20.5h1m3 0h1m2 0h1m3 0h2m1 0h1m1 0h1m6 0h1m3 0h1M1 21.5h1m1 0h2m1 0h3m1 0h2m2 0h6m1 0h5m1 0h3M9 22.5h2m4 0h1m1 0h1m3 0h1m3 0h5M1 23.5h7m5 0h4m2 0h3m1 0h1m1 0h3M1 24.5h1m5 0h1m1 0h5m3 0h1m1 0h3m3 0h1m2 0h2M1 25.5h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h1m2 0h5m1 0h3M1 26.5h1m1 0h3m1 0h1m1 0h2m1 0h3m4 0h1m1 0h1m4 0h4M1 27.5h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h1m1 0h2m1 0h8M1 28.5h1m5 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1M1 29.5h7m1 0h1m1 0h2m1 0h7m3 0h1m2 0h1"/></svg>
+      <span class="url">nox-gamejam.<br>studio-0b0.workers.dev</span>
+    </div>
+  </div>
+  <p class="sai-src">Zdroj: web jamu, sekce Engine · pravidla GameJamu, kapitola 8</p>
+  <aside class="notes">Dnešní odpoledne je na nastavení. Načtěte si QR kód, založte účet a&nbsp;tým. Cíl je jednoduchý: na konci dne vám agent udělá screenshot běžící hry přes MCP. Pak zítra v&nbsp;deset neztrácíte čas instalací. Kdo neprogramuje, udělá první dva kroky a&nbsp;zbytek s&nbsp;ním nastaví Čoud nebo já. Nová hra z&nbsp;nox new poslouchá na portu 27500, Warcamp na 27530. Přesné příkazy jsou na webu jamu v&nbsp;sekci Engine.</aside>
+</section>
+
+<!-- 32 -->
+<section class="slide" data-part="F" data-who="david">
+  <h2>Tipy, které ušetří den</h2>
+  <div class="duo" style="zoom:1.25;margin-top:30px">
+    <div>
+      <h3>Když se agent zasekne</h3>
       <ul>
-        <li><b>Malé kroky.</b> „Přidej jednu jednotku“ funguje líp než „udělej celou hru“.</li>
-        <li><b>Chtěj důkaz.</b> Ať agent pošle screenshot nebo spustí test, než řekne hotovo.</li>
-        <li><b>Stav na ukázce.</b> Warcamp, Hexapolis nebo Sector Defense jako základ. V jednostránce napiš, co je nové.</li>
+        <li><b>Přeruš ho a&nbsp;upřesni.</b> Opakovat totéž důrazněji nepomáhá.</li>
+        <li><b>Malé kroky.</b> Jedna jednotka, ne celá hra.</li>
+        <li><b>Po třech marných opravách</b> nová session s&nbsp;lepším zadáním.</li>
       </ul>
     </div>
     <div>
       <h3>Jak pracovat</h3>
       <ul>
-        <li><b>Commit po každém funkčním kroku.</b> Když se agent zamotá, vrátíš se.</li>
-        <li><b>Nová session, když to vázne.</b> Dlouhá konverzace agenta zpomaluje a mate.</li>
-        <li><b>Nahrávej průběžně.</b> Platí poslední verze před uzávěrkou.</li>
+        <li><b>Commit</b> (uložení verze v&nbsp;gitu) <b>po každém funkčním kroku.</b></li>
+        <li><b>Stav na ukázce:</b> Warcamp, Hexapolis, Sector Defense.</li>
+        <li><b>Nahrávej průběžně.</b> Platí poslední verze.</li>
       </ul>
     </div>
   </div>
-  <aside class="notes">Pár praktických rad. Zadávejte po malých krocích a chtějte důkaz, že to funguje. Stavte na ukázkách, které máme. Ukládejte si funkční stav, protože agent se občas zamotá. A nahrávejte verze průběžně, ať nejste ve čtvrtek v šest večer ve stresu.</aside>
+  <aside class="notes">Pár praktických rad. Když se agent zasekne, nepomáhá opakovat to samé hlasitěji ani ho nechat opravovat vlastní opravy dokola. Přerušte ho, zmenšete krok, a&nbsp;když to nejde ani na třetí pokus, nová session s&nbsp;lepším zadáním, je to rychlejší. Commitujte po každém funkčním kroku, ať se máte kam vrátit. Stavte na ukázkách a&nbsp;v&nbsp;jednostránce napište, co je nové. A&nbsp;nahrávejte průběžně, platí poslední verze před uzávěrkou, ať nejste ve čtvrtek v&nbsp;šest večer ve stresu.</aside>
 </section>
 
-<!-- 29 -->
-<section class="slide" data-part="E" data-who="david">
+<!-- 33 -->
+<section class="slide" data-part="F" data-who="david">
   <h2>Pasti</h2>
   <div class="fails">
-    <div><h3>Cizí IP</h3><p>Žádné kopie existujících her, postav, log ani značek. U kostičkového stylu pozor na tvar figurek a značku LEGO.</p></div>
-    <div><h3>Licence</h3><p>Asset packy jen s licencí pro komerční použití. Všechno z jamu patří NOXGAMES a může jít do dalších projektů.</p></div>
-    <div><h3>Slepá důvěra</h3><p>Agent umí s klidem tvrdit, že je hotovo. Zahraj si to sám, než to odevzdáš.</p></div>
+    <div><h3>Cizí IP</h3><p>Žádné kopie existujících her, postav, log ani značek. U&nbsp;kostiček pozor na figurky LEGO.</p></div>
+    <div><h3>Licence</h3><p>Asset packy jen s&nbsp;komerční licencí. Všechno z&nbsp;jamu patří NOXGAMES.</p></div>
+    <div><h3>Slepá důvěra</h3><p>Agent umí s&nbsp;klidem tvrdit, že je hotovo. Zahraj si to sám.</p></div>
   </div>
-  <div class="lesson"><b>Tvrdá podmínka:</b> hra musí běžet v NoxEngine. Prototyp v Unity, Godotu nebo čistém webu se do soutěže nepočítá.</div>
   <p class="sai-src">Zdroj: pravidla GameJamu, kapitola 4</p>
-  <aside class="notes">Tři pasti. Cizí IP: AI ráda kreslí věci, které už existují, takže kontrolujte, že postava nevypadá jako něčí známá figurka. Licence u asset packů. A nevěřte agentovi naslepo, zahrajte si to. A jediná tvrdá podmínka jamu: hra běží v NoxEngine.</aside>
+  <aside class="notes">Tři pasti. Cizí IP: AI ráda kreslí věci, které už existují, takže kontrolujte, že postava nevypadá jako něčí známá figurka. U&nbsp;kostičkového stylu hlídejte tvar figurek a&nbsp;značku LEGO. Licence u&nbsp;asset packů, a&nbsp;všechno z&nbsp;jamu patří NOXGAMES a&nbsp;může jít do dalších projektů. A&nbsp;nevěřte agentovi naslepo, zahrajte si to, než to odevzdáte.</aside>
 </section>
 
-<!-- 30 -->
-<section class="slide" data-part="E" data-who="david czode">
+<!-- 34 -->
+<section class="slide" data-part="F" data-who="david czode">
   <h2>Kde hledat pomoc</h2>
-  <div class="sai-two">
+  <div class="sai-two" style="grid-template-columns:1fr 1fr 240px;gap:60px">
     <ul class="sai-list">
-      <li><b>David</b>: AI nástroje, Claude Code, workflow, assety.</li>
-      <li><b>Čoud</b>: NoxEngine, jak věci v enginu fungují.</li>
-      <li>Oba jsme k dispozici <b>celý jam</b>, osobně i online.</li>
+      <li><b>Agent sám</b>: přes MCP jamu zná pravidla a&nbsp;dokumentaci. Zeptej se ho první.</li>
+      <li><b>David</b>: AI nástroje, Claude Code, assety.</li>
+      <li><b>Čoud</b>: NoxEngine.</li>
     </ul>
     <ul class="sai-list">
-      <li><b>Web jamu</b>: pravidla, dokumentace enginu a SharedBackendu.</li>
-      <li><b>Agent sám</b>: přes MCP jamu umí přečíst pravidla a dokumentaci. Zeptej se ho první.</li>
-      <li>Rozpočet: extra účty Claude, kredity Higgsfield, asset pack do 50 USD na člověka na požádání.</li>
+      <li><b>Web jamu</b>: pravidla, dokumentace enginu a&nbsp;SharedBackendu.</li>
+      <li><span class="sai-tag">ke schválení</span>Extra účty Claude, kredity Higgsfield, asset pack do 50 USD na člověka.</li>
     </ul>
+    <div class="sai-qr sm">
+      <svg role="img" aria-label="QR kód na web jamu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h31v31H0z"/><path stroke="#000000" d="M1 1.5h7m4 0h1m2 0h1m1 0h1m2 0h2m1 0h7M1 2.5h1m5 0h1m5 0h2m1 0h2m5 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h3m3 0h1m3 0h2M1 9.5h1m1 0h5m4 0h1m1 0h1m3 0h1m2 0h1m1 0h5M2 10.5h1m1 0h1m3 0h1m1 0h1m1 0h3m2 0h9m3 0h1M4 11.5h4m1 0h1m1 0h1m1 0h4m2 0h1m4 0h2M4 12.5h3m1 0h1m2 0h2m7 0h2m1 0h2m1 0h1m1 0h1M2 13.5h2m2 0h5m2 0h6m1 0h1m5 0h2M1 14.5h4m4 0h1m7 0h4m1 0h2m1 0h1m3 0h1M1 15.5h1m3 0h1m1 0h3m1 0h2m2 0h4m2 0h2m2 0h3M2 16.5h2m2 0h1m2 0h4m4 0h1m3 0h1m6 0h1M2 17.5h3m2 0h2m1 0h1m3 0h2m2 0h3m3 0h1m1 0h2M1 18.5h1m1 0h1m1 0h2m1 0h2m7 0h9m1 0h1m1 0h1M1 19.5h1m5 0h3m1 0h3m1 0h3m3 0h1m1 0h2m2 0h1M1 20.5h1m3 0h1m2 0h1m3 0h2m1 0h1m1 0h1m6 0h1m3 0h1M1 21.5h1m1 0h2m1 0h3m1 0h2m2 0h6m1 0h5m1 0h3M9 22.5h2m4 0h1m1 0h1m3 0h1m3 0h5M1 23.5h7m5 0h4m2 0h3m1 0h1m1 0h3M1 24.5h1m5 0h1m1 0h5m3 0h1m1 0h3m3 0h1m2 0h2M1 25.5h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h1m2 0h5m1 0h3M1 26.5h1m1 0h3m1 0h1m1 0h2m1 0h3m4 0h1m1 0h1m4 0h4M1 27.5h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h1m1 0h2m1 0h8M1 28.5h1m5 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1M1 29.5h7m1 0h1m1 0h2m1 0h7m3 0h1m2 0h1"/></svg>
+      <span class="url" style="font-size:22px">web jamu</span>
+    </div>
   </div>
-  <p class="sai-src">Zdroj: pravidla GameJamu, kapitola 9. Účty a kredity zatím ke schválení exekutivou.</p>
-  <aside class="notes">Když se zaseknete, máte dvě cesty. Nejdřív se zeptejte agenta, protože přes MCP jamu zná pravidla i dokumentaci enginu. Když to nepomůže, ozvěte se mně nebo Čoudovi. Jsme k dispozici celý jam. Rozpočet na účty a kredity ještě potvrdí exekutiva.</aside>
+  <p class="sai-src">Zdroj: pravidla GameJamu, kapitola 9. Rozpočet na účty a&nbsp;kredity zatím schvaluje exekutiva.</p>
+  <aside class="notes">Když se zaseknete, nejdřív se zeptejte agenta, protože přes MCP jamu zná pravidla i&nbsp;dokumentaci enginu. Když to nepomůže, ozvěte se mně nebo Čoudovi, oba jsme k&nbsp;dispozici celý jam, osobně i&nbsp;online. Rozpočet na extra účty a&nbsp;kredity je zatím ke schválení, potvrdí ho exekutiva.</aside>
 </section>
 
-<!-- 31 -->
-<section class="slide" data-part="E" data-who="david">
+<!-- 35 -->
+<section class="slide" data-part="F" data-who="david">
+  <h2>10 věcí, které s&nbsp;AI zkusíš po jamu</h2>
+  <div class="sai-ten" style="zoom:1.2">
+    <div><span class="n">1</span><p><i>Dev</i><q>Vysvětli mi tenhle modul.</q></p></div>
+    <div><span class="n">2</span><p><i>Dev</i>Chyba z&nbsp;logu, oprava <b>ověřená testem</b>.</p></div>
+    <div><span class="n">3</span><p><i>Art</i>Postava ve <b>třech pózách</b> a&nbsp;jako ikona.</p></div>
+    <div><span class="n">4</span><p><i>Art</i>Z&nbsp;konceptu <b>3D prop</b> přes Higgsfield.</p></div>
+    <div><span class="n">5</span><p><i>Design</i><q>Proč tahle mechanika nebude bavit?</q></p></div>
+    <div><span class="n">6</span><p><i>Design</i>Z&nbsp;dat jednotek <b>DPS a&nbsp;přestřelené</b> kusy.</p></div>
+    <div><span class="n">7</span><p><i>UA</i><b>CPI video ve třech formátech</b>.</p></div>
+    <div><span class="n">8</span><p><i>UA</i>Tabulka <b>store stránek konkurence</b>.</p></div>
+    <div><span class="n">9</span><p><i>QA</i>Agent <b>zahraje build</b> a&nbsp;pošle screenshoty chyb.</p></div>
+    <div><span class="n">10</span><p><i>Ops</i>Z&nbsp;porady <b>úkoly rovnou do NoxHubu</b>.</p></div>
+  </div>
+  <aside class="notes">Deset konkrétních věcí podle rolí, žádná z&nbsp;nich nepotřebuje nový nástroj, všechno máme. Dev: orientace v&nbsp;cizím kódu za minuty a&nbsp;oprava chyby ověřená testem. Art: konzistentní postava přes Nano Banana 2 a&nbsp;3D prop dočištěný v&nbsp;Blenderu. Design: oponent zdarma a&nbsp;balanc z&nbsp;dat. UA: varianty titulků a&nbsp;CPI video přes Remotion, agent v&nbsp;prohlížeči projde konkurenci. QA přes MCP, Ops zápis z&nbsp;porady a&nbsp;čísla od AMA místo SQL. Vyberte si jednu a&nbsp;zkuste ji v&nbsp;týdnu po jamu. Kdo neví, kde začít, ať se ozve.</aside>
+</section>
+
+<!-- 36 -->
+<section class="slide" data-part="F" data-who="david">
   <h2>Termíny</h2>
-  <div class="gates">
-    <div class="gate go"><div class="dot">8.</div><h3>Dnes</h3><p><b>út 8. 12.</b>přednášky, účty, MCP</p></div>
-    <div class="gate go"><div class="dot">9.</div><h3>Start</h3><p><b>st 9. 12. 10:00</b>začíná jam</p></div>
-    <div class="gate"><div class="dot">10.</div><h3>Hratelné</h3><p><b>čt 10. 12.</b>náš doporučený milník</p></div>
-    <div class="gate end"><div class="dot">17.</div><h3>Uzávěrka</h3><p><b>čt 17. 12. 18:00</b>poslední nahraná verze</p></div>
-    <div class="gate end"><div class="dot">18.</div><h3>Večírek</h3><p><b>pá 18. 12.</b>ukázky a hlasování</p></div>
+  <div class="sai-tl">
+    <div class="g done dn" style="left:140px"><div class="dot">7.</div><div class="t"><h3>Ceremonie</h3><p><b>po 7. 12.</b>představení jamu</p></div></div>
+    <div class="g now up" style="left:265px"><div class="dot">8.</div><div class="t"><h3>Dnes</h3><p><b>út 8. 12.</b>přednášky, účty, MCP</p></div></div>
+    <div class="g dn" style="left:391px"><div class="dot">9.</div><div class="t"><h3>Start</h3><p><b>st 9. 12. 10:00</b>začíná jam</p></div></div>
+    <div class="g up" style="left:516px"><div class="dot">10.</div><div class="t"><h3>Hratelné</h3><p><b>čt 10. 12.</b>doporučený milník</p></div></div>
+    <span class="wk" style="left:955px">týden práce na hře</span>
+    <div class="g dn" style="left:1394px"><div class="dot">17.</div><div class="t"><h3>Uzávěrka</h3><p><b>čt 17. 12. 18:00</b>poslední verze</p></div></div>
+    <div class="g up" style="left:1520px"><div class="dot">18.</div><div class="t"><h3>Večírek</h3><p><b>pá 18. 12.</b>ukázky a&nbsp;hlasování</p></div></div>
   </div>
+  <div class="sai-legend"><span><i class="done"></i>proběhlo</span><span><i class="now"></i>dnes</span><span><i></i>čeká</span></div>
   <p class="sai-src">Zdroj: pravidla GameJamu, kapitola 2. Milník 10. 12. je doporučení, ne pravidlo.</p>
-  <aside class="notes">Termíny na jednom místě. Zítra v deset start, ve čtvrtek 17. v šest večer uzávěrka, v pátek ukázky a hlasování na večírku. Čtvrtek 10. je jen moje doporučení: mít hratelnou verzi co nejdřív.</aside>
+  <aside class="notes">Termíny na jednom místě, rozestupy odpovídají dnům. Plná tečka je to, co proběhlo, včerejší ceremonie; dnešek má zvýrazněný kroužek. Zítra v&nbsp;deset start, ve čtvrtek 17. v&nbsp;šest večer uzávěrka, v&nbsp;pátek ukázky a&nbsp;hlasování na večírku. Čtvrtek 10. je jen moje doporučení: mít hratelnou verzi co nejdřív.</aside>
 </section>
 
-<!-- 32 -->
-<section class="slide end" data-part="E" data-who="david">
-  <h2>Otázky?</h2>
-  <p class="sub">Zítra v 10:00 začínáme. Nástroje máme, teď potřebujeme vaše nápady.</p>
-  <div class="where"><span class="pill">Claude Code</span><span class="pill">NoxEngine MCP</span><span class="pill">Web jamu</span><span class="pill">Higgsfield</span><span class="pill">David a Čoud</span></div>
-  <aside class="notes">Díky. Prostor na otázky. Po přestávce pokračuje přednáška o SharedBackendu a NoxEngine.</aside>
+<!-- 37 -->
+<section class="slide sai-endslide" data-part="F" data-who="david czode">
+  <h2>Nástroje máme.<br>Teď potřebujeme tvoje nápady.</h2>
+  <div class="sai-end">
+    <div>
+      <p class="sai-lead">Dnes odpoledne</p>
+      <ul class="sai-check">
+        <li>Účet a&nbsp;tým na webu jamu</li>
+        <li>Claude Code a&nbsp;přístup do repa NoxEngine</li>
+        <li><span>NoxEngine MCP + MCP webu jamu<small>token z&nbsp;profilu na webu</small></span></li>
+        <li>Agent udělá screenshot tvé běžící hry</li>
+      </ul>
+      <p class="sai-np" style="max-width:1100px">Neprogramuješ? Stačí první dva kroky, zbytek s&nbsp;tebou nastaví Čoud nebo David.</p>
+      <p class="sai-q">Zítra v&nbsp;10:00 začínáme. <span>Otázky?</span></p>
+    </div>
+    <div class="sai-qr">
+      <svg role="img" aria-label="QR kód na web jamu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h31v31H0z"/><path stroke="#000000" d="M1 1.5h7m4 0h1m2 0h1m1 0h1m2 0h2m1 0h7M1 2.5h1m5 0h1m5 0h2m1 0h2m5 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h3m3 0h1m3 0h2M1 9.5h1m1 0h5m4 0h1m1 0h1m3 0h1m2 0h1m1 0h5M2 10.5h1m1 0h1m3 0h1m1 0h1m1 0h3m2 0h9m3 0h1M4 11.5h4m1 0h1m1 0h1m1 0h4m2 0h1m4 0h2M4 12.5h3m1 0h1m2 0h2m7 0h2m1 0h2m1 0h1m1 0h1M2 13.5h2m2 0h5m2 0h6m1 0h1m5 0h2M1 14.5h4m4 0h1m7 0h4m1 0h2m1 0h1m3 0h1M1 15.5h1m3 0h1m1 0h3m1 0h2m2 0h4m2 0h2m2 0h3M2 16.5h2m2 0h1m2 0h4m4 0h1m3 0h1m6 0h1M2 17.5h3m2 0h2m1 0h1m3 0h2m2 0h3m3 0h1m1 0h2M1 18.5h1m1 0h1m1 0h2m1 0h2m7 0h9m1 0h1m1 0h1M1 19.5h1m5 0h3m1 0h3m1 0h3m3 0h1m1 0h2m2 0h1M1 20.5h1m3 0h1m2 0h1m3 0h2m1 0h1m1 0h1m6 0h1m3 0h1M1 21.5h1m1 0h2m1 0h3m1 0h2m2 0h6m1 0h5m1 0h3M9 22.5h2m4 0h1m1 0h1m3 0h1m3 0h5M1 23.5h7m5 0h4m2 0h3m1 0h1m1 0h3M1 24.5h1m5 0h1m1 0h5m3 0h1m1 0h3m3 0h1m2 0h2M1 25.5h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h1m2 0h5m1 0h3M1 26.5h1m1 0h3m1 0h1m1 0h2m1 0h3m4 0h1m1 0h1m4 0h4M1 27.5h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h1m1 0h2m1 0h8M1 28.5h1m5 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1M1 29.5h7m1 0h1m1 0h2m1 0h7m3 0h1m2 0h1"/></svg>
+      <span class="url">nox-gamejam.<br>studio-0b0.workers.dev</span>
+    </div>
+  </div>
+  <aside class="notes">Tohle si nechte na očích. Čtyři věci na dnešní odpoledne: účet a&nbsp;tým, Claude Code, MCP enginu i&nbsp;webu jamu s&nbsp;tokenem z&nbsp;profilu a&nbsp;screenshot běžící hry od agenta. Kdo neprogramuje, udělá první dva a&nbsp;zbytek nastavíme s&nbsp;Čoudem. QR kód vede na web jamu. Nástroje máme, teď potřebujeme vaše nápady. Prostor na otázky; po přestávce pokračuje přednáška o&nbsp;SharedBackendu a&nbsp;NoxEngine.</aside>
 </section>
 
 </div></div>

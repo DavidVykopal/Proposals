@@ -329,3 +329,4 @@ aside.notes { display: none; }
 .rail span, .foot, .who { font-size: 20px; }
 .end .where .pill { font-size: 26px; padding: 12px 22px; }
 .air-list em { font-size: 20px; }
+.cols .c i { flex-shrink: 0; }

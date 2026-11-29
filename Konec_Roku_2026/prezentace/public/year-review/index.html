@@ -80,13 +80,39 @@
 /* 16 photos */
 .yr-photos4 { grid-auto-rows: 310px; }
 
-/* 17 people of the year */
-.yr-people { margin-top: 44px; display: grid; }
-.yr-people .r { display: grid; grid-template-columns: 430px 1fr; gap: 40px; align-items: baseline; padding: 19px 0; border-bottom: 1px solid var(--line); }
-.yr-people .r:first-child { border-top: 1px solid var(--line); }
-.yr-people .r b { font: 800 32px Montserrat, sans-serif; }
-.yr-people .r span { font-size: 28px; color: var(--muted); line-height: 1.35; }
-.yr-people .r span strong { color: #fff; font-weight: 600; }
+/* 16 people of the year: names large, grouped by area */
+.yr-people { margin-top: 70px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 76px 56px; }
+.yr-people .g { border-top: 3px solid var(--k, var(--cyan)); padding-top: 18px; }
+.yr-people .g h3 { margin: 0; font: 700 21px Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--k, var(--cyan)); }
+.yr-people .g .n { display: block; margin-top: 14px; font: 900 46px/1.08 Montserrat, sans-serif; letter-spacing: -0.01em; color: #fff; }
+.yr-people .g p { margin: 14px 0 0; font-size: 26px; line-height: 1.38; color: var(--muted); }
+.yr-people .g.wide { grid-column: span 2; }
+.yr-k-art { --k: #ff9ec7; } .yr-k-qa { --k: #6fe0ad; } .yr-k-mkt { --k: var(--amber); } .yr-k-live { --k: var(--cyan); }
+.yr-k-des { --k: #b49cff; } .yr-k-be { --k: #5fa8ff; } .yr-k-ops { --k: #9ec6ee; }
+
+/* 17 segments: marketing colour distinct from the amber strategic branch on 20 */
+.branches .b.yr-seg-mkt { --k: #ff9ec7; }
+.yr-change { margin-top: 26px; font-size: 26px; line-height: 1.4; color: var(--muted); }
+.yr-change b { color: #fff; font-weight: 700; margin-right: 6px; }
+
+/* 7 profit: separate the H2 column so it does not read as a running balance */
+.yr-flip .c.win { border-left: 2px dashed var(--line); padding-left: 32px; }
+.yr-flip .c.win::before { display: none; }
+.yr-flip-msg { margin-top: 46px; font: 800 38px Montserrat, sans-serif; }
+
+/* 10 MF and Hex side by side */
+.yr-two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 46px; }
+.yr-two img { width: 100%; height: 340px; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); display: block; }
+.yr-two h3 { font: 800 38px Montserrat, sans-serif; margin: 28px 0 18px; color: var(--cyan); }
+.yr-two .duo { margin-top: 0; grid-template-columns: 1fr; }
+.yr-two .duo ul { gap: 14px; }
+.yr-two .duo li { font-size: 26px; }
+
+/* 19 verdict bullets */
+.verdict li { position: relative; padding-left: 30px; }
+.verdict li::before { content: ''; position: absolute; left: 0; top: 16px; width: 14px; height: 4px; border-radius: 2px; background: var(--muted); }
+.verdict .g li::before { background: var(--ok); }
+.verdict .s li::before { background: var(--red); }
 
 /* 19 Q4 scoreboard */
 .yr-score { margin-top: 44px; display: grid; }
@@ -114,6 +140,7 @@
 .yr-qr-code { display: block; width: 360px; height: 360px; margin: 0 auto; padding: 18px; background: #fff; border-radius: 18px; box-sizing: content-box; }
 .yr-qr figcaption { margin-top: 18px; font-size: 22px; color: var(--muted); line-height: 1.4; }
 .yr-qr figcaption b { display: block; white-space: nowrap; color: #fff; font: 700 22px Inter, sans-serif; }
+.yr-qr figcaption b + b { font: 800 34px Montserrat, sans-serif; color: var(--amber); margin: 8px 0 6px; letter-spacing: 0.04em; }
 
 /* 25 ceremony end: full-bleed team photo */
 .yr-thanks .yr-bg { object-position: center 30%; }
@@ -137,6 +164,24 @@
 .yr-ph { border: 2px dashed rgba(0, 210, 255, 0.35); border-radius: 16px; display: grid; place-items: center; text-align: center; padding: 20px; color: var(--faint); font-size: 22px; line-height: 1.4; background: rgba(0, 77, 153, 0.12); }
 .yr-ph b { display: block; color: var(--muted); font: 800 30px Montserrat, sans-serif; margin-bottom: 6px; }
 .yr-gallery { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 300px; gap: 22px; margin-top: 48px; }
+
+/* H: voting */
+.yr-vote { display: grid; grid-template-columns: 1fr 640px; gap: 90px; align-items: center; margin-top: 30px; }
+.yr-vote .rule { display: flex; gap: 22px; margin-top: 40px; }
+.yr-vote .rule div { flex: 1; text-align: center; padding: 22px 0 18px; border-radius: 16px; background: rgba(255, 189, 74, 0.1); border: 1px solid rgba(255, 189, 74, 0.45); }
+.yr-vote .rule b { display: block; font: 900 96px/1 Montserrat, sans-serif; color: var(--amber); }
+.yr-vote .rule span { font-size: 24px; color: var(--muted); }
+.yr-vote ul { margin: 46px 0 0; padding: 0; list-style: none; display: grid; gap: 18px; }
+.yr-vote li { font-size: 30px; line-height: 1.35; color: #e3f1ff; padding-left: 36px; position: relative; }
+.yr-vote li::before { content: ''; position: absolute; left: 0; top: 18px; width: 18px; height: 4px; border-radius: 2px; background: var(--amber); }
+.yr-vote figure { margin: 0; text-align: center; }
+.yr-vote svg { display: block; width: 600px; height: 600px; margin: 0 auto; border-radius: 16px; }
+.yr-vote figcaption { margin-top: 20px; font: 700 28px Inter, sans-serif; color: #fff; white-space: nowrap; }
+
+/* H: party end with photo */
+.yr-xmas .yr-bg { object-position: center 40%; }
+.yr-xmas .yr-shade { background: linear-gradient(90deg, rgba(0, 20, 40, 0.92) 0%, rgba(0, 20, 40, 0.7) 45%, rgba(0, 20, 40, 0.2) 100%); }
+.yr-xmas .sub { color: #e3f1ff; }
 
 /* H: podium with step reveal */
 .yr-podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: end; height: 600px; margin-top: 40px; }
@@ -278,7 +323,7 @@
 
 <!-- 7 -->
 <section class="slide" data-part="A" data-who="david">
-  <h2 style="max-width:none">Zisk: ztráta z&nbsp;minulých let je pryč</h2>
+  <h2 style="max-width:none">Zisk: jsme zpátky v&nbsp;plusu</h2>
   <div class="yr-flip">
     <div class="c loss">
       <div class="up"><span class="v">−$140k</span></div>
@@ -288,15 +333,16 @@
     <div class="c zero">
       <div class="up"><span class="v">$0</span></div>
       <div class="dn"></div>
-      <span class="k"><b>2026</b>ztráta dorovnaná, cíl splněný</span>
+      <span class="k"><b>během 2026</b>dorovnáno, cíl splněný</span>
     </div>
     <div class="c win">
       <div class="up"><span class="v">+$149k</span><i class="grow-y" style="--i:2;height:149px"></i></div>
       <div class="dn"></div>
-      <span class="k"><b>H2 2026</b>zisk firmy 1. 7. až 26. 11.</span>
+      <span class="k"><b>H2 2026: +$149k zisk</b>samostatně za 1.&nbsp;7. až 26.&nbsp;11.</span>
     </div>
   </div>
-  <p class="note" style="margin-top:40px">Zisk = revenue minus UA minus všechny náklady firmy (NoxHub). Zisk za celý rok po uzávěrce v&nbsp;lednu.</p>
+  <p class="yr-flip-msg">Ztráta z&nbsp;let 2024 a 2025 smazaná.</p>
+  <p class="note" style="margin-top:14px">Zisk = revenue minus UA minus všechny náklady firmy (NoxHub). Zisk za celý rok po uzávěrce v&nbsp;lednu.</p>
   <aside class="notes">Zisk firmy = revenue minus UA minus všechny náklady firmy, podle hubu. Ztrátu z&nbsp;let 2024 a 2025 jsme letos dorovnali a H2 je zatím 149 tisíc dolarů v&nbsp;plusu. První bonusová hranice H2 je $200k (bronz), zatím pod ní jsme, prosinec a případné platby z&nbsp;B2B ještě chybí. Zisk za celý rok 2026 dodá DJ po uzávěrce, na slide ho dát až po jeho potvrzení. Jestli platba za Rise of a Nation ($40k) je v&nbsp;hubu započtená, ověřit s&nbsp;DJ.</aside>
 </section>
 
@@ -341,15 +387,25 @@
 <!-- 10 -->
 <section class="slide" data-part="B" data-who="david">
   <h2>Mecha Fortress a Hexapolis: základ, na kterém stavíme</h2>
-  <div class="yr-media">
-    <div class="duo"><div><ul>
-      <li><b>Mecha Fortress</b>: <b>36&nbsp;%</b> revenue roku, od Q3 v&nbsp;údržbě</li>
-      <li>na Mecha Fortress jako první zkoušíme <b>SharedGameBackend</b> a <b>City V2</b></li>
-      <li>Welcome back balíček a vánoční board game event</li>
-      <li><b>Hexapolis</b>: <b>$334k</b> revenue, zhruba <b>7 tisíc</b> aktivních hráčů</li>
-      <li>do Hexu míří <b>PvP, City V2 a UGC</b>, v&nbsp;testu do 11. 12.</li>
-    </ul></div></div>
-    <img src="hexapolis.jpg" alt="Hexapolis, stavění civilizace na hexové mapě">
+  <div class="yr-two">
+    <div>
+      <img src="mecha-fortress.jpg" alt="Mecha Fortress, modrý mech v bitvě" style="object-position:center 30%">
+      <h3>Mecha Fortress</h3>
+      <div class="duo"><div><ul>
+        <li><b>36&nbsp;%</b> revenue roku, od Q3 v&nbsp;údržbě</li>
+        <li>jako první na ní zkoušíme <b>SharedGameBackend</b> a <b>City&nbsp;V2</b></li>
+        <li>Welcome back balíček a vánoční board game event</li>
+      </ul></div></div>
+    </div>
+    <div>
+      <img src="hexapolis.jpg" alt="Hexapolis, stavění civilizace na hexové mapě">
+      <h3>Hexapolis</h3>
+      <div class="duo"><div><ul>
+        <li><b>$334k</b> revenue, zhruba <b>7 tisíc</b> aktivních hráčů</li>
+        <li>míří sem <b>PvP, City&nbsp;V2 a UGC</b></li>
+        <li>v&nbsp;testu do 11.&nbsp;12., k&nbsp;hráčům v&nbsp;lednu</li>
+      </ul></div></div>
+    </div>
   </div>
   <aside class="notes">Mecha Fortress jsme v&nbsp;Q3 poslali do údržby, a přesto je to pořád největší zdroj revenue roku. Hexapolis je náš nejúspěšnější vlastní projekt. HexFort jako Hexapolis 2 jsme zrušili a práci vracíme do původního Hexu: PvP, město a vlastní mapy. K&nbsp;hráčům půjdou v&nbsp;lednu.</aside>
 </section>
@@ -364,7 +420,7 @@
     <div class="p"><b>Hexapolis</b><span class="s grow">obnova</span><em>PvP, City, UGC</em></div>
     <div class="p"><b>Tank Arena</b><span class="s hold">běží</span><em>$128k za rok</em></div>
     <div class="p"><b>HexFort</b><span class="s stop">zrušen</span><em>místo něj Hex</em></div>
-    <div class="p"><b>Legacy</b><span class="s stop">pod $100/den</span><em>seznam hotový</em></div>
+    <div class="p"><b>Legacy</b><span class="s stop">vypínáme</span><em>pod $100/den, seznam hotový</em></div>
     <div class="p"><b>Puppet Sports</b><span class="s hold">outreach</span><em>výsledek po 3. 12.</em></div>
   </div>
   <div class="band"><span>CPI testy</span><span class="pill">léto: 4 862 instalací, vyhrála RPG varianta</span><span class="pill">test témat reskinů do 15. 12.</span><span class="pill">od ledna aspoň jeden měsíčně</span></div>
@@ -377,13 +433,13 @@
   <div class="yr-media" style="grid-template-columns:1fr 760px;margin-top:100px">
     <div class="side">
       <div><b class="cyan">$40k</b><span>MVP fáze Rise of a Nation doručená a zaplacená</span></div>
-      <div><b>2 700&nbsp;%</b><span>ROI MVP, náklady na nástroje zhruba $1,4k díky AI</span></div>
+      <div><b>$1,4k</b><span>náklady na nástroje, k&nbsp;tomu jeden člověk na část úvazku</span></div>
       <p class="note" style="margin:0">Plnou produkci nabízíme, rozhoduje investor klienta.</p>
     </div>
     <img src="rise.jpg" alt="Rise of a Nation, logo projektu">
   </div>
   <div class="band" style="margin-top:90px"><span>Dál v&nbsp;B2B</span><span class="pill">playables pro Tinysoft a Cybernautica</span><span class="pill">spolupráce na Red Command</span></div>
-  <aside class="notes">Civic strategie pro mladé hráče v&nbsp;Indii. MVP za 4 až 6 týdnů, jeden člověk na část úvazku a AI. Klient vybral vlastní nation builder, plná hra byla nabídnutá. Aktuální stav dealu doplnit těsně před ceremonií. Playables pro Tinysoft (casino) a Cybernautica (solitaire): počet dodaných kusů [doplnit]. Další jednání zmiňovat jen obecně.</aside>
+  <aside class="notes">Civic strategie pro mladé hráče v&nbsp;Indii. MVP za 4 až 6 týdnů, jeden člověk na část úvazku a AI. ROI tu záměrně neuvádím: $1,4k jsou jen nástroje, bez mzdy. Klient vybral vlastní nation builder, plná hra byla nabídnutá. Aktuální stav dealu doplnit těsně před ceremonií. Playables pro Tinysoft (casino) a Cybernautica (solitaire): počet dodaných kusů [doplnit]. Další jednání zmiňovat jen obecně.</aside>
 </section>
 
 <!-- 13 -->
@@ -422,24 +478,25 @@
     <img src="karts-track.jpg" alt="Firemní motokáry" style="--w:6">
     <img src="minigolf-group.jpg" alt="Minigolf s týmem" style="--w:6">
     <img src="conf-stage.jpg" alt="Konference" style="--w:6;object-position:center 35%">
-    <img src="grill-eggs.jpg" alt="Grilování" style="--w:6">
+    <img src="grill-eggs.jpg" alt="Grilování" style="--w:6; object-position: 50% 15%">
   </div>
   <aside class="notes">Nová kancelář, motokáry, minigolf, konference, grilovačka. Nově v&nbsp;týmu letos: Milan (Unity vývoj), [doplnit další nové lidi]. Tester a komunitní správce: vybraný kandidát prochází přijímacím procesem.</aside>
 </section>
 
 <!-- 16 -->
 <section class="slide" data-part="D" data-who="david">
-  <h2>Lidé roku: kdo co dotáhl</h2>
+  <h2>Lidé roku: kdo to letos nesl</h2>
   <div class="yr-people">
-    <div class="r"><b>Red Command</b><span>content sprint hotový 11. 11., balanc a grafiku offerů ladil hlavně <strong>Karel</strong></span></div>
-    <div class="r"><b>Sector Defense</b><span>preprodukce i&nbsp;vývoj za jeden kvartál, launch vedli <strong>David a Kuba</strong></span></div>
-    <div class="r"><b>Live hry v&nbsp;Q4</b><span><strong>Milan a Čoud</strong> drží hlavní live hry</span></div>
-    <div class="r"><b>SharedGameBackend</b><span>základ <strong>David</strong>, integrace do her <strong>Mirek, Kubík a David</strong></span></div>
-    <div class="r"><b>Obnova Hexapolis</b><span>PvP <strong>Mirek</strong>, City V2 <strong>Kubík</strong>, UGC <strong>David</strong></span></div>
-    <div class="r"><b>Rise of a Nation</b><span>MVP za 4 až 6 týdnů s&nbsp;AI, deal vede <strong>David</strong></span></div>
-    <div class="r"><b>NoxEngine</b><span>nápad <strong>Čouda</strong>, experiment <strong>Davida a Čouda</strong></span></div>
+    <div class="g yr-k-live"><h3>Live hry</h3><span class="n">Milan a&nbsp;Čoud</span><p>drží hlavní live hry, Čoud k&nbsp;tomu přišel s&nbsp;nápadem NoxEngine</p></div>
+    <div class="g yr-k-des"><h3>Design</h3><span class="n">Aldy a&nbsp;Karel</span><p>roadmapa produkce, balanc a offery, content sprint Red Command do 11.&nbsp;11.</p></div>
+    <div class="g yr-k-be"><h3>Backend, PvP a City</h3><span class="n">Mirek a&nbsp;Kubík</span><p>PvP v&nbsp;Hexu, City&nbsp;V2 a&nbsp;integrace nového backendu do her</p></div>
+    <div class="g yr-k-art"><h3>Grafika her</h3><span class="n">Peko a&nbsp;David&nbsp;C.</span><p>art našich her, art direction a&nbsp;vánoční event</p></div>
+    <div class="g yr-k-art"><h3>Marketing art a video</h3><span class="n">Ondra a&nbsp;Ruda</span><p>kreativy, šablony a&nbsp;AI video pro UA</p></div>
+    <div class="g yr-k-qa"><h3>QA a vydávání</h3><span class="n">Akimo</span><p>testování, vydávání a&nbsp;správa obchodů pro každý release</p></div>
+    <div class="g yr-k-mkt"><h3>Marketing a UA</h3><span class="n">Kuba a&nbsp;Richi</span><p>UA, launch Sector Defense a&nbsp;od listopadu CPI testy</p></div>
+    <div class="g yr-k-ops"><h3>Operations</h3><span class="n">DJ</span><p>finance, smlouvy a&nbsp;provoz, aby všechno ostatní mohlo běžet</p></div>
   </div>
-  <aside class="notes">Za každou věcí z&nbsp;dnešních čísel stojí konkrétní lidi. Tady jsou ti, kdo věci letos vedli a dotáhli, podle rozdělení z&nbsp;porad. Díky i&nbsp;všem, kdo tu jmenovitě nejsou: grafika, QA, publishing, marketing a UA. Bez nich by nic z&nbsp;toho nevyšlo. Kdo chce, může tu přidat jméno, které chybí.</aside>
+  <aside class="notes">Za každou věcí z&nbsp;dnešních čísel stojí konkrétní lidi, tady po oblastech. Live hry drželi Milan a Čoud, obnovu Hexu a nový backend Mirek a Kubík, design a roadmapu Aldy s&nbsp;Karlem. Bez grafiky, QA, marketingu a provozu by nic z&nbsp;toho nevyšlo. Díky i&nbsp;všem, kdo tu jmenovitě nejsou, a kdo chce, může přidat jméno, které chybí.</aside>
 </section>
 
 <!-- 17 -->
@@ -447,42 +504,44 @@
   <h2>Od 1. 1. 2027: tři segmenty</h2>
   <div class="branches">
     <div class="b c-mf"><h3>Produkce</h3><p>Hry, design, vývoj, grafika, QA a publishing. Zhruba 10 lidí.</p><span class="goal">vede David</span></div>
-    <div class="b c-str"><h3>Marketing</h3><p>UA, kreativy, ASO, komunity a CPI testy. 4 lidé.</p><span class="goal">vede Kuba</span></div>
+    <div class="b yr-seg-mkt"><h3>Marketing</h3><p>UA, kreativy, ASO, komunity a CPI testy. 4 lidé.</p><span class="goal">vede Kuba</span></div>
     <div class="b c-base"><h3>Operations</h3><p>Finance, smlouvy, HR, kanceláře a provoz. DJ, části úvazků a externisté.</p><span class="goal">vede DJ</span></div>
   </div>
   <div class="base"><b>Nad segmenty</b><div class="pills"><span class="pill">exekutiva: Jirka (CEO), David, Kuba, DJ</span><span class="pill">rada tří: Jirka, Peko, Mirek</span></div></div>
-  <aside class="notes">Výsledek delegačních porad: role, segmenty a činnosti máme popsané. Každý segment bude mít vlastní cíle a rozpočet, rozpočty schvalujeme v&nbsp;prosinci a v&nbsp;lednu. Rozhodnutí najdete na jednom místě ve wiki (dekrety). Konkrétní mzdové věci tady neprobíráme, dáme vědět včas.</aside>
+  <p class="yr-change"><b>Co se pro tebe mění:</b>každý segment má jednoho jasného vlastníka, vlastní cíle a rozpočet a menší rozhodnutí padají blíž práci.</p>
+  <aside class="notes">Výsledek delegačních porad: role, segmenty a činnosti máme popsané. Pro každého to znamená: víš, kdo je tvůj vlastník segmentu, a role uvnitř segmentu dostanou vlastní rozhodovací pásmo, takže se na všechno nemusí čekat nahoře. Každý segment bude mít vlastní cíle a rozpočet, rozpočty schvalujeme v&nbsp;prosinci a v&nbsp;lednu. Rozhodnutí najdete na jednom místě ve wiki (dekrety). Konkrétní mzdové věci tady neprobíráme, dáme vědět včas.</aside>
 </section>
 
 <!-- 18 -->
 <section class="slide" data-part="E" data-who="david">
-  <h2>Cíle Q4: stav před poradou 3. 12.</h2>
-  <div class="yr-score">
-    <div class="r"><div class="o"><b>O1 Finance a profit H2</b><small>1 z&nbsp;5 klíčových výsledků</small></div><p>Ztráta z&nbsp;let 2024 a 2025 smazaná. Profit H2 a ROI až po uzávěrce.</p><span class="st wait">čeká na čísla</span></div>
-    <div class="r"><div class="o"><b>O2 Sector Defense</b><small>1 z&nbsp;5</small></div><p>Venku přesně 30. 9. Zisk na úrovni Red Command zatím ne.</p><span class="st no">zatím ne</span></div>
-    <div class="r"><div class="o"><b>O3 Live-ops a retence</b><small>2 z&nbsp;6</small></div><p>Discord komunity a plán sprintů hotové. LiveOps a D1 po uzávěrce.</p><span class="st wip">rozpracováno</span></div>
-    <div class="r"><div class="o"><b>O4 B2B a Indie</b><small>2 z&nbsp;3</small></div><p>Kapacitní plán pro Indii a Tinysoft hotové. Další fázi rozhoduje klient.</p><span class="st wip">rozpracováno</span></div>
-    <div class="r"><div class="o"><b>O5 Portfolio a R&amp;D</b><small>2 z&nbsp;5</small></div><p>Nové portfolio 83&nbsp;% v&nbsp;Q4, Hex rozhodnutý. Nový backend a PvP v&nbsp;Hexu běží.</p><span class="st ok">na dobré cestě</span></div>
-    <div class="r"><div class="o"><b>O6 Tým a řízení</b><small>1 z&nbsp;5</small></div><p>Segmenty a role popsané. Nábor testera a delegace běží.</p><span class="st wip">rozpracováno</span></div>
+  <h2>Cíle Q4</h2>
+  <p class="note" style="margin-top:10px">finální vyhodnocení po poradě 3.&nbsp;12.</p>
+  <div class="yr-score" style="margin-top:30px">
+    <div class="r"><div class="o"><b>O1 Finance a profit H2</b><small>1 z&nbsp;5 splněno</small></div><p>H2 zatím +$149k, hranice $200k. ROI až po uzávěrce.</p><span class="st wip">částečně</span></div>
+    <div class="r"><div class="o"><b>O2 Sector Defense</b><small>1 z&nbsp;5 splněno</small></div><p>Venku přesně 30.&nbsp;9. Zisk na úrovni Red Command zatím ne.</p><span class="st wip">částečně</span></div>
+    <div class="r"><div class="o"><b>O3 Live-ops a retence</b><small>2 z&nbsp;6 splněno</small></div><p>Discord komunity a plán sprintů hotové. LiveOps a D1 po uzávěrce.</p><span class="st wip">částečně</span></div>
+    <div class="r"><div class="o"><b>O4 B2B a Indie</b><small>2 z&nbsp;3 splněno</small></div><p>Kapacitní plán pro Indii a Tinysoft hotové. Další fázi rozhoduje klient.</p><span class="st ok">většina splněna</span></div>
+    <div class="r"><div class="o"><b>O5 Portfolio a R&amp;D</b><small>2 z&nbsp;5 splněno</small></div><p>Nové portfolio 83&nbsp;% v&nbsp;Q4, Hex rozhodnutý. Nový backend a PvP v&nbsp;Hexu běží.</p><span class="st wip">částečně</span></div>
+    <div class="r"><div class="o"><b>O6 Tým a řízení</b><small>1 z&nbsp;5 splněno</small></div><p>Segmenty a role popsané. Nábor testera a delegace běží.</p><span class="st wip">částečně</span></div>
   </div>
-  <p class="note">Stav z&nbsp;NoxHubu. Finální vyhodnocení na poradě vedení 3. 12.</p>
-  <aside class="notes">Stav z&nbsp;hubu před poradou vedení 3. 12., finální vyhodnocení doplním po ní. Splněno: release SD, nové portfolio nad 80&nbsp;%, plán sprintů, legacy seznam, kapacitní plán pro Indii, TinySoft, rozhodnutí o&nbsp;Hexu, Puppet Sports, Discord komunity. Rozpracováno: SGB, PvP v&nbsp;Hexu, nábor testera, delegace. Zatím ne: Sector Defense na čísla Red Command. Čeká na data: profit H2, ROI, LiveOps 25&nbsp;%, D1 retence, RC iOS, podpis další fáze Indie, reskin nástroj, time tracking.</aside>
+  <p class="note">Stav klíčových výsledků z&nbsp;NoxHubu. Zbytek čeká na uzávěrku nebo na rozhodnutí.</p>
+  <aside class="notes">Stav z&nbsp;hubu před poradou vedení 3. 12., finální vyhodnocení doplním po ní (počty i&nbsp;stavy). Pravidlo stavů: většina splněných KR = většina splněna, aspoň jedno = částečně, žádné = zatím ne. O1: H2 je zatím $149k, první bonusová hranice je $200k. Splněno: release SD, nové portfolio nad 80&nbsp;%, plán sprintů, legacy seznam, kapacitní plán pro Indii, TinySoft, rozhodnutí o&nbsp;Hexu, Puppet Sports, Discord komunity. Rozpracováno: SGB, PvP v&nbsp;Hexu, nábor testera, delegace. Zatím ne: Sector Defense na čísla Red Command. Čeká na data: profit H2, ROI, LiveOps 25&nbsp;%, D1 retence, RC iOS, podpis další fáze Indie, reskin nástroj, time tracking.</aside>
 </section>
 
 <!-- 19 -->
 <section class="slide" data-part="E" data-who="david">
-  <h2>Co vyšlo a co ne</h2>
+  <h2>Co vyšlo a co je ještě otevřené</h2>
   <div class="verdict">
     <div class="g"><b>Vyšlo</b><ul>
-      <li>Sector Defense venku přesně 30. 9.</li>
+      <li>Sector Defense venku přesně 30.&nbsp;9.</li>
       <li>nové portfolio 83&nbsp;% revenue v&nbsp;Q4, cíl byl 80&nbsp;%</li>
       <li>ztráta z&nbsp;let 2024 a 2025 smazaná</li>
       <li>jasná strategie 2027 a rozhodnutí o&nbsp;Hexu</li>
     </ul></div>
-    <div class="s"><b>Zatím ne</b><ul>
-      <li>Sector Defense zatím nevydělává po odečtení UA</li>
-      <li>další fázi Indie zatím rozhoduje klient</li>
-      <li>profit H2 $149k, první bonusová hranice je $200k</li>
+    <div class="s"><b>Ještě otevřené</b><ul>
+      <li>Sector Defense: ekonomiku a návratnost UA ještě ladíme</li>
+      <li>další fázi Indie rozhoduje klient</li>
+      <li>H2 zatím +$149k, hranice $200k</li>
       <li>podíl LiveOps na revenue změříme po uzávěrce</li>
     </ul></div>
   </div>
@@ -510,7 +569,7 @@
     <div class="op" aria-hidden="true">+</div>
     <div class="t c-str"><span class="num">2</span><span>nové tituly</span><small>strategická větev nebo koncept z&nbsp;GameJamu</small></div>
     <div class="op" aria-hidden="true">=</div>
-    <div class="t sum"><span class="num">5</span><span>titulů v&nbsp;soft launchi</span><small>Hexapolis 2 jen pokud projde gate</small></div>
+    <div class="t sum"><span class="num">5</span><span>titulů v&nbsp;soft launchi</span><small>Hexapolis 2 jen po gate: místo titulu #5, nebo navíc</small></div>
   </div>
   <div class="band" style="margin-top:80px"><span>V&nbsp;lednu</span><span class="pill">PvP a City V2 k&nbsp;hráčům Hexu</span><span class="pill">výroba reskinu #1</span><span class="pill">prototypy, max 2 sprinty na koncept</span></div>
   <aside class="notes">Nové tituly mají nahradit slábnoucí hry z&nbsp;roku 2026. Všechno stojí na tom, co už máme nebo letos dotáhneme. Nejlepší hry z&nbsp;GameJamu se můžou stát titulem #5. Jen pokud exekutiva schválí zveřejnění: cíl majitele na 2027 je EBITDA 1 mil. USD (cca 22 mil. Kč). Bez schválení tuto větu vynechat.</aside>
@@ -547,7 +606,7 @@
     </div>
     <figure>
       <svg class="yr-qr-code" role="img" aria-label="QR kód webu GameJamu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h31v31H0z"/><path stroke="#000000" d="M1 1.5h7m4 0h1m2 0h1m1 0h1m2 0h2m1 0h7M1 2.5h1m5 0h1m5 0h2m1 0h2m5 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h3m3 0h1m3 0h2M1 9.5h1m1 0h5m4 0h1m1 0h1m3 0h1m2 0h1m1 0h5M2 10.5h1m1 0h1m3 0h1m1 0h1m1 0h3m2 0h9m3 0h1M4 11.5h4m1 0h1m1 0h1m1 0h4m2 0h1m4 0h2M4 12.5h3m1 0h1m2 0h2m7 0h2m1 0h2m1 0h1m1 0h1M2 13.5h2m2 0h5m2 0h6m1 0h1m5 0h2M1 14.5h4m4 0h1m7 0h4m1 0h2m1 0h1m3 0h1M1 15.5h1m3 0h1m1 0h3m1 0h2m2 0h4m2 0h2m2 0h3M2 16.5h2m2 0h1m2 0h4m4 0h1m3 0h1m6 0h1M2 17.5h3m2 0h2m1 0h1m3 0h2m2 0h3m3 0h1m1 0h2M1 18.5h1m1 0h1m1 0h2m1 0h2m7 0h9m1 0h1m1 0h1M1 19.5h1m5 0h3m1 0h3m1 0h3m3 0h1m1 0h2m2 0h1M1 20.5h1m3 0h1m2 0h1m3 0h2m1 0h1m1 0h1m6 0h1m3 0h1M1 21.5h1m1 0h2m1 0h3m1 0h2m2 0h6m1 0h5m1 0h3M9 22.5h2m4 0h1m1 0h1m3 0h1m3 0h5M1 23.5h7m5 0h4m2 0h3m1 0h1m1 0h3M1 24.5h1m5 0h1m1 0h5m3 0h1m1 0h3m3 0h1m2 0h2M1 25.5h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h1m2 0h5m1 0h3M1 26.5h1m1 0h3m1 0h1m1 0h2m1 0h3m4 0h1m1 0h1m4 0h4M1 27.5h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h1m1 0h2m1 0h8M1 28.5h1m5 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1M1 29.5h7m1 0h1m1 0h2m1 0h7m3 0h1m2 0h1"/></svg>
-      <figcaption><b>nox-gamejam.studio-0b0.workers.dev</b>web jamu, účty, odevzdání a MCP pro Claude Code</figcaption>
+      <figcaption><b>nox-gamejam.studio-0b0.workers.dev</b><b>kód jamu: JAM-YXSK</b>web jamu, účty, odevzdání a MCP pro Claude Code</figcaption>
     </figure>
   </div>
   <div class="band" style="margin-top:36px"><span>Témata</span><span class="pill">obnova Hexu</span><span class="pill">strategické hry</span><span class="pill">twisty MF-branch</span><span class="pill">low CPI styly</span><span class="pill">volné</span></div>
@@ -593,7 +652,28 @@
   <aside class="notes">Galerie z&nbsp;webu jamu. Screenshoty uložit do složky year-review a dlaždice nahradit obrázky. Počet dlaždic upravit podle počtu odevzdaných her.</aside>
 </section>
 
-<!-- 27 -->
+<!-- 27 voting -->
+<section class="slide" data-part="H" data-who="david">
+  <h2>Hlasuj teď</h2>
+  <div class="yr-vote">
+    <div>
+      <p class="sub" style="margin:0">Načti QR kód, přihlas se svým účtem z&nbsp;jamu a rozdej body třem různým hrám.</p>
+      <div class="rule"><div><b>3</b><span>body</span></div><div><b>2</b><span>body</span></div><div><b>1</b><span>bod</span></div></div>
+      <ul>
+        <li>pro vlastní hru hlasovat nejde</li>
+        <li>hlas můžeš změnit, dokud hlasování běží</li>
+        <li>mysli na zábavu, vazbu na strategii 2027 a potenciál pro CPI test</li>
+      </ul>
+    </div>
+    <figure>
+      <svg role="img" aria-label="QR kód hlasování GameJamu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h41v41H0z"/><path stroke="#000000" d="M4 4.5h7m2 0h2m2 0h2m2 0h1m1 0h2m2 0h1m2 0h7M4 5.5h1m5 0h1m2 0h7m1 0h1m2 0h3m3 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m2 0h3m3 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h3m5 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h3m2 0h2m3 0h2m2 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h3m4 0h1m2 0h1m2 0h2m1 0h1M4 12.5h1m1 0h5m6 0h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h5M7 13.5h1m4 0h1m2 0h1m4 0h1m2 0h3m1 0h1m2 0h2m1 0h4M4 14.5h2m2 0h1m1 0h3m3 0h1m2 0h1m2 0h1m2 0h1m3 0h2m1 0h1m1 0h2M9 15.5h1m1 0h1m1 0h2m3 0h2m3 0h4m3 0h1m1 0h5M4 16.5h1m1 0h1m1 0h1m1 0h2m1 0h3m3 0h1m2 0h2m2 0h4m1 0h3m1 0h2M4 17.5h1m1 0h4m1 0h1m1 0h1m1 0h2m1 0h3m2 0h2m1 0h2m2 0h2m2 0h3M5 18.5h2m1 0h3m1 0h2m1 0h1m1 0h2m6 0h2m2 0h2m1 0h1m2 0h1M4 19.5h1m1 0h1m1 0h1m2 0h3m1 0h1m4 0h1m2 0h5m1 0h3m1 0h2M6 20.5h2m2 0h3m2 0h1m2 0h1m1 0h2m1 0h1m2 0h4m1 0h2m3 0h1M4 21.5h3m1 0h1m3 0h2m4 0h1m2 0h3m1 0h1m1 0h2m1 0h2m1 0h2m1 0h1M4 22.5h1m1 0h2m2 0h1m1 0h1m4 0h1m1 0h3m2 0h1m3 0h2m1 0h2m1 0h2M4 23.5h2m1 0h1m3 0h3m1 0h2m2 0h4m1 0h3m1 0h1m2 0h6M4 24.5h1m1 0h1m2 0h2m5 0h1m1 0h1m1 0h1m2 0h1m2 0h4m2 0h2m1 0h1M4 25.5h2m2 0h2m2 0h3m2 0h3m2 0h4m1 0h2m1 0h1m5 0h1M4 26.5h1m2 0h2m1 0h4m1 0h3m1 0h2m3 0h3m1 0h6m1 0h1M4 27.5h1m7 0h4m2 0h2m2 0h1m2 0h3m2 0h2m1 0h2M4 28.5h1m1 0h1m3 0h5m4 0h1m1 0h1m4 0h1m1 0h5m2 0h1M12 29.5h2m4 0h1m3 0h3m2 0h2m3 0h1m1 0h3M4 30.5h7m5 0h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h2M4 31.5h1m5 0h1m1 0h1m2 0h3m2 0h1m4 0h4m3 0h3m1 0h1M4 32.5h1m1 0h3m1 0h1m1 0h2m1 0h1m6 0h1m3 0h1m1 0h6m1 0h2M4 33.5h1m1 0h3m1 0h1m1 0h4m1 0h5m1 0h2m1 0h2m1 0h1m2 0h5M4 34.5h1m1 0h3m1 0h1m1 0h1m3 0h1m5 0h1m4 0h1m2 0h2m1 0h2M4 35.5h1m5 0h1m3 0h1m1 0h2m2 0h1m2 0h3m1 0h1m1 0h1m2 0h3M4 36.5h7m1 0h6m3 0h1m4 0h4m1 0h1m1 0h1m1 0h1"/></svg>
+      <figcaption>nox-gamejam.studio-0b0.workers.dev/hlasovani</figcaption>
+    </figure>
+  </div>
+  <aside class="notes">Hlasování otevřít v&nbsp;adminu webu jamu před tímhle slidem. Hlasovat může každý s&nbsp;účtem, i&nbsp;kdo nic neodevzdal. Dát lidem pár minut, pak hlasování v&nbsp;adminu uzavřít a přejít na výsledky. Při shodě rozhoduje exekutiva.</aside>
+</section>
+
+<!-- 28 -->
 <section class="slide" data-part="H" data-who="team">
   <h2>Výsledky hlasování</h2>
   <div class="yr-podium">
@@ -610,10 +690,10 @@
       <div class="blk grow-y">3</div>
     </div>
   </div>
-  <aside class="notes">Výsledky z&nbsp;webu jamu po uzavření hlasování. Hlasovalo [doplnit] lidí. Při shodě rozhoduje exekutiva. Šipkou odhalit postupně třetí, druhé a první místo, další šipka přejde na vítěze.</aside>
+  <aside class="notes">Výsledky z&nbsp;webu jamu po uzavření hlasování. Po doplnění názvů odstranit třídu yr-tbd (šedá je jen pro placeholder). Hlasovalo [doplnit] lidí. Při shodě rozhoduje exekutiva. Šipkou odhalit postupně třetí, druhé a první místo, další šipka přejde na vítěze.</aside>
 </section>
 
-<!-- 28 -->
+<!-- 29 -->
 <section class="slide yr-win" data-part="H" data-who="david">
   <div class="yr-win-cover"><span>obrázek vítězné hry na celou plochu<br>doplní se 18. 12.</span></div>
   <div class="txt">
@@ -624,14 +704,16 @@
     <p class="prize">Výhra: <b>bonus pro tým</b> a slot v&nbsp;lednové CPI pipeline včetně kreativ.</p>
     <p class="note">Další hry z&nbsp;jamu do CPI vybere exekutiva podle dat. Nejlepší koncept může být titulem #5.</p>
   </div>
-  <aside class="notes">Vyhlásit vítěze a předat bonus. Výši doplnit po schválení exekutivou (návrh 5 až 10 tis. Kč), tým si ho dělí rovným dílem. Krátce: proč hra vyhrála a na co ze strategie 2027 navazuje. Obrázek vítězné hry: uložit do year-review a vložit jako img do yr-win-cover. CPI testy vede marketing, aspoň jeden měsíčně; prototyp pak nejvýš 2 sprinty, potom pokračovat, nebo stop.</aside>
+  <aside class="notes">Po doplnění názvu odstranit třídu yr-tbd z&nbsp;nadpisu. Vyhlásit vítěze a předat bonus. Výši doplnit po schválení exekutivou (návrh 5 až 10 tis. Kč), tým si ho dělí rovným dílem. Krátce: proč hra vyhrála a na co ze strategie 2027 navazuje. Obrázek vítězné hry: uložit do year-review a vložit jako img do yr-win-cover. CPI testy vede marketing, aspoň jeden měsíčně; prototyp pak nejvýš 2 sprinty, potom pokračovat, nebo stop.</aside>
 </section>
 
-<!-- 29 -->
-<section class="slide end" data-part="H" data-who="david martin jirka kuba">
+<!-- 30 -->
+<section class="slide end yr-bleed yr-xmas" data-part="H" data-who="david martin jirka kuba">
+  <img class="yr-bg" src="minigolf-group.jpg" alt="">
+  <div class="yr-shade"></div>
   <h2>Veselé Vánoce</h2>
   <p class="sub" style="font-size:40px">Díky za rok 2026. Uvidíme se v&nbsp;lednu.</p>
-  <div class="where"><span class="pill">volno od 21. 12.</span><span class="pill">zimní eventy běží</span><span class="pill">2027: pět titulů</span></div>
+  <div class="where"><span class="pill">volno od 21.&nbsp;12.</span><span class="pill">zimní eventy běží</span></div>
   <aside class="notes">Poděkovat všem za rok. Párty pokračuje.</aside>
 </section>
 
