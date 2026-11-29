@@ -7,21 +7,22 @@
 - **Releasy roku vycházejí do pá 4. 12.** (firemní porada 26. 11.), potom se nevydává nic, jen hotfixy.
 - **Porady vedení zhustíme do 1. až 11. 12.:** út 1. 12., čt 3. 12., čt 10. 12., pá 11. 12. Poslední týden tak zůstane na doladění prezentací na konec roku.
 - **Po 7. 12. ceremonie konce roku** pro celou firmu, **út 8. 12. den přednášek**, **st 9. až čt 17. 12. GameJam**, **pá 18. 12. vyhodnocení jamu na vánočním večírku**. Od 21. 12. volno.
+- **Časy:** porady vedení a akce s týmem od 10:00, ceremonie vždy ve 13:00.
 - Celé firmě to oznámíme **na produktové poradě po 30. 11.**
 
 ## 2. Kalendář
 
 | Kdy | Co | Kdo | Výstup |
 |---|---|---|---|
-| **po 30. 11.** | Produktová porada | celá firma | oznámení harmonogramu a GameJamu, pizza planning 2027 jako zdroj témat |
-| **út 1. 12.** | Delegační porada 8 | exekutiva | viz kapitola 3 |
-| **čt 3. 12.** | Porada 9: kvartál + delegace | exekutiva | viz kapitola 3 |
+| **po 30. 11.** 10:00 | Produktová porada | celá firma | oznámení harmonogramu a GameJamu, pizza planning 2027 jako zdroj témat |
+| **út 1. 12.** 10:00 | Delegační porada 8 | exekutiva | viz kapitola 3 |
+| **čt 3. 12.** 10:00 | Porada 9: kvartál + delegace | exekutiva | viz kapitola 3 |
 | **do pá 4. 12.** | poslední releasy roku | produkce | vánoční event MF a zimní eventy venku |
-| **po 7. 12.** | **Ceremonie konce roku** | celá firma | year review 2026, směr 2027, ocenění, ukázky (SGB, NoxEngine, featury Hexu), pravidla a web GameJamu |
-| **út 8. 12.** | **Den přednášek** | celá firma | State of AI, SharedBackend + NoxEngine, AI workflow vývoje hry, založení účtů na webu jamu, týmy |
-| **st 9. až čt 17. 12.** | **GameJam** | celá firma | hratelný build a jednostránka od každého týmu, odevzdání přes web jamu |
-| **čt 10. 12.** | Porada 10 | exekutiva | viz kapitola 3 |
-| **pá 11. 12.** | Porada 11 | exekutiva | viz kapitola 3 |
+| **po 7. 12.** 13:00 | **Ceremonie konce roku** | celá firma | year review 2026, směr 2027, ocenění, ukázky (SGB, NoxEngine, featury Hexu), pravidla a web GameJamu |
+| **út 8. 12.** od 10:00 | **Den přednášek** | celá firma | State of AI, SharedBackend + NoxEngine, AI workflow vývoje hry, založení účtů na webu jamu, týmy |
+| **st 9. až čt 17. 12.** | **GameJam** (start st 9. 12. 10:00) | celá firma | hratelný build a jednostránka od každého týmu, odevzdání přes web jamu |
+| **čt 10. 12.** 10:00 | Porada 10 | exekutiva | viz kapitola 3 |
+| **pá 11. 12.** 10:00 | Porada 11 | exekutiva | viz kapitola 3 |
 | **14. až 17. 12.** | doladění prezentací | David, exekutiva | finální program 18. 12. |
 | **pá 18. 12.** | **Vánoční večírek: vyhodnocení GameJamu** | celá firma | ukázky her, hlasování, vítězové a co jde v lednu do CPI pipeline |
 | **od 21. 12.** | volno | | zimní eventy běží, pohotovost na live ops |
@@ -48,10 +49,9 @@ Nahrazuje dřívější plán porady 8 na 10. 12. a porady 9 na 17. 12.
 
 | # | Otázka | Návrh |
 |---|---|---|
-| 1 | Časy porad 1., 3., 10. a 11. 12. a ceremonie 7. 12. | porady 10:00, ceremonie 10:00 (doplnit) |
-| 2 | Ceremonie 7. 12. je dřív než porady 10. a 11. 12. Kolik z plánu 2027 tam řekneme? | 7. 12. jen směr, schválená čísla zazní 18. 12. nebo v lednu |
-| 3 | Kdo drží opravy po releasech 4. 12., když už běží jam? | Milan a Čoud, nebo rotace |
-| 4 | Jsou v jamu všichni na plný úvazek, nebo část lidí drží UA a live ops? | marketing a UA podle potřeby, vývoj a grafika naplno |
-| 5 | Výjimka z release freeze | jen pád hry, rozbitý nákup nebo rozbitý event; schvaluje David, zástup DJ |
-| 6 | Pohotovost přes svátky: kdo, s jakými přístupy, za jakou odměnu | rozhodnout do 11. 12. (Martin V., Aldy) |
-| 7 | Budget jamu | schválit na poradě 3. 12. (Jirka, DJ) |
+| 1 | Ceremonie 7. 12. je dřív než porady 10. a 11. 12. Kolik z plánu 2027 tam řekneme? | 7. 12. jen směr, schválená čísla zazní 18. 12. nebo v lednu |
+| 2 | Kdo drží opravy po releasech 4. 12., když už běží jam? | Milan a Čoud, nebo rotace |
+| 3 | Jsou v jamu všichni na plný úvazek, nebo část lidí drží UA a live ops? | marketing a UA podle potřeby, vývoj a grafika naplno |
+| 4 | Výjimka z release freeze | jen pád hry, rozbitý nákup nebo rozbitý event; schvaluje David, zástup DJ |
+| 5 | Pohotovost přes svátky: kdo, s jakými přístupy, za jakou odměnu | rozhodnout do 11. 12. (Martin V., Aldy) |
+| 6 | Budget jamu | schválit na poradě 3. 12. (Jirka, DJ) |

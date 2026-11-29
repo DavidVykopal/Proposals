@@ -33,6 +33,8 @@
 | **pá 18. 12.** | **Vánoční večírek: vyhodnocení GameJamu** | ukázky her, hlasování, vyhlášení vítězů, co jde v lednu do CPI pipeline |
 | od **21. 12.** | volno | zimní eventy běží, pohotovost na live ops *(návrh)* |
 
+**Časy:** porady vedení a akce s týmem (přednášky, start jamu) od 10:00, ceremonie vždy ve 13:00.
+
 **Uzávěrky podkladů:**
 - **30. 11.** krátké oznámení harmonogramu a jamu (témata stačí rámcově).
 - **6. 12.** prezentace na ceremonii (year review, směr 2027, ukázky) a pravidla GameJamu.
