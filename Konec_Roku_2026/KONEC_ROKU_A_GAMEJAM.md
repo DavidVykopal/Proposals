@@ -141,6 +141,22 @@ Nejlepší nápady můžou jít do **CPI pipeline** v lednu *(návrh)*, viz `CPI
 | **st 9. až čt 17. 12.** | vývoj, průběžná pomoc s AI nástroji (exekutiva má 10. a 11. 12. porady) |
 | **pá 18. 12.** | **vyhodnocení her na vánočním večírku** |
 
+### Web jamu (úkol, David)
+
+Jam má vlastní web. Přes něj se všechno přihlašuje, odevzdává a hodnotí.
+
+| Část | Co umí |
+|---|---|
+| **Účty** | tým nebo jednotlivec si založí účet, tým má členy (1 až 3) a název hry |
+| **Info** | pravidla, témata, harmonogram, hodnoticí kritéria, budget, **dokumentace NoxEngine**, SGB SDK, návody na AI nástroje (Claude Code, Higgsfield) |
+| **Odevzdání** | build (WebGL/APK nebo odkaz), jednostránka (co to je, pro koho, proč v 2027), screenshoty nebo video; průběžné verze až do uzávěrky |
+| **MCP** | každý si v Claude Code nastaví MCP serveru jamu svým tokenem: čtení pravidel, témat a dokumentace enginu, správa týmu, upload buildu a jednostránky, stav odevzdání |
+| **Vyhodnocení 18. 12.** | galerie her, hlasování celé firmy na webu, výsledky |
+
+*(Návrh techniky)* Cloudflare Worker + D1 (účty, týmy, hlasy) + R2 (buildy a assety). MCP jako ruční JSON-RPC jako u SGB (`/mcp`, `/mcp/cpi`). Účty buď přes NOX ID ze SGB (zároveň ukázka SGB na přednášce 8. 12.), nebo jednoduchý e-mailový kód.
+
+**Termíny:** web s info a účty běží na **ceremonii 7. 12.** (ukážeme ho tam), **8. 12.** si každý založí účet a nastaví MCP, odevzdání se uzavírá **čt 17. 12.** *(návrh: 18:00)*, hlasování 18. 12. na večírku.
+
 **Výstup každého týmu:** hratelný build a jedna stránka: co to je, pro koho, proč by to mělo smysl v 2027.
 
 **Vyhodnocení 18. 12.** *(návrh)*: každý tým 5 minut ukázka. Hodnotí se zábava, napojení na strategii 2027, proveditelnost a potenciál pro CPI test. Hlasuje celá firma, exekutiva vybere, co pokračuje.
@@ -185,3 +201,4 @@ Nejlepší nápady můžou jít do **CPI pipeline** v lednu *(návrh)*, viz `CPI
 | ~~K4~~ | ~~UGC implementované do konce roku: kapacita kodérů~~ **Rozhodnuto 6. 11.:** UGC v testu do 11. 12. jako bonus, kapacitu nesou Mirek, Kubík a David | David, Mirek | uzavřeno |
 | K5 | Budget jamu: Claude účty, Higgsfield, asset packy | Jirka, DJ | 1. 12. |
 | K6 | Pohotovost na live ops přes svátky | Martin V., Aldy | 11. 12. |
+| K7 | Web jamu: účty, info o enginu, odevzdání, MCP, hlasování | David (+ Czode dokumentace NoxEngine) | běží 7. 12. |
