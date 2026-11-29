@@ -8,13 +8,14 @@
 - **Porady vedení zhustíme do 1. až 11. 12.:** út 1. 12., čt 3. 12., čt 10. 12., pá 11. 12. Poslední týden tak zůstane na doladění prezentací na konec roku.
 - **Po 7. 12. ceremonie konce roku** pro celou firmu, **út 8. 12. den přednášek**, **st 9. až čt 17. 12. GameJam**, **pá 18. 12. vyhodnocení jamu na vánočním večírku**. Od 21. 12. volno.
 - **Časy:** porady vedení a akce s týmem od 10:00, ceremonie vždy ve 13:00.
-- Celé firmě to oznámíme **na produktové poradě po 30. 11.**
+- **Na produktové poradě 30. 11.** (jen exekutiva) harmonogram domluvíme, **celé firmě ho oznámíme hned potom** (návrh: zpráva do firemního kanálu 30. 11. nebo 1. 12.).
 
 ## 2. Kalendář
 
 | Kdy | Co | Kdo | Výstup |
 |---|---|---|---|
-| **po 30. 11.** 10:00 | Produktová porada | celá firma | oznámení harmonogramu a GameJamu, pizza planning 2027 jako zdroj témat |
+| **po 30. 11.** 10:00 | Produktová porada | exekutiva | domluva tohoto harmonogramu, pizza planning 2027 jako zdroj témat jamu |
+| **30. 11. / 1. 12.** | oznámení celé firmě | David | termíny konce roku a GameJamu, rámcová témata |
 | **út 1. 12.** 10:00 | Delegační porada 8 | exekutiva | viz kapitola 3 |
 | **čt 3. 12.** 10:00 | Porada 9: kvartál + delegace | exekutiva | viz kapitola 3 |
 | **do pá 4. 12.** | poslední releasy roku | produkce | vánoční event MF a zimní eventy venku |

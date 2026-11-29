@@ -9,7 +9,7 @@
 - **SGB není součástí releasu 11. 12.** K hráčům jde až po svátcích, vypnutý za flagem, a zapíná se postupně (rozhodnuto 6. 11.).
 - **Kapacita (rozhodnuto 6. 11.):** vývoj hlavních live her vedou veteráni **Milan a Čoud**. SGB, PvP, City V2, UGC a nové věci si dělí **Mirek, Kubík a David**: **City V2 Kubík, PvP Mirek, UGC David**, základ SGB udělal David, konkrétní integrace SGB do her jsou rozdělené mezi všechny.
 - **NoxEngine je letos jen experiment** (David a Čoud), kvůli němu nic z plánu nevypadává. Rozšiřovat a testovat ho jde i během GameJamu.
-- **Harmonogram (verze 29. 11., kapitola 2):** porady vedení 1., 3., 10. a 11. 12.; **po 7. 12. ceremonie konce roku** (year review, plán 2027, ohlášení jamu); **út 8. 12. den přednášek** (State of AI, SharedBackend + NoxEngine, workflow); **od st 9. 12. GameJam**; **pá 18. 12. vyhodnocení jamu na vánočním večírku**. Oznámení celé firmě na poradě 30. 11.
+- **Harmonogram (verze 29. 11., kapitola 2):** porady vedení 1., 3., 10. a 11. 12.; **po 7. 12. ceremonie konce roku** (year review, plán 2027, ohlášení jamu); **út 8. 12. den přednášek** (State of AI, SharedBackend + NoxEngine, workflow); **od st 9. 12. GameJam**; **pá 18. 12. vyhodnocení jamu na vánočním večírku**. Na produktové poradě 30. 11. (jen exekutiva) se harmonogram domluví, celé firmě se oznámí hned potom.
 - **Releasy roku vycházejí do 4. 12.** (firemní porada 26. 11.), od jamu se nic nevydává.
 - Od 21. 12. volno.
 - Podle Aldyho roadmapy to sedí: Red Command nejpozději 11. 11., pak sprinty Sector Defense a MF, 7. až 11. 12. úklid a opravy, 14. až 18. 12. XMAS JAM.
@@ -20,7 +20,8 @@
 
 | Kdy | Co | Cíl / výstup |
 |---|---|---|
-| **po 30. 11.** | Produktová porada | ohlásit harmonogram konce roku a GameJam celé firmě; pizza planning 2027 jako zdroj témat jamu |
+| **po 30. 11.** 10:00 | Produktová porada (jen exekutiva) | domluvit harmonogram (PDF `harmonogram-konec-roku-exec.pdf`); pizza planning 2027 jako zdroj témat jamu |
+| **30. 11. / 1. 12.** | oznámení celé firmě | termíny konce roku a GameJamu, rámcová témata |
 | **út 1. 12.** | Delegační porada 8 | rovnice 2027 (cíl 22 mil., výplaty majitelů, rezerva, balík na odměny), odměny managementu v číslech, kritické pozice *(návrh rozdělení)* |
 | **čt 3. 12.** | Porada vedení 9: kvartál + delegace | vyhodnocení Q4 OKR, cíle a plán Q1 2027 po segmentech; plán exekutivy (zdroje zisku, investice, nábor), bonus 2026 *(návrh)* |
 | do **pá 4. 12.** | poslední releasy roku | vánoční event MF, zimní eventy venku; pak jen buffer na opravy |
@@ -137,7 +138,7 @@ Nejlepší nápady můžou jít do **CPI pipeline** v lednu *(návrh)*, viz `CPI
 
 | Den | Co |
 |---|---|
-| po 30. 11. | ohlášení jamu na produktové poradě (termíny, rámcová témata) |
+| 30. 11. / 1. 12. | ohlášení jamu celé firmě po domluvě exekutivy (termíny, rámcová témata) |
 | **po 7. 12.** | **ceremonie konce roku:** pravidla, témata, hodnocení a budget jamu |
 | **út 8. 12.** | **den přednášek:** State of AI, SharedBackend + NoxEngine, AI workshop celého vývojového cyklu (nápad, krátký design, prototyp v Claude Code, assety přes Higgsfield, build). Nastavení účtů, týmy po 1 až 3 lidech. Vedou David a Czode *(návrh)* |
 | **st 9. až čt 17. 12.** | vývoj, průběžná pomoc s AI nástroji (exekutiva má 10. a 11. 12. porady) |
