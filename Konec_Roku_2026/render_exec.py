@@ -15,7 +15,7 @@ main, _, date = title.partition(' · ')
 clean = lambda b: b.replace('class="points"', '').replace('class="checks"', '')
 secs = "".join(f'<section><h2><span class="no">{h.split(".")[0]}</span>{inline(h.split(". ", 1)[-1])}</h2>{clean(b)}</section>' for h, b in sections)
 o = "".join(f"<p>{inline(x)}</p>" for x in origin)
-out_html.write_text(f'''<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>{html.escape(main)}</title><style>{PRINT_CSS}</style></head><body><div class="page">
+out_html.write_text(f'''<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>{html.escape(main)}</title><style>{PRINT_CSS} section {{ break-inside: avoid; }}</style></head><body><div class="page">
 <header><h1>{inline(main)}</h1><div class="meta">{inline(date)} · NOXGAMES · interní, vedení</div><div class="origin">{o}</div></header>{secs}
 <footer>Interní podklad pro vedení NOXGAMES · návrh k domluvě</footer></div></body></html>''')
 subprocess.run(['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '--headless=new', '--disable-gpu',
