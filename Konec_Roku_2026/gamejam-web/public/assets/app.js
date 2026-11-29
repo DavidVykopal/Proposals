@@ -42,9 +42,63 @@
   });
 
   document.querySelectorAll('form.upload').forEach(function (f) {
-    f.addEventListener('submit', function () {
+    f.addEventListener('submit', function (e) {
       var b = f.querySelector('button[type=submit]');
-      if (b) { b.setAttribute('aria-busy', 'true'); b.textContent = 'Nahrávám…'; }
+      var bar = f.querySelector('.up-progress');
+      var status = f.querySelector('.up-status');
+      if (b) { b.setAttribute('aria-busy', 'true'); b.disabled = true; b.textContent = 'Nahrávám…'; }
+      if (!window.XMLHttpRequest || !window.FormData || !bar) return;
+      e.preventDefault();
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', f.action);
+      bar.hidden = false;
+      xhr.upload.onprogress = function (ev) {
+        if (!ev.lengthComputable) return;
+        var pct = Math.round(ev.loaded / ev.total * 100);
+        bar.value = pct;
+        status.textContent = pct < 100 ? 'Nahráno ' + pct + ' %' : 'Rozbaluji a ukládám build…';
+      };
+      xhr.onload = function () { location.href = xhr.responseURL || '/projekt'; };
+      xhr.onerror = function () {
+        status.textContent = 'Nahrání se nepovedlo (spojení). Zkus to znovu.';
+        if (b) { b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = 'Zkusit znovu'; }
+      };
+      xhr.send(new FormData(f));
     });
   });
+
+  document.querySelectorAll('[data-fullscreen]').forEach(function (btn) {
+    var el = document.getElementById(btn.getAttribute('data-fullscreen'));
+    if (!el || !el.requestFullscreen) { btn.hidden = true; return; }
+    btn.addEventListener('click', function () { el.requestFullscreen().catch(function () {}); });
+  });
+
+  var phases = document.querySelector('form[data-confirm-phase]');
+  if (phases) phases.addEventListener('submit', function (e) {
+    var label = e.submitter ? e.submitter.querySelector('b').textContent : '';
+    if (!window.confirm('Přepnout jam do fáze: ' + label + '? Změna se projeví všem hned.')) e.preventDefault();
+  });
+
+  var vote = document.querySelector('form.vote');
+  if (vote) {
+    var pts = (vote.getAttribute('data-points') || '').split(',');
+    var sum = vote.querySelector('.vote-sum');
+    var update = function () {
+      var parts = [];
+      pts.forEach(function (pt) {
+        var c = vote.querySelector('input[name=p' + pt + ']:checked');
+        if (c) parts.push(pt + ' ' + (pt === '1' ? 'bod' : 'body') + ': ' + c.closest('li').querySelector('b').textContent);
+      });
+      var left = pts.length - parts.length;
+      sum.textContent = parts.length ? parts.join(' · ') + (left ? ' · ještě ' + pts.filter(function (pt) { return !vote.querySelector('input[name=p' + pt + ']:checked'); }).join(' a ') + ' ' + (left === 1 && pts[pts.length - 1] === '1' && !vote.querySelector('input[name=p1]:checked') ? 'bod' : 'body') : '') : 'Klikni u hry na počet bodů.';
+      vote.querySelectorAll('.ballot li').forEach(function (li) { li.classList.toggle('picked', !!li.querySelector('input:checked')); });
+    };
+    vote.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.type !== 'radio' || !t.checked) return;
+      t.closest('li').querySelectorAll('input[type=radio]').forEach(function (o) { if (o !== t) o.checked = false; });
+      update();
+    });
+    update();
+  }
 })();

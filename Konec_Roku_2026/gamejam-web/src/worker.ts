@@ -168,7 +168,7 @@ function page(c: Ctx, title: string, body: string, opts: { status?: number; wide
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=3"></head>
+<link rel="stylesheet" href="/assets/app.css?v=5"></head>
 <body><a class="skip" href="#main">Přeskočit na obsah</a>
 <header class="top"><div class="bar">
 <a class="brand" href="/" aria-label="GameJam 2026, úvod"><img src="/assets/noxgames-logo.png" alt="NOXGAMES" width="120" height="24"><span>GameJam 2026</span></a>
@@ -177,7 +177,7 @@ function page(c: Ctx, title: string, body: string, opts: { status?: number; wide
 </div></header>
 <main id="main" class="${opts.wide ? 'wide' : ''}">${flash}${body}</main>
 <footer class="foot"><div><span>NOXGAMES GameJam 2026 · 9. až 17. 12., vyhodnocení 18. 12.</span><span>Pomoc: David a Čoud</span></div></footer>
-<script src="/assets/app.js?v=3" defer></script></body></html>`;
+<script src="/assets/app.js?v=5" defer></script></body></html>`;
   return new Response(html, { status: opts.status || 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 }
 
@@ -405,13 +405,13 @@ async function projectPage(c: Ctx): Promise<Response> {
         <h2>Web build</h2>
         ${p.build_version ? `<p>Nahráno ${esc(pragueTime(p.build_at))}, ${p.build_files} souborů, ${mb(p.build_bytes)}. <a href="${playUrl(c.env, p)}" target="_blank" rel="noopener">Zahrát</a></p>` : '<p class="muted">Zatím nic. ZIP obsahu složky <code>moje_hra/.nox/web</code> z <code>nox build web</code>.</p>'}
         ${uploadBlock ? `<p class="hint">${esc(uploadBlock)}</p>` : `<label>ZIP s buildem <span class="hint">do ${LIMITS.buildZipMB} MB, platí poslední verze</span><input type="file" name="file" accept=".zip,application/zip" required></label>
-        <button class="btn" type="submit">Nahrát build</button>`}
+        <button class="btn" type="submit">Nahrát build</button><progress class="up-progress" max="100" value="0" hidden></progress><p class="up-status hint" aria-live="polite"></p>`}
       </form>
       <form method="post" action="/projekt/obrazek" enctype="multipart/form-data" class="form panel upload">
         <h2>Obrázek do galerie</h2>
         ${p.cover_key ? `<img class="cover-preview" src="${coverUrl(c.env, p)}" alt="Náhled hry ${esc(p.title)}">` : '<p class="muted">Screenshot nebo key art, ideálně 16:9.</p>'}
         ${uploadBlock ? '' : `<label>Obrázek <span class="hint">PNG, JPG, WebP nebo GIF do ${LIMITS.coverMB} MB</span><input type="file" name="file" accept="image/png,image/jpeg,image/webp,image/gif" required></label>
-        <button class="btn ghost" type="submit">Nahrát obrázek</button>`}
+        <button class="btn ghost" type="submit">Nahrát obrázek</button><progress class="up-progress" max="100" value="0" hidden></progress><p class="up-status hint" aria-live="polite"></p>`}
       </form>
       <div class="panel">
         <h2>Odevzdání přes agenta</h2>
@@ -563,10 +563,11 @@ async function gamePage(c: Ctx, id: string): Promise<Response> {
   const body = `
 <article class="game">
   <p class="crumbs"><a href="/hry">Hry</a></p>
-  <h1>${esc(p.title)}</h1>
-  <p class="muted">${esc(themeLabel(p.theme))} · ${members.map((m) => esc(m.name)).join(', ')}</p>
-  <div class="game-actions">${play ? `<a class="btn" href="${play}" target="_blank" rel="noopener">Zahrát v prohlížeči</a>` : ''}${p.apk_url ? `<a class="btn ghost" href="${esc(p.apk_url)}" target="_blank" rel="noopener">APK</a>` : ''}${p.video_url ? `<a class="btn ghost" href="${esc(p.video_url)}" target="_blank" rel="noopener">Video</a>` : ''}</div>
-  ${play ? `<div class="player"><iframe src="${play}" title="Hra ${esc(p.title)}" loading="lazy" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe></div>` : p.cover_key ? `<img class="cover" src="${coverUrl(c.env, p)}" alt="Náhled hry ${esc(p.title)}">` : ''}
+  <div class="game-head">
+    <div><h1>${esc(p.title)}</h1><p class="muted">${esc(themeLabel(p.theme))} · ${members.map((m) => esc(m.name)).join(', ')}</p></div>
+    <div class="game-actions">${play ? `<button class="btn small ghost" type="button" data-fullscreen="player">Celá obrazovka</button><a class="btn small ghost" href="${play}" target="_blank" rel="noopener">Nové okno</a>` : ''}${p.apk_url ? `<a class="btn small ghost" href="${esc(p.apk_url)}" target="_blank" rel="noopener">APK</a>` : ''}${p.video_url ? `<a class="btn small ghost" href="${esc(p.video_url)}" target="_blank" rel="noopener">Video</a>` : ''}</div>
+  </div>
+  ${play ? `<div class="player" id="player"><iframe src="${play}" title="Hra ${esc(p.title)}" allow="fullscreen; autoplay; gamepad"></iframe></div>` : p.cover_key ? `<img class="cover" src="${coverUrl(c.env, p)}" alt="Náhled hry ${esc(p.title)}">` : '<p class="empty">Hra zatím nemá web build.</p>'}
   <div class="doc onepager">${one}</div>
 </article>`;
   return page(c, p.title, body, { wide: true });
@@ -581,17 +582,24 @@ async function votePage(c: Ctx, error = ''): Promise<Response> {
   const mine = await projectOf(c.env, c.user!.id);
   const votes = await myVotes(c.env, c.user!.id);
   if (!items.some((p) => p.id !== mine?.id)) return page(c, 'Hlasování', `<section class="narrow"><h1>Hlasování</h1><p class="lead">Zatím není pro co hlasovat: žádná jiná hra nemá jednostránku ani build.</p></section>`, fl);
-  const opts = (pt: number) => `<option value="">Vyber hru</option>` + items.filter((p) => p.id !== mine?.id).map((p) => `<option value="${p.id}"${votes[pt] === p.id ? ' selected' : ''}>${esc(p.title)} (${esc(p.members || '')})</option>`).join('');
+  const options = items.filter((p) => p.id !== mine?.id);
+  const pts = [3, 2, 1].slice(0, Math.min(3, options.length));
+  const voted = Object.keys(votes).length > 0;
   const body = `
-<section class="narrow">
+<section class="vote-page">
   <h1>Hlasování</h1>
-  <p class="lead">Rozdej 3, 2 a 1 bod třem různým hrám. Pro vlastní hlasovat nejde. Myslí se na zábavu, napojení na strategii 2027, proveditelnost a potenciál pro CPI test.</p>
-  ${Object.keys(votes).length ? '<p class="flash ok">Hlas máš odevzdaný. Do konce hlasování ho můžeš změnit.</p>' : ''}
-  <form method="post" action="/hlasovani" class="form vote">
-    ${[3, 2, 1].slice(0, Math.min(3, items.filter((p) => p.id !== mine?.id).length)).map((pt) => `<label><span class="pts">${pt} ${pt === 1 ? 'bod' : 'body'}</span><select name="p${pt}" required>${opts(pt)}</select></label>`).join('')}
-    <button class="btn" type="submit">${Object.keys(votes).length ? 'Změnit hlas' : 'Odevzdat hlas'}</button>
+  <p class="lead">Rozdej ${pts.length === 3 ? '3, 2 a 1 bod třem různým hrám' : pts.length === 2 ? '3 a 2 body dvěma různým hrám' : '3 body jedné hře'}. Myslí se na zábavu, napojení na strategii 2027, proveditelnost a potenciál pro CPI test. Pro vlastní hru hlasovat nejde.</p>
+  ${voted && !fl.flash ? '<p class="flash ok">Hlas máš odevzdaný. Do konce hlasování ho můžeš změnit.</p>' : ''}
+  <form method="post" action="/hlasovani" class="vote" data-points="${pts.join(',')}">
+    <fieldset>
+      <legend class="sr">Body pro hry</legend>
+      <ul class="ballot">${options.map((p) => `<li>
+        <a class="ballot-game" href="/hry/${p.id}"><span class="thumb">${p.cover_key ? `<img src="${coverUrl(c.env, p)}" alt="" loading="lazy">` : `<span>${esc(p.title.slice(0, 1).toUpperCase())}</span>`}</span><span><b>${esc(p.title)}</b><span class="muted">${esc(themeLabel(p.theme))} · ${esc(p.members || '')}</span></span></a>
+        <span class="ballot-pts" role="group" aria-label="Body pro ${esc(p.title)}">${pts.map((pt) => `<label class="pt"><input type="radio" name="p${pt}" value="${p.id}"${votes[pt] === p.id ? ' checked' : ''} required><span>${pt}</span><span class="sr"> ${pt === 1 ? 'bod' : 'body'}</span></label>`).join('')}</span>
+      </li>`).join('')}</ul>
+    </fieldset>
+    <div class="vote-bar"><p class="vote-sum" aria-live="polite">${voted ? 'Hlas je uložený, můžeš ho změnit.' : 'Klikni u hry na počet bodů.'}</p><button class="btn" type="submit">${voted ? 'Změnit hlas' : 'Odevzdat hlas'}</button></div>
   </form>
-  <p class="muted"><a href="/hry">Projít hry v galerii</a></p>
 </section>`;
   return page(c, 'Hlasování', body, fl);
 }
@@ -625,7 +633,7 @@ async function adminPage(c: Ctx): Promise<Response> {
 <section>
   <h1>Admin</h1>
   <h2>Fáze jamu</h2>
-  <form method="post" action="/admin/faze" class="phases">${PHASES.map((p) => `<button type="submit" name="phase" value="${p.id}" class="phase-btn${p.id === c.phase ? ' on' : ''}"${p.id === c.phase ? ' aria-pressed="true"' : ''}><b>${p.label}</b><span>${p.hint}</span></button>`).join('')}</form>
+  <form method="post" action="/admin/faze" class="phases" data-confirm-phase>${PHASES.map((p) => `<button type="submit" name="phase" value="${p.id}" class="phase-btn${p.id === c.phase ? ' on' : ''}"${p.id === c.phase ? ' aria-pressed="true"' : ''}><b>${p.label}</b><span>${p.hint}</span></button>`).join('')}</form>
   <p class="muted">Start ${esc(pragueTime(c.env.JAM_START))}, uzávěrka ${esc(pragueTime(c.env.JAM_DEADLINE))} (nahrávání se po ní zavře samo, admini mohou dál). Kód jamu je secret JAM_CODE.</p>
   <div class="admin-grid">
     <div><h2>Účastníci (${users.results.length})</h2><div class="table"><table><thead><tr><th>Jméno</th><th>Login</th><th>Projekt</th></tr></thead><tbody>${users.results.map((u) => `<tr><td>${esc(u.name)}</td><td><code>${esc(u.username)}</code></td><td>${u.pid ? `<a href="/hry/${u.pid}">${esc(u.title)}</a>` : '<span class="muted">bez projektu</span>'}</td></tr>`).join('')}</tbody></table></div></div>
