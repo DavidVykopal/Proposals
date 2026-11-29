@@ -327,3 +327,5 @@ aside.notes { display: none; }
 @media print { .slide [data-step] { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .slide [data-step] { transition: none; transform: none; } }
 .rail span, .foot, .who { font-size: 20px; }
+.end .where .pill { font-size: 26px; padding: 12px 22px; }
+.air-list em { font-size: 20px; }

@@ -14,6 +14,150 @@
         "value": "montserrat",
         "createdAt": "2026-11-04T19:34:00.528Z",
         "reason": "claude: incumbent NOXGAMES Q4 kickoff system display face (strategie-2027-prezentace.html), recorded as brand commitment in ProposalsPortal/PRODUCT.md"
+      },
+      {
+        "rule": "radial-spotlight-glow",
+        "value": "*",
+        "files": [
+          "Konec_Roku_2026/prezentace/public/year-review/index.html"
+        ],
+        "createdAt": "2026-11-29T22:06:45.208Z",
+        "reason": "user chose the 'Svět decku Strategie 2027' visual world (AskUserQuestion 29. 11. 2026); slide background glow, grid and hatched partial bars come from the shared deck.css of that world"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "Konec_Roku_2026/prezentace/public/year-review/index.html"
+        ],
+        "createdAt": "2026-11-29T22:06:45.295Z",
+        "reason": "user chose the 'Svět decku Strategie 2027' visual world (AskUserQuestion 29. 11. 2026); slide background glow, grid and hatched partial bars come from the shared deck.css of that world"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "Konec_Roku_2026/prezentace/public/year-review/index.html"
+        ],
+        "createdAt": "2026-11-29T22:06:45.382Z",
+        "reason": "user chose the 'Svět decku Strategie 2027' visual world (AskUserQuestion 29. 11. 2026); slide background glow, grid and hatched partial bars come from the shared deck.css of that world"
+      },
+      {
+        "rule": "radial-spotlight-glow",
+        "value": "*",
+        "files": [
+          "Konec_Roku_2026/prezentace/public/gamejam/index.html"
+        ],
+        "createdAt": "2026-11-29T22:06:45.467Z",
+        "reason": "user chose the 'Svět decku Strategie 2027' visual world (AskUserQuestion 29. 11. 2026); slide background glow, grid and hatched partial bars come from the shared deck.css of that world"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "Konec_Roku_2026/prezentace/public/gamejam/index.html"
+        ],
+        "createdAt": "2026-11-29T22:06:45.555Z",
+        "reason": "user chose the 'Svět decku Strategie 2027' visual world (AskUserQuestion 29. 11. 2026); slide background glow, grid and hatched partial bars come from the shared deck.css of that world"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "Konec_Roku_2026/prezentace/public/gamejam/index.html"
+        ],
+        "createdAt": "2026-11-29T22:06:45.647Z",
+        "reason": "user chose the 'Svět decku Strategie 2027' visual world (AskUserQuestion 29. 11. 2026); slide background glow, grid and hatched partial bars come from the shared deck.css of that world"
+      },
+      {
+        "rule": "radial-spotlight-glow",
+        "value": "*",
+        "files": [
+          "Konec_Roku_2026/prezentace/public/state-of-ai/index.html"
+        ],
+        "createdAt": "2026-11-29T22:06:45.744Z",
+        "reason": "user chose the 'Svět decku Strategie 2027' visual world (AskUserQuestion 29. 11. 2026); slide background glow, grid and hatched partial bars come from the shared deck.css of that world"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "Konec_Roku_2026/prezentace/public/state-of-ai/index.html"
+        ],
+        "createdAt": "2026-11-29T22:06:45.830Z",
+        "reason": "user chose the 'Svět decku Strategie 2027' visual world (AskUserQuestion 29. 11. 2026); slide background glow, grid and hatched partial bars come from the shared deck.css of that world"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "Konec_Roku_2026/prezentace/public/state-of-ai/index.html"
+        ],
+        "createdAt": "2026-11-29T22:06:45.916Z",
+        "reason": "user chose the 'Svět decku Strategie 2027' visual world (AskUserQuestion 29. 11. 2026); slide background glow, grid and hatched partial bars come from the shared deck.css of that world"
+      },
+      {
+        "rule": "radial-spotlight-glow",
+        "value": "*",
+        "files": [
+          "Konec_Roku_2026/prezentace/public/sgb-noxengine/index.html"
+        ],
+        "createdAt": "2026-11-29T22:06:46.000Z",
+        "reason": "user chose the 'Svět decku Strategie 2027' visual world (AskUserQuestion 29. 11. 2026); slide background glow, grid and hatched partial bars come from the shared deck.css of that world"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "Konec_Roku_2026/prezentace/public/sgb-noxengine/index.html"
+        ],
+        "createdAt": "2026-11-29T22:06:46.089Z",
+        "reason": "user chose the 'Svět decku Strategie 2027' visual world (AskUserQuestion 29. 11. 2026); slide background glow, grid and hatched partial bars come from the shared deck.css of that world"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "Konec_Roku_2026/prezentace/public/sgb-noxengine/index.html"
+        ],
+        "createdAt": "2026-11-29T22:06:46.179Z",
+        "reason": "user chose the 'Svět decku Strategie 2027' visual world (AskUserQuestion 29. 11. 2026); slide background glow, grid and hatched partial bars come from the shared deck.css of that world"
+      },
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "files": [
+          "Konec_Roku_2026/prezentace/public/state-of-ai/index.html"
+        ],
+        "createdAt": "2026-11-29T22:06:46.267Z",
+        "reason": "user chose the 'Svět decku Strategie 2027' visual world (AskUserQuestion 29. 11. 2026); slide background glow, grid and hatched partial bars come from the shared deck.css of that world"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          "Konec_Roku_2026/prezentace/public/gamejam/index.html"
+        ],
+        "createdAt": "2026-11-29T22:06:54.052Z",
+        "reason": "agent judgment: screenshots use an offset drop shadow (0 24-30px 60px), a real depth cue for floating images, not a zero-offset halo"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          "Konec_Roku_2026/prezentace/public/sgb-noxengine/index.html"
+        ],
+        "createdAt": "2026-11-29T22:06:54.159Z",
+        "reason": "agent judgment: screenshots use an offset drop shadow (0 24-30px 60px), a real depth cue for floating images, not a zero-offset halo"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          "Konec_Roku_2026/prezentace/public/state-of-ai/index.html"
+        ],
+        "createdAt": "2026-11-29T22:45:44.364Z",
+        "reason": "agent judgment: screenshots use an offset drop shadow (0 20px 50px), a real depth cue for floating images, same exception as gamejam/sgb decks"
       }
     ]
   }

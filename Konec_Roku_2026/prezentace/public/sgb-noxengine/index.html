@@ -12,6 +12,7 @@
 .sgbn-t h1 { font-size: 200px; line-height: 0.98; padding-bottom: 0.06em; }
 .sgbn-t h1 .arrow { display: inline-block; }
 .sgbn-t .sgbn-def { margin: 54px 0 0; font-size: 40px; line-height: 1.3; color: #fff; max-width: 1200px; }
+.sgbn-t .sgbn-def2 { margin-top: 14px; }
 .sgbn-t .sgbn-def b { color: var(--cyan); font-family: Montserrat, sans-serif; font-weight: 900; margin-right: 14px; }
 .sgbn-t .sub { max-width: 1260px; font-size: 34px; margin-top: 18px; }
 
@@ -48,6 +49,9 @@
 .sgbn-map > div { border-top: 4px solid var(--k, var(--accent)); padding-top: 18px; }
 .sgbn-map h3 { font: 800 33px Montserrat, sans-serif; margin: 0 0 10px; }
 .sgbn-map p { font-size: 25px; line-height: 1.45; color: var(--muted); margin: 0; }
+.sgbn-map3 { margin-top: 80px; gap: 56px; }
+.sgbn-map3 h3 { font-size: 40px; margin-bottom: 16px; }
+.sgbn-map3 p { font-size: 30px; }
 
 /* simple diagram: games -> SGB -> what it keeps */
 .sgbn-flow { display: grid; grid-template-columns: 1fr 90px 1.15fr 90px 1fr; align-items: center; margin-top: 64px; }
@@ -122,18 +126,60 @@
 .sgbn-h2-2 { max-width: 1660px; }
 .sgbn-h2-2 span { display: block; color: var(--cyan); font-size: 64px; margin-top: 10px; }
 
-.sgbn-grow h2 { font-size: 64px; max-width: 1600px; }
-.sgbn-grow .duo { margin-top: 40px; gap: 60px; }
-.sgbn-grow .duo h3 { font-size: 32px; margin-bottom: 14px; }
-.sgbn-grow .duo ul { gap: 12px; }
-.sgbn-grow .duo li { font-size: 25px; }
-.sgbn-grow .duo li::before { top: 14px; }
-.sgbn-peak { margin-top: 90px; font: 900 128px/1 Montserrat, sans-serif; letter-spacing: -0.035em; color: var(--cyan); }
-
+.sgbn-grow { justify-content: center; }
+.sgbn-grow h2 { font-size: 150px; line-height: 1; letter-spacing: -0.035em; color: var(--cyan); max-width: 1660px; }
+.sgbn-grow .sub { font-size: 38px; max-width: 1400px; margin-top: 44px; color: #fff; }
 .end .where.sgbn-where { flex-wrap: wrap; gap: 18px; max-width: 1660px; font-size: 28px; }
 .end .where.sgbn-where .pill { padding: 14px 24px; }
 .end .where.sgbn-where .pill.hi { background: rgba(0, 210, 255, 0.14); border-color: rgba(0, 210, 255, 0.55); color: #fff; font-weight: 600; }
 .who.czode { --c: #ffbd4a; }
+.sgbn-trio { display: flex; gap: 22px; }
+.sgbn-trio figure { margin: 0; }
+.sgbn-trio img { height: 560px; width: 262px; object-fit: cover; object-position: top; display: block; border-radius: 16px; border: 1px solid rgba(0, 210, 255, 0.35); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+.sgbn-trio figcaption { margin-top: 12px; font: 700 24px Montserrat, sans-serif; color: var(--muted); }
+
+/* status, lanes, phases, qr */
+.sgbn-st { display: inline-block; vertical-align: middle; margin-left: 12px; padding: 4px 14px; border-radius: 999px; font: 700 19px Inter, sans-serif; }
+.sgbn-st.ok { color: #6fe0ad; background: rgba(39, 185, 120, 0.16); border: 1px solid rgba(39, 185, 120, 0.55); }
+.sgbn-st.wip { color: var(--amber); background: rgba(255, 189, 74, 0.12); border: 1px solid rgba(255, 189, 74, 0.5); }
+
+.sgbn-phase { margin-top: 30px; display: flex; gap: 22px; align-items: baseline; font-size: 24px; color: var(--muted); }
+.sgbn-phase b { font: 800 30px Montserrat, sans-serif; color: var(--cyan); }
+.sgbn-phase.day b { color: var(--ok); }
+.sgbn-phase + .sgbn-steps { margin-top: 8px; }
+
+.sgbn-lane { display: grid; grid-template-columns: 270px 1fr; gap: 30px; align-items: center; margin-top: 40px; }
+.sgbn-lane .lb { font: 800 28px Montserrat, sans-serif; color: var(--cyan); }
+.sgbn-lane p { margin: 0; font-size: 34px; line-height: 1.35; color: var(--muted); }
+.sgbn-lane p b { color: #fff; font-weight: 600; }
+.sgbn-lane.dev { margin-top: 30px; align-items: start; }
+.sgbn-lane.dev .lb { color: var(--faint); font-size: 24px; padding-top: 22px; }
+.sgbn-lane.dev .sgbn-code { font-size: 21px; line-height: 1.5; padding: 16px 26px; }
+
+.sgbn-endg { display: flex; gap: 60px; align-items: center; margin-top: 50px; }
+.sgbn-qr { width: 300px; height: 300px; flex: none; border-radius: 14px; overflow: hidden; }
+.sgbn-qr svg { display: block; width: 100%; height: 100%; }
+.sgbn-endg .where.sgbn-where { margin-top: 0; }
+
+/* slide 13: return line from the last step back to step 1, above the row */
+.sgbn-back { position: absolute; left: 31px; top: -52px; width: 1330px; height: 52px; border: 3px solid var(--cyan); border-bottom: 0; border-radius: 22px 22px 0 0; box-sizing: border-box; }
+.sgbn-back::after { content: ''; position: absolute; left: -11.5px; bottom: 0; border: 10px solid transparent; border-top: 14px solid var(--cyan); border-bottom: 0; }
+.sgbn-back span { position: absolute; left: 50%; top: -18px; transform: translateX(-50%); background: var(--navy); padding: 0 22px; font: 700 26px/1.3 Montserrat, sans-serif; color: var(--cyan); white-space: nowrap; }
+
+/* slide 17: four-step cycle */
+.sgbn-gnt { display: grid; grid-template-columns: 1000px 1fr; gap: 80px; margin-top: 70px; align-items: center; }
+.sgbn-cyc { position: relative; width: 1000px; height: 560px; }
+.sgbn-cyc svg { position: absolute; inset: 0; width: 1000px; height: 560px; fill: none; stroke: var(--cyan); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.sgbn-cyc svg .ret { stroke: var(--amber); }
+.sgbn-cyc .nd { position: absolute; width: 400px; display: grid; grid-template-columns: 64px 1fr; gap: 20px; }
+.sgbn-cyc .n { width: 64px; height: 64px; border-radius: 18px; border: 3px solid var(--cyan); display: grid; place-items: center; font: 900 26px Montserrat, sans-serif; background: var(--navy); }
+.sgbn-cyc .nd p { margin: 0; font-size: 25px; line-height: 1.4; color: var(--muted); }
+.sgbn-cyc .nd p b { display: block; color: #fff; font: 800 30px Montserrat, sans-serif; margin: 12px 0 6px; }
+.sgbn-cyc .retl { position: absolute; left: 52px; top: 255px; font: 700 24px Montserrat, sans-serif; color: var(--amber); }
+.sgbn-gnt-side { display: grid; gap: 40px; }
+.sgbn-gnt-side div { font-size: 26px; line-height: 1.45; color: var(--muted); border-left: 4px solid var(--cyan); padding-left: 26px; }
+.sgbn-gnt-side b { display: block; font: 800 32px Montserrat, sans-serif; color: #fff; margin-bottom: 6px; }
+
 </style>
 <script>window.DECK = { parts: [['A', 'Proč'], ['B', 'SharedGameBackend'], ['C', 'NoxEngine'], ['D', 'Jak začít na jamu'], ['E', 'Kam to roste']] };</script>
 </head>
@@ -144,6 +190,7 @@
 <section class="slide title sgbn-t" data-part="" data-who="david czode">
   <h1>SGB <span class="arrow">+</span><br>NoxEngine</h1>
   <p class="sgbn-def"><b>SGB</b>SharedGameBackend: společný backend všech her</p>
+  <p class="sgbn-def sgbn-def2"><b>NoxEngine</b>náš experimentální engine, který ovládají AI agenti</p>
   <p class="sub">Na čem budeme stavět hry v&nbsp;roce 2027. A&nbsp;v&nbsp;čem od zítřka děláte GameJam.</p>
   <img class="big-logo" src="/assets/noxgames-logo.png" alt="NOXGAMES">
   <aside class="notes">Den přednášek, út 8.&nbsp;12. Dvě věci, o&nbsp;kterých jste slyšeli, ale málokdo je viděl zevnitř: náš vlastní backend SharedGameBackend, zkráceně SGB, a&nbsp;experimentální engine NoxEngine. Backend představí David, engine Čoud, jehož nápad to byl. Na konci ukážeme, jak v&nbsp;NoxEngine zítra začít na GameJamu.</aside>
@@ -236,16 +283,14 @@
 
 <!-- 7 (B3) -->
 <section class="slide" data-part="B" data-who="david">
-  <h2>Co hra potřebuje online, už máme na jednom místě</h2>
-  <div class="sgbn-map">
-    <div style="--k: var(--cyan)"><h3>Hráč</h3><p>NOX ID a&nbsp;přihlášení (host, e-mail, Google, Apple), uložené hry v&nbsp;cloudu, achievementy, profil</p></div>
-    <div style="--k: var(--accent)"><h3>Provoz hry</h3><p>nastavení hry na dálku, zapínání funkcí, A/B testy, push a&nbsp;inbox, promo kódy, Discord</p></div>
-    <div style="--k: #8c6dff"><h3>Sociálno</h3><p>žebříčky s&nbsp;ochranou proti podvodům, klany s&nbsp;chatem, PvP zápasy, přátelé, pozvi kamaráda</p></div>
+  <h2>A&nbsp;k&nbsp;tomu všechno, co hra potřebuje kolem</h2>
+  <div class="sgbn-map sgbn-map3">
+    <div style="--k: var(--accent)"><h3>Provoz hry</h3><p>nastavení hry na dálku, zapínání funkcí, A/B testy, push a&nbsp;inbox, promo kódy</p></div>
     <div style="--k: var(--ok)"><h3>Peníze</h3><p>ověření nákupů Google, Apple a&nbsp;Xsolla, webshop k&nbsp;NOX ID, reklamy na naše další hry</p></div>
-    <div style="--k: var(--amber)"><h3>Obsah od hráčů a&nbsp;AI</h3><p>hráči Hexapolisu kreslí a&nbsp;sdílejí mapy ve webovém Map Studiu, agent umí mapu vygenerovat a&nbsp;rovnou publikovat</p></div>
-    <div style="--k: #ff7d3f"><h3>Marketing a&nbsp;tým</h3><p>stránky CPI testů (kolik stojí získat hráče), Gen Studio na assety, dashboard, ovládání z&nbsp;Claude Code</p></div>
+    <div style="--k: var(--amber)"><h3>Obsah a&nbsp;marketing</h3><p>mapy od hráčů v&nbsp;Map Studiu, stránky CPI testů, Gen Studio na assety</p></div>
   </div>
-  <aside class="notes">Mapa toho, co v&nbsp;backendu je. Nemusíte si to pamatovat, důležité je, že většinu věcí, které hra potřebuje online, už máme na jednom místě a&nbsp;nemusíme je stavět znovu. Pro každou novou hru to znamená týdny práce, které odpadnou. Backend nese i&nbsp;UGC v&nbsp;Hexapolisu: Map Studio na webu s&nbsp;AI chatbotem a&nbsp;moderací. Agent v&nbsp;Claude Code umí backend ovládat přes MCP, třeba vygenerovat mapu z&nbsp;obrysu země nebo založit CPI test a&nbsp;číst jeho výsledky. Reskin Studio pomáhá s&nbsp;reskiny Unity her.</aside>
+  <p class="sgbn-lead" style="margin-top:70px">Pro každou novou hru to jsou týdny práce, které odpadnou.</p>
+  <aside class="notes">Hráče, klany a&nbsp;žebříčky jsme viděli, tohle je zbytek. Nemusíte si to pamatovat, důležité je, že většinu věcí, které hra potřebuje online, už máme na jednom místě a&nbsp;nemusíme je stavět znovu. Backend nese i&nbsp;UGC v&nbsp;Hexapolisu: Map Studio na webu s&nbsp;AI chatbotem a&nbsp;moderací. Agent v&nbsp;Claude Code umí backend ovládat přes MCP, třeba vygenerovat mapu z&nbsp;obrysu země nebo založit CPI test a&nbsp;číst jeho výsledky.</aside>
 </section>
 
 <!-- 8 (B4) -->
@@ -273,7 +318,7 @@
 
 <!-- 9 (B5) -->
 <section class="slide" data-part="B" data-who="david">
-  <h2>Dashboard: jedno místo pro celou hru</h2>
+  <h2>Backend sám pozná, když testu nejde věřit</h2>
   <div class="sgbn-crop" style="width:1000px; height:571px; margin-top:40px">
     <img src="/sgb-noxengine/sgb_dashboard.jpg" alt="Přehled v dashboardu SGB: rollouty, testy a detail experimentu" style="width:1714px; left:-714px; top:-196px">
     <div class="sgbn-ring" style="left:497px; top:136px; width:478px; height:100px"></div>
@@ -283,7 +328,7 @@
     <p style="font-size:26px; line-height:1.45; color:var(--muted); margin:0"><b style="color:#fff">Vývojáři</b> hledají hráče a&nbsp;chyby. <b style="color:#fff">Live-ops</b> pouští push, inbox a&nbsp;testy. <b style="color:#fff">Vedení</b> čte příjmy a&nbsp;retenci. <b style="color:#fff">Support</b> najde hráče a&nbsp;kompenzuje.</p>
     <p class="sgbn-small">Ukázková data z&nbsp;lokálního prostředí.</p>
   </div>
-  <aside class="notes">Celý tým pracuje v&nbsp;jednom dashboardu. Tady je přehled hry: rollouty a&nbsp;testy, a&nbsp;vpravo detail experimentu, který backend sám zastavil, protože rozdělení hráčů do skupin nesedělo s&nbsp;nastavením (odborně SRM, sample ratio mismatch). Cíl je, abyste odpověď na otázku, co se děje ve hře a&nbsp;co změnit, našli bez opuštění dashboardu.</aside>
+  <aside class="notes">Celý tým pracuje v&nbsp;jednom dashboardu a&nbsp;ten hlídá i&nbsp;kvalitu testů. Tady je přehled hry: rollouty a&nbsp;testy, a&nbsp;vpravo detail experimentu, který backend sám zastavil, protože rozdělení hráčů do skupin nesedělo s&nbsp;nastavením (odborně SRM, sample ratio mismatch). Cíl je, abyste odpověď na otázku, co se děje ve hře a&nbsp;co změnit, našli bez opuštění dashboardu.</aside>
 </section>
 
 <!-- 10 (B6) -->
@@ -323,11 +368,15 @@
       <p class="sub" style="margin-top:0">Nápad Čouda: místo AI, která v&nbsp;Unity pomáhá zvenku, postavit nástroj, kde je <b style="color:#fff">agent hlavní uživatel</b>.</p>
       <div class="side" style="margin-top:50px">
         <div><b>necelý měsíc</b><span>od prvního řádku kódu, začátek 2.&nbsp;11.</span></div>
-        <div><b>6 her</b><span>vlastní Warcamp a&nbsp;pět remaků</span></div>
+        <div><b>6 her</b><span>Warcamp, Doodle Defense a&nbsp;4 remaky</span></div>
         <div><b>2 lidi</b><span>Čoud a&nbsp;David, zbytek dělají agenti</span></div>
       </div>
     </div>
-    <img class="sgbn-shot" src="/sgb-noxengine/editor_game.jpg" alt="Editor NoxEngine s hrou Warcamp" style="width:930px">
+    <div class="sgbn-trio">
+      <figure><img src="/sgb-noxengine/battle_mecha.jpg" alt="Warcamp, bitva ve skinu Mecha"><figcaption>Warcamp</figcaption></figure>
+      <figure><img src="/sgb-noxengine/hexapolis_ours_early.jpg" alt="Remake Hexapolisu v NoxEngine"><figcaption>Hexapolis</figcaption></figure>
+      <figure><img src="/sgb-noxengine/sector_ours_b.jpg" alt="Remake Sector Defense v NoxEngine"><figcaption>Sector Defense</figcaption></figure>
+    </div>
   </div>
   <aside class="notes">Předávám Čoudovi. NoxEngine vznikl jako rychlý experiment začátkem listopadu, napsaný v&nbsp;Rustu, dnes verze 0.2 se 174 příkazy a&nbsp;přes 460 commity. Nejde o&nbsp;to postavit lepší grafický engine než Unity, jde o&nbsp;jiné workflow: všechno, co člověk dělá v&nbsp;editoru, umí udělat i&nbsp;agent. Rendering, UI a&nbsp;zvuk jsou hotové open-source knihovny, naše je to, co z&nbsp;toho dělá engine pro agenty.</aside>
 </section>
@@ -350,7 +399,8 @@
 <section class="slide" data-part="C" data-who="czode">
   <h2>Každé tlačítko je příkaz, agent je volá jako ty</h2>
   <p class="sub">174 příkazů. Agent pracuje ve smyčce a&nbsp;hru si umí sám zahrát i&nbsp;zkontrolovat.</p>
-  <div class="loop" style="grid-template-columns: repeat(5, 1fr); margin-top:56px">
+  <div class="loop" style="grid-template-columns: repeat(5, 1fr); margin-top:120px; position:relative">
+    <div class="sgbn-back" aria-hidden="true"><span>a&nbsp;znovu, dokud to nesedí</span></div>
     <div class="s"><span class="n">1</span><p><b>Podívej se</b>screenshot, přesně to, co vidí hráč</p></div>
     <div class="s"><span class="n">2</span><p><b>Najdi</b>tlačítko v&nbsp;menu nebo jednotku ve scéně</p></div>
     <div class="s"><span class="n">3</span><p><b>Udělej</b>skutečný tap nebo změna čísla</p></div>
@@ -365,7 +415,7 @@
 <section class="slide" data-part="C" data-who="czode">
   <h2>Editor, ve kterém se vyznáš</h2>
   <div class="sgbn-split">
-    <img class="sgbn-shot" src="/sgb-noxengine/editor_scene.jpg" alt="Pohled na scénu v editoru NoxEngine" style="width:960px">
+    <img class="sgbn-shot" src="/sgb-noxengine/editor_scripts.jpg" alt="Editor NoxEngine: scéna Warcampu, inspektor a panel se skriptem osvětlení" style="width:960px">
     <ul class="sgbn-list sm" style="max-width:600px">
       <li><b>Play a&nbsp;Stop</b>, Stop vrátí scénu přesně do původního stavu</li>
       <li>hierarchie, inspektor, posun a&nbsp;rotace myší, undo</li>
@@ -415,15 +465,24 @@
 <!-- 17 -->
 <section class="slide" data-part="C" data-who="czode">
   <h2>Gauntlet: kvalitu nehodnotí autor</h2>
-  <div class="loop" style="grid-template-columns: repeat(4, 1fr)">
-    <div class="s"><span class="n">1</span><p><b>Builder</b>agent udělá jeden díl, který jde posoudit samostatně</p></div>
-    <div class="s"><span class="n">2</span><p><b>Kritik</b>nový agent, který neviděl, jak díl vznikl</p></div>
-    <div class="s"><span class="n">3</span><p><b>Verdikt</b>proti skutečné hře jen OURS nebo BAR a&nbsp;jedna největší mezera</p></div>
-    <div class="s"><span class="n">4</span><p><b>Oprava</b>builder opraví tu jednu mezeru, kolo se opakuje</p></div>
-  </div>
-  <div class="verdict" style="margin-top:80px">
-    <div><b>Bez skóre</b>Desetibodové hodnocení se každé kolo posouvá nahoru. Jedno slovo a&nbsp;jedna mezera ne.</div>
-    <div><b>Konec smyčky</b>Když kritik řekne OURS, nebo když je potřeba lidský úsudek. Nikdy po pevném počtu kol.</div>
+  <div class="sgbn-gnt">
+    <div class="sgbn-cyc">
+      <svg viewBox="0 0 1000 560" aria-hidden="true">
+        <path d="M420 34H570"/><path d="M558 22l14 12-14 12"/>
+        <path d="M632 214V330"/><path d="M620 318l12 14 12-14"/>
+        <path d="M580 386H430"/><path d="M442 374l-14 12 14 12"/>
+        <path class="ret" d="M32 330V214"/><path class="ret" d="M20 226l12-14 12 14"/>
+      </svg>
+      <div class="nd" style="left:0; top:0"><span class="n">1</span><p><b>Builder</b>agent udělá jeden díl, který jde posoudit samostatně</p></div>
+      <div class="nd" style="left:600px; top:0"><span class="n">2</span><p><b>Kritik</b>nový agent, který neviděl, jak díl vznikl</p></div>
+      <div class="nd" style="left:600px; top:354px"><span class="n">3</span><p><b>Verdikt</b>proti skutečné hře: OURS, nebo BAR a&nbsp;jedna největší mezera</p></div>
+      <div class="nd" style="left:0; top:354px"><span class="n">4</span><p><b>Oprava</b>builder opraví tu jednu mezeru</p></div>
+      <span class="retl">další kolo</span>
+    </div>
+    <div class="sgbn-gnt-side">
+      <div><b>Bez skóre</b>Desetibodové hodnocení se každé kolo posouvá nahoru. Jedno slovo a&nbsp;jedna mezera ne.</div>
+      <div><b>Konec smyčky</b>Když kritik řekne OURS, nebo když je potřeba lidský úsudek. Nikdy po pevném počtu kol.</div>
+    </div>
   </div>
   <aside class="notes">Pravidlo, které se dá použít i&nbsp;mimo engine, klidně na GameJamu. Builder nikdy nehodnotí vlastní práci. Kritik je nový agent, dostane jen cesty k&nbsp;souborům a&nbsp;referenci, ne vysvětlování. Odpoví jedním slovem, OURS nebo BAR, a&nbsp;pojmenuje jednu největší mezeru.</aside>
 </section>
@@ -461,7 +520,7 @@
   <div class="sgbn-split">
     <div style="max-width:960px">
       <ul class="sgbn-list">
-        <li><b>20 z&nbsp;20</b> online testů prošlo, hráč v&nbsp;prohlížeči proti hráči v&nbsp;aplikaci odehrál <b>502 tahů bez jediné odchylky</b></li>
+        <li><b>20 z&nbsp;20 testů online PvP</b> prošlo, hráč v&nbsp;prohlížeči proti hráči v&nbsp;aplikaci odehrál <b>502 tahů bez jediné odchylky</b></li>
         <li>výpadek spojení, hodnocené zápasy, žebříček, odveta</li>
         <li>když nikdo není online, hraješ proti <b>nahrávce skutečného hráče</b>, jinak proti botovi</li>
         <li>nová hra dostane PvP skoro zadarmo, na stejné infrastruktuře</li>
@@ -477,10 +536,10 @@
 <section class="slide sgbn-narrow" data-part="C" data-who="czode">
   <h2>Kde to běží</h2>
   <div class="facts" style="grid-template-columns: repeat(2, 1fr); max-width:1060px; margin-top:50px">
-    <div><b>Web</b><p>hraje se v&nbsp;prohlížeči bez instalace, tady poběží i&nbsp;hry z&nbsp;jamu</p></div>
-    <div><b>Android</b><p>aplikace má 5,9 MB, zatím ověřeno jen na emulátoru</p></div>
-    <div><b>iOS</b><p>simulátor na 60 fps, do telefonu potřebuje podpis</p></div>
-    <div><b>Mac</b><p>editor a&nbsp;běh bez okna, ve kterém hru ovládají agenti</p></div>
+    <div><b>Web <span class="sgbn-st ok">hotové</span></b><p>hraje se v&nbsp;prohlížeči bez instalace, tady poběží i&nbsp;hry z&nbsp;jamu</p></div>
+    <div><b>Android <span class="sgbn-st wip">jen emulátor</span></b><p>aplikace má 5,9 MB, na skutečném telefonu zatím neověřeno</p></div>
+    <div><b>iOS <span class="sgbn-st wip">jen simulátor</span></b><p>simulátor na 60 fps, do telefonu potřebuje podpis</p></div>
+    <div><b>Mac <span class="sgbn-st ok">hotové</span></b><p>editor a&nbsp;běh bez okna, ve kterém hru ovládají agenti</p></div>
   </div>
   <p class="sub" style="margin-top:46px">Zátěžový test: <b style="color:#fff">50 000 jednotek najednou při 219 fps</b> na Apple M5, v&nbsp;Chrome stabilních 60 fps.</p>
   <video class="sgbn-phone" src="/sgb-noxengine/warcamp_battle.mp4" poster="/sgb-noxengine/warcamp_battle.jpg" autoplay muted loop playsinline aria-label="Záznam bitvy ve Warcampu, skin Mecha"></video>
@@ -499,7 +558,7 @@
     <figure><img src="/sgb-noxengine/merge_truck.jpg" alt="Merge Truck remake"><figcaption>Merge Truck<small>remake, idle merge</small></figcaption></figure>
   </div>
   <div class="sgbn-links"><span class="pill">Hrát v&nbsp;prohlížeči: <span class="sgbn-nw">noxengine.studio-0b0.workers.dev</span></span><span class="pill">plus Merge Master Tanks a&nbsp;šablona pro novou hru</span></div>
-  <aside class="notes">Za necelý měsíc. Warcamp je první vlastní hra, pak remaky Hexapolisu, Sector Defense a&nbsp;tří merge her a&nbsp;doodle hra pro CPI testy. Všechno jsou složky v&nbsp;repu a&nbsp;můžete na nich na jamu stavět, jen v&nbsp;jednostránce napište, co je nové. Buildy jdou hrát na webu.</aside>
+  <aside class="notes">Za necelý měsíc. Warcamp je první vlastní hra, pak čtyři remaky: Hexapolis, Sector Defense, Merge Master a&nbsp;Merge Truck, a&nbsp;vlastní doodle hra pro CPI testy. Navíc je rozpracovaný Merge Master Tanks a&nbsp;šablona pro novou hru. Všechno jsou složky v&nbsp;repu a&nbsp;můžete na nich na jamu stavět, jen v&nbsp;jednostránce napište, co je nové. Buildy jdou hrát na webu.</aside>
 </section>
 
 <!-- 22 -->
@@ -507,7 +566,7 @@
   <h2 class="sgbn-h2-2">Letos je to experiment.<span>Unity zůstává: MF, reskiny i&nbsp;Hexapolis.</span></h2>
   <div class="verdict" style="margin-top:44px">
     <div class="g"><b>Ověřené</b><ul class="sgbn-list sm" style="margin-top:12px">
-      <li>agenti hru ovládají sami, 22 z&nbsp;22 základních testů</li>
+      <li><b>22 z&nbsp;22 testů ovládání agentem</b>: agenti hru ovládají sami</li>
       <li>online PvP web proti aplikaci bez odchylky</li>
       <li>stejný zápas na Macu i&nbsp;ve webu</li>
       <li>reskin bez kódu, remaky na úrovni originálu</li>
@@ -526,25 +585,31 @@
 <!-- 23 -->
 <section class="slide" data-part="D" data-who="czode">
   <h2>Start za deset minut</h2>
-  <p class="sgbn-pre">Jediná tvrdá podmínka jamu: <b>hra běží v&nbsp;NoxEngine</b>. Potřebuješ <b>Mac, git, rustup a&nbsp;Claude Code</b>. Přístup do repa ti dá David nebo Čoud.</p>
+  <p class="sgbn-pre">Jediná tvrdá podmínka jamu: <b>hra běží v&nbsp;NoxEngine</b>. Potřebuješ <b>Mac</b> (na Windows se ozvi Čoudovi), git, rustup a&nbsp;Claude Code. Přístup do repa ti dá David nebo Čoud.</p>
+  <div class="sgbn-phase"><b>Jednou: instalace</b><span>s&nbsp;námi hned po přednášce, ať zítra v&nbsp;deset nezačínáš buildem</span></div>
   <div class="sgbn-steps">
     <div class="s"><span class="n">1</span><b>Stáhni repo</b><code>git clone https://github.com/NoxgamesStudio/NoxEngine.git</code></div>
-    <div class="s"><span class="n">2</span><b>Pusť editor s&nbsp;Warcampem</b><code>./run.sh editor  <span class="c"># první build zhruba 3 minuty</span></code></div>
+    <div class="s"><span class="n">2</span><b>Pusť editor poprvé</b><code>./run.sh editor  <span class="c"># první build zhruba 3 minuty</span></code></div>
     <div class="s"><span class="n">3</span><b>Postav nástroj nox</b><code>./run.sh nox</code></div>
     <div class="s"><span class="n">4</span><b>Založ vlastní hru</b><code>target/nox/nox new moje_hra</code></div>
-    <div class="s"><span class="n">5</span><b>Otevři ji v&nbsp;editoru</b><code>target/nox/nox run moje_hra --editor</code></div>
   </div>
-  <div class="sgbn-fork"><b>Nepíšeš v&nbsp;terminálu?</b><span>Po přednášce to s&nbsp;tebou nainstalujeme, ať zítra v&nbsp;deset nezačínáš buildem.</span></div>
-  <aside class="notes">Pět kroků, spouští se ze složky repa. Rust toolchain si stáhne rustup sám podle verze v&nbsp;repu, první build trvá zhruba tři minuty, další starty jsou rychlé. nox new vytvoří složku hry, která rovnou běží. Kdo chce stavět na existující hře, místo kroku 4 si zkopíruje Warcamp, Hexapolis nebo jinou ukázku ze složky samples. Start jamu je ve středu 9.&nbsp;12. v&nbsp;10:00.</aside>
+  <div class="sgbn-phase day"><b>Pak každý den: pusť editor</b><span>a&nbsp;dál mluvíš s&nbsp;asistentem, viz další slide</span></div>
+  <div class="sgbn-steps">
+    <div class="s"><span class="n">5</span><b>Otevři hru v&nbsp;editoru</b><code>target/nox/nox run moje_hra --editor</code></div>
+  </div>
+  <aside class="notes">Pět kroků, spouští se ze složky repa. Rust toolchain si stáhne rustup sám podle verze v&nbsp;repu, první build trvá zhruba tři minuty, další starty jsou rychlé. nox new vytvoří složku hry, která rovnou běží. Kdo chce stavět na existující hře, místo kroku 4 si zkopíruje Warcamp, Hexapolis nebo jinou ukázku ze složky samples. Start jamu je ve středu 9.&nbsp;12. v&nbsp;10:00. Kdo má jen Windows, ať se ozve Čoudovi, vyřešíme to individuálně.</aside>
 </section>
 
 <!-- 24 -->
 <section class="slide" data-part="D" data-who="czode">
   <h2>Nejjednodušší cesta: sloupec Assistant v&nbsp;editoru</h2>
   <div class="sgbn-asst">
-    <div class="sgbn-crop" style="width:760px; height:448px">
-      <img src="/sgb-noxengine/editor_game.jpg" alt="Editor NoxEngine se spuštěnou hrou Warcamp" style="width:760px; left:0; top:-33px">
-    </div>
+    <figure style="margin:0">
+      <div class="sgbn-crop" style="width:760px; height:372px">
+        <img src="/sgb-noxengine/editor_toolbar.jpg" alt="Horní lišta editoru NoxEngine a inspektor vpravo, asistent zavřený" style="width:760px; left:0; top:-16px">
+      </div>
+      <figcaption class="sgbn-ring-cap" style="max-width:760px">Asistent zapneš přepínačem v&nbsp;liště editoru, otevře se jako sloupec vpravo. Na snímku je zavřený.</figcaption>
+    </figure>
     <ol class="sgbn-ol">
       <li><span>Pusť editor, hra běží uvnitř.</span></li>
       <li><span>V&nbsp;horní liště zapni <b>Assistant</b>, otevře se sloupec vpravo.</span></li>
@@ -563,42 +628,37 @@ claude mcp add --transport http warcamp http://127.0.0.1:<span class="k">27530</
 <!-- 25 -->
 <section class="slide" data-part="D" data-who="czode">
   <h2>Postav web build a&nbsp;odevzdej</h2>
-<pre class="sgbn-code" style="margin-top:46px"><span class="c"># testy systémů hry a scénáře</span>
+  <div class="sgbn-lane">
+    <span class="lb">V&nbsp;editoru</span>
+    <p>Řekni asistentovi: <b>„postav web build a&nbsp;zabal ho do ZIPu, nahraj ho na web jamu“</b></p>
+  </div>
+  <div class="sgbn-lane dev">
+    <span class="lb">Pro programátory</span>
+<pre class="sgbn-code"><span class="c"># testy systémů hry a scénáře</span>
 <span class="k">target/nox/nox test</span> moje_hra
-
 <span class="c"># web build do moje_hra/.nox/web, --serve ho rovnou pustí v prohlížeči</span>
 <span class="k">target/nox/nox build web</span> moje_hra --target dev --serve
-
 <span class="c"># volitelně APK</span>
 <span class="k">target/nox/nox build android</span> moje_hra --target dev</pre>
-  <div class="lesson" style="margin-top:40px">Na web jamu <b class="sgbn-nw">nox-gamejam.studio-0b0.workers.dev</b> nahraješ <b>ZIP složky .nox/web</b> a&nbsp;jednostránku. Hra se pak hraje v&nbsp;prohlížeči přímo v&nbsp;galerii. Uzávěrka <b>čt 17.&nbsp;12. v&nbsp;18:00</b>, platí poslední verze.</div>
-  <aside class="notes">Web build je doporučený, protože si pak hru zahraje celá firma při hlasování. Verze můžete nahrávat průběžně. APK nebo video jsou doplněk. Odevzdat jde přes web jamu nebo přes jeho MCP z&nbsp;Claude Code. Kdo nechce psát příkazy, řekne asistentovi v&nbsp;editoru: postav web build.</aside>
+  </div>
+  <p class="sgbn-small" style="margin:14px 0 0 300px">Složka <span class="sgbn-mono">.nox</span> je ve Finderu skrytá: zkratka <b style="color:#fff">Cmd+Shift+tečka</b> ukáže skryté složky.</p>
+  <div class="lesson" style="margin-top:28px">Na web jamu <b class="sgbn-nw">nox-gamejam.studio-0b0.workers.dev</b> nahraješ <b>ZIP složky .nox/web</b> a&nbsp;jednostránku. Hra se pak hraje v&nbsp;prohlížeči přímo v&nbsp;galerii. Uzávěrka <b>čt 17.&nbsp;12. v&nbsp;18:00</b>, platí poslední verze.</div>
+  <aside class="notes">Web build je doporučený, protože si pak hru zahraje celá firma při hlasování. Verze můžete nahrávat průběžně. APK nebo video jsou doplněk. Odevzdat jde přes web jamu nebo přes jeho MCP z&nbsp;Claude Code. Kdo nechce psát příkazy, řekne asistentovi v&nbsp;editoru, ať build postaví, zabalí a&nbsp;nahraje. Kdo ZIP dělá ručně: složka .nox je ve Finderu skrytá, ukáže ji Cmd+Shift+tečka.</aside>
 </section>
 
 <!-- 26 -->
 <section class="slide" data-part="D" data-who="david">
   <h2>Na jam backend nepotřebuješ</h2>
   <p class="sub">Engine má v&nbsp;sobě náhradu serveru. Žebříček nebo uložení hry vyzkoušíš bez skutečného backendu a&nbsp;nic nerozbiješ.</p>
-  <div class="sgbn-split" style="margin-top:44px">
-    <div style="max-width:800px">
-      <ul class="sgbn-list sm">
-        <li>hráč je přihlášený jako host hned po startu</li>
-        <li>z&nbsp;enginu: účet, uložená hra, nastavení na dálku, eventy, žebříčky</li>
-        <li>chceš ostrý SGB? <b>Klíč hry ti dá David</b>, patří do sekce backend v&nbsp;game.json</li>
-      </ul>
-      <div class="lesson" style="margin-top:36px; font-size:27px">Klíč hry <b>gk_</b> smí do buildu, je veřejný. <b>Nikdy</b> do hry nedávej admin ani serverový klíč.</div>
-    </div>
-<pre class="sgbn-code" style="font-size:22px">"backend": {
-  "environments": {
-    "production": {
-      "url": "https://…workers.dev",
-      "game_key": "gk_…",
-      "release": true
-    }
-  }
-}</pre>
+  <div style="margin-top:44px; max-width:1300px">
+    <ul class="sgbn-list">
+      <li>hráč je přihlášený jako host hned po startu</li>
+      <li>z&nbsp;enginu: účet, uložená hra, nastavení na dálku, eventy, žebříčky</li>
+      <li>chceš ostrý SGB? <b>Klíč hry ti dá David</b>, patří do sekce <span class="sgbn-mono">backend</span> v&nbsp;<span class="sgbn-mono">game.json</span></li>
+    </ul>
+    <div class="lesson" style="margin-top:44px">Klíč hry <b>gk_</b> smí do buildu, je veřejný. <b>Nikdy</b> do hry nedávej admin ani serverový klíč.</div>
   </div>
-  <aside class="notes">Pro jam není backend povinný. Engine má zabudovaný mock, který se chová jako server, takže editor i&nbsp;nox run jedou proti němu. Kdo chce ostrý backend, dostane klíč hry. Klíč gk_ je jako apiKey u&nbsp;Firebase, patří do buildu; admin a&nbsp;serverové klíče patří jen do backendu. Příkaz backend.test ověří prostředí testovacím hostem a&nbsp;Integrations panel v&nbsp;editoru ukáže, kdo co obsluhuje.</aside>
+  <aside class="notes">Pro jam není backend povinný. Engine má zabudovaný mock, který se chová jako server, takže editor i&nbsp;nox run jedou proti němu. Kdo chce ostrý backend, dostane klíč hry. Klíč gk_ je jako apiKey u&nbsp;Firebase, patří do buildu; admin a&nbsp;serverové klíče patří jen do backendu. V game.json je to backend, environments, production a&nbsp;v&nbsp;něm url, game_key a&nbsp;release: true. Příkaz backend.test ověří prostředí testovacím hostem a&nbsp;Integrations panel v&nbsp;editoru ukáže, kdo co obsluhuje.</aside>
 </section>
 
 <!-- 27 -->
@@ -621,32 +681,24 @@ claude mcp add --transport http warcamp http://127.0.0.1:<span class="k">27530</
 </section>
 
 <!-- 28 -->
-<section class="slide sgbn-grow" data-part="E" data-who="david">
-  <h2>Nejlepší hry z&nbsp;jamu dostanou v&nbsp;lednu slot v&nbsp;CPI testech</h2>
-  <p class="sgbn-small" style="font-size:24px; margin-top:16px">CPI test: reklamou změříme, jestli hra zaujme a&nbsp;kolik stojí jeden hráč.</p>
-  <div class="duo">
-    <div><h3>SharedGameBackend</h3><ul>
-      <li>po svátcích k&nbsp;hráčům, postupně</li>
-      <li>společná vrstva všech titulů 2027: <b>NOX ID, klany, PvP</b></li>
-    </ul></div>
-    <div><h3>NoxEngine</h3><ul>
-      <li><b>GameJam</b> je největší test, jestli s&nbsp;ním umí pracovat celá firma</li>
-      <li>větší investice jen po předem daných testech: telefon, SDK, <b>srovnání s&nbsp;Unity</b></li>
-    </ul></div>
-  </div>
-  <p class="sgbn-peak">Titul #5 může začít zítra.</p>
-  <aside class="notes">SGB je jistota, na které stavíme rok 2027, live-ops pak řídíme z&nbsp;dashboardu i&nbsp;agenty. NoxEngine je otevřená otázka a&nbsp;vy jste od zítřka součástí odpovědi: v&nbsp;Q1 přijdou prototypy strategické větve, Warcamp a&nbsp;koncepty z&nbsp;jamu. Když na něm za devět dní vznikne pár dobrých her, je to silný argument. Když ne, víme to levně a&nbsp;včas.</aside>
+<section class="slide sgbn-grow" style="display:flex; flex-direction:column" data-part="E" data-who="david">
+  <h2>Titul #5 může začít zítra.</h2>
+  <p class="sub">Nejlepší hry z&nbsp;jamu dostanou v&nbsp;lednu slot v&nbsp;CPI testech: reklamou změříme, jestli hra zaujme a&nbsp;kolik stojí jeden hráč.</p>
+  <aside class="notes">Shrnutí: SGB jde po svátcích k&nbsp;hráčům postupně a&nbsp;nese NOX ID, klany a&nbsp;PvP pro všechny tituly 2027. NoxEngine dostane větší investici jen po testech na telefonu, SDK a&nbsp;srovnání s&nbsp;Unity. SGB je jistota, na které stavíme rok 2027, live-ops pak řídíme z&nbsp;dashboardu i&nbsp;agenty. NoxEngine je otevřená otázka a&nbsp;vy jste od zítřka součástí odpovědi: v&nbsp;Q1 přijdou prototypy strategické větve, Warcamp a&nbsp;koncepty z&nbsp;jamu. Když na něm za devět dní vznikne pár dobrých her, je to silný argument. Když ne, víme to levně a&nbsp;včas.</aside>
 </section>
 
 <!-- 29 -->
 <section class="slide end" data-part="E" data-who="david czode">
   <h2>Otázky?</h2>
-  <div class="where sgbn-where">
-    <span class="pill hi">instalace s&nbsp;námi hned po přednášce</span>
-    <span class="pill hi">web jamu: nox-gamejam.studio-0b0.workers.dev</span>
-    <span class="pill">start jamu st 9.&nbsp;12. v&nbsp;10:00</span>
-    <span class="pill">github.com/NoxgamesStudio/NoxEngine</span>
-    <span class="pill">hry v&nbsp;prohlížeči: noxengine.studio-0b0.workers.dev</span>
+  <div class="sgbn-endg">
+    <div class="sgbn-qr"><svg role="img" aria-label="QR kód na web jamu nox-gamejam.studio-0b0.workers.dev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#000000" d="M4 4.5h7m4 0h1m2 0h1m1 0h1m2 0h2m1 0h7M4 5.5h1m5 0h1m5 0h2m1 0h2m5 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h3m3 0h1m3 0h2M4 12.5h1m1 0h5m4 0h1m1 0h1m3 0h1m2 0h1m1 0h5M5 13.5h1m1 0h1m3 0h1m1 0h1m1 0h3m2 0h9m3 0h1M7 14.5h4m1 0h1m1 0h1m1 0h4m2 0h1m4 0h2M7 15.5h3m1 0h1m2 0h2m7 0h2m1 0h2m1 0h1m1 0h1M5 16.5h2m2 0h5m2 0h6m1 0h1m5 0h2M4 17.5h4m4 0h1m7 0h4m1 0h2m1 0h1m3 0h1M4 18.5h1m3 0h1m1 0h3m1 0h2m2 0h4m2 0h2m2 0h3M5 19.5h2m2 0h1m2 0h4m4 0h1m3 0h1m6 0h1M5 20.5h3m2 0h2m1 0h1m3 0h2m2 0h3m3 0h1m1 0h2M4 21.5h1m1 0h1m1 0h2m1 0h2m7 0h9m1 0h1m1 0h1M4 22.5h1m5 0h3m1 0h3m1 0h3m3 0h1m1 0h2m2 0h1M4 23.5h1m3 0h1m2 0h1m3 0h2m1 0h1m1 0h1m6 0h1m3 0h1M4 24.5h1m1 0h2m1 0h3m1 0h2m2 0h6m1 0h5m1 0h3M12 25.5h2m4 0h1m1 0h1m3 0h1m3 0h5M4 26.5h7m5 0h4m2 0h3m1 0h1m1 0h3M4 27.5h1m5 0h1m1 0h5m3 0h1m1 0h3m3 0h1m2 0h2M4 28.5h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h1m2 0h5m1 0h3M4 29.5h1m1 0h3m1 0h1m1 0h2m1 0h3m4 0h1m1 0h1m4 0h4M4 30.5h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h1m1 0h2m1 0h8M4 31.5h1m5 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1M4 32.5h7m1 0h1m1 0h2m1 0h7m3 0h1m2 0h1"/></svg></div>
+    <div class="where sgbn-where">
+      <span class="pill hi">web jamu: nox-gamejam.studio-0b0.workers.dev</span>
+      <span class="pill hi">instalace s&nbsp;námi hned po přednášce</span>
+      <span class="pill">start jamu st 9.&nbsp;12. v&nbsp;10:00</span>
+      <span class="pill">github.com/NoxgamesStudio/NoxEngine</span>
+      <span class="pill">hry v&nbsp;prohlížeči: noxengine.studio-0b0.workers.dev</span>
+    </div>
   </div>
   <aside class="notes">Prostor na otázky k&nbsp;backendu i&nbsp;enginu. Kdo chce, může si hned po přednášce s&nbsp;námi projít instalaci na vlastním notebooku, ať zítra v&nbsp;deset nezačínáte buildem.</aside>
 </section>
