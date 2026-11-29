@@ -10,7 +10,7 @@
     menu.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!nav.classList.contains('open')); });
     document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !nav.contains(e.target)) setOpen(false); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); menu.focus(); }
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); menu.focus(); }
     });
   }
 

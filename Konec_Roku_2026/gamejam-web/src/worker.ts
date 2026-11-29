@@ -169,7 +169,7 @@ function page(c: Ctx, title: string, body: string, opts: { status?: number; wide
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=8"></head>
+<link rel="stylesheet" href="/assets/app.css?v=9"></head>
 <body><a class="skip" href="#main">Přeskočit na obsah</a>
 <header class="top"><div class="bar">
 <a class="brand" href="/" aria-label="GameJam 2026, úvod"><img src="/assets/noxgames-logo.png" alt="NOXGAMES" width="120" height="24"><span>GameJam 2026</span></a>
@@ -178,7 +178,7 @@ function page(c: Ctx, title: string, body: string, opts: { status?: number; wide
 </div></header>
 <main id="main" class="${opts.wide ? 'wide' : ''}">${flash}${body}</main>
 <footer class="foot"><div><span>NOXGAMES GameJam 2026 · 9. až 17. 12., vyhodnocení 18. 12.</span><span>Pomoc: David a Čoud</span></div></footer>
-<script src="/assets/app.js?v=8" defer></script></body></html>`;
+<script src="/assets/app.js?v=9" defer></script></body></html>`;
   return new Response(html, { status: opts.status || 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 }
 
@@ -429,7 +429,7 @@ async function projectPage(c: Ctx): Promise<Response> {
       <form method="post" action="/projekt/build" enctype="multipart/form-data" class="form panel upload">
         <h2>Web build</h2>
         ${p.build_version ? `<p>Nahráno ${esc(pragueTime(p.build_at))}, ${p.build_files} souborů, ${mb(p.build_bytes)}. <a href="${playUrl(c.env, p)}" target="_blank" rel="noopener">Zahrát</a></p>` : '<p class="muted">Zatím nic. ZIP obsahu složky <code>moje_hra/.nox/web</code> z <code>nox build web</code>.</p>'}
-        ${uploadBlock ? `<p class="hint">${esc(uploadBlock)}</p>` : `<label>ZIP s buildem <span class="hint">do ${LIMITS.buildZipMB} MB, platí poslední verze</span><input type="file" name="file" accept=".zip,application/zip" required></label>
+        ${uploadBlock ? `<p class="hint">${esc(uploadBlock)}</p>` : `<label>ZIP s buildem <span class="hint">povinný hratelný build (nebo odkaz na APK či video vlevo), do ${LIMITS.buildZipMB} MB, platí poslední verze</span><input type="file" name="file" accept=".zip,application/zip" required></label>
         <button class="btn" type="submit">Nahrát build</button><progress class="up-progress" max="100" value="0" hidden></progress><p class="up-status hint" aria-live="polite"></p>`}
       </form>
       <form method="post" action="/projekt/obrazek" enctype="multipart/form-data" class="form panel upload">

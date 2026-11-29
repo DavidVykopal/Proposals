@@ -50,7 +50,7 @@
 .gj-sub .r { display: grid; grid-template-columns: 420px 190px 1fr; gap: 30px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--line); font-size: 27px; }
 .gj-sub .r:first-child { border-top: 1px solid var(--line); }
 .gj-sub .r b { font: 800 32px Montserrat, sans-serif; }
-.gj-sub .r .s { font: 700 18px Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; padding: 6px 12px; border-radius: 8px; justify-self: start; white-space: nowrap; }
+.gj-sub .r .s { font: 700 22px Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; padding: 6px 12px; border-radius: 8px; justify-self: start; white-space: nowrap; }
 .gj-sub .r .s.dec { background: rgba(0, 210, 255, 0.14); color: var(--cyan); }
 .gj-sub .r em { font-style: normal; color: var(--muted); line-height: 1.4; }
 .gj-sub .r em code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; color: #e3f1ff; }
@@ -98,7 +98,7 @@
 .gj-jam { margin-top: 44px; }
 .gj-jam span { display: block; font: 600 22px Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); margin-bottom: 8px; }
 .gj-jam b { display: block; font: 800 120px/1 'JetBrains Mono', monospace; letter-spacing: 0.02em; color: #fff; }
-.gj-qr { display: block; width: 270px; height: 270px; padding: 18px; border-radius: 20px; background: #fff; }
+.gj-qr { display: block; width: 270px; height: 270px; padding: 30px; border-radius: 20px; background: #fff; }
 .gj-qr svg { display: block; width: 100%; height: 100%; }
 .gj-qrcap { margin: 12px 0 0; font-size: 22px; color: var(--faint); text-align: center; }
 .gj-web .loop { margin-top: 64px; }
@@ -167,9 +167,9 @@
 <!-- 1 -->
 <section class="slide title gj-title" data-part="" data-who="david">
   <h1>GameJam <span class="cyan">2026</span></h1>
-  <p class="sub">Devět dní, celá firma, jedna podmínka. Start ve středu 9. 12. v&nbsp;10:00.</p>
+  <p class="sub">Devět dní, celá firma, jedna podmínka. Start ve&nbsp;středu 9.&nbsp;12. v&nbsp;10:00.</p>
   <div class="gj-phones" aria-hidden="true">
-    <img src="pvp_pair.jpg" alt="">
+    <img src="pvp_pair.jpg" alt="" style="object-position: left top">
     <img src="hexapolis_final_mid.jpg" alt="">
     <img src="doodle_legions.jpg" alt="">
   </div>
@@ -245,9 +245,9 @@
   <div class="gj-sub">
     <div class="r"><b>Název hry a&nbsp;téma</b><span class="s dec">povinné</span><em>téma z&nbsp;nabídky, kterou ukážu za chvíli</em></div>
     <div class="r"><b>Jednostránka</b><span class="s dec">povinné</span><em>Markdown, 10 až 20 řádků: co to je, pro koho, jak se hraje, proč v&nbsp;roce 2027, na co navazuje</em></div>
-    <div class="r"><b>Web build</b><span class="s grow">doporučené</span><em>ZIP složky <code>.nox/web</code> z&nbsp;<code>nox build web</code>, hra jde hrát přímo na webu jamu</em></div>
+    <div class="r"><b>Hratelný build</b><span class="s dec">povinné</span><em>ideálně web build: ZIP složky <code>.nox/web</code>, hra jde hrát přímo na webu jamu; jinak APK nebo video</em></div>
     <div class="r"><b>Screenshot</b><span class="s grow">doporučené</span><em>náhled v&nbsp;galerii</em></div>
-    <div class="r"><b>APK nebo video</b><span class="s hold">volitelné</span><em>odkaz jako doplněk</em></div>
+    <div class="r"><b>Kam</b><span class="s hold">web nebo MCP</span><em>všechno odevzdáš na webu jamu, nebo to za tebe nahraje agent</em></div>
   </div>
   <aside class="notes">Odevzdává se přes web jamu nebo přes MCP z Claude Code. Povinný je název, téma a jednostránka. Velmi doporučuju web build, protože si hru pak všichni zahrají v prohlížeči a hlasuje se mnohem líp. Screenshot dělá náhled v galerii.</aside>
 </section>
@@ -412,14 +412,14 @@
   <h2>Hlasuje celá firma</h2>
   <div class="gj-vote">
     <div class="gj-podium">
-      <div><i class="grow-y" style="height:500px;--i:0"><b>3</b><span>body</span></i></div>
-      <div><i class="grow-y" style="height:360px;--i:1"><b>2</b><span>body</span></i></div>
-      <div><i class="grow-y" style="height:230px;--i:2"><b>1</b><span>bod</span></i></div>
+      <div><i class="grow-y" style="height:500px;--i:0"><b>3</b><span>body · favorit</span></i></div>
+      <div><i class="grow-y" style="height:360px;--i:1"><b>2</b><span>body · druhá</span></i></div>
+      <div><i class="grow-y" style="height:230px;--i:2"><b>1</b><span>bod · třetí</span></i></div>
     </div>
     <ul>
       <li>Každý s&nbsp;účtem rozdá <b>3 hlasy třem různým hrám</b>, i&nbsp;ten, kdo nic neodevzdal.</li>
       <li>Pro <b>vlastní hru</b> hlasovat nejde.</li>
-      <li>Ukázka hry na večírku: <b>nejvýš 3 minuty</b>.</li>
+      <li>Ukázka hry na večírku: <b>nejvýš 3 minuty</b> (návrh).</li>
       <li>Vyhrává nejvíc bodů. Při shodě rozhodne exekutiva.</li>
     </ul>
   </div>
@@ -447,7 +447,7 @@
 </section>
 
 <!-- 18 -->
-<section class="slide end gj-end" data-part="E" data-who="david">
+<section class="slide end gj-end" data-part="" data-who="david">
   <h2>Středa 9. 12.<span class="cyan">10:00 start.</span></h2>
   <div class="where"><span class="pill gj-code">nox-gamejam.studio-0b0.workers.dev</span><span class="pill jam">JAM-YXSK</span><span class="pill">jediná podmínka: běží v&nbsp;NoxEngine</span><span class="pill">uzávěrka čt 17. 12. 18:00</span></div>
   <p class="next"><b>Zítra 10:00:</b> přednášky, účty, MCP</p>

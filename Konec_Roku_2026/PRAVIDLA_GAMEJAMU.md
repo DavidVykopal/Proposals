@@ -65,8 +65,8 @@ Na webu jamu (nebo přes MCP, kapitola 8) u svého projektu vyplníš:
 |---|---|---|
 | Název hry a téma | ano | téma z tabulky v kapitole 5 |
 | Jednostránka | ano | Markdown, stačí 10 až 20 řádků |
-| Web build | doporučené | ZIP složky `.nox/web` z `nox build web`, web ho rozbalí a hra jde hrát v prohlížeči |
-| Odkaz na APK nebo video | volitelné | |
+| Hratelný build | ano | ideálně web build: ZIP složky `.nox/web` z `nox build web`, web ho rozbalí a hra jde hrát v prohlížeči; jinak odkaz na APK nebo video |
+| Odkaz na APK nebo video | jen když není web build | |
 | Obrázek nebo screenshot | doporučené | náhled v galerii |
 
 Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **čt 17. 12. 18:00**.

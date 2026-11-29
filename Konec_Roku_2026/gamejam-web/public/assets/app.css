@@ -94,7 +94,7 @@ main.wide { max-width: 1180px; }
 .status { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 28px 0 32px; }
 .phase { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; border-radius: 999px; border: 1px solid var(--line-2); font-weight: 600; font-size: 15px; }
 .phase::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--faint); }
-.phase-jam::before, .phase-hlasovani::before { background: var(--ok); box-shadow: 0 1px 8px rgba(60, 207, 142, 0.6); animation: pulse 2s ease-in-out infinite; }
+.phase-jam::before, .phase-hlasovani::before { background: var(--ok); animation: pulse 2s ease-in-out infinite; }
 .phase-registrace::before { background: var(--cyan); }
 .phase-vysledky::before { background: var(--amber); }
 @keyframes pulse { 50% { opacity: 0.45; } }
@@ -365,3 +365,9 @@ pre { position: relative; }
 .winner.tie { display: block; }
 .winner.tie h2 { font-size: clamp(26px, 3.4vw, 38px); margin-top: 12px; }
 .auth .form + .muted { margin-top: 20px; }
+
+.pre-copy { min-height: 44px; min-width: 44px; }
+.prize .muted { max-width: 62ch; }
+.doc { max-width: 64ch; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+.results li a { min-height: 44px; justify-content: center; }
