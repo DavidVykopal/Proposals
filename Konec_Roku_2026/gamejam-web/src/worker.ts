@@ -23,7 +23,7 @@ export default {
       return res;
     } catch (e) {
       console.error(e);
-      return new Response('Něco se pokazilo. Zkus to znovu, případně napiš Davidovi.', { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+      return new Response(`<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Chyba · GameJam 2026</title><link rel="stylesheet" href="/assets/app.css"></head><body><main><section class="narrow"><h1>Něco se pokazilo</h1><p class="lead">Na naší straně nastala chyba. Zkus to za chvíli znovu, případně napiš Davidovi.</p><p><a class="btn" href="/">Zpět na úvod</a></p></section></main></body></html>`, { status: 500, headers: { 'content-type': 'text/html; charset=utf-8' } });
     }
   },
 };
@@ -66,6 +66,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     case '/vysledky': return resultsPage(c);
     case '/admin': return c.user.is_admin ? adminPage(c) : notFound(c);
     case '/admin/faze': return c.user.is_admin && post ? doPhase(c) : notFound(c);
+    case '/admin/heslo': return c.user.is_admin && post ? resetPassword(c) : notFound(c);
   }
   const game = /^\/hry\/([a-z0-9]{10})$/.exec(path);
   if (game) return gamePage(c, game[1]);
@@ -168,7 +169,7 @@ function page(c: Ctx, title: string, body: string, opts: { status?: number; wide
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=5"></head>
+<link rel="stylesheet" href="/assets/app.css?v=7"></head>
 <body><a class="skip" href="#main">Přeskočit na obsah</a>
 <header class="top"><div class="bar">
 <a class="brand" href="/" aria-label="GameJam 2026, úvod"><img src="/assets/noxgames-logo.png" alt="NOXGAMES" width="120" height="24"><span>GameJam 2026</span></a>
@@ -177,7 +178,7 @@ function page(c: Ctx, title: string, body: string, opts: { status?: number; wide
 </div></header>
 <main id="main" class="${opts.wide ? 'wide' : ''}">${flash}${body}</main>
 <footer class="foot"><div><span>NOXGAMES GameJam 2026 · 9. až 17. 12., vyhodnocení 18. 12.</span><span>Pomoc: David a Čoud</span></div></footer>
-<script src="/assets/app.js?v=5" defer></script></body></html>`;
+<script src="/assets/app.js?v=6" defer></script></body></html>`;
   return new Response(html, { status: opts.status || 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 }
 
@@ -194,10 +195,13 @@ const back = (path: string, msg: string, kind: 'ok' | 'err' = 'ok') => redirect(
 
 /* ---------- public pages ---------- */
 
+const plural = (n: number, one: string, few: string, many: string) => `${n} ${n === 1 ? one : n >= 2 && n <= 4 ? few : many}`;
+
 function countdown(env: Env, phase: Phase): { label: string; target: string } | null {
   const now = Date.now();
+  if (phase !== 'registrace' && phase !== 'jam') return null;
   if (now < Date.parse(env.JAM_START)) return { label: 'Do startu jamu zbývá', target: env.JAM_START };
-  if (now < Date.parse(env.JAM_DEADLINE) && (phase === 'jam' || phase === 'registrace')) return { label: 'Do uzávěrky zbývá', target: env.JAM_DEADLINE };
+  if (now < Date.parse(env.JAM_DEADLINE)) return { label: 'Do uzávěrky zbývá', target: env.JAM_DEADLINE };
   return null;
 }
 
@@ -210,16 +214,23 @@ function fmtLeft(ms: number): string {
 function home(c: Ctx): Response {
   const cd = countdown(c.env, c.phase);
   const phase = PHASES.find((p) => p.id === c.phase)!;
-  const cta = c.user
-    ? `<a class="btn" href="/projekt">Můj projekt</a><a class="btn ghost" href="/engine">Jak začít s NoxEngine</a>`
-    : `<a class="btn" href="/registrace">Založit účet</a><a class="btn ghost" href="/prihlaseni">Přihlásit se</a>`;
-  const schedule = [
-    ['po 7. 12.', '13:00', 'Ceremonie konce roku', 'představení jamu, témat a webu'],
-    ['út 8. 12.', '10:00', 'Den přednášek', 'State of AI, SharedBackend a NoxEngine, účty a týmy'],
-    ['st 9. 12.', '10:00', 'Start jamu', 'od teď se vyvíjí'],
-    ['čt 17. 12.', '18:00', 'Uzávěrka', 'platí poslední nahraná verze'],
-    ['pá 18. 12.', 'večírek', 'Ukázky a hlasování', 'vyhlášení vítězů'],
+  const login = (next: string) => `/prihlaseni?next=${encodeURIComponent(next)}`;
+  const ctaByPhase: Record<Phase, string> = {
+    registrace: c.user ? `<a class="btn" href="/projekt">Můj projekt</a><a class="btn ghost" href="/engine">Jak začít s NoxEngine</a>` : `<a class="btn" href="/registrace">Založit účet</a><a class="btn ghost" href="/prihlaseni">Přihlásit se</a>`,
+    jam: c.user ? `<a class="btn" href="/projekt">Můj projekt</a><a class="btn ghost" href="/hry">Co dělají ostatní</a>` : `<a class="btn" href="/registrace">Založit účet</a><a class="btn ghost" href="/prihlaseni">Přihlásit se</a>`,
+    uzavreno: `<a class="btn" href="${c.user ? '/hry' : login('/hry')}">Projít hry</a>`,
+    hlasovani: `<a class="btn big" href="${c.user ? '/hlasovani' : login('/hlasovani')}">Hlasovat</a><a class="btn ghost" href="${c.user ? '/hry' : login('/hry')}">Projít hry</a>`,
+    vysledky: `<a class="btn big" href="${c.user ? '/vysledky' : login('/vysledky')}">Výsledky</a><a class="btn ghost" href="${c.user ? '/hry' : login('/hry')}">Projít hry</a>`,
+  };
+  const cta = ctaByPhase[c.phase];
+  const schedule: [string, string, string, string, string][] = [
+    ['po 7. 12.', '13:00', 'Ceremonie konce roku', 'představení jamu, témat a webu', '2026-12-07T12:00:00Z'],
+    ['út 8. 12.', '10:00', 'Den přednášek', 'State of AI, SharedBackend a NoxEngine, účty a týmy', '2026-12-08T09:00:00Z'],
+    ['st 9. 12.', '10:00', 'Start jamu', 'od teď se vyvíjí', c.env.JAM_START],
+    ['čt 17. 12.', '18:00', 'Uzávěrka', 'platí poslední nahraná verze', c.env.JAM_DEADLINE],
+    ['pá 18. 12.', 'večírek', 'Ukázky a hlasování', 'vyhlášení vítězů', '2026-12-18T15:00:00Z'],
   ];
+  const nowIdx = c.phase === 'hlasovani' || c.phase === 'vysledky' ? 4 : schedule.reduce((idx, row, i) => (Date.now() >= Date.parse(row[4]) ? i : idx), -1);
   const body = `
 <section class="hero">
   <h1>GameJam <span>2026</span></h1>
@@ -233,13 +244,13 @@ function home(c: Ctx): Response {
 
 <section class="block">
   <h2>Harmonogram</h2>
-  <ol class="timeline">${schedule.map(([d, t, h, s]) => `<li><time>${d}<small>${t}</small></time><div><b>${h}</b><span>${s}</span></div></li>`).join('')}</ol>
+  <ol class="timeline">${schedule.map(([d, t, h, s], i) => `<li class="${i < nowIdx ? 'done' : i === nowIdx ? 'now' : ''}"${i === nowIdx ? ' aria-current="step"' : ''}><time>${d}<small>${t}</small></time><div><b>${h}</b><span>${s}</span>${i === nowIdx ? '<em class="now-tag">teď</em>' : ''}</div></li>`).join('')}</ol>
 </section>
 
 <section class="block split">
   <div>
     <h2>Témata</h2>
-    <p class="muted">Téma je volné. Body navíc dostane hra blízko produktové strategii 2027, kterou poprvé ukážeme na ceremonii.</p>
+    <p class="muted">Téma je volné. Napojení na produktovou strategii 2027 je jedno z kritérií hlasování, strategii poprvé ukážeme na ceremonii.</p>
   </div>
   <dl class="themes">${THEMES.map((t) => `<div><dt>${t.label}</dt><dd>${t.hint}</dd></div>`).join('')}</dl>
 </section>
@@ -277,19 +288,21 @@ function enginePage(c: Ctx): Response {
   <p class="lead">Náš engine v Rustu postavený pro AI agenty. Každá akce je příkaz, agent ho volá přes MCP stejně, jako ty klikáš v editoru. Hratelnost je v JSON datech, vzhled je skin ve složce.</p>
   <ul class="doclist">${Object.entries(ENGINE_DOCS).map(([k, d]) => `<li><a href="/engine/${k}"><b>${d.title}</b><span>${d.desc}</span></a></li>`).join('')}</ul>
   <h2>Nejrychlejší cesta</h2>
+  <p>Nejdřív si řekni Davidovi nebo Čoudovi o přístup do repa na GitHubu, jinak <code>git clone</code> skončí chybou. První build trvá asi 3 minuty.</p>
   <pre><code>git clone https://github.com/NoxgamesStudio/NoxEngine.git
 cd NoxEngine && ./run.sh nox
 target/nox/nox new moje_hra
 target/nox/nox run moje_hra --editor
 claude mcp add --transport http noxengine http://127.0.0.1:27500/mcp</code></pre>
   <p class="muted">Nová hra z <code>nox new</code> poslouchá na portu 27500, Warcamp na 27530 (pole <code>mcp_port</code> v <code>game.json</code>).</p>
-  <p class="muted">Živý web enginu s buildy, dokumentací a videi: <a href="https://noxengine.studio-0b0.workers.dev" rel="noopener" target="_blank">noxengine.studio-0b0.workers.dev</a>. Přístup k repu ti dá David nebo Čoud.</p>
+  <p class="muted">Živý web enginu s buildy, dokumentací a videi: <a href="https://noxengine.studio-0b0.workers.dev" rel="noopener" target="_blank">noxengine.studio-0b0.workers.dev</a>.</p>
 </section>`;
   return page(c, 'Engine', body);
 }
 
 function docPage(c: Ctx, key: string, title: string): Response {
-  const md = CONTENT[key] || '';
+  let md = CONTENT[key] || '';
+  if (key === 'rules') md = md.split('\n').filter((l) => !/^>\s*\*\*(Stav|Pro AI agenty)/.test(l)).join('\n');
   if (!md) return page(c, title, `<section class="narrow"><h1>${esc(title)}</h1><p>Dokument se připravuje.</p></section>`);
   const { html, headings } = renderMarkdown(md);
   const toc = headings.filter((h) => h.level === 2);
@@ -328,7 +341,7 @@ function loginPage(c: Ctx, error = '', username = '', status = 200): Response {
     <input type="hidden" name="next" value="${next}">
     <button class="btn" type="submit">Přihlásit se</button>
   </form>
-  <p class="muted">Ještě nemáš účet? <a href="/registrace">Založ si ho</a>. Zapomenuté heslo obnoví David.</p>
+  <p class="muted">Ještě nemáš účet? <a href="/registrace">Založ si ho</a>. Zapomenuté heslo ti obnoví David (v adminu vygeneruje nové).</p>
 </section>`;
   return page(c, 'Přihlásit se', body, { status });
 }
@@ -394,7 +407,7 @@ async function projectPage(c: Ctx): Promise<Response> {
       <label>Název hry<input name="title" required maxlength="${LIMITS.title}" value="${esc(p.title)}"${dis}></label>
       <label>Téma<select name="theme"${dis}>${themeOptions(p.theme)}</select></label>
       <label>Jednostránka <span class="hint">Markdown: co to je, pro koho, jak se hraje, proč v 2027, na co ze strategie navazuje, co je nové</span>
-        <textarea name="onepager" rows="14" maxlength="${LIMITS.onepager}"${dis}>${esc(p.onepager)}</textarea></label>
+        <textarea name="onepager" rows="14" maxlength="${LIMITS.onepager}" placeholder="## Co to je&#10;Jedna věta o hře.&#10;&#10;## Pro koho&#10;&#10;## Jak se hraje&#10;&#10;## Proč v roce 2027&#10;Na co navazuje ze strategie (Hex, strategie, reskin, CPI).&#10;&#10;## Co je nové&#10;Co vzniklo na jamu, z čeho jste vycházeli."${dis}>${esc(p.onepager)}</textarea></label>
       <label>Odkaz na APK <span class="hint">volitelné</span><input name="apk_url" type="url" value="${esc(p.apk_url)}" placeholder="https://"${dis}></label>
       <label>Odkaz na video <span class="hint">volitelné</span><input name="video_url" type="url" value="${esc(p.video_url)}" placeholder="https://"${dis}></label>
       <button class="btn" type="submit"${dis}>Uložit</button>
@@ -494,10 +507,9 @@ async function upload(req: Request, env: Env, kind: 'build' | 'cover', token: st
 
 /* ---------- profile / MCP tokens ---------- */
 
-async function profilePage(c: Ctx): Promise<Response> {
+async function profilePage(c: Ctx, fresh: string | null = null): Promise<Response> {
   const tokens = await c.env.DB.prepare('SELECT token_hash, hint, created_at, last_used_at FROM mcp_tokens WHERE user_id = ? ORDER BY created_at DESC')
     .bind(c.user!.id).all<{ token_hash: string; hint: string; created_at: string; last_used_at: string | null }>();
-  const fresh = c.url.searchParams.get('token');
   const fl = flashOf(c);
   const mcpUrl = `${c.env.PUBLIC_URL}/mcp`;
   const cmd = (t: string) => `claude mcp add --transport http gamejam ${mcpUrl} --header "Authorization: Bearer ${t}"`;
@@ -507,9 +519,9 @@ async function profilePage(c: Ctx): Promise<Response> {
   <p class="lead">${esc(c.user!.name)} <span class="muted">(${esc(c.user!.username)})</span></p>
   <h2>MCP jamu pro Claude Code</h2>
   <p>S tímhle MCP agent čte pravidla, témata a dokumentaci NoxEngine, spravuje tvůj projekt a tým, vyplní jednostránku a nahraje build. Token je osobní, nesdílej ho.</p>
-  ${fresh ? `<div class="token-box" role="status"><p><b>Nový token.</b> Zobrazí se jen teď, zkopíruj si příkaz:</p><pre><code>${esc(cmd(fresh))}</code></pre><button class="btn small copy" type="button" data-copy="${esc(cmd(fresh))}">Zkopírovat příkaz</button></div>` : ''}
+  ${fresh ? `<div class="token-box" role="status"><p><b>Nový token.</b> Zobrazí se jen teď, po obnovení stránky už ne. Zkopíruj si příkaz:</p><pre><code>${esc(cmd(fresh))}</code></pre><button class="btn small copy" type="button" data-copy="${esc(cmd(fresh))}">Zkopírovat příkaz</button></div>` : ''}
   <form method="post" action="/profil/token"><button class="btn" type="submit">${tokens.results.length ? 'Vygenerovat další token' : 'Vygenerovat token'}</button></form>
-  ${tokens.results.length ? `<div class="table"><table><thead><tr><th>Token</th><th>Vytvořen</th><th>Naposledy použit</th><th><span class="sr">Akce</span></th></tr></thead><tbody>${tokens.results.map((t) => `<tr><td><code>${esc(t.hint)}…</code></td><td>${esc(pragueTime(t.created_at))}</td><td>${esc(pragueTime(t.last_used_at)) || 'zatím ne'}</td><td><form method="post" action="/profil/token/smazat"><input type="hidden" name="id" value="${esc(t.token_hash)}"><button class="link danger" type="submit">Zrušit</button></form></td></tr>`).join('')}</tbody></table></div>` : ''}
+  ${tokens.results.length ? `<div class="table"><table><thead><tr><th>Token</th><th>Vytvořen</th><th>Naposledy použit</th><th><span class="sr">Akce</span></th></tr></thead><tbody>${tokens.results.map((t) => `<tr><td><code>${esc(t.hint)}…</code></td><td>${esc(pragueTime(t.created_at))}</td><td>${esc(pragueTime(t.last_used_at)) || 'zatím ne'}</td><td><form method="post" action="/profil/token/smazat" data-confirm="Zrušit tenhle token? Agent, který ho používá, ztratí přístup."><input type="hidden" name="id" value="${esc(t.token_hash)}"><button class="link danger" type="submit">Zrušit</button></form></td></tr>`).join('')}</tbody></table></div>` : ''}
   <h2>Co agent umí</h2>
   <dl class="tools">
     <div><dt><code>jam_info</code>, <code>jam_rules</code>, <code>jam_themes</code></dt><dd>stav jamu, pravidla, témata</dd></div>
@@ -529,7 +541,7 @@ async function newToken(c: Ctx): Promise<Response> {
   if ((count?.n || 0) >= 5) return back('/profil', 'Máš už 5 tokenů. Nějaký zruš.', 'err');
   const token = secretToken('gj_');
   await c.env.DB.prepare('INSERT INTO mcp_tokens (token_hash, user_id, hint) VALUES (?, ?, ?)').bind(await sha256(token), c.user!.id, token.slice(0, 8)).run();
-  return redirect(`/profil?token=${encodeURIComponent(token)}`);
+  return profilePage(c, token);
 }
 
 async function deleteToken(c: Ctx): Promise<Response> {
@@ -542,13 +554,16 @@ async function deleteToken(c: Ctx): Promise<Response> {
 
 async function galleryPage(c: Ctx): Promise<Response> {
   const items = await gallery(c.env);
+  const mine = await projectOf(c.env, c.user!.id);
+  const voting = c.phase === 'hlasovani';
   const body = `
 <section>
-  <div class="page-head"><h1>Hry</h1><p class="muted">${items.length ? `${items.length} ${items.length === 1 ? 'projekt' : items.length < 5 ? 'projekty' : 'projektů'}` : ''}</p></div>
+  <div class="page-head"><h1>Hry</h1><p class="muted">${items.length ? plural(items.length, 'projekt', 'projekty', 'projektů') : ''}</p></div>
+  ${voting ? '<p class="flash ok">Hlasování běží. <a href="/hlasovani">Dát body</a></p>' : ''}
   ${items.length ? `<ul class="gallery">${items.map((p) => `<li><a href="/hry/${p.id}">
     <div class="thumb">${p.cover_key ? `<img src="${coverUrl(c.env, p)}" alt="" loading="lazy">` : `<span>${esc(p.title.slice(0, 1).toUpperCase())}</span>`}</div>
     <b>${esc(p.title)}</b><span class="muted">${esc(themeLabel(p.theme))} · ${esc(p.members || '')}</span>
-    ${p.build_version ? '<span class="tag">hratelné</span>' : ''}</a></li>`).join('')}</ul>`
+    ${p.build_version ? '<span class="tag">hratelné</span>' : voting && p.votable ? '<span class="tag dim">jen jednostránka</span>' : ''}${mine?.id === p.id ? '<span class="tag mine">tvůj projekt</span>' : ''}</a></li>`).join('')}</ul>`
     : `<p class="empty">Zatím tu žádný projekt není. ${c.phase === 'registrace' || c.phase === 'jam' ? '<a href="/projekt">Založ první.</a>' : ''}</p>`}
 </section>`;
   return page(c, 'Hry', body, { wide: true });
@@ -569,6 +584,7 @@ async function gamePage(c: Ctx, id: string): Promise<Response> {
   </div>
   ${play ? `<div class="player" id="player"><iframe src="${play}" title="Hra ${esc(p.title)}" allow="fullscreen; autoplay; gamepad"></iframe></div>` : p.cover_key ? `<img class="cover" src="${coverUrl(c.env, p)}" alt="Náhled hry ${esc(p.title)}">` : '<p class="empty">Hra zatím nemá web build.</p>'}
   <div class="doc onepager">${one}</div>
+  ${c.phase === 'hlasovani' ? '<p class="game-vote"><a class="btn" href="/hlasovani">Dát body v hlasování</a></p>' : ''}
 </article>`;
   return page(c, p.title, body, { wide: true });
 }
@@ -594,11 +610,11 @@ async function votePage(c: Ctx, error = ''): Promise<Response> {
     <fieldset>
       <legend class="sr">Body pro hry</legend>
       <ul class="ballot">${options.map((p) => `<li>
-        <a class="ballot-game" href="/hry/${p.id}"><span class="thumb">${p.cover_key ? `<img src="${coverUrl(c.env, p)}" alt="" loading="lazy">` : `<span>${esc(p.title.slice(0, 1).toUpperCase())}</span>`}</span><span><b>${esc(p.title)}</b><span class="muted">${esc(themeLabel(p.theme))} · ${esc(p.members || '')}</span></span></a>
+        <a class="ballot-game" href="/hry/${p.id}" target="_blank" rel="noopener" title="Otevře se v nové záložce, body ti zůstanou"><span class="thumb">${p.cover_key ? `<img src="${coverUrl(c.env, p)}" alt="" loading="lazy">` : `<span>${esc(p.title.slice(0, 1).toUpperCase())}</span>`}</span><span><b>${esc(p.title)}</b><span class="muted">${esc(themeLabel(p.theme))} · ${esc(p.members || '')}</span></span></a>
         <span class="ballot-pts" role="group" aria-label="Body pro ${esc(p.title)}">${pts.map((pt) => `<label class="pt"><input type="radio" name="p${pt}" value="${p.id}"${votes[pt] === p.id ? ' checked' : ''} required><span>${pt}</span><span class="sr"> ${pt === 1 ? 'bod' : 'body'}</span></label>`).join('')}</span>
       </li>`).join('')}</ul>
     </fieldset>
-    <div class="vote-bar"><p class="vote-sum" aria-live="polite">${voted ? 'Hlas je uložený, můžeš ho změnit.' : 'Klikni u hry na počet bodů.'}</p><button class="btn" type="submit">${voted ? 'Změnit hlas' : 'Odevzdat hlas'}</button></div>
+    <div class="vote-bar"><p class="vote-sum" aria-live="polite">Klikni u hry na počet bodů.</p><button class="btn" type="submit">${voted ? 'Změnit hlas' : 'Odevzdat hlas'}</button></div>
   </form>
 </section>`;
   return page(c, 'Hlasování', body, fl);
@@ -610,21 +626,28 @@ async function doVote(c: Ctx): Promise<Response> {
   return err ? votePage(c, err) : back('/hlasovani', 'Díky, hlas je uložený.');
 }
 
-async function resultsTable(c: Ctx, top = 0): Promise<string> {
+async function resultsTable(c: Ctx, opts: { hero?: boolean } = {}): Promise<string> {
   const { rows, voters } = await results(c.env);
-  const list = top ? rows.slice(0, top) : rows;
   if (!rows.length) return '<p class="empty">Žádné projekty.</p>';
-  return `<p class="muted">Hlasovalo ${voters} lidí.</p><ol class="results">${list.map((r, i) => `<li class="${i === 0 && r.points > 0 ? 'win' : ''}"><span class="rank">${i + 1}.</span><a href="/hry/${r.id}"><b>${esc(r.title)}</b><span class="muted">${esc(r.members || '')}</span></a><span class="score"><b>${r.points}</b> b.<small>${r.firsts}× 3 body</small></span></li>`).join('')}</ol>`;
+  const ranked = rows.filter((r) => r.points > 0);
+  const items = await gallery(c.env);
+  const cover = (id: string) => { const g = items.find((x) => x.id === id); return g?.cover_key ? coverUrl(c.env, g) : ''; };
+  const win = opts.hero ? ranked[0] : undefined;
+  const hero = win ? `<div class="winner"><div class="winner-art">${cover(win.id) ? `<img src="${cover(win.id)}" alt="">` : ''}</div><div class="winner-text"><p class="winner-label">Vítěz GameJamu 2026</p><h2><a href="/hry/${win.id}">${esc(win.title)}</a></h2><p class="winner-team">${esc(win.members || '')}</p><p class="winner-pts"><b>${win.points}</b> ${win.points === 1 ? 'bod' : win.points <= 4 ? 'body' : 'bodů'}</p><p class="muted">Bonus 5 až 10 tis. Kč (částku schvaluje exekutiva) a slot v CPI pipeline v lednu.</p></div></div>` : '';
+  const list = win ? rows.filter((r) => r.id !== win.id) : rows;
+  const start = win ? 2 : 1;
+  return `${hero}<p class="muted">${voters === 1 ? 'Hlasoval 1 člověk' : voters >= 2 && voters <= 4 ? `Hlasovali ${voters} lidé` : `Hlasovalo ${voters} lidí`}.</p><ol class="results">${list.map((r, i) => `<li class="${!win && i === 0 && r.points > 0 ? 'win' : ''}"><span class="rank">${i + start}.</span><a href="/hry/${r.id}"><b>${esc(r.title)}</b><span class="muted">${esc(r.members || '')}</span></a><span class="score"><b>${r.points}</b> b.${r.firsts ? `<small>${r.firsts}× 3 body</small>` : ''}</span></li>`).join('')}</ol>`;
 }
 
 async function resultsPage(c: Ctx): Promise<Response> {
   if (c.phase !== 'vysledky' && !c.user?.is_admin) return page(c, 'Výsledky', '<section class="narrow"><h1>Výsledky</h1><p class="lead">Výsledky vyhlásíme na večírku 18. 12.</p></section>');
-  return page(c, 'Výsledky', `<section class="narrow"><h1>Výsledky</h1><p class="lead">Vítěz nebo vítězný tým získá bonus 5 až 10 tis. Kč (ke schválení), nejlepší hry slot v CPI pipeline v lednu. Při shodě bodů rozhoduje exekutiva.</p>${await resultsTable(c)}</section>`);
+  const banner = c.phase !== 'vysledky' ? '<p class="flash err" role="status">Průběžné výsledky, vidí je jen admin. Nepromítat, dokud nepřepneš fázi na Výsledky.</p>' : '';
+  return page(c, 'Výsledky', `<section class="results-page">${banner}<h1>Výsledky</h1><p class="lead">Při shodě bodů rozhoduje exekutiva.</p>${await resultsTable(c, { hero: true })}</section>`, { wide: true });
 }
 
 /* ---------- admin ---------- */
 
-async function adminPage(c: Ctx): Promise<Response> {
+async function adminPage(c: Ctx, notice = ''): Promise<Response> {
   const users = await c.env.DB.prepare(
     `SELECT u.name, u.username, u.created_at, p.title, p.id AS pid FROM users u LEFT JOIN members m ON m.user_id = u.id LEFT JOIN projects p ON p.id = m.project_id ORDER BY u.created_at`,
   ).all<{ name: string; username: string; created_at: string; title: string | null; pid: string | null }>();
@@ -633,16 +656,29 @@ async function adminPage(c: Ctx): Promise<Response> {
 <section>
   <h1>Admin</h1>
   <h2>Fáze jamu</h2>
-  <form method="post" action="/admin/faze" class="phases" data-confirm-phase>${PHASES.map((p) => `<button type="submit" name="phase" value="${p.id}" class="phase-btn${p.id === c.phase ? ' on' : ''}"${p.id === c.phase ? ' aria-pressed="true"' : ''}><b>${p.label}</b><span>${p.hint}</span></button>`).join('')}</form>
+  <form method="post" action="/admin/faze" class="phases" data-confirm-phase>${PHASES.map((p, i) => { const cur = PHASES.findIndex((x) => x.id === c.phase); return `<button type="submit" name="phase" value="${p.id}" class="phase-btn${i === cur ? ' on' : i === cur + 1 ? ' next' : ''}"${i === cur ? ' aria-pressed="true"' : ''}><em>${i === cur ? 'teď' : i === cur + 1 ? 'další krok' : ''}</em><b>${p.label}</b><span>${p.hint}</span></button>`; }).join('')}</form>
   <p class="muted">Start ${esc(pragueTime(c.env.JAM_START))}, uzávěrka ${esc(pragueTime(c.env.JAM_DEADLINE))} (nahrávání se po ní zavře samo, admini mohou dál). Kód jamu je secret JAM_CODE.</p>
   <div class="admin-grid">
-    <div><h2>Účastníci (${users.results.length})</h2><div class="table"><table><thead><tr><th>Jméno</th><th>Login</th><th>Projekt</th></tr></thead><tbody>${users.results.map((u) => `<tr><td>${esc(u.name)}</td><td><code>${esc(u.username)}</code></td><td>${u.pid ? `<a href="/hry/${u.pid}">${esc(u.title)}</a>` : '<span class="muted">bez projektu</span>'}</td></tr>`).join('')}</tbody></table></div></div>
+    <div><h2>Účastníci (${users.results.length})</h2><div class="table"><table><thead><tr><th>Jméno</th><th>Login</th><th>Projekt</th><th><span class="sr">Heslo</span></th></tr></thead><tbody>${users.results.map((u) => `<tr><td>${esc(u.name)}</td><td><code>${esc(u.username)}</code></td><td>${u.pid ? `<a href="/hry/${u.pid}">${esc(u.title)}</a>` : '<span class="muted">bez projektu</span>'}</td><td><form method="post" action="/admin/heslo" data-confirm="Vygenerovat nové heslo pro ${esc(u.username)}? Staré přestane platit a uživatel se odhlásí."><input type="hidden" name="username" value="${esc(u.username)}"><button class="link" type="submit">Nové heslo</button></form></td></tr>`).join('')}</tbody></table></div></div>
     <div><h2>Projekty (${items.length})</h2><div class="table"><table><thead><tr><th>Hra</th><th>Jednostránka</th><th>Build</th></tr></thead><tbody>${items.map((p) => `<tr><td><a href="/hry/${p.id}">${esc(p.title)}</a><br><span class="muted">${esc(p.members || '')}</span></td><td>${p.onepager ? 'ano' : '<span class="muted">ne</span>'}</td><td>${p.build_version ? esc(pragueTime(p.build_at)) : '<span class="muted">ne</span>'}</td></tr>`).join('')}</tbody></table></div></div>
   </div>
   <h2>Průběžné výsledky</h2>
+  <p class="muted">Vidí je jen admin, dokud nepřepneš fázi na Výsledky.</p>
   ${await resultsTable(c)}
 </section>`;
-  return page(c, 'Admin', body, { ...flashOf(c), wide: true });
+  return page(c, 'Admin', body, { ...(notice ? { flash: notice, flashKind: 'ok' as const } : flashOf(c)), wide: true });
+}
+
+async function resetPassword(c: Ctx): Promise<Response> {
+  const username = cleanText((await c.req.formData()).get('username'), 24).toLowerCase();
+  const u = await c.env.DB.prepare('SELECT id FROM users WHERE username = ?').bind(username).first<{ id: string }>();
+  if (!u) return back('/admin', 'Uživatel neexistuje.', 'err');
+  const pw = randomId(10);
+  await c.env.DB.batch([
+    c.env.DB.prepare('UPDATE users SET pw = ? WHERE id = ?').bind(await hashPassword(pw), u.id),
+    c.env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(u.id),
+  ]);
+  return adminPage(c, `Nové heslo pro ${username}: ${pw} (předej ho osobně, zobrazí se jen teď)`);
 }
 
 async function doPhase(c: Ctx): Promise<Response> {
