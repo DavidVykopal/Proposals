@@ -209,8 +209,8 @@
 .sai-win .bar span { margin-left: 12px; }
 .sai-win .body { display: grid; grid-template-columns: 330px 1fr 1fr; min-height: 470px; }
 .sai-win .sai-side { border-right: 1px solid rgba(0, 210, 255, 0.16); padding: 16px 14px; display: grid; align-content: start; gap: 10px; }
-.sai-win .sai-side h4 { margin: 0 0 4px; font: 700 15px Inter, sans-serif; color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; }
-.sai-wt { display: grid; grid-template-columns: 14px 1fr; gap: 4px 10px; align-items: center; padding: 10px 12px; border-radius: 10px; background: rgba(0, 77, 153, 0.18); }
+.sai-win .sai-lbl { margin: 0 0 4px; font: 700 15px Inter, sans-serif; color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; }
+.sai-wt { display: grid; grid-template-columns: 14px 1fr; gap: 4px 10px; align-items: center; padding: 10px 12px; border-radius: 10px; background: transparent; }
 .sai-wt.on { background: rgba(0, 210, 255, 0.14); box-shadow: inset 0 0 0 1px rgba(0, 210, 255, 0.45); }
 .sai-wt i { width: 12px; height: 12px; border-radius: 50%; }
 .sai-win .sai-wt b { display: block; color: #fff; font: 600 20px/1.3 Inter, sans-serif; letter-spacing: 0; margin: 0; }
@@ -218,7 +218,7 @@
 .sai-wt .run { background: var(--cyan); } .sai-wt .wait { background: #ffbd4a; } .sai-wt .done { background: #27b978; }
 .sai-pane { padding: 16px; display: grid; align-content: start; gap: 12px; border-right: 1px solid rgba(0, 210, 255, 0.16); }
 .sai-pane:last-child { border-right: 0; }
-.sai-pane h5 { margin: 0; font: 700 15px Inter, sans-serif; color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; }
+.sai-pane .sai-lbl { margin: 0; font: 700 15px Inter, sans-serif; color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; }
 .sai-msg { padding: 10px 12px; border-radius: 10px; font-size: 18px; line-height: 1.35; color: #d9ecff; background: rgba(255, 255, 255, 0.05); }
 .sai-msg.me { background: rgba(0, 123, 255, 0.25); }
 .sai-diff { font: 500 16px/1.5 ui-monospace, Menlo, monospace; color: #c9dcef; }
@@ -514,19 +514,19 @@
         <div class="bar"><i></i><i></i><i></i><span>Orca · NoxEngine</span></div>
         <div class="body">
           <div class="sai-side">
-            <h4>Worktrees</h4>
+            <p class="sai-lbl">Worktrees</p>
             <div class="sai-wt on"><i class="run"></i><b>jam-hex-rush</b><small>Claude Code pracuje</small></div>
             <div class="sai-wt"><i class="wait"></i><b>sgb-leaderboard</b><small>čeká na tvou odpověď</small></div>
             <div class="sai-wt"><i class="done"></i><b>fix-pvp-relay</b><small>hotovo, PR připravené</small></div>
             <div class="sai-wt"><i class="run"></i><b>cpi-doodle-ad</b><small>Codex renderuje</small></div>
           </div>
           <div class="sai-pane">
-            <h5>Chat s&nbsp;agentem</h5>
+            <p class="sai-lbl">Chat s&nbsp;agentem</p>
             <div class="sai-msg me">Zkrať partii na 3 minuty a&nbsp;ověř simulací.</div>
             <div class="sai-msg">200 zápasů hotovo, průměr 3:02, balanc 101 : 99. Screenshot přikládám.</div>
           </div>
           <div class="sai-pane">
-            <h5>Diff</h5>
+            <p class="sai-lbl">Diff</p>
             <div class="sai-diff"><span class="r">− "match_secs": 300</span><br><span class="a">+ "match_secs": 180</span></div>
             <div class="sai-note">Poznámka k&nbsp;řádku: pošli i&nbsp;kratší tutorial</div>
           </div>
