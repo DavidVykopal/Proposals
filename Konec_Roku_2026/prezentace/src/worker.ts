@@ -1,4 +1,4 @@
-interface Env { ASSETS: Fetcher; SITE_PASSWORD?: string }
+interface Env { ASSETS: Fetcher; SITE_PASSWORD?: string; KALK_PASSWORD?: string }
 
 const COOKIE = 'kr_s';
 const DAYS = 60;
@@ -8,9 +8,11 @@ export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     if (url.pathname === '/login' && req.method === 'POST') return login(req, env);
+    if (url.pathname === '/kalkulacka/login' && req.method === 'POST') return login(req, env, 'kalk');
     if (url.pathname === '/logout') return redirect('/', [cookie('', 0)]);
     if (url.pathname === '/assets/noxgames-logo.png' || url.pathname === '/favicon.ico') return env.ASSETS.fetch(req);
     if (!(await valid(req, env))) return loginPage(url, env);
+    if (url.pathname.startsWith('/kalkulacka') && !(await valid(req, env, 'kalk'))) return loginPage(url, env, 'kalk');
     const res = await env.ASSETS.fetch(req);
     const out = new Response(res.body, res);
     out.headers.set('cache-control', 'private, no-cache');
@@ -30,29 +32,34 @@ async function same(a: string, b: string): Promise<boolean> {
   return crypto.subtle.timingSafeEqual(ha, hb);
 }
 
-async function valid(req: Request, env: Env): Promise<boolean> {
-  if (!env.SITE_PASSWORD) return false;
-  const raw = (req.headers.get('cookie') || '').split(/;\s*/).find((c) => c.startsWith(COOKIE + '='))?.slice(COOKIE.length + 1);
+type Gate = 'site' | 'kalk';
+const gateCfg = (env: Env, g: Gate) => (g === 'kalk' ? { name: 'kr_k', pw: env.KALK_PASSWORD } : { name: COOKIE, pw: env.SITE_PASSWORD });
+
+async function valid(req: Request, env: Env, g: Gate = 'site'): Promise<boolean> {
+  const { name, pw } = gateCfg(env, g);
+  if (!pw) return false;
+  const raw = (req.headers.get('cookie') || '').split(/;\s*/).find((c) => c.startsWith(name + '='))?.slice(name.length + 1);
   if (!raw) return false;
   const [v, exp, sig] = raw.split('.');
   if (v !== 'v1' || !exp || !sig || Number(exp) < Date.now() / 1000) return false;
-  return same(sig, await hmac(env.SITE_PASSWORD, `v1.${exp}`));
+  return same(sig, await hmac(pw, `v1.${exp}`));
 }
 
-async function login(req: Request, env: Env): Promise<Response> {
+async function login(req: Request, env: Env, g: Gate = 'site'): Promise<Response> {
+  const { name, pw } = gateCfg(env, g);
   const form = await req.formData();
   const next = String(form.get('next') || '/');
   const safe = next.startsWith('/') && !next.startsWith('//') ? next : '/';
-  if (!env.SITE_PASSWORD || !(await same(String(form.get('password') || ''), env.SITE_PASSWORD))) {
+  if (!pw || !(await same(String(form.get('password') || ''), pw))) {
     await new Promise((r) => setTimeout(r, 700));
     return redirect(`${safe}${safe.includes('?') ? '&' : '?'}e=1`);
   }
   const exp = Math.floor(Date.now() / 1000) + DAYS * 86400;
-  return redirect(safe, [cookie(`v1.${exp}.${await hmac(env.SITE_PASSWORD, `v1.${exp}`)}`, DAYS * 86400)]);
+  return redirect(safe, [cookie(`v1.${exp}.${await hmac(pw, `v1.${exp}`)}`, DAYS * 86400, name)]);
 }
 
-function cookie(value: string, maxAge: number): string {
-  return `${COOKIE}=${value}; Path=/; Max-Age=${maxAge}; Secure; SameSite=Lax; HttpOnly`;
+function cookie(value: string, maxAge: number, name = COOKIE): string {
+  return `${name}=${value}; Path=/; Max-Age=${maxAge}; Secure; SameSite=Lax; HttpOnly`;
 }
 
 function redirect(location: string, cookies: string[] = []): Response {
@@ -61,9 +68,10 @@ function redirect(location: string, cookies: string[] = []): Response {
   return new Response(null, { status: 303, headers: h });
 }
 
-function loginPage(url: URL, env: Env): Response {
+function loginPage(url: URL, env: Env, g: Gate = 'site'): Response {
+  const kalk = g === 'kalk';
   const err = url.searchParams.get('e') ? '<p class="err" role="alert">Heslo nesedí.</p>' : '';
-  const nopw = env.SITE_PASSWORD ? '' : '<p class="err">Heslo zatím není nastavené (npm run cf:password).</p>';
+  const nopw = gateCfg(env, g).pw ? '' : `<p class="err">Heslo zatím není nastavené (npm run ${kalk ? 'cf:password:kalk' : 'cf:password'}).</p>`;
   const next = (url.pathname + url.search).replace(/[?&]e=1/, '').replace(/"/g, '');
   const html = `<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Konec roku 2026 · NOXGAMES</title><meta name="robots" content="noindex">
@@ -78,8 +86,8 @@ label{display:block;font-weight:600;margin-bottom:8px}input{width:100%;min-heigh
 input:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 button{margin-top:16px;width:100%;min-height:48px;font:800 17px Montserrat,sans-serif;color:var(--navy);background:var(--cyan);border:0;border-radius:10px;cursor:pointer}
 .err{color:#ffb4b4;margin:14px 0 0}
-</style></head><body><form method="post" action="/login">
-<img src="/assets/noxgames-logo.png" alt="NOXGAMES"><h1>Konec roku 2026</h1><p>Prezentace na ceremonii, přednášky a GameJam.</p>
+</style></head><body><form method="post" action="${kalk ? '/kalkulacka/login' : '/login'}">
+<img src="/assets/noxgames-logo.png" alt="NOXGAMES"><h1>${kalk ? 'Kalkulačka odměn' : 'Konec roku 2026'}</h1><p>${kalk ? 'Jen pro vedení. Zadej heslo vedení.' : 'Prezentace na ceremonii, přednášky a GameJam.'}</p>
 <label for="pw">Heslo</label><input id="pw" name="password" type="password" autocomplete="current-password" required autofocus>
 <input type="hidden" name="next" value="${next}"><button type="submit">Vstoupit</button>${err}${nopw}</form></body></html>`;
   return new Response(html, { status: 401, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });

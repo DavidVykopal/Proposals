@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulačka odměn 2027 · NOXGAMES</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --navy: #001a33; --deep: #000f1f; --panel: rgba(0, 77, 153, 0.16); --cyan: #00d2ff; --cyan-ink: #00243d; --accent: #007bff;
+  --ink: #f2f8ff; --muted: #a3c4e4; --faint: #7f9fc0; --line: rgba(0, 210, 255, 0.16); --line-2: rgba(0, 210, 255, 0.32);
+  --amber: #ffbd4a; --ok: #3ccf8e; --red: #ff8a8a;
+  --s1: #00d2ff; --s2: #8c6dff; --s3: #3ccf8e; --s4: #ff8fb8;
+  --head: Montserrat, system-ui, sans-serif; --body: Inter, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--deep); }
+body { margin: 0; color: var(--ink); font: 16px/1.5 var(--body); -webkit-font-smoothing: antialiased;
+  background: radial-gradient(1000px 620px at 90% -10%, rgba(0, 123, 255, 0.22), transparent 70%), linear-gradient(180deg, #002244 0, var(--navy) 560px, var(--deep) 1300px) no-repeat var(--deep); }
+::selection { background: var(--cyan); color: var(--cyan-ink); }
+a { color: var(--cyan); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 32px 16px 80px; }
+header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 28px; }
+header.top a.back { color: var(--muted); text-decoration: none; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
+header.top a.back:hover { color: var(--ink); }
+h1 { font: 900 clamp(32px, 4.5vw, 52px)/1.02 var(--head); letter-spacing: -0.03em; margin: 0 0 10px; }
+.lead { color: var(--muted); max-width: 70ch; margin: 0 0 28px; font-size: 17px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 32px; align-items: start; }
+@media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } .results { position: static !important; } }
+section.card { border-top: 1px solid var(--line-2); padding: 22px 0 8px; }
+section.card > h2 { font: 800 22px var(--head); margin: 0 0 4px; letter-spacing: -0.01em; }
+section.card > p.hint { color: var(--faint); margin: 0 0 16px; font-size: 14px; max-width: 70ch; }
+.row { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px 20px; margin-bottom: 14px; }
+label.f { display: grid; gap: 6px; font-weight: 600; font-size: 14px; color: var(--ink); }
+label.f small { font-weight: 400; color: var(--faint); }
+input[type=number], input[type=text], select {
+  width: 100%; min-height: 44px; padding: 9px 12px; font: 16px var(--body); color: var(--ink); caret-color: var(--cyan);
+  background: rgba(0, 8, 18, 0.55); border: 1px solid var(--line-2); border-radius: 9px; font-variant-numeric: tabular-nums;
+}
+input:focus, select:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.18); }
+select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2300d2ff' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; }
+input[type=range] { width: 100%; accent-color: var(--cyan); min-height: 32px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { min-height: 44px; padding: 0 16px; border-radius: 9px; border: 1px solid var(--line-2); background: transparent; color: var(--muted); font: 600 15px var(--body); cursor: pointer; }
+.seg button[aria-pressed=true] { background: var(--cyan); border-color: var(--cyan); color: var(--cyan-ink); }
+.seg button:hover { border-color: var(--cyan); color: var(--ink); }
+.seg button[aria-pressed=true]:hover { color: var(--cyan-ink); }
+.check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--cyan); }
+.team-only, .exec-only { display: contents; }
+body[data-pasmo=D] .team-only { display: none; }
+body:not([data-pasmo=D]) .exec-only { display: none; }
+
+/* variable sections */
+.vsec { border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 14px; background: rgba(0, 20, 40, 0.35); }
+.vsec-head { display: grid; grid-template-columns: 14px minmax(0, 1fr) 110px auto; gap: 12px; align-items: center; margin-bottom: 12px; }
+.vsec-head .dot { width: 14px; height: 14px; border-radius: 4px; background: var(--c); }
+.vsec-head input[type=text] { font: 700 17px var(--head); }
+.vsec-head .share { text-align: right; font: 800 18px var(--head); color: var(--c); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vsec-head label { display: grid; gap: 2px; font-size: 12px; color: var(--faint); }
+.subs { display: grid; gap: 8px; }
+.sub { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(160px, 220px) 64px 44px; gap: 10px; align-items: center; }
+.sub .pct { font: 700 15px var(--body); text-align: right; font-variant-numeric: tabular-nums; }
+.sub .rm, .addsub { min-height: 44px; border-radius: 9px; border: 1px dashed var(--line-2); background: transparent; color: var(--muted); cursor: pointer; font: 600 14px var(--body); }
+.sub .rm:hover, .addsub:hover { color: var(--ink); border-color: var(--cyan); }
+.subs-head { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(160px, 220px) 64px 44px; gap: 10px; font-size: 12px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.05em; }
+.vsec-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-top: 10px; align-items: center; font-size: 14px; color: var(--muted); }
+.quick { display: flex; gap: 6px; flex-wrap: wrap; }
+.quick button { min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-2); background: transparent; color: var(--muted); cursor: pointer; font: 600 13px var(--body); }
+.quick button:hover { color: var(--ink); border-color: var(--cyan); }
+@media (max-width: 720px) {
+  .sub, .subs-head { grid-template-columns: minmax(0, 1fr) 64px 44px; }
+  .sub input[type=range] { grid-column: 1 / -1; grid-row: 2; }
+  .sub .wt { display: none; }
+  .subs-head span:nth-child(2), .subs-head span:nth-child(3) { display: none; }
+  .vsec-head { grid-template-columns: 14px minmax(0, 1fr) auto; }
+  .vsec-head label { grid-column: 2 / -1; }
+}
+
+/* results */
+.results { position: sticky; top: 16px; border: 1px solid var(--line-2); border-radius: 16px; padding: 22px; background: rgba(0, 18, 36, 0.92); box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.7); }
+.results h2 { font: 800 15px var(--head); margin: 0 0 4px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.total { font: 900 54px/1 var(--head); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 6px 0 2px; }
+.total small { font: 600 18px var(--body); color: var(--muted); letter-spacing: 0; }
+.sub-total { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
+.bar { display: flex; height: 22px; border-radius: 6px; overflow: hidden; background: rgba(255, 255, 255, 0.06); margin: 6px 0 8px; }
+.bar i { display: block; height: 100%; transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.bar .fix { background: linear-gradient(180deg, #4fa3ff, var(--accent)); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: var(--c); vertical-align: -1px; }
+table.kv { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+table.kv td { padding: 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.kv td:last-child { text-align: right; font-weight: 700; white-space: nowrap; padding-left: 12px; }
+table.kv tr.em td { font-weight: 800; color: var(--ink); }
+table.kv td small { display: block; color: var(--faint); font-weight: 400; font-size: 13px; }
+.warn { margin-top: 12px; display: grid; gap: 8px; }
+.warn p { margin: 0; padding: 10px 12px; border-radius: 9px; font-size: 14px; }
+.warn .bad { background: rgba(255, 93, 93, 0.12); border: 1px solid rgba(255, 138, 138, 0.45); color: #ffd9d9; }
+.warn .info { background: rgba(0, 210, 255, 0.08); border: 1px solid var(--line-2); color: var(--ink); }
+.scen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.scen div { border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; }
+.scen b { display: block; font: 800 20px var(--head); font-variant-numeric: tabular-nums; }
+.scen span { font-size: 12px; color: var(--faint); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.btn { min-height: 44px; padding: 0 16px; border-radius: 9px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; font: 700 14px var(--head); }
+.btn:hover { border-color: var(--cyan); }
+
+/* rules */
+details.rules { border-top: 1px solid var(--line-2); margin-top: 28px; padding-top: 16px; }
+details.rules summary { cursor: pointer; font: 800 22px var(--head); min-height: 44px; display: flex; align-items: center; }
+details.rules ol { padding-left: 1.3em; max-width: 80ch; color: var(--muted); }
+details.rules li { margin: 8px 0; }
+details.rules li b { color: var(--ink); }
+details.rules code { font-size: 14px; color: #d7f6ff; }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+</head>
+<body data-pasmo="J">
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="/">← Konec roku 2026</a>
+    <span class="lead" style="margin:0;font-size:14px">Jen pro vedení · bez jmen a skutečných příjmů · nic se neukládá na server</span>
+  </header>
+  <h1>Kalkulačka odměn 2027</h1>
+  <p class="lead">Názorný výpočet pro jednoho člověka: z hodnoty role a dnešní odměny vyjde cílová odměna, ta se rozdělí na fix a variabilní složku. Variabilní složka má čtyři části a každá se skládá z podbodů, které si nastavíš. Pravidla jsou dole.</p>
+
+  <div class="grid">
+    <div>
+      <section class="card">
+        <h2>1. Kdo to je</h2>
+        <p class="hint">Pásmo určuje výchozí podíl variabilní složky. Foundeři a CEO jsou mimo model.</p>
+        <div class="seg" role="group" aria-label="Pásmo" id="pasmo">
+          <button type="button" data-v="J" aria-pressed="true">Tým (Jistota)</button>
+          <button type="button" data-v="L" aria-pressed="false">Lead</button>
+          <button type="button" data-v="D" aria-pressed="false">Exekutiva</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Hodnota role</h2>
+        <p class="hint" id="h-hint">Základ role podle trhu v Brně (ISPV 2025) × úroveň × koeficient trhu, plus 2 % za každý rok ve firmě (strop 20 %), příplatky (strop 40 % základu) a achievementy (strop 8 tis.).</p>
+        <div class="row">
+          <span class="team-only">
+            <label class="f">Role<select id="role"></select></label>
+            <label class="f">Úroveň<select id="uroven"><option value="0.8">Junior (0,8)</option><option value="0.9">Medior (0,9)</option><option value="1" selected>Senior (1,0)</option></select></label>
+            <label class="f">Roky ve firmě<input id="roky" type="number" min="0" max="30" step="1" value="3"></label>
+            <label class="f">Koeficient trhu <small>1,0 = ISPV; 0,9 = přepočet na fakturaci</small><input id="bench" type="number" min="0.5" max="1.5" step="0.05" value="1"></label>
+            <label class="f">Příplatky za role navíc <small>tis. Kč/měs.</small><input id="prip" type="number" min="0" step="1" value="0"></label>
+            <label class="f">Achievementy <small>lead +2, speaker +1, event +1, mentor +0,5</small><input id="pas" type="number" min="0" step="0.5" value="0"></label>
+          </span>
+          <span class="exec-only">
+            <label class="f">Základ exekutivy <small>tis. Kč/měs.</small><input id="ezaklad" type="number" min="0" step="1" value="110"></label>
+            <label class="f">Lidí pod sebou <small>+1 tis. za člověka, max 6</small><input id="elidi" type="number" min="0" step="1" value="4"></label>
+            <label class="f">Podíl segmentu na OPEX <small>% firmy, +0,1 tis. za %</small><input id="eopex" type="number" min="0" max="100" step="1" value="30"></label>
+            <label class="f">Role navíc / achievementy <small>tis. Kč/měs.</small><input id="enavic" type="number" min="0" step="1" value="0"></label>
+          </span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3. Cílová odměna</h2>
+        <p class="hint">Nikdo nejde pod dnešek. Narovnání říká, jak velkou část rozdílu mezi dneškem a hodnotou role dorovnáme (1 = celou).</p>
+        <div class="row">
+          <label class="f">Dnešní odměna <small>tis. Kč/měs., průměr 1 až 10/2026 bez coworkingu</small><input id="dnes" type="number" min="0" step="1" value="60"></label>
+          <label class="f">Narovnání <output id="o-narov">100 %</output><input id="narov" type="range" min="0" max="1" step="0.05" value="1"></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>4. Fix a variabilní složka</h2>
+        <p class="hint">Podíl variabilní složky z cílové odměny podle pásma. Variabilní jen nahoru, bez malusu (porada 23. 11.).</p>
+        <div class="row">
+          <label class="f">Variabilní podíl: tým <output id="o-vJ"></output><input id="vJ" type="range" min="0" max="0.6" step="0.05" value="0.10"></label>
+          <label class="f">Variabilní podíl: lead <output id="o-vL"></output><input id="vL" type="range" min="0" max="0.6" step="0.05" value="0.25"></label>
+          <label class="f">Variabilní podíl: exekutiva <output id="o-vD"></output><input id="vD" type="range" min="0" max="0.7" step="0.05" value="0.50"></label>
+          <label class="f">Strop fixu <small>tis. Kč/měs., jen fix</small><input id="strop" type="number" min="0" step="5" value="150"></label>
+          <label class="f">Maximální plnění <small>násobek variabilní na plánu</small><input id="maxn" type="number" min="1" max="3" step="0.1" value="1.5"></label>
+          <label class="f">Garance<select id="garance"><option value="fix" selected>Fix nikdy pod dnešek</option><option value="plan">Jen fix + plán ≥ dnešek</option></select></label>
+        </div>
+        <label class="check"><input id="kroky" type="checkbox" checked> Dva kroky: od 1. 1. polovina nárůstu fixu (aspoň 10 tis.), od 1. 7. celý fix</label>
+      </section>
+
+      <section class="card">
+        <h2>5. Čtyři části variabilní složky</h2>
+        <p class="hint">Každá část má váhu (výchozí 1 : 1 : 1 : 1) a podbody s vlastní váhou a plněním. Plnění 100 % = splněno na plán, 0 % = nic navíc. Výchozí podbody jsou dva nebo čtyři, aby každý měl kulatý podíl.</p>
+        <div id="vsecs"></div>
+        <div class="actions"><button type="button" class="btn" id="eqw">Váhy částí 1 : 1 : 1 : 1</button><button type="button" class="btn" id="reset">Obnovit výchozí</button></div>
+      </section>
+
+      <details class="rules">
+        <summary>Pravidla a odkud jsou</summary>
+        <ol>
+          <li><b>Kdo je v modelu:</b> tým (pásmo Jistota), leadi (Lead) a exekutiva. Foundeři a CEO jsou mimo model, jejich odměnu schvaluje rada tří (porada 29. 10.).</li>
+          <li><b>Hodnota role (tým):</b> <code>základ role × úroveň × koeficient trhu × (1 + min(roky × 2 %, 20 %))</code> + příplatky (strop 40 % základu) + achievementy (lead +2 max 2×, speaker +1 max 3×, event +1 max 3×, mentor +0,5 max 4×, strop 8).</li>
+          <li><b>Hodnota role (exekutiva):</b> <code>110 + min(lidí × 1, 6) + % OPEX × 0,1 + role navíc</code>. Příplatky za lidi a za OPEX jdou nastavit na 0 (námitka „empire building“).</li>
+          <li><b>Cílová odměna:</b> <code>dnes + narovnání × (max(hodnota role, dnes) − dnes)</code>. Nikdo pod dnešek.</li>
+          <li><b>Fix:</b> <code>cíl × (1 − variabilní podíl)</code>; při garanci fixu nikdy pod dnešek; strop fixu 150 tis. platí jen na fix, ne na variabilní a podíly ze zisku.</li>
+          <li><b>Variabilní podíl z cíle:</b> tým 10 %, lead 25 %, exekutiva 50 % (porada 29. 10.); u managementu až 50 : 50 nebo víc variabilní (porada 23. 11.).</li>
+          <li><b>Čtyři části variabilní:</b> osobní hodnocení mentora, úkoly z 1:1, firemní KPI (profitabilita, kumulativní zisk), KPI pozice; váhy 1 : 1 : 1 : 1. Tři části se počítají z dat automaticky, jedna (mentor) je subjektivní.</li>
+          <li><b>Plnění:</b> <code>část = Σ(váha podbodu × plnění) / Σ vah</code>; <code>celkem = Σ(váha části × plnění části) / Σ vah</code>; výplata <code>min(variabilní na plánu × plnění, × maximální násobek)</code>.</li>
+          <li><b>Bez malusu:</b> za nesplnění člověk prostě nedostane variabilní. Malus se ruší i jako trest (porada 23. 11., ruší R-29). Variabilní se vyhodnocuje měsíčně, výchozí hodnota je 0.</li>
+          <li><b>Garance:</b> „fix“ = fix nikdy pod dnešek (komu je dnešek blízko cíli, tomu klesne efektivní podíl variabilní); „plán“ = garantovaný je jen fix + variabilní na plánu, při nulovém plnění jde člověk pod dnešek.</li>
+          <li><b>Dva kroky:</b> když nárůst fixu přesáhne 10 tis., od 1. 1. jde polovina (aspoň 10 tis.) a od 1. 7. celý fix. Druhý krok může být vázaný na výsledek firmy (brána Adj. EBITDA).</li>
+          <li><b>Mimo kalkulačku:</b> pool pro tým 5 % ze zisku (exekutiva a foundeři vyjmuti), podíl vedení ze zisku a jednorázové odměny za velký cíl. Částky jsou bez odvodů.</li>
+        </ol>
+        <p style="color:var(--faint);font-size:14px">Zdroj: Delegační návrh, LOGIKA.md kalkulačky, porady 29. 10. a 23. 11. 2026. Model se nejdřív zkouší na managementu, tým až potom (R-23-07).</p>
+      </details>
+    </div>
+
+    <aside class="results" aria-live="polite">
+      <h2>Měsíčně při zadaném plnění</h2>
+      <div class="total" id="r-total">0 <small>tis. Kč</small></div>
+      <p class="sub-total" id="r-sub"></p>
+      <div class="bar" id="r-bar" aria-hidden="true"></div>
+      <div class="legend" id="r-legend"></div>
+      <table class="kv" id="r-table"></table>
+      <div class="scen" id="r-scen"></div>
+      <div class="warn" id="r-warn"></div>
+      <div class="actions"><button type="button" class="btn" id="copy">Zkopírovat shrnutí</button></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function () {
+  var ROLE = { 'Programátor': 80, 'UA manager': 62, 'Game designer': 60, 'DevOps a IT': 60, 'Publishing a LiveOps': 58, 'Grafik MKT': 56, 'Video a motion': 52, 'Grafik DEV': 52, 'QA': 52 };
+  var COLORS = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)'];
+  var DEFAULT = [
+    { name: 'Osobní hodnocení mentora', w: 1, subs: [['Kvalita a spolehlivost práce', 1, 100], ['Spolupráce a iniciativa', 1, 100]] },
+    { name: 'Splnění úkolů z 1:1', w: 1, subs: [['Úkol 1', 1, 100], ['Úkol 2', 1, 100], ['Úkol 3', 1, 100], ['Úkol 4', 1, 100]] },
+    { name: 'Firemní KPI', w: 1, subs: [['Kumulativní zisk proti plánu', 1, 100], ['Měsíční profitabilita', 1, 100]] },
+    { name: 'KPI pozice', w: 1, subs: [['KPI 1', 1, 100], ['KPI 2', 1, 100], ['KPI 3', 1, 100], ['KPI 4', 1, 100]] }
+  ];
+  var KEY = 'nox-kalk-2027';
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n, d) { return (Math.round(n * Math.pow(10, d || 1)) / Math.pow(10, d || 1)).toLocaleString('cs-CZ', { minimumFractionDigits: 0, maximumFractionDigits: d === undefined ? 1 : d }); };
+  var pct = function (x) { return fmt(x * 100, 0) + ' %'; };
+  var num = function (id) { var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; };
+
+  var roleSel = $('role');
+  Object.keys(ROLE).forEach(function (r) { var o = document.createElement('option'); o.value = r; o.textContent = r + ' (' + ROLE[r] + ')'; roleSel.appendChild(o); });
+
+  var state = { pasmo: 'J', secs: clone(DEFAULT) };
+  function clone(x) { return JSON.parse(JSON.stringify(x)); }
+
+  function renderSecs() {
+    var box = $('vsecs');
+    box.innerHTML = '';
+    state.secs.forEach(function (s, si) {
+      var el = document.createElement('div');
+      el.className = 'vsec';
+      el.style.setProperty('--c', COLORS[si]);
+      el.innerHTML = '<div class="vsec-head"><span class="dot" aria-hidden="true"></span>' +
+        '<input type="text" aria-label="Název části ' + (si + 1) + '" value="' + esc(s.name) + '" data-si="' + si + '" data-k="name">' +
+        '<label>Váha části<input type="number" min="0" step="0.5" value="' + s.w + '" data-si="' + si + '" data-k="w"></label>' +
+        '<span class="share" id="share-' + si + '"></span></div>' +
+        '<div class="subs-head"><span>Podbod</span><span>Váha</span><span>Plnění</span><span></span><span></span></div>' +
+        '<div class="subs">' + s.subs.map(function (u, ui) {
+          return '<div class="sub"><input type="text" aria-label="Podbod" value="' + esc(u[0]) + '" data-si="' + si + '" data-ui="' + ui + '" data-k="uname">' +
+            '<input class="wt" type="number" min="0" step="0.5" aria-label="Váha podbodu" value="' + u[1] + '" data-si="' + si + '" data-ui="' + ui + '" data-k="uw">' +
+            '<input type="range" min="0" max="150" step="5" aria-label="Plnění podbodu ' + esc(u[0]) + '" value="' + u[2] + '" data-si="' + si + '" data-ui="' + ui + '" data-k="up">' +
+            '<span class="pct" id="p-' + si + '-' + ui + '">' + u[2] + ' %</span>' +
+            '<button type="button" class="rm" aria-label="Odebrat podbod" data-si="' + si + '" data-ui="' + ui + '" data-k="rm">×</button></div>';
+        }).join('') + '</div>' +
+        '<div class="vsec-foot"><span id="sf-' + si + '"></span><span class="quick">' +
+        '<button type="button" data-si="' + si + '" data-k="all" data-v="0">vše 0 %</button><button type="button" data-si="' + si + '" data-k="all" data-v="50">vše 50 %</button><button type="button" data-si="' + si + '" data-k="all" data-v="100">vše 100 %</button>' +
+        '<button type="button" class="addsub" data-si="' + si + '" data-k="add">+ podbod</button></span></div>';
+      box.appendChild(el);
+    });
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+
+  $('vsecs').addEventListener('input', function (e) {
+    var t = e.target, si = +t.dataset.si, ui = +t.dataset.ui, k = t.dataset.k;
+    if (k === 'name') state.secs[si].name = t.value;
+    else if (k === 'w') state.secs[si].w = parseFloat(t.value) || 0;
+    else if (k === 'uname') state.secs[si].subs[ui][0] = t.value;
+    else if (k === 'uw') state.secs[si].subs[ui][1] = parseFloat(t.value) || 0;
+    else if (k === 'up') { state.secs[si].subs[ui][2] = +t.value; $('p-' + si + '-' + ui).textContent = t.value + ' %'; }
+    calc();
+  });
+  $('vsecs').addEventListener('click', function (e) {
+    var t = e.target.closest('button'); if (!t) return;
+    var si = +t.dataset.si, k = t.dataset.k;
+    if (k === 'rm') { if (state.secs[si].subs.length > 1) state.secs[si].subs.splice(+t.dataset.ui, 1); }
+    else if (k === 'add') state.secs[si].subs.push(['Podbod ' + (state.secs[si].subs.length + 1), 1, 100]);
+    else if (k === 'all') state.secs[si].subs.forEach(function (u) { u[2] = +t.dataset.v; });
+    else return;
+    renderSecs(); calc();
+  });
+  $('eqw').addEventListener('click', function () { state.secs.forEach(function (s) { s.w = 1; }); renderSecs(); calc(); });
+  $('reset').addEventListener('click', function () { state.secs = clone(DEFAULT); renderSecs(); calc(); });
+
+  $('pasmo').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    state.pasmo = b.dataset.v;
+    document.body.dataset.pasmo = state.pasmo;
+    $('pasmo').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    $('h-hint').textContent = state.pasmo === 'D' ? 'Exekutiva: základ 110 tis. + 1 tis. za každého člověka pod sebou (max 6) + 0,1 tis. za každé procento OPEX firmy, které segment spravuje, + role navíc.' : 'Základ role podle trhu v Brně (ISPV 2025) × úroveň × koeficient trhu, plus 2 % za každý rok ve firmě (strop 20 %), příplatky (strop 40 % základu) a achievementy (strop 8 tis.).';
+    calc();
+  });
+  document.querySelectorAll('input, select').forEach(function (el) { if (!el.closest('#vsecs')) el.addEventListener('input', calc); });
+
+  var last = null;
+  function calc() {
+    var P = state.pasmo, H, Hparts;
+    if (P === 'D') {
+      var lidi = Math.min(num('elidi') * 1, 6), opex = num('eopex') * 0.1;
+      H = num('ezaklad') + lidi + opex + num('enavic');
+      Hparts = [['Základ exekutivy', num('ezaklad')], ['Za lidi pod sebou', lidi], ['Za podíl na OPEX', opex], ['Role navíc', num('enavic')]];
+    } else {
+      var base = ROLE[roleSel.value] * parseFloat($('uroven').value) * num('bench');
+      var ten = Math.min(num('roky') * 0.02, 0.2), baseT = base * (1 + ten);
+      var prip = Math.min(num('prip'), 0.4 * baseT), pas = Math.min(num('pas'), 8);
+      H = baseT + prip + pas;
+      Hparts = [['Základ role × úroveň', base], ['Roky ve firmě +' + pct(ten), baseT - base], ['Příplatky', prip], ['Achievementy', pas]];
+    }
+    var dnes = num('dnes'), n = parseFloat($('narov').value);
+    $('o-narov').textContent = pct(n);
+    ['J', 'L', 'D'].forEach(function (k) { $('o-v' + k).textContent = pct(parseFloat($('v' + k).value)); });
+    var full = Math.max(H, dnes), T = dnes + n * (full - dnes);
+    var v = parseFloat($('v' + P).value), strop = num('strop'), maxn = num('maxn') || 1;
+    var fixRaw = T * (1 - v), fix = fixRaw;
+    if ($('garance').value === 'fix') fix = Math.max(fix, dnes);
+    var capped = fix > strop; fix = Math.min(fix, strop);
+    var varCil = Math.max(T - fix, 0);
+
+    var sw = state.secs.reduce(function (a, s) { return a + s.w; }, 0) || 1, plneni = 0, secOut = [];
+    state.secs.forEach(function (s, si) {
+      var uw = s.subs.reduce(function (a, u) { return a + u[1]; }, 0) || 1;
+      var sp = s.subs.reduce(function (a, u) { return a + u[1] * u[2] / 100; }, 0) / uw;
+      var share = s.w / sw;
+      plneni += share * sp;
+      secOut.push({ name: s.name, share: share, plneni: sp, plan: varCil * share, kc: varCil * share * sp });
+      $('share-' + si).textContent = pct(share) + ' var.';
+      $('sf-' + si).textContent = 'Plnění části ' + fmt(sp * 100, 0) + ' % · na plánu ' + fmt(varCil * share) + ' tis. · teď ' + fmt(varCil * share * sp) + ' tis.';
+    });
+    var varPay = Math.min(varCil * plneni, varCil * maxn), scale = varCil * plneni > 0 ? varPay / (varCil * plneni) : 1;
+    var total = fix + varPay, Tmax = fix + varCil * maxn;
+    var delta = fix - dnes, krok1 = (!$('kroky').checked || delta <= 10) ? fix : dnes + Math.max(10, delta / 2);
+    var rok = 6 * krok1 + 6 * fix + 12 * varPay;
+
+    $('r-total').innerHTML = fmt(total) + ' <small>tis. Kč</small>';
+    $('r-sub').textContent = 'fix ' + fmt(fix) + ' + variabilní ' + fmt(varPay) + ' · celkové plnění ' + fmt(plneni * 100, 0) + ' %';
+    var max = Math.max(Tmax, total, dnes) || 1;
+    $('r-bar').innerHTML = '<i class="fix" style="width:' + (fix / max * 100) + '%"></i>' + secOut.map(function (s, i) { return '<i style="background:' + COLORS[i] + ';width:' + (s.kc * scale / max * 100) + '%"></i>'; }).join('');
+    $('r-legend').innerHTML = '<span style="--c:#4fa3ff">Fix</span>' + secOut.map(function (s, i) { return '<span style="--c:' + COLORS[i] + '">' + esc(s.name) + '</span>'; }).join('');
+    var rows = [['Hodnota role', H, Hparts.filter(function (p) { return p[1]; }).map(function (p) { return p[0] + ' ' + fmt(p[1]); }).join(' · ')],
+      ['Dnes', dnes], ['Cílová odměna (na plánu)', T, 'narovnání ' + pct(n) + (H < dnes ? ', hodnota role je pod dneškem, drží se dnešek' : '')],
+      ['Fix', fix, 'variabilní podíl ' + pct(v) + (fix > fixRaw + 0.05 ? ', zvednutý garancí na dnešek' : '') + (capped ? ', oříznutý stropem ' + strop : '')],
+      ['Variabilní na plánu (100 %)', varCil, 'efektivní podíl ' + pct(T ? varCil / T : 0)],
+      ['Variabilní teď', varPay, secOut.map(function (s) { return fmt(s.kc * scale); }).join(' + ')],
+      ['Celkem měsíčně', total, null, true],
+      ['Od 1. 1. (1. krok fixu)', krok1 + varPay, $('kroky').checked && krok1 < fix ? 'fix ' + fmt(krok1) + ', od 1. 7. ' + fmt(fix) : 'fix rovnou celý'],
+      ['Rok 2027', rok, 'tis. Kč, 6 × 1. krok + 6 × fix + 12 × variabilní, bez odvodů']];
+    $('r-table').innerHTML = rows.map(function (r) { return '<tr' + (r[3] ? ' class="em"' : '') + '><td>' + r[0] + (r[2] ? '<small>' + esc(r[2]) + '</small>' : '') + '</td><td>' + fmt(r[1]) + '</td></tr>'; }).join('');
+    $('r-scen').innerHTML = [['při 0 %', fix], ['na plánu', fix + varCil], ['maximum', Tmax]].map(function (s) { return '<div><b>' + fmt(s[1]) + '</b><span>' + s[0] + '</span></div>'; }).join('');
+    var w = [];
+    if (fix < dnes - 0.05) w.push(['bad', 'Při nulovém plnění jde odměna pod dnešek o ' + fmt(dnes - fix) + ' tis. (garance jen na plán).']);
+    if (capped) w.push(['info', 'Fix naráží na strop ' + strop + ' tis., zbytek cíle je ve variabilní složce.']);
+    if (varCil * plneni > varCil * maxn) w.push(['info', 'Plnění nad maximem ' + fmt(maxn * 100, 0) + ' %, výplata je oříznutá.']);
+    if (P === 'D' && total > 180) w.push(['info', 'Exekutiva nad 180 tis. měsíčně při tomto plnění; pravidlo z 1. 11.: celkem 140 až 180 tis., protože má i podíl ze zisku.']);
+    $('r-warn').innerHTML = w.map(function (x) { return '<p class="' + x[0] + '">' + x[1] + '</p>'; }).join('');
+    last = { P: P, H: H, dnes: dnes, T: T, fix: fix, varCil: varCil, varPay: varPay, total: total, rok: rok, secOut: secOut, plneni: plneni };
+    save();
+  }
+
+  function save() {
+    try {
+      var vals = {}; document.querySelectorAll('input[id], select[id]').forEach(function (el) { vals[el.id] = el.type === 'checkbox' ? el.checked : el.value; });
+      localStorage.setItem(KEY, JSON.stringify({ pasmo: state.pasmo, secs: state.secs, vals: vals }));
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!d) return;
+      Object.keys(d.vals || {}).forEach(function (id) { var el = $(id); if (!el) return; if (el.type === 'checkbox') el.checked = d.vals[id]; else el.value = d.vals[id]; });
+      if (d.secs && d.secs.length === 4) state.secs = d.secs;
+      if (d.pasmo) { var b = $('pasmo').querySelector('[data-v="' + d.pasmo + '"]'); if (b) b.click(); }
+    } catch (e) {}
+  }
+
+  $('copy').addEventListener('click', function () {
+    if (!last || !navigator.clipboard) return;
+    var L = ['Kalkulačka odměn 2027 (pásmo ' + ({ J: 'tým', L: 'lead', D: 'exekutiva' })[last.P] + ')',
+      'Hodnota role ' + fmt(last.H) + ', dnes ' + fmt(last.dnes) + ', cíl ' + fmt(last.T),
+      'Fix ' + fmt(last.fix) + ', variabilní na plánu ' + fmt(last.varCil) + ', teď ' + fmt(last.varPay) + ' (plnění ' + fmt(last.plneni * 100, 0) + ' %)'];
+    last.secOut.forEach(function (s) { L.push('  ' + s.name + ': podíl ' + pct(s.share) + ', plnění ' + fmt(s.plneni * 100, 0) + ' %, ' + fmt(s.kc) + ' tis.'); });
+    L.push('Celkem ' + fmt(last.total) + ' tis. Kč měsíčně, rok 2027 ' + fmt(last.rok) + ' tis. Kč');
+    navigator.clipboard.writeText(L.join('\n')).then(function () { $('copy').textContent = 'Zkopírováno'; setTimeout(function () { $('copy').textContent = 'Zkopírovat shrnutí'; }, 1500); });
+  });
+
+  renderSecs();
+  load();
+  renderSecs();
+  calc();
+})();
+</script>
+</body>
+</html>

@@ -13,6 +13,7 @@ Obě aplikace jsou Cloudflare Workers na účtu NOXGAMES (`CF_PROFILE=nox`).
 ## Tajné hodnoty (macOS Keychain, ne v gitu)
 
 - Kód jamu pro registraci: `security find-generic-password -a david -s nox-gamejam-code -w` (Worker secret `JAM_CODE`, změna: `cd gamejam-web && npm run cf:secrets`). Je i na slajdu 13 decku GameJamu.
+- Heslo ke kalkulačce odměn (`/kalkulacka`, jen vedení, druhá brána za heslem prezentací): `security find-generic-password -a david -s nox-kalkulacka-heslo -w` (Worker secret `KALK_PASSWORD`, změna: `cd prezentace && npm run cf:password:kalk`).
 - Heslo k prezentacím: `security find-generic-password -a david -s nox-konec-roku-heslo -w` (Worker secret `SITE_PASSWORD`, změna: `cd prezentace && npm run cf:password`).
 
 ## Web GameJamu (`gamejam-web/`)
@@ -45,3 +46,9 @@ npm run cf:deploy      # nasadí public/ za heslo
 - Sdílený engine decků: `public/assets/deck.css` + `deck.js` (stage 1920×1080, `window.DECK.parts`, `data-part`, `data-who`). Ovládání: šipky, `N` poznámky řečníka, `F` celá obrazovka, `#číslo` v URL = slajd. Tisk do PDF z prohlížeče (1 slajd = 1 strana).
 - Pravidla psaní decků pro agenty: `prezentace/BRIEF.md`. Nový deck: zkopírovat `public/_template.html` (na web se nenasazuje).
 - **Year review má místa `[doplnit]`** (prosinec, zisk za rok od DJ, OKR po poradě 3. 12., výsledky jamu 18. 12.): `grep -n doplnit prezentace/public/year-review/index.html`.
+
+## Kalkulačka odměn 2027 (`prezentace/public/kalkulacka/`)
+
+- Statická stránka, výpočet v prohlížeči, nic se neposílá na server (stav jen v localStorage prohlížeče). Bez jmen a skutečných příjmů.
+- Pravidla podle `Delegacni_Navrh/kalkulacka/LOGIKA.md` a porad 29. 10. a 23. 11.: hodnota role, narovnání, variabilní podíl 10/25/50 %, garance fixu, strop 150, dva kroky, čtyři části variabilní 1:1:1:1 s podbody (výchozí 2 nebo 4), bez malusu.
+- Brána: worker pustí `/kalkulacka` jen s cookie `kr_k` (heslo `KALK_PASSWORD`) navíc k heslu prezentací. Na rozcestníku decků odkaz není.
