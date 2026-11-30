@@ -29,7 +29,7 @@
 - Každý si na webu jamu založí **vlastní účet** (jméno, heslo a kód jamu, který zazní na ceremonii).
 - **Jednotlivec** si založí vlastní projekt. **Tým** založí jeden člen a ostatní se přidají kódem týmu. Tým má nejvýš 3 lidi, každý člověk patří jen do jednoho týmu.
 - Účastnit se může kdokoliv z firmy, i lidé mimo vývoj (marketing, UA, operations). Návrh: vývoj a grafika naplno, marketing a UA podle provozu (ke schválení).
-- **Provoz běží dál.** Hotfixy po releasech 4. 12. drží určení lidé (návrh: Milan a Čoud, ke schválení), exekutiva má 10. a 11. 12. porady. Release freeze platí celý jam.
+- **Provoz běží dál.** Hotfixy po releasech 4. 12. drží určení lidé (návrh: Milan a Čoud, ke schválení), exekutiva má 10. a 14. 12. porady. Release freeze platí celý jam.
 
 ## 4. Co se smí a co musí
 
