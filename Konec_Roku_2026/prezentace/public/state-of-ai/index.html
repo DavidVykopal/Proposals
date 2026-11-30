@@ -196,6 +196,45 @@
 .sai-legend i { width: 26px; height: 26px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.35); }
 .sai-legend i.done { background: var(--cyan); border-color: var(--cyan); }
 .sai-legend i.now { border: 5px solid var(--cyan); box-shadow: 0 0 0 5px rgba(0, 210, 255, 0.16); }
+
+/* Orca slides */
+.sai-orca { display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: 56px; margin-top: 44px; align-items: start; }
+.sai-orca ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.sai-orca li { font-size: 27px; line-height: 1.35; color: var(--muted); padding-left: 30px; position: relative; }
+.sai-orca li::before { content: ''; position: absolute; left: 0; top: 13px; width: 12px; height: 12px; border-radius: 50%; background: var(--cyan); }
+.sai-orca li b { color: #fff; font-weight: 700; }
+.sai-win { border: 1px solid rgba(0, 210, 255, 0.4); border-radius: 18px; overflow: hidden; background: #050d18; box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.7); font: 500 20px Inter, sans-serif; }
+.sai-win .bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid rgba(0, 210, 255, 0.16); color: var(--faint); font-size: 18px; }
+.sai-win .bar i { width: 12px; height: 12px; border-radius: 50%; background: #2a3a4d; }
+.sai-win .bar span { margin-left: 12px; }
+.sai-win .body { display: grid; grid-template-columns: 330px 1fr 1fr; min-height: 470px; }
+.sai-win .sai-side { border-right: 1px solid rgba(0, 210, 255, 0.16); padding: 16px 14px; display: grid; align-content: start; gap: 10px; }
+.sai-win .sai-side h4 { margin: 0 0 4px; font: 700 15px Inter, sans-serif; color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; }
+.sai-wt { display: grid; grid-template-columns: 14px 1fr; gap: 4px 10px; align-items: center; padding: 10px 12px; border-radius: 10px; background: rgba(0, 77, 153, 0.18); }
+.sai-wt.on { background: rgba(0, 210, 255, 0.14); box-shadow: inset 0 0 0 1px rgba(0, 210, 255, 0.45); }
+.sai-wt i { width: 12px; height: 12px; border-radius: 50%; }
+.sai-win .sai-wt b { display: block; color: #fff; font: 600 20px/1.3 Inter, sans-serif; letter-spacing: 0; margin: 0; }
+.sai-win .sai-wt small { grid-column: 2; color: var(--faint); font: 400 16px/1.3 Inter, sans-serif; }
+.sai-wt .run { background: var(--cyan); } .sai-wt .wait { background: #ffbd4a; } .sai-wt .done { background: #27b978; }
+.sai-pane { padding: 16px; display: grid; align-content: start; gap: 12px; border-right: 1px solid rgba(0, 210, 255, 0.16); }
+.sai-pane:last-child { border-right: 0; }
+.sai-pane h5 { margin: 0; font: 700 15px Inter, sans-serif; color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; }
+.sai-msg { padding: 10px 12px; border-radius: 10px; font-size: 18px; line-height: 1.35; color: #d9ecff; background: rgba(255, 255, 255, 0.05); }
+.sai-msg.me { background: rgba(0, 123, 255, 0.25); }
+.sai-diff { font: 500 16px/1.5 ui-monospace, Menlo, monospace; color: #c9dcef; }
+.sai-diff .a { color: #6ee7a8; } .sai-diff .r { color: #ff9a9a; }
+.sai-note { padding: 8px 10px; border-radius: 8px; font-size: 16px; background: rgba(255, 189, 74, 0.12); color: #ffe2a8; }
+.sai-cap { margin: 14px 0 0; font-size: 22px; color: var(--faint); }
+.sai-remote { display: grid; grid-template-columns: 1fr 200px 1fr 200px 1fr; align-items: center; margin-top: 90px; text-align: center; }
+.sai-node { border: 1px solid rgba(0, 210, 255, 0.4); border-radius: 18px; padding: 40px 22px; background: rgba(0, 40, 80, 0.4); }
+.sai-node b { display: block; font: 800 36px Montserrat, sans-serif; margin-bottom: 10px; }
+.sai-node span { font-size: 25px; color: var(--muted); line-height: 1.35; display: block; }
+.sai-node.ts { border-style: dashed; background: rgba(39, 185, 120, 0.08); border-color: rgba(39, 185, 120, 0.55); }
+.sai-link { height: 2px; background: repeating-linear-gradient(90deg, var(--cyan) 0 10px, transparent 10px 18px); position: relative; }
+.sai-link em { position: absolute; left: 0; right: 0; top: -40px; font-style: normal; font-size: 20px; color: var(--faint); }
+.sai-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 100px; }
+.sai-points div { border-top: 3px solid var(--cyan); padding-top: 20px; font-size: 29px; line-height: 1.35; color: var(--muted); }
+.sai-points b { display: block; color: #fff; font: 800 34px Montserrat, sans-serif; margin-bottom: 8px; }
 </style>
 <script>window.DECK = { parts: [['A', 'Co se děje'], ['B', 'Co už máme'], ['C', 'Pojmy'], ['D', 'Zadání a kontrola'], ['E', 'Ukázka'], ['F', 'GameJam']] };</script>
 </head>
@@ -216,7 +255,7 @@
   <h2>Kudy půjdeme</h2>
   <div class="agenda sai-agenda">
     <div class="row"><span class="l">A</span><b>Co se v&nbsp;AI letos děje</b><span class="muted">tři úrovně AI, modely, assety, hry</span><span class="t">10 min</span></div>
-    <div class="row"><span class="l">B</span><b>Co už máme ve firmě</b><span class="muted">nástroje a&nbsp;interní systémy</span><span class="t">5 min</span></div>
+    <div class="row"><span class="l">B</span><b>Co už máme ve firmě</b><span class="muted">nástroje, interní systémy a&nbsp;Orca</span><span class="t">7 min</span></div>
     <div class="row"><span class="l">C</span><b>Pojmy a&nbsp;tři cesty</b><span class="muted">skill, MCP, computer use</span><span class="t">8 min</span></div>
     <div class="row"><span class="l">D</span><b>Jak zadávat a&nbsp;kontrolovat</b><span class="muted">zadání v&nbsp;pěti částech, kritik</span><span class="t">9 min</span></div>
     <div class="row"><span class="l">E</span><b>Ukázka: z&nbsp;enginu video</b><span class="muted">trailer, pipeline, Remotion, skiny</span><span class="t">5 min</span></div>
@@ -459,6 +498,63 @@
     <div><b>Remotion</b><p>Video jako React kód. Z&nbsp;něj děláme trailery a&nbsp;CPI reklamy.</p></div>
   </div>
   <aside class="notes">Tohle je stack, který používáme. Claude Code je střed všeho. Jazykové modely voláme přes OpenRouter, obrázky přes Replicate, a&nbsp;Higgsfield pokrývá obrázky, video, 3D i&nbsp;zvuk. Powermove a&nbsp;Remotion jsou na video, Remotion ukážu v&nbsp;části E.</aside>
+</section>
+
+<section class="slide" data-part="B" data-who="david">
+  <h2>Vývoj jede v&nbsp;Orce</h2>
+  <div class="sai-orca">
+    <ul>
+      <li><b>Víc agentů najednou.</b> Každý úkol má vlastní worktree a&nbsp;větev, agenti si nelezou do kódu.</li>
+      <li><b>Přehled na jednom místě.</b> V&nbsp;levém panelu vidíš, kdo pracuje, kdo čeká na tebe a&nbsp;co je hotové.</li>
+      <li><b>Kontrola výstupu.</b> Diff, poznámka k&nbsp;řádku a&nbsp;zpět agentovi, commit a&nbsp;PR rovnou z&nbsp;aplikace.</li>
+      <li><b>Libovolný agent.</b> Claude Code, Codex a&nbsp;další, v&nbsp;chatu nebo v&nbsp;terminálu.</li>
+    </ul>
+    <div>
+      <div class="sai-win" role="img" aria-label="Schéma okna Orca: vlevo seznam worktrees s&nbsp;agenty, uprostřed chat s&nbsp;agentem, vpravo diff s&nbsp;poznámkou">
+        <div class="bar"><i></i><i></i><i></i><span>Orca · NoxEngine</span></div>
+        <div class="body">
+          <div class="sai-side">
+            <h4>Worktrees</h4>
+            <div class="sai-wt on"><i class="run"></i><b>jam-hex-rush</b><small>Claude Code pracuje</small></div>
+            <div class="sai-wt"><i class="wait"></i><b>sgb-leaderboard</b><small>čeká na tvou odpověď</small></div>
+            <div class="sai-wt"><i class="done"></i><b>fix-pvp-relay</b><small>hotovo, PR připravené</small></div>
+            <div class="sai-wt"><i class="run"></i><b>cpi-doodle-ad</b><small>Codex renderuje</small></div>
+          </div>
+          <div class="sai-pane">
+            <h5>Chat s&nbsp;agentem</h5>
+            <div class="sai-msg me">Zkrať partii na 3 minuty a&nbsp;ověř simulací.</div>
+            <div class="sai-msg">200 zápasů hotovo, průměr 3:02, balanc 101 : 99. Screenshot přikládám.</div>
+          </div>
+          <div class="sai-pane">
+            <h5>Diff</h5>
+            <div class="sai-diff"><span class="r">− "match_secs": 300</span><br><span class="a">+ "match_secs": 180</span></div>
+            <div class="sai-note">Poznámka k&nbsp;řádku: pošli i&nbsp;kratší tutorial</div>
+          </div>
+        </div>
+      </div>
+      <p class="sai-cap">Schéma rozložení, ne snímek obrazovky. Orca je open source (MIT), orca.dev.</p>
+    </div>
+  </div>
+  <p class="sai-src">Zdroj: github.com/stablyai/orca · orca.dev/docs</p>
+  <aside class="notes">Tohle je prostředí, ve kterém dnes vyvíjíme. Orca pouští víc agentů vedle sebe, každý ve vlastním worktree, takže si nepřepisují práci. Vlevo vidím, kdo pracuje, kdo čeká na mě a&nbsp;co je hotové, a&nbsp;přepínám mezi nimi. Výstup kontroluju v&nbsp;diffu, k&nbsp;řádku napíšu poznámku a&nbsp;agent ji zapracuje. NoxEngine má přímo hook pro Orca worktrees. Na jamu ji nikdo mít nemusí, Claude Code v&nbsp;terminálu stačí, ale kdo chce dělat na víc věcech najednou, ať se ozve.</aside>
+</section>
+
+<section class="slide" data-part="B" data-who="david">
+  <h2>Chaty ovládám odkudkoliv</h2>
+  <div class="sai-remote" role="img" aria-label="Mac s&nbsp;Orcou, přes Tailscale propojený s&nbsp;telefonem a&nbsp;notebookem">
+    <div class="sai-node"><b>Mac v&nbsp;kanceláři</b><span>Orca jako server, agenti tu běží</span></div>
+    <div class="sai-link"><em>šifrovaně</em></div>
+    <div class="sai-node ts"><b>Tailscale</b><span>soukromá síť mezi mými zařízeními</span></div>
+    <div class="sai-link"><em>odkudkoliv</em></div>
+    <div class="sai-node"><b>Telefon, notebook</b><span>Orca mobil nebo druhá Orca jako klient</span></div>
+  </div>
+  <div class="sai-points">
+    <div><b>Notifikace</b>Agent dodělá úkol, telefon pípne.</div>
+    <div><b>Odpověď z&nbsp;telefonu</b>Odpovím na otázku agenta, schválím krok, commitnu.</div>
+    <div><b>Bez veřejného portu</b>Nic není vystavené do internetu, Tailscale spojí jen moje zařízení.</div>
+  </div>
+  <p class="sai-src">Zdroj: orca.dev/docs (Remote Orca Servers, Mobile companion, doporučení Tailscale) · mobilní aplikace je zatím beta</p>
+  <aside class="notes">Orca umí běžet jako server, buď přímo desktopová aplikace, nebo bez okna příkazem orca serve. Notebook, prohlížeč nebo telefon se k&nbsp;ní připojí jako klient. Spojení držím přes Tailscale, to je soukromá šifrovaná síť jen mezi mými zařízeními, takže nic nevystavuji do internetu. Agent mi dá vědět notifikací, že skončil, a&nbsp;já mu z&nbsp;telefonu odpovím nebo schválím další krok. Pozor: agenti běží na tom počítači, který dělá server. Když ho vypnu, chaty se zastaví.</aside>
 </section>
 
 <!-- 15 -->
