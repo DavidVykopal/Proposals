@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """MD -> tisková HTML -> PDF (Chrome headless) -> kopie do ~/Downloads.
-Použití: python3 -I render_exec.py [HARMONOGRAM_KONEC_ROKU_EXEC.md]"""
+Použití: python3 -I render_exec.py [ZDROJ.md] [vystup-bez-pripony]"""
 import sys, html, shutil, subprocess
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -8,7 +8,7 @@ sys.path.insert(0, str(HERE.parent / 'Q4Plan'))
 from render import md_to_body, PRINT_CSS, inline
 
 src = HERE / (sys.argv[1] if len(sys.argv) > 1 else 'HARMONOGRAM_KONEC_ROKU_EXEC.md')
-out_html = HERE / 'harmonogram-konec-roku-exec.html'
+out_html = HERE / ((sys.argv[2] if len(sys.argv) > 2 else 'harmonogram-konec-roku-exec') + '.html')
 out_pdf = out_html.with_suffix('.pdf')
 title, origin, sections = md_to_body(src.read_text())
 main, _, date = title.partition(' · ')
