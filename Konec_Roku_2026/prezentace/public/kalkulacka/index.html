@@ -53,7 +53,7 @@ input[type=range] { width: 100%; accent-color: var(--cyan); min-height: 32px; }
 .check input { width: 20px; height: 20px; accent-color: var(--cyan); }
 .team-only, .exec-only { display: contents; }
 body[data-pasmo=D] .team-only { display: none; }
-body:not([data-pasmo=D]) .exec-only { display: none; }
+body:not([data-pasmo=D]) .exec-only, body:not([data-pasmo=D]) .exec-block { display: none; }
 
 /* variable sections */
 .vsec { border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 14px; background: rgba(0, 20, 40, 0.35); }
@@ -116,6 +116,20 @@ details.rules ol { padding-left: 1.3em; max-width: 80ch; color: var(--muted); }
 details.rules li { margin: 8px 0; }
 details.rules li b { color: var(--ink); }
 details.rules code { font-size: 14px; color: #d7f6ff; }
+
+/* leadership table */
+.tscroll { overflow-x: auto; margin: 4px 0 6px; }
+table.ppl { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+table.ppl th { text-align: right; font: 600 12px var(--body); color: var(--faint); text-transform: uppercase; letter-spacing: 0.04em; padding: 6px 6px; border-bottom: 1px solid var(--line-2); vertical-align: bottom; }
+table.ppl th:first-child, table.ppl td:first-child { text-align: left; }
+table.ppl td { padding: 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+table.ppl td input { width: 72px; min-height: 36px; padding: 4px 8px; text-align: right; }
+table.ppl td b { font-weight: 800; }
+table.ppl tr.grp td { color: var(--muted); font: 700 12px var(--body); text-transform: uppercase; letter-spacing: 0.05em; padding-top: 14px; text-align: left; }
+table.ppl tr.sum td { font-weight: 800; border-top: 1px solid var(--line-2); }
+table.ppl .hi { color: var(--cyan); }
+table.ppl th small { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; }
+table.ppl td small { color: var(--faint); font-weight: 400; display: block; font-size: 12px; }
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 </style>
 </head>
@@ -123,10 +137,10 @@ details.rules code { font-size: 14px; color: #d7f6ff; }
 <div class="wrap">
   <header class="top">
     <a class="back" href="/">← Konec roku 2026</a>
-    <span class="lead" style="margin:0;font-size:14px">Jen pro vedení · bez jmen a skutečných příjmů · nic se neukládá na server</span>
+    <span class="lead" style="margin:0;font-size:14px">Jen pro vedení · v pásmu Exekutiva jmenovitý výpis vedení · nic se neukládá na server</span>
   </header>
   <h1>Kalkulačka odměn 2027</h1>
-  <p class="lead">Názorný výpočet pro jednoho člověka: z hodnoty role a dnešní odměny vyjde cílová odměna, ta se rozdělí na fix a variabilní složku. Variabilní složka má čtyři části a každá se skládá z podbodů, které si nastavíš. Pravidla jsou dole.</p>
+  <p class="lead">Názorný výpočet pro jednoho člověka: z hodnoty role a dnešní odměny vyjde cílová odměna, ta se rozdělí na fix a variabilní složku. Variabilní složka má dvě skupiny 50 : 50 (objektivní a subjektivní) a každá se skládá z podbodů, které si nastavíš. V pásmu Exekutiva je navíc výpis vedení po lidech. Pravidla jsou dole.</p>
 
   <div class="grid">
     <div>
@@ -140,13 +154,14 @@ details.rules code { font-size: 14px; color: #d7f6ff; }
         </div>
       </section>
 
+
       <section class="card">
         <h2>2. Hodnota role</h2>
         <p class="hint" id="h-hint">Základ role podle trhu v Brně (ISPV 2025) × úroveň × koeficient trhu, plus 2 % za každý rok ve firmě (strop 20 %), příplatky (strop 40 % základu) a achievementy (strop 8 tis.).</p>
         <div class="row">
           <span class="team-only">
             <label class="f">Role<select id="role"></select></label>
-            <label class="f">Úroveň<select id="uroven"><option value="0.8">Junior (0,8)</option><option value="0.9">Medior (0,9)</option><option value="1" selected>Senior (1,0)</option></select></label>
+            <label class="f">Úroveň<select id="uroven"><option value="0.6">Junior (0,6)</option><option value="0.8">Medior (0,8)</option><option value="1" selected>Senior (1,0)</option></select></label>
             <label class="f">Roky ve firmě<input id="roky" type="number" min="0" max="30" step="1" value="3"></label>
             <label class="f">Koeficient trhu <small>1,0 = ISPV; 0,9 = přepočet na fakturaci</small><input id="bench" type="number" min="0.5" max="1.5" step="0.05" value="1"></label>
             <label class="f">Příplatky za role navíc <small>tis. Kč/měs.</small><input id="prip" type="number" min="0" step="1" value="0"></label>
@@ -185,29 +200,30 @@ details.rules code { font-size: 14px; color: #d7f6ff; }
       </section>
 
       <section class="card">
-        <h2>5. Čtyři části variabilní složky</h2>
-        <p class="hint">Každá část má váhu (výchozí 1 : 1 : 1 : 1) a podbody s vlastní váhou a plněním. Plnění 100 % = splněno na plán, 0 % = nic navíc. Výchozí podbody jsou dva nebo čtyři, aby každý měl kulatý podíl.</p>
+        <h2>5. Dvě skupiny variabilní složky</h2>
+        <p class="hint">Objektivní (tvrdá data z dashboardu) a subjektivní (mentor, úkoly z 1:1, iniciativa), výchozí váhy 1 : 1 (porada 1. 12.). Váhy podbodů uvnitř skupin nastavuje mentor podle člověka. Plnění 100 % = splněno na plán, 0 % = nic navíc.</p>
         <div id="vsecs"></div>
-        <div class="actions"><button type="button" class="btn" id="eqw">Váhy částí 1 : 1 : 1 : 1</button><button type="button" class="btn" id="reset">Obnovit výchozí</button></div>
+        <div class="actions"><button type="button" class="btn" id="eqw">Váhy skupin 1 : 1</button><button type="button" class="btn" id="reset">Obnovit výchozí</button></div>
       </section>
 
       <details class="rules">
         <summary>Pravidla a odkud jsou</summary>
         <ol>
-          <li><b>Kdo je v modelu:</b> tým (pásmo Jistota), leadi (Lead) a exekutiva. Foundeři a CEO jsou mimo model, jejich odměnu schvaluje rada tří (porada 29. 10.).</li>
-          <li><b>Hodnota role (tým):</b> <code>základ role × úroveň × koeficient trhu × (1 + min(roky × 2 %, 20 %))</code> + příplatky (strop 40 % základu) + achievementy (lead +2 max 2×, speaker +1 max 3×, event +1 max 3×, mentor +0,5 max 4×, strop 8).</li>
+          <li><b>Kdo je v modelu:</b> tým (pásmo Jistota), leadi (Lead) a exekutiva. Rada tří (Jirka, Peko, Mirek) má plat za pozici a podíl ze zisku, schvaluje se otevřeně na poradě (R-23-05, porada 1. 12.).</li>
+          <li><b>Hodnota role (tým):</b> <code>základ role × úroveň (junior 0,6, medior 0,8, senior 1,0) × koeficient trhu × (1 + min(roky × 2 %, 20 %))</code> + příplatky (strop 40 % základu) + achievementy (lead +2 max 2×, speaker +1 max 3×, event +1 max 3×, mentor +0,5 max 4×, strop 8).</li>
           <li><b>Hodnota role (exekutiva):</b> <code>110 + min(lidí × 1, 6) + % OPEX × 0,1 + role navíc</code>. Příplatky za lidi a za OPEX jdou nastavit na 0 (námitka „empire building“).</li>
           <li><b>Cílová odměna:</b> <code>dnes + narovnání × (max(hodnota role, dnes) − dnes)</code>. Nikdo pod dnešek.</li>
           <li><b>Fix:</b> <code>cíl × (1 − variabilní podíl)</code>; při garanci fixu nikdy pod dnešek; strop fixu 150 tis. platí jen na fix, ne na variabilní a podíly ze zisku.</li>
           <li><b>Variabilní podíl z cíle:</b> tým 10 %, lead 25 %, exekutiva 50 % (porada 29. 10.); u managementu až 50 : 50 nebo víc variabilní (porada 23. 11.).</li>
-          <li><b>Čtyři části variabilní:</b> osobní hodnocení mentora, úkoly z 1:1, firemní KPI (profitabilita, kumulativní zisk), KPI pozice; váhy 1 : 1 : 1 : 1. Tři části se počítají z dat automaticky, jedna (mentor) je subjektivní.</li>
+          <li><b>Dvě skupiny variabilní (porada 1. 12.):</b> objektivní (firemní KPI, KPI pozice, plnění úvazku; z dashboardu) a subjektivní (hodnocení mentora, úkoly z 1:1, iniciativa navíc), váhy 1 : 1. Váhy podbodů uvnitř skupin nastavuje mentor.</li>
           <li><b>Plnění:</b> <code>část = Σ(váha podbodu × plnění) / Σ vah</code>; <code>celkem = Σ(váha části × plnění části) / Σ vah</code>; výplata <code>min(variabilní na plánu × plnění, × maximální násobek)</code>.</li>
           <li><b>Bez malusu:</b> za nesplnění člověk prostě nedostane variabilní. Malus se ruší i jako trest (porada 23. 11., ruší R-29). Variabilní se vyhodnocuje měsíčně, výchozí hodnota je 0.</li>
           <li><b>Garance:</b> „fix“ = fix nikdy pod dnešek (komu je dnešek blízko cíli, tomu klesne efektivní podíl variabilní); „plán“ = garantovaný je jen fix + variabilní na plánu, při nulovém plnění jde člověk pod dnešek.</li>
           <li><b>Dva kroky:</b> když nárůst fixu přesáhne 10 tis., od 1. 1. jde polovina (aspoň 10 tis.) a od 1. 7. celý fix. Druhý krok může být vázaný na výsledek firmy (brána Adj. EBITDA).</li>
-          <li><b>Mimo kalkulačku:</b> pool pro tým 5 % ze zisku (exekutiva a foundeři vyjmuti), podíl vedení ze zisku a jednorázové odměny za velký cíl. Částky jsou bez odvodů.</li>
+          <li><b>Vedení (porada 1. 12.):</b> exekutiva a výš = base + osobní variabilní + procento ze zisku (Jirka 5 %, ostatní 3 %). Osobní variabilní měsíčně, podíl zpětně jednou až dvakrát ročně, brány 50, 75 a 100 % cíle; pod 50 % se podíly nerozdělují.</li>
+          <li><b>Mimo kalkulačku:</b> pool pro tým 5 % ze zisku a podíl 5 % z nového příjmu nebo úspory od 100 tis. Kč (opakované od 100 tis. ročně). Jednorázové odměny za velký cíl se nezavádí. Částky jsou bez odvodů.</li>
         </ol>
-        <p style="color:var(--faint);font-size:14px">Zdroj: Delegační návrh, LOGIKA.md kalkulačky, porady 29. 10. a 23. 11. 2026. Model se nejdřív zkouší na managementu, tým až potom (R-23-07).</p>
+        <p style="color:var(--faint);font-size:14px">Zdroj: Delegační návrh, LOGIKA.md kalkulačky, porady 29. 10., 23. 11. a 1. 12. 2026. Model se nejdřív zkouší na managementu, tým až potom (R-23-07).</p>
       </details>
     </div>
 
@@ -223,6 +239,18 @@ details.rules code { font-size: 14px; color: #d7f6ff; }
       <div class="actions"><button type="button" class="btn" id="copy">Zkopírovat shrnutí</button></div>
     </aside>
   </div>
+
+  <section class="card exec-block" id="vedeni-card" style="margin-top:28px">
+    <h2>Vedení po lidech</h2>
+    <p class="hint">Návrh 1. 12.: exekutiva = fix + osobní variabilní + podíl ze zisku, variabilní ve mzdě = fix minus podíl při cílovém zisku (aspoň minimum). Rada tří = plat za pozici + podíl, bez variabilní ve mzdě. Plnění 100 / 75 / 50 % = zisk a osobní KPI na té úrovni; pod 50 % cíle se podíly nerozdělují. Tis. Kč měsíčně, roční v mil. Kč.</p>
+    <div class="row">
+      <label class="f">Cílový zisk 2027 <small>mil. Kč (EBITDA)</small><input id="vz" type="number" min="0" step="0.5" value="22"></label>
+      <label class="f">Zisk 2026 <small>mil. Kč, pro dnešní podíl</small><input id="vz26" type="number" min="0" step="0.1" value="6.6"></label>
+      <label class="f">Minimum variabilní ve mzdě <small>tis. Kč/měs.</small><input id="vmin" type="number" min="0" step="1" value="10"></label>
+    </div>
+    <div class="tscroll"><table class="ppl" id="ppl"></table></div>
+    <div class="actions"><button type="button" class="btn" id="ppl-reset">Obnovit návrh 1. 12.</button></div>
+  </section>
 </div>
 
 <script>
@@ -230,12 +258,10 @@ details.rules code { font-size: 14px; color: #d7f6ff; }
   var ROLE = { 'Programátor': 80, 'UA manager': 62, 'Game designer': 60, 'DevOps a IT': 60, 'Publishing a LiveOps': 58, 'Grafik MKT': 56, 'Video a motion': 52, 'Grafik DEV': 52, 'QA': 52 };
   var COLORS = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)'];
   var DEFAULT = [
-    { name: 'Osobní hodnocení mentora', w: 1, subs: [['Kvalita a spolehlivost práce', 1, 100], ['Spolupráce a iniciativa', 1, 100]] },
-    { name: 'Splnění úkolů z 1:1', w: 1, subs: [['Úkol 1', 1, 100], ['Úkol 2', 1, 100], ['Úkol 3', 1, 100], ['Úkol 4', 1, 100]] },
-    { name: 'Firemní KPI', w: 1, subs: [['Kumulativní zisk proti plánu', 1, 100], ['Měsíční profitabilita', 1, 100]] },
-    { name: 'KPI pozice', w: 1, subs: [['KPI 1', 1, 100], ['KPI 2', 1, 100], ['KPI 3', 1, 100], ['KPI 4', 1, 100]] }
+    { name: 'Objektivní (dashboard)', w: 1, subs: [['Firemní KPI: kumulativní zisk proti plánu', 1, 100], ['KPI pozice 1', 1, 100], ['KPI pozice 2', 1, 100], ['Plnění úvazku', 1, 100]] },
+    { name: 'Subjektivní (mentor)', w: 1, subs: [['Hodnocení mentora', 1, 100], ['Úkol z 1:1', 1, 100], ['Úkol z 1:1', 1, 100], ['Iniciativa navíc', 1, 100]] }
   ];
-  var KEY = 'nox-kalk-2027';
+  var KEY = 'nox-kalk-2027-v2';
   var $ = function (id) { return document.getElementById(id); };
   var fmt = function (n, d) { return (Math.round(n * Math.pow(10, d || 1)) / Math.pow(10, d || 1)).toLocaleString('cs-CZ', { minimumFractionDigits: 0, maximumFractionDigits: d === undefined ? 1 : d }); };
   var pct = function (x) { return fmt(x * 100, 0) + ' %'; };
@@ -363,7 +389,7 @@ details.rules code { font-size: 14px; color: #d7f6ff; }
     if (fix < dnes - 0.05) w.push(['bad', 'Při nulovém plnění jde odměna pod dnešek o ' + fmt(dnes - fix) + ' tis. (garance jen na plán).']);
     if (capped) w.push(['info', 'Fix naráží na strop ' + strop + ' tis., zbytek cíle je ve variabilní složce.']);
     if (varCil * plneni > varCil * maxn) w.push(['info', 'Plnění nad maximem ' + fmt(maxn * 100, 0) + ' %, výplata je oříznutá.']);
-    if (P === 'D' && total > 180) w.push(['info', 'Exekutiva nad 180 tis. měsíčně při tomto plnění; pravidlo z 1. 11.: celkem 140 až 180 tis., protože má i podíl ze zisku.']);
+    if (P === 'D') w.push(['info', 'Exekutiva má navíc podíl ze zisku 3 %; celkovou odměnu po lidech ukazuje tabulka Vedení po lidech.']);
     $('r-warn').innerHTML = w.map(function (x) { return '<p class="' + x[0] + '">' + x[1] + '</p>'; }).join('');
     last = { P: P, H: H, dnes: dnes, T: T, fix: fix, varCil: varCil, varPay: varPay, total: total, rok: rok, secOut: secOut, plneni: plneni };
     save();
@@ -379,7 +405,7 @@ details.rules code { font-size: 14px; color: #d7f6ff; }
     try {
       var d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!d) return;
       Object.keys(d.vals || {}).forEach(function (id) { var el = $(id); if (!el) return; if (el.type === 'checkbox') el.checked = d.vals[id]; else el.value = d.vals[id]; });
-      if (d.secs && d.secs.length === 4) state.secs = d.secs;
+      if (d.secs && d.secs.length) state.secs = d.secs;
       if (d.pasmo) { var b = $('pasmo').querySelector('[data-v="' + d.pasmo + '"]'); if (b) b.click(); }
     } catch (e) {}
   }
@@ -394,10 +420,77 @@ details.rules code { font-size: 14px; color: #d7f6ff; }
     navigator.clipboard.writeText(L.join('\n')).then(function () { $('copy').textContent = 'Zkopírováno'; setTimeout(function () { $('copy').textContent = 'Zkopírovat shrnutí'; }, 1500); });
   });
 
+
+  var PEOPLE0 = [
+    ['Jirka', 'rada', 100, 150, 5], ['Peko', 'rada', 187, 140, 3], ['Mirek', 'rada', 108, 140, 3],
+    ['David', 'exec', 111, 120, 3], ['DJ', 'exec', 80, 110, 3], ['Kuba', 'exec', 82, 105, 3]
+  ];
+  var PKEY = 'nox-kalk-2027-vedeni';
+  var people = clone(PEOPLE0);
+  try { var pp = JSON.parse(localStorage.getItem(PKEY) || 'null'); if (pp && pp.length === PEOPLE0.length) people = pp; } catch (e) {}
+  function renderPeople() {
+    var head = '<tr><th>Kdo</th><th>Dnes<small>měs.</small></th><th>Fix</th><th>Podíl<small>% zisku</small></th><th>Var. ve mzdě<small>max</small></th><th>100 %</th><th>75 %</th><th>50 %</th><th>Ročně<small>dnes</small></th><th>Ročně<small>100 / 75 / 50 %</small></th></tr>';
+    var body = '', grp = '';
+    people.forEach(function (p, i) {
+      if (p[1] !== grp) { grp = p[1]; body += '<tr class="grp"><td colspan="10">' + (grp === 'rada' ? 'Rada tří' : 'Exekutiva') + '</td></tr>'; }
+      body += '<tr><td>' + esc(p[0]) + '</td>' +
+        '<td><input type="number" min="0" step="1" aria-label="Dnes ' + esc(p[0]) + '" value="' + p[2] + '" data-pi="' + i + '" data-pk="2"></td>' +
+        '<td><input type="number" min="0" step="1" aria-label="Fix ' + esc(p[0]) + '" value="' + p[3] + '" data-pi="' + i + '" data-pk="3"></td>' +
+        '<td><input type="number" min="0" max="50" step="0.5" aria-label="Podíl ' + esc(p[0]) + '" value="' + p[4] + '" data-pi="' + i + '" data-pk="4"></td>' +
+        '<td id="pv-' + i + '"></td><td id="p100-' + i + '"></td><td id="p75-' + i + '"></td><td id="p50-' + i + '"></td><td id="pd-' + i + '"></td><td id="py-' + i + '"></td></tr>';
+    });
+    body += '<tr class="sum"><td>Rada tří</td><td id="sr-d"></td><td id="sr-f"></td><td></td><td></td><td id="sr-100"></td><td id="sr-75"></td><td id="sr-50"></td><td id="sr-yd"></td><td id="sr-y"></td></tr>';
+    body += '<tr class="sum"><td>Exekutiva</td><td id="se-d"></td><td id="se-f"></td><td></td><td id="se-v"></td><td id="se-100"></td><td id="se-75"></td><td id="se-50"></td><td id="se-yd"></td><td id="se-y"></td></tr>';
+    body += '<tr class="sum"><td>Vedení celkem<small>z toho mzdy (náklad firmy) / podíly ze zisku</small></td><td></td><td></td><td id="sa-p"></td><td></td><td id="sa-100"></td><td id="sa-75"></td><td id="sa-50"></td><td id="sa-yd"></td><td id="sa-y"></td></tr>';
+    $('ppl').innerHTML = '<thead>' + head + '</thead><tbody>' + body + '</tbody>';
+    calcPeople();
+  }
+  function calcPeople() {
+    var Z = num('vz'), Z26 = num('vz26'), VMIN = num('vmin'), LV = [1, 0.75, 0.5];
+    var S = { rada: { d: 0, f: 0, v: 0, m: [0, 0, 0], yd: 0 }, exec: { d: 0, f: 0, v: 0, m: [0, 0, 0], yd: 0 } };
+    var sal = [0, 0, 0], shr = [0, 0, 0], podil = 0, top = [-1, -1, -1], topI = [0, 0, 0];
+    people.forEach(function (p, i) {
+      var sh = p[4] / 100 * Z * 1000 / 12, v = p[1] === 'exec' ? Math.max(p[3] - sh, VMIN) : 0, g = S[p[1]];
+      var m = LV.map(function (l, k) {
+        var s = l >= 0.5 ? sh * l : 0, sl = p[3] + v * l;
+        sal[k] += sl; shr[k] += s; g.m[k] += sl + s;
+        if (sl + s > top[k]) { top[k] = sl + s; topI[k] = i; }
+        return sl + s;
+      });
+      var yd = (12 * p[2] + p[4] / 100 * Z26 * 1000) / 1000;
+      g.d += p[2]; g.f += p[3]; g.v += v; g.yd += yd; podil += p[4];
+      $('pv-' + i).textContent = v ? fmt(v, 0) : '–';
+      ['100', '75', '50'].forEach(function (c, k) { $('p' + c + '-' + i).innerHTML = '<b>' + fmt(m[k], 0) + '</b>'; });
+      $('pd-' + i).textContent = fmt(yd, 2);
+      $('py-' + i).textContent = m.map(function (x) { return fmt(12 * x / 1000, 2); }).join(' / ');
+    });
+    people.forEach(function (p, i) { ['100', '75', '50'].forEach(function (c, k) { $('p' + c + '-' + i).classList.toggle('hi', topI[k] === i); }); });
+    ['rada', 'exec'].forEach(function (k) {
+      var g = S[k], x = k === 'rada' ? 'sr' : 'se';
+      $(x + '-d').textContent = fmt(g.d, 0); $(x + '-f').textContent = fmt(g.f, 0);
+      if (k === 'exec') $(x + '-v').textContent = fmt(g.v, 0);
+      ['100', '75', '50'].forEach(function (c, j) { $(x + '-' + c).textContent = fmt(g.m[j], 0); });
+      $(x + '-yd').textContent = fmt(g.yd, 2);
+      $(x + '-y').textContent = g.m.map(function (m) { return fmt(12 * m / 1000, 2); }).join(' / ');
+    });
+    $('sa-p').textContent = fmt(podil, 1) + ' %';
+    ['100', '75', '50'].forEach(function (c, j) { $('sa-' + c).innerHTML = fmt(S.rada.m[j] + S.exec.m[j], 0) + '<small>' + fmt(sal[j], 0) + ' / ' + fmt(shr[j], 0) + '</small>'; });
+    $('sa-yd').textContent = fmt(S.rada.yd + S.exec.yd, 2);
+    $('sa-y').innerHTML = [0, 1, 2].map(function (j) { return fmt(12 * (S.rada.m[j] + S.exec.m[j]) / 1000, 1); }).join(' / ') + '<small>mzdy ' + [0, 1, 2].map(function (j) { return fmt(12 * sal[j] / 1000, 1); }).join(' / ') + ' · podíly ' + [0, 1, 2].map(function (j) { return fmt(12 * shr[j] / 1000, 1); }).join(' / ') + '</small>';
+    try { localStorage.setItem(PKEY, JSON.stringify(people)); } catch (e) {}
+  }
+  $('ppl').addEventListener('input', function (e) {
+    var t = e.target; if (!t.dataset.pk) return;
+    people[+t.dataset.pi][+t.dataset.pk] = parseFloat(t.value) || 0; calcPeople();
+  });
+  ['vz', 'vz26', 'vmin'].forEach(function (id) { $(id).addEventListener('input', calcPeople); });
+  $('ppl-reset').addEventListener('click', function () { people = clone(PEOPLE0); renderPeople(); });
+
   renderSecs();
   load();
   renderSecs();
   calc();
+  renderPeople();
 })();
 </script>
 </body>

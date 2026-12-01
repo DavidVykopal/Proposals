@@ -13,7 +13,7 @@ Obě aplikace jsou Cloudflare Workers na účtu NOXGAMES (`CF_PROFILE=nox`).
 ## Tajné hodnoty (macOS Keychain, ne v gitu)
 
 - Kód jamu pro registraci: `security find-generic-password -a david -s nox-gamejam-code -w` (Worker secret `JAM_CODE`, změna: `cd gamejam-web && npm run cf:secrets`). Je i na slajdu 13 decku GameJamu.
-- Heslo ke kalkulačce odměn (`/kalkulacka`, jen vedení, druhá brána za heslem prezentací): `security find-generic-password -a david -s nox-kalkulacka-heslo -w` (Worker secret `KALK_PASSWORD`, změna: `cd prezentace && npm run cf:password:kalk`).
+- Heslo ke kalkulačce odměn (`/kalkulacka`, jen vedení; samo stačí, přihlášení otevře i prezentace): `security find-generic-password -a david -s nox-kalkulacka-heslo -w` (Worker secret `KALK_PASSWORD`, změna: `cd prezentace && npm run cf:password:kalk`).
 - Heslo k prezentacím: `security find-generic-password -a david -s nox-konec-roku-heslo -w` (Worker secret `SITE_PASSWORD`, změna: `cd prezentace && npm run cf:password`).
 
 ## Web GameJamu (`gamejam-web/`)
@@ -50,5 +50,6 @@ npm run cf:deploy      # nasadí public/ za heslo
 ## Kalkulačka odměn 2027 (`prezentace/public/kalkulacka/`)
 
 - Statická stránka, výpočet v prohlížeči, nic se neposílá na server (stav jen v localStorage prohlížeče). Bez jmen a skutečných příjmů.
-- Pravidla podle `Delegacni_Navrh/kalkulacka/LOGIKA.md` a porad 29. 10. a 23. 11.: hodnota role, narovnání, variabilní podíl 10/25/50 %, garance fixu, strop 150, dva kroky, čtyři části variabilní 1:1:1:1 s podbody (výchozí 2 nebo 4), bez malusu.
-- Brána: worker pustí `/kalkulacka` jen s cookie `kr_k` (heslo `KALK_PASSWORD`) navíc k heslu prezentací. Na rozcestníku decků odkaz není.
+- Pravidla podle `Delegacni_Navrh/kalkulacka/LOGIKA.md` a porad 29. 10., 23. 11. a 1. 12.: hodnota role (seniorita 0,6 / 0,8 / 1,0), narovnání, variabilní podíl 10/25/50 %, garance fixu, strop 150, dva kroky, variabilní ve dvou skupinách 50 : 50 (objektivní, subjektivní) s podbody, bez malusu.
+- **Vedení po lidech** (jen v pásmu Exekutiva): rada tří a exekutiva jmenovitě, fix, podíl ze zisku, variabilní ve mzdě = fix minus podíl při cílovém zisku, odměna při 100 / 75 / 50 %. Výchozí návrh je v `PEOPLE0` v `index.html` (jména a dnešní příjmy, proto stránka jen za heslem vedení).
+- Brána: worker pustí `/kalkulacka` s cookie `kr_k` (heslo `KALK_PASSWORD`); heslo prezentací k tomu není potřeba, přihlášení do kalkulačky nastaví i cookie prezentací. Na rozcestníku decků odkaz není.

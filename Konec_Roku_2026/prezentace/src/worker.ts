@@ -11,8 +11,10 @@ export default {
     if (url.pathname === '/kalkulacka/login' && req.method === 'POST') return login(req, env, 'kalk');
     if (url.pathname === '/logout') return redirect('/', [cookie('', 0)]);
     if (url.pathname === '/assets/noxgames-logo.png' || url.pathname === '/favicon.ico') return env.ASSETS.fetch(req);
-    if (!(await valid(req, env))) return loginPage(url, env);
-    if (url.pathname.startsWith('/kalkulacka') && !(await valid(req, env, 'kalk'))) return loginPage(url, env, 'kalk');
+    // Kalkulačka: stačí heslo vedení (jedno heslo, porada 1. 12.); přihlášení do ní otevře i prezentace.
+    if (url.pathname.startsWith('/kalkulacka')) {
+      if (!(await valid(req, env, 'kalk'))) return loginPage(url, env, 'kalk');
+    } else if (!(await valid(req, env))) return loginPage(url, env);
     const res = await env.ASSETS.fetch(req);
     const out = new Response(res.body, res);
     out.headers.set('cache-control', 'private, no-cache');
@@ -55,7 +57,9 @@ async function login(req: Request, env: Env, g: Gate = 'site'): Promise<Response
     return redirect(`${safe}${safe.includes('?') ? '&' : '?'}e=1`);
   }
   const exp = Math.floor(Date.now() / 1000) + DAYS * 86400;
-  return redirect(safe, [cookie(`v1.${exp}.${await hmac(pw, `v1.${exp}`)}`, DAYS * 86400, name)]);
+  const cookies = [cookie(`v1.${exp}.${await hmac(pw, `v1.${exp}`)}`, DAYS * 86400, name)];
+  if (g === 'kalk' && env.SITE_PASSWORD) cookies.push(cookie(`v1.${exp}.${await hmac(env.SITE_PASSWORD, `v1.${exp}`)}`, DAYS * 86400, COOKIE));
+  return redirect(safe, cookies);
 }
 
 function cookie(value: string, maxAge: number, name = COOKIE): string {
