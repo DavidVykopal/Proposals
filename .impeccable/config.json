@@ -158,6 +158,15 @@
         ],
         "createdAt": "2026-11-29T22:45:44.364Z",
         "reason": "agent judgment: screenshots use an offset drop shadow (0 20px 50px), a real depth cue for floating images, same exception as gamejam/sgb decks"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "Konec_Roku_2026/prezentace/public/state-of-ai/index.html"
+        ],
+        "createdAt": "2026-11-30T09:46:04.571Z",
+        "reason": "agent judgment: the Orca slide draws a schematic of an app window; chat bubbles and the active row inside it depict real UI, not decorative card nesting"
       }
     ]
   }

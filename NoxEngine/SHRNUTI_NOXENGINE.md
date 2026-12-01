@@ -58,6 +58,17 @@ Meta odpovídá tomu, co stavíme v Mecha Fortress jako staging (`STRATEGIE_PROD
 
 Detail: `GDD_WARCAMP.md` (stav 0.1), `WARCAMP_GUIDE.md` (stav 0.2), hrát lze na [webu](https://noxengine.studio-0b0.workers.dev/play/).
 
+## 3b. Reskiny z AI grafiky pro CPI testy (30. 11. 2026)
+
+Za jeden den vznikla tři nová témata na remacích našich her, hratelná ve hře, prošlá Gauntletem a s hotovým CPI balíkem:
+
+- **Dead Sector:** Sector Defense jako zombie apokalypsa pro starší publikum (inspirace náš Red Command). Ulice, barikáda, menu a logo z Higgsfieldu, devět zombíků jako 3D modely s animací z Meshy, převedené na sprity z herní kamery. Gauntlet 8 kol, sytost barev zombíků nechána na lidském rozhodnutí.
+- **Mythopolis 3D:** Hexapolis v řecké mytologii (hoplité, kentauři, šampion bohů, kraken, města s chrámy). Jednotky z Meshy s rigem a animacemi, barva týmu z červených částí konceptu. Gauntlet 2 kola, OURS.
+- **Mythopolis 2.5D:** stejné téma, 3D políčka a všechno na nich ručně malované sprity. Bez změny enginu, jen jiné prefaby ve skinu. Gauntlet 1 kolo, OURS.
+- **CPI balík na téma:** videa 9:16, 4:5 a 1:1 se stejným střihem pro všechna témata, ikona, feature graphic, pět screenshotů ve stylu obchodu originálu, obrázky na Facebook a Instagram, landing page. Spuštění testu čeká na Davida.
+- **Náklady:** zhruba 1 800 kreditů Higgsfieldu za všechna tři témata. Každé téma znovu postaví jeden příkaz (`make.py` v jeho složce), i po opravách základní hry.
+- **Showcase PDF:** `NoxEngine/media/showcase/reskins/` (Dead Sector, Mythopolis).
+
 ## 4. Co je ověřené a co ne
 
 | Ověřené (testy, záznamy, screenshoty v repu) | Jen tvrzení nebo neověřené |

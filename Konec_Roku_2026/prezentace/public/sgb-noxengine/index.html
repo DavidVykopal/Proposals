@@ -180,6 +180,18 @@
 .sgbn-gnt-side div { font-size: 26px; line-height: 1.45; color: var(--muted); border-left: 4px solid var(--cyan); padding-left: 26px; }
 .sgbn-gnt-side b { display: block; font: 800 32px Montserrat, sans-serif; color: #fff; margin-bottom: 6px; }
 
+
+  .sgbn-rs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 36px; }
+  .sgbn-rs figure { margin: 0; }
+  .sgbn-rs img { width: 100%; height: 470px; object-fit: cover; object-position: 50% 40%; border-radius: 22px; display: block; }
+  .sgbn-rs figcaption { margin-top: 18px; font-size: 24px; line-height: 1.35; }
+  .sgbn-rs figcaption b { display: block; font-family: Montserrat, sans-serif; font-size: 30px; margin-bottom: 4px; }
+  .sgbn-rs-k { margin-top: 28px; font-size: 26px; color: var(--cyan, #4fd3ff); }
+  .sgbn-pipe-img { display: block; width: 100%; margin-top: 40px; border-radius: 16px; }
+  .sgbn-pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; margin-top: 60px; }
+  .sgbn-pipe > div { border-top: 4px solid var(--cyan, #4fd3ff); padding-top: 22px; font-size: 24px; line-height: 1.4; }
+  .sgbn-pipe .n { display: block; font-family: Montserrat, sans-serif; font-size: 54px; font-weight: 800; color: var(--cyan, #4fd3ff); line-height: 1; margin-bottom: 14px; }
+  .sgbn-pipe b { display: block; font-family: Montserrat, sans-serif; font-size: 30px; margin-bottom: 8px; }
 </style>
 <script>window.DECK = { parts: [['A', 'Proč'], ['B', 'SharedGameBackend'], ['C', 'NoxEngine'], ['D', 'Jak začít na jamu'], ['E', 'Kam to roste']] };</script>
 </head>
@@ -512,6 +524,31 @@
     </div>
   </div>
   <aside class="notes">Test Gauntletu v&nbsp;praxi: dvě naše Unity hry přestavěné v&nbsp;NoxEngine s&nbsp;originální grafikou. Kritik porovnával záběry s&nbsp;videem originálu, dokud je nepřestal rozeznat. U&nbsp;Hexapolisu rozhodlo až čtení zdrojového kódu originálu místo ladění od oka. Cíl: nové téma pro CPI test je pak jen složka skinu.</aside>
+</section>
+
+<section class="slide" data-part="C" data-who="david">
+  <h2>Tři reskiny za jeden den</h2>
+  <div class="sgbn-rs">
+    <figure><img src="/sgb-noxengine/reskin_deadsector.jpg" alt="Dead Sector, zombie reskin Sector Defense"><figcaption><b>Dead Sector</b>Sector Defense jako zombie apokalypsa pro starší publikum. 9 druhů zombíků.</figcaption></figure>
+    <figure><img src="/sgb-noxengine/reskin_mythopolis3d.jpg" alt="Mythopolis 3D, řecká mytologie"><figcaption><b>Mythopolis 3D</b>Hexapolis v&nbsp;řecké mytologii: hoplité, kentauři, kraken, města s&nbsp;chrámy.</figcaption></figure>
+    <figure><img src="/sgb-noxengine/reskin_mythopolis2d.jpg" alt="Mythopolis 2.5D, malované sprity"><figcaption><b>Mythopolis 2.5D</b>Stejné téma, ale 3D políčka a&nbsp;všechno na nich ručně malované sprity.</figcaption></figure>
+  </div>
+  <p class="sgbn-rs-k">Hratelné, prošlé kritikem a&nbsp;s&nbsp;hotovým CPI balíkem. Grafika z&nbsp;AI za zhruba 1&nbsp;800 kreditů Higgsfieldu.</p>
+  <aside class="notes">Tohle je důkaz, že reskin je opravdu složka. Za jeden pracovní den vznikly tři nová témata dvou našich her, každé hratelné ve hře, ne jen obrázky. Mythopolis je schválně dvakrát: ve 3D a&nbsp;ve 2.5D, aby CPI test řekl i&nbsp;to, který styl má levnější instalace. Gameplay i&nbsp;balanc zůstaly z&nbsp;originálu, mění se jen grafika.</aside>
+</section>
+
+<section class="slide" data-part="C" data-who="david">
+  <h2>Od konceptu po CPI balík</h2>
+  <div class="sgbn-pipe">
+    <div><span class="n">1</span><b>Koncept</b>Higgsfield nakreslí postavy, prostředí, logo i&nbsp;menu. Originální grafika hry je reference.</div>
+    <div><span class="n">2</span><b>3D a&nbsp;animace</b>Meshy z&nbsp;obrázku udělá 3D model, rig a&nbsp;animaci chůze i&nbsp;útoku.</div>
+    <div><span class="n">3</span><b>Do hry</b>Nástroje enginu z&nbsp;toho udělají jednotky s&nbsp;barvou týmu, nebo sprity z&nbsp;herní kamery.</div>
+    <div><span class="n">4</span><b>Kritik</b>Gauntlet porovná záběry s&nbsp;obchodem originálu. Dead Sector 8 kol, Mythopolis 2 kola.</div>
+    <div><span class="n">5</span><b>CPI balík</b>Videa ve třech formátech, ikona, screenshoty, obrázky na Facebook a&nbsp;Instagram, landing page.</div>
+  </div>
+  <p class="sgbn-rs-k">Jeden příkaz na téma: <code>make.py</code> postaví skin znovu, i&nbsp;po každé opravě základní hry.</p>
+  <img class="sgbn-pipe-img" src="/sgb-noxengine/reskin_zombie_concepts.jpg" alt="Koncepty devíti zombíků z Higgsfieldu, ze kterých Meshy udělal animované modely">
+  <aside class="notes">Celý řetězec je skriptovaný, takže další téma je hlavně o&nbsp;zadání. Lidský úsudek byl potřeba jednou: u&nbsp;Dead Sectoru se kritici přetahovali o&nbsp;sytost barev zombíků, tak rozhodnutí necháváme na nás. Videa i&nbsp;screenshoty jsou natočené ze hry, se stejným střihem pro všechna témata, aby CPI test měřil jen téma.</aside>
 </section>
 
 <!-- 19 -->
