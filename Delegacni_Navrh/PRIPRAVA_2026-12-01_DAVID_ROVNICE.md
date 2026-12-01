@@ -52,7 +52,19 @@
 | **Celkem navíc** | **+1,97 mil. Kč (90k USD)** | **+6,96 mil. Kč (316k USD)** | |
 
 - **Při splněném cíli platíme spíš maximum.** Variabilní je navázaná na výsledky, v úspěšném roce lidé plní.
-- **Podíly vedení na zisku: 6 lidí po 5 % = 30 %.** Při 22 mil. je to 6,6 mil. Kč (300k USD). Jestli se platí z EBITDA, musí firma před podíly vydělat **1,43 mil. USD**, ne 1,0. Do grafů to nepočítám, ale je to největší položka mimo rovnici.
+- **Podíly vedení na zisku (6 × 5 % = 30 %) se platí až ze zisku 1 mil. USD**, do rovnice se nepočítají (David, 1. 12.).
+
+Rozpad navýšení při splněném cíli (můj návrh odměn, variabilní vyplacená naplno):
+
+| Skupina | mil. Kč ročně | tis. USD |
+|---|---|---|
+| Tým (10 lidí): fixy ve 3 krocích + variabilní při 100 % | +2,70 | 123 |
+| Exekutiva: fix + variabilní ve mzdě (4,73 proti 3,28) | +1,45 | 66 |
+| Rada tří: Mirek na fix 140 | +0,38 | 17 |
+| Pool týmu 5 % | +1,10 | 50 |
+| **Celkem** | **+5,63** | **256** |
+
+- **Potřebný příspěvek po UA při splněném cíli: 1 000 + 1 100 + 256 = cca 2,36 mil. USD**, o 18 % víc než Jirkovy 2 mil. Hrubé tržby cca 5,7 mil. USD.
 
 ## 5. Potřebný příspěvek a dělení na 4 části
 
@@ -109,7 +121,7 @@ Potřeba na jeden reskin za měsíc proti tomu, co hry skutečně dělaly:
 ## 8. Co dnes chci od porady
 
 - Potvrdit, že Jirkovy 2 mil. USD jsou **příspěvek po UA**, ne hrubé tržby.
-- Potvrdit, že cíl 1 mil. USD je **po** navýšení odměn i po poolu 5 %, a **jestli podíly vedení 30 % jdou z EBITDA**.
+- Potvrdit, že cíl 1 mil. USD je **po** navýšení odměn i po poolu 5 %. Podíly vedení 30 % se platí až z něj.
 - Rada tří: kolik si berou (vstup pro maximum v kap. 4).
 - Shoda, že **nové hry mají v plánu jen safe část** a mezeru zavíráme pákami z kap. 7, nebo že se cíl upraví.
 - Plán po zdrojích (U-23-04) na poradu 10. 12., s tímto jako kostrou.
