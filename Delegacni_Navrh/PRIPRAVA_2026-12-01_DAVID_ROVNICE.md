@@ -54,7 +54,7 @@ Navýšení při splněném cíli (variabilní vyplacená naplno):
 | Pool týmu 5 % | +1,10 | 50 |
 | **Celkem** | **+8,16** | **371** |
 
-- Když nikdo variabilní nesplní (jen fixy a pool), je navýšení 5,03 mil. Kč (229k USD). Při splněném cíli ale lidé plní, proto počítám s plnou částkou.
+- Když nikdo variabilní nesplní (jen fixy a pool), je navýšení 4,29 mil. Kč (195k USD). Při splněném cíli ale lidé plní, proto počítám s plnou částkou.
 - **Podíly vedení (Jirka 5 %, ostatní po 3 %, celkem 20 %) se platí až ze zisku 1 mil. USD**, do rovnice se nepočítají.
 - **Náklady firmy rozhodují o 100k:** při 1,0 mil. (úroveň října, 83k měsíčně) potřebujeme 2,37 mil., při dnešním tempu 1,1 mil. 2,47 mil.
 
