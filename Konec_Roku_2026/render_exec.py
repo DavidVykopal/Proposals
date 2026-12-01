@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MD -> tisková HTML -> PDF (Chrome headless) -> kopie do ~/Downloads.
+"""MD -> tisková HTML (řádek {{graf:jmeno}} vloží grafy/jmeno.svg vedle zdroje) -> PDF (Chrome headless) -> kopie do ~/Downloads.
 Použití: python3 -I render_exec.py [ZDROJ.md] [vystup-bez-pripony]"""
 import sys, html, shutil, subprocess
 from pathlib import Path
@@ -15,6 +15,8 @@ main, _, date = title.partition(' · ')
 clean = lambda b: b.replace('class="points"', '').replace('class="checks"', '')
 secs = "".join(f'<section><h2><span class="no">{h.split(".")[0]}</span>{inline(h.split(". ", 1)[-1])}</h2>{clean(b)}</section>' for h, b in sections)
 o = "".join(f"<p>{inline(x)}</p>" for x in origin)
+import re
+secs = re.sub(r'<p>\{\{graf:([\w-]+)\}\}</p>', lambda m: (src.parent / 'grafy' / f'{m.group(1)}.svg').read_text(), secs)
 out_html.write_text(f'''<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>{html.escape(main)}</title><style>{PRINT_CSS} section {{ break-inside: avoid; }}</style></head><body><div class="page">
 <header><h1>{inline(main)}</h1><div class="meta">{inline(date)} · NOXGAMES · interní, vedení</div><div class="origin">{o}</div></header>{secs}
 <footer>Interní podklad pro vedení NOXGAMES · návrh k domluvě</footer></div></body></html>''')
