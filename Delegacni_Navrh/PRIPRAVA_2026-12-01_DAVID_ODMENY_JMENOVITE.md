@@ -1,41 +1,38 @@
 # Odměny rady tří a exekutivy 2027 · osobní podklad Davida, út 1. 12. 2026
 
-> Jen pro mě, nesdílet (jmenovitá čísla). „Dnes“ = průměr odměny za práci VI až XI 2026 z NoxHub `compensation_records` (hodiny × sazba, bez coworkingu). Jirka podle podkladu z října (mzda 16,1 + platby TM a royalty 83,5). Tis. Kč měsíčně, roční v mil. Kč. Navazuje na rovnici 2027 (druhý podklad) a `SCENARE_PLATU_2027.md`.
+> Jen pro mě, nesdílet (jmenovitá čísla). „Dnes“ = průměr odměny za práci VI až XI 2026 z NoxHub `compensation_records` (hodiny × sazba, bez coworkingu). Jirka podle podkladu z října (mzda 16,1 + platby TM a royalty 83,5). Tis. Kč měsíčně, roční v mil. Kč. Podíly na zisku: Jirka 5 %, David, DJ, Kuba, Peko a Mirek po 3 % (celkem 20 %). Navazuje na rovnici 2027 (druhý podklad) a `SCENARE_PLATU_2027.md`.
 
 ## 1. V kostce
 
-- **Rada tří dnes bere cca 395 tis. měsíčně, 4,7 mil. ročně.** Co chtějí v 2027, mají dnes říct DJ (U-23-01). Každých +10 % stojí 0,47 mil. ročně. Do maxima rovnice jsem dal +1,0 mil.
+- **Rada tří dnes bere cca 395 tis. měsíčně, 4,7 mil. ročně.** Co chtějí v 2027, mají dnes říct DJ (U-23-01). Můj návrh: jen Mirek na fix 140 (+0,38 mil. ročně).
 - **Exekutiva dnes cca 273 tis. měsíčně, 3,3 mil. ročně** (já 111, Kuba 82, DJ 80).
-- **Můj výchozí požadavek (září):** fix 140 a bonus až 40, nebo fix 120 a bonus až 80. Pravidlo od 1. 11.: exekutiva při plném plnění **140 až 180 tis., nikdy víc**, protože máme i podíl na zisku. Malus od 23. 11. neplatí.
-- **Podíl na zisku 5 % má každý z vedení.** Při zisku 22 mil. je to cca 92 tis. měsíčně na člověka, a ten už je variabilní a závislý na výkonu firmy.
-- **Jirka chce variabilní u exekutivy cca 50 % platu.** Rozhoduje, jak se to čte:
-  - **50 % z celku (fix = variabilní):** při stropu 180 to je fix 90 + 90. Můj fix by šel **pod dnešek** (111).
-  - **50 % z fixu:** fix 120 + variabilní až 60 = 180. Sedí na můj požadavek B a na strop 180.
-  - **50 % z celku, ale včetně podílu na zisku (kap. 5): tohle navrhuju.** Variabilní ve mzdě je jen rozdíl mezi polovinou odměny a podílem 5 %.
+- **Můj výchozí požadavek (září):** fix 140 a bonus až 40, nebo fix 120 a bonus až 80. Malus od 23. 11. neplatí.
+- **Podíl 3 % při zisku 22 mil. = 55 tis. měsíčně na člověka** (Jirka 5 % = 92 tis.). Je variabilní a závisí na výkonu firmy.
+- **Jirka chce variabilní u exekutivy cca 50 % platu. Návrh:** variabilní ve mzdě = fix minus podíl při cílovém zisku. Polovinu odměny pak tvoří variabilní ve mzdě a podíl dohromady (kap. 4).
+- **Při splněném cíli:** já 240, DJ 220, Kuba 210 tis. měsíčně včetně podílu. Celé vedení 15,6 mil. ročně, z toho podíly 4,4 mil. ze zisku.
 
 ## 2. Rada tří: kolik si berou
 
-| | Dnes měsíčně | Ročně | Poznámka |
-|---|---|---|---|
-| Jirka (CEO, majitel) | cca 100 | 1,20 | mzda 16,1 + TM a royalty 83,5; navíc výplata ze zisku jako majitel |
-| Peko (art director) | 187 | 2,24 | 171 h × 1 090 Kč |
-| Mirek (technický ředitel) | 108 | 1,30 | 143 h × 758 Kč (plný úvazek by byl 169) |
-| **Rada tří celkem** | **395** | **4,74** | |
+| | Dnes měsíčně | Ročně | Podíl na zisku | Poznámka |
+|---|---|---|---|---|
+| Jirka (CEO, majitel) | cca 100 | 1,20 | 5 % | mzda 16,1 + TM a royalty 83,5; navíc výplata ze zisku jako majitel |
+| Peko (art director) | 187 | 2,24 | 3 % | 171 h × 1 090 Kč |
+| Mirek (technický ředitel) | 108 | 1,30 | 3 % | 143 h × 758 Kč (plný úvazek by byl 169) |
+| **Rada tří celkem** | **395** | **4,74** | | |
+
+| Návrh pro radu tří | Dnes | Návrh | Navíc ročně | Proč |
+|---|---|---|---|---|
+| Jirka | cca 100 | beze změny | 0 | jako majitel bere hlavně výplatu ze zisku |
+| Peko | 187 | fix 185 | 0 | už dnes nejvyšší odměna ve firmě; z hodin na fix ve stejné výši |
+| Mirek | 108 | fix 140 | +0,38 | za technického ředitele dnes nejníž; podmínka plný úvazek |
 
 Co potřebuju dnes slyšet:
 
-- **Peko a Mirek:** dnešní mzda stačí, nebo kolik. Fix, nebo dál hodiny? Do modelu a stropu 150 nepatří, schvaluje rada tří otevřeně (R-23-05).
+- **Peko a Mirek:** dnešní mzda stačí, nebo kolik. Fix, nebo dál hodiny? Schvaluje rada tří otevřeně (R-23-05).
 - **Jirka:** výplata ze zisku 2027 (částka, podíl, nebo „zatím ne“) a kdy. Příklad z 23. 11. „půl na půl“ by při 22 mil. znamenal až 11 mil. hotovosti mimo firmu.
-- **Podíly vedení na zisku** (všech 6 po 5 %, celkem 30 %; hubová tabulka uvádí u pěti lidí 3 %, ověřit): při zisku 22 mil. je to 6,6 mil. ročně, 1,1 mil. na člověka. Jak se započítají do variabilní, viz kap. 5.
+- **Rada tří bez variabilní ve mzdě:** jejich variabilní je podíl. Kdyby se na ně použilo stejné pravidlo jako na exekutivu, vyšel by Peko při plném plnění na 370 tis. měsíčně (2 × fix).
 
-| Scénář rady tří | Navíc ročně |
-|---|---|
-| beze změny | 0 |
-| +10 % všem | +0,47 |
-| Mirek na plný úvazek (169) | +0,73 |
-| předpoklad v maximu rovnice | +1,0 |
-
-## 3. Exekutiva: dnes a můj požadavek
+## 3. Exekutiva: dnes a požadavek
 
 | | Dnes | Hodnota role (kalkulačka, orientačně) | Požadavek / poznámka |
 |---|---|---|---|
@@ -44,48 +41,62 @@ Co potřebuju dnes slyšet:
 | Kuba (Marketing) | 82 | cca 115 | |
 | **Celkem** | **273 (3,28 mil. ročně)** | | |
 
-- Moje pravidlo: **celkem při plném plnění 140 až 180**, protože exekutiva bere i 5 % ze zisku. Fix 110 + 50 % navrch jsme odmítli jako dvojí odměnu.
-- Variabilní: měsíčně, 4 části 1 : 1 : 1 : 1 (mentor, úkoly z 1:1, firemní KPI, KPI pozice), od dneška nahoru, bez malusu.
+- Variabilní: měsíčně, od dneška nahoru, bez malusu. Ve mzdě tři osobní části (mentor, úkoly z 1:1, KPI segmentu), firemní výsledek nese podíl.
 
-## 4. Jirkových 50 % variabilní: dvě čtení
+## 4. Návrh: variabilní ve mzdě = fix minus podíl
 
-| Čtení | David fix + var | DJ | Kuba | Fixy ročně | Na plánu (50 %) | Při 100 % |
-|---|---|---|---|---|---|---|
-| Dnes | 111 | 80 | 82 | 3,28 | | |
-| **A · 50 % z celku**, strop 180 | 90 + 90 | 85 + 85 | 80 + 80 | 3,06 (−0,22) | 4,59 (+1,31) | 6,12 (+2,84) |
-| **B · 50 % z fixu**, strop 180 (návrh) | 120 + 60 | 110 + 55 | 105 + 52,5 | 4,02 (+0,74) | 5,03 (+1,75) | 6,03 (+2,75) |
-| A bez stropu, fix aspoň dnešek | 120 + 120 | 110 + 110 | 105 + 105 | 4,02 (+0,74) | 6,03 (+2,75) | 8,04 (+4,76) |
+- **Výpočet:** variabilní ve mzdě (při 100 %) = fix minus podíl při cílovém zisku 22 mil., měsíčně. Spočítá se jednou na rok.
+- **Proč:** podíl je taky variabilní a závisí na firmě, takže Jirkovo 50 : 50 platí dohromady. Při plném plnění je celková odměna vždy 2 × fix.
 
-- **A** je pro firmu nejlevnější ve fixu, ale já jdu fixem pod dnešek a v exekutivě se „50:50“ promění v „dorovnání“, kterému lidé nevěří (stejný argument jako u týmu).
-- **B** drží fix nad dneškem u všech, strop 180 a firemní náklad při plném plnění je skoro stejný jako u A. Variabilní je třetina celku, ne polovina.
-- **A bez stropu** splní Jirkovo 50:50 doslova, ale porušuje strop 180. Jde jen jako výměna: **50:50 bez stropu, ale bez podílu 5 % ze zisku** (firemní KPI už je jedna ze čtyř částí variabilní).
-
-## 5. Podíl 5 % jako součást variabilní (návrh)
-
-Myšlenka: **variabilní ve mzdě nemusí být celých 50 %, jen rozdíl, který nepokryje podíl na zisku.** Podíl 5 % je variabilní a závisí na výkonu firmy, takže Jirkovo 50 : 50 splní dohromady.
-
-- **Výpočet:** variabilní ve mzdě (při 100 %) = fix minus podíl 5 % při cílovém zisku, měsíčně.
-- **Podíl 5 % při 22 mil.** = 1,1 mil. ročně = cca 92 tis. měsíčně.
-
-| Při cíli 22 mil. | Fix | Variabilní ve mzdě (max) | Podíl 5 % | Celkem při 100 % | Variabilní celkem |
+| Při cíli 22 mil. | Fix | Variabilní ve mzdě (max) | Podíl 3 % | Celkem při 100 % | Variabilní celkem |
 |---|---|---|---|---|---|
-| David | 120 | 28 | 92 | 240 | 50 % |
-| DJ | 110 | 18 | 92 | 220 | 50 % |
-| Kuba | 105 | 13 | 92 | 210 | 50 % |
-| **Mzdy exekutivy ročně** | **4,02** | **0,71** | (ze zisku) | | |
+| David | 120 | 65 | 55 | 240 | 50 % |
+| DJ | 110 | 55 | 55 | 220 | 50 % |
+| Kuba | 105 | 50 | 55 | 210 | 50 % |
+| **Exekutiva ročně** | **4,02** | **2,04** | **1,98** (ze zisku) | **8,03** | |
 
-- **Firmu to stojí ve mzdách nejméně:** variabilní ve mzdách při 100 % je 0,71 mil. ročně proti 2,01 mil. ve variantě B a 4,02 mil. u 50 : 50 bez stropu. Úspora cca 1,3 mil. ročně.
-- **Pořád to závisí na výkonu firmy:** když firma cíl nesplní, podíl 5 % klesne (při 6,6 mil. jen 27,5 tis. měsíčně) a s ním i celková odměna. Fix zůstává nad dneškem.
-- **Variabilní ve mzdě bez firemního KPI:** firemní výsledek už nese podíl 5 %, ve mzdě zůstávají tři osobní části (mentor, úkoly z 1:1, KPI segmentu), aby se zisk nepočítal dvakrát.
-- **Pevný výpočet na rok:** rozdíl se spočítá jednou z cílového zisku 2027 a na rok se nemění. Při vyšším zisku roste jen podíl, ne mzda.
-- **Dolní mez:** variabilní ve mzdě aspoň 10 tis. měsíčně, aby osobní KPI měly váhu i u nižšího fixu.
-- Strop 140 až 180 tis. se tím mění na **strop mzdy (fix + variabilní ve mzdě) 150**, podíl na zisku jde nad něj jako dnes.
+- Variabilní ve mzdě tvoří cca 54 % variabilní, podíl 46 %. Osobní výkon má tedy zhruba stejnou váhu jako výsledek firmy.
+- Ve mzdách to firmu stojí 6,06 mil. při plném plnění, prakticky stejně jako varianta B (fix + až 50 % fixu, 6,03 mil.). Rozdíl je jen v tom, že variabilní je navázaná na podíl.
+- **Varianta B jako záloha:** fix 120 + variabilní až 60 (DJ 110 + 55, Kuba 105 + 52,5), podíl 3 % navíc.
+
+## 5. Příjmy vedení při plnění 100, 75 a 50 %
+
+Plnění = zisk 22 / 16,5 / 11 mil. a stejné procento osobních KPI. Podíl 3 % měsíčně: 55 / 41 / 27,5 tis., Jirkových 5 %: 92 / 69 / 46 tis.
+
+**Měsíčně, tis. Kč (fix + variabilní ve mzdě + podíl)**
+
+| | Fix | Var. ve mzdě (max) | **100 %** | **75 %** | **50 %** |
+|---|---|---|---|---|---|
+| David | 120 | 65 | 240 | 210 | 180 |
+| DJ | 110 | 55 | 220 | 193 | 165 |
+| Kuba | 105 | 50 | 210 | 184 | 158 |
+| Jirka | 100 | | 192 | 169 | 146 |
+| Peko | 185 | | 240 | 226 | 213 |
+| Mirek | 140 | | 195 | 181 | 168 |
+| **Exekutiva** | 335 | 170 | **669** | **586** | **502** |
+| **Rada tří** | 425 | | **627** | **576** | **526** |
+
+**Ročně, mil. Kč**
+
+| | Dnes | 100 % | 75 % | 50 % |
+|---|---|---|---|---|
+| David | 1,53 | 2,88 | 2,52 | 2,16 |
+| DJ | 1,16 | 2,64 | 2,31 | 1,98 |
+| Kuba | 1,18 | 2,52 | 2,21 | 1,89 |
+| Jirka | 1,53 | 2,30 | 2,03 | 1,75 |
+| Peko | 2,44 | 2,88 | 2,72 | 2,55 |
+| Mirek | 1,50 | 2,34 | 2,18 | 2,01 |
+| **Exekutiva** | 3,87 | **8,03** | **7,03** | **6,02** |
+| **Rada tří** | 5,47 | **7,52** | **6,92** | **6,31** |
+| **Vedení celkem** | **9,34** | **15,6** | **14,0** | **12,3** |
+| z toho mzdy (náklad firmy) | | 11,2 | 10,7 | 10,1 |
+| z toho podíly 20 % (ze zisku) | | 4,4 | 3,3 | 2,2 |
+
+„Dnes“ = odměna za práci + podíl ze zisku 6,6 mil. (3 % = 0,20 mil., Jirka 5 % = 0,33 mil.).
 
 ## 6. Moje pozice dnes
 
-- **Hlavní návrh (kap. 5):** fix 120, variabilní ve mzdě až 28, k tomu 5 % ze zisku. Splní Jirkovo 50 : 50 a stojí firmu ve mzdách nejméně.
-- **Záloha, varianta B:** fix 120 + variabilní až 60, celkem max. 180, na plánu 150.
-- Když Jirka nebude chtít podíl započítat: **fix 120 + 120 a vzdám se podílu 5 %, nebo fix 90 + 90 jen s pojistkou, že fix + variabilní na plánu nebude pod dneškem.**
-- Firemní výsledek nese **podíl 5 %**, exekutiva tak nese cíl stejně jako majitelé. Ve variantě B (bez započtení podílu) by firemní KPI mělo váhu aspoň 1/4 variabilní.
+- **Hlavní návrh (kap. 4):** fix 120, variabilní ve mzdě až 65, k tomu 3 % ze zisku. Splní Jirkovo 50 : 50 a celková odměna stojí na výsledku firmy i osobním výkonu zhruba napůl.
+- **Pojistka:** fix + variabilní na plánu nikdy pod dneškem.
 - **Rada tří ve stejné tabulce a ve stejný den** jako exekutiva, schválit otevřeně (R-23-05). Bez jejich čísel nemá DJ rovnici.
-- Náklad exekutivy v rovnici: hlavní návrh při 100 % je 4,73 mil. ročně, o 0,9 mil. méně než exekutiva ve scénáři up from here (5,64). Varianta B (6,03) by maximum zvedla o 0,4 mil.
+- **Náklad v rovnici:** exekutiva ve mzdách při 100 % +2,78 mil. proti dnešku, s týmem, Mirkem a poolem celkem +6,96 mil. Kč (316k USD).
