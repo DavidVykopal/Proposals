@@ -1,14 +1,14 @@
 # Rovnice 2027: kolik musí vydělat nové hry · osobní podklad Davida, út 1. 12. 2026
 
-> Pracovní verze 2 (konzervativní odhady). Data: NoxHub Cashflow (BigQuery) 1. 1. až 28. 11. 2026, USD. Red Command (TNG) je už náš 50% podíl tržeb i UA. Kurz 22 Kč/USD. Náklady platů z `SCENARE_PLATU_2027.md`. Odhady 2027 jsou moje předpoklady, ne forecast DJ. Čísla a grafy počítá `rovnice_2027.py`.
+> Pracovní verze 3. Data: NoxHub Cashflow (BigQuery) 1. 1. až 28. 11. 2026, USD. Red Command (TNG) je už náš 50% podíl tržeb i UA. Kurz 22 Kč/USD. Odhady 2027 jsou moje předpoklady, ne forecast DJ. Sector Defense podle Davida: přinese nám stejně jako Red Command. Podíly vedení (6 × 5 %) se platí až ze zisku a do rovnice nevstupují. Čísla a grafy počítá `rovnice_2027.py`.
 
 ## 1. V kostce
 
-- **Jirkova logika:** 2 mil. USD „tržeb“ minus cca 1 mil. USD nákladů firmy = 1 mil. USD zisku. Hrubé tržby 2026 jsou cca 3,4 mil. USD, takže jeho 2 mil. čtu jako **příspěvek po UA** (tržby minus UA, v hubu „marketingový zisk“). Ověřit s Jirkou.
-- **V jeho rovnici nejsou navýšení odměn ani růst nákladů.** Náklady firmy běží na 1,07 mil. USD ročně (září až listopad), listopad sám 1,16 mil. Počítám 1,1 mil. Po navýšení odměn potřebujeme příspěvek **2,19 mil. (minimum) až 2,42 mil. USD (maximum)**. Rok 2026 dá cca 1,43 mil.
-- **Stávající hry dají konzervativně jen 1,07 mil. USD**, méně než letos: portfolio klesá, Red Command počítám na 40k měsíčně, Sector na 8k.
-- **Na nové hry zbývá 0,93 mil. (Jirka) až 1,35 mil. USD (maximum), tedy polovina potřebného příspěvku.** Nové hry konzervativně dají cca 0,23 mil. **Mezera 0,7 až 1,1 mil. USD.**
-- Aby reskiny MF nesly 60 % koláče, musí každý vydělávat **37 až 54k USD měsíčně**, tedy jako Mecha Fortress na vrcholu (49k), ne jako Sector (17k). Cíl 1 mil. USD po navýšení odměn je bez nové páky (India deal, efektivita UA, MF zpět nahoru) nereálný.
+- **Jirkova logika:** 2 mil. USD příspěvku po UA (tržby minus UA) minus 1 mil. nákladů firmy = 1 mil. USD zisku. Hrubé tržby 2026 jsou cca 3,4 mil. USD, takže jeho 2 mil. čtu jako **příspěvek po UA**. Ověřit s Jirkou.
+- **V jeho rovnici nejsou navýšení odměn.** Při splněném cíli stojí 256k USD ročně (tým, exekutiva, Mirek, pool 5 %). Potřebujeme **cca 2,25 mil. USD**, pokud náklady firmy udržíme na 1,0 mil., a **2,36 mil.**, pokud zůstanou na dnešním tempu 1,1 mil. Rok 2026 dá cca 1,43 mil.
+- **Sector Defense počítám stejně jako Red Command: 480k USD** (Sector je v tržbách už dnes stejně velký jako náš podíl na RC, musí ale srazit UA). Stávající hry tak dají **1,47 mil. USD**.
+- **Na nové hry zbývá 0,79 mil. (náklady 1,0) až 0,89 mil. USD (náklady 1,1).** Nové hry konzervativně dají cca 0,23 mil. **Mezera 0,56 až 0,66 mil. USD**, páky z kap. 7 ji při nákladech 1,0 pokryjí.
+- Aby reskiny MF nesly 60 % koláče, musí každý vydělávat **32 až 36k USD měsíčně**, tedy mezi MF v létě (24k) a MF na vrcholu (49k).
 
 ## 2. Kde jsme: příspěvek po UA, tis. USD měsíčně
 
@@ -22,39 +22,29 @@
 | **Celkem** | **117** | **118** | **99** | **117** |
 | Náklady firmy | 82 | Ø IX až XI 88 | 87 | 96 |
 
+- **Sector a RC v listopadu:** tržby 85,8k proti 85,5k (náš podíl na RC), UA 69,9k proti 44,6k, příspěvek 15,9k proti 40,9k. Sector vydělá tolik co RC, až srazí UA na cca 45k měsíčně (tržby na 1 USD UA z 1,23 na cca 1,9), nebo když tržby z nabraných hráčů dorostou.
 - **Mecha Fortress spadla:** leden až květen cca 49k měsíčně, léto 24k, listopad 12k (UA se přesunulo do Sectoru).
 - **Ostatní portfolio klesá o 5 až 10 % měsíčně.**
 - Leden až listopad: tržby 3,15 mil. USD, UA 1,85 mil., příspěvek 1,30 mil., náklady 0,92 mil., zisk 0,38 mil. (cca 8,3 mil. Kč provozně; DJ počítá 6,6 mil.).
 
-## 3. Předpoklady 2027: konzervativně
+## 3. Předpoklady 2027
 
 | Zdroj | Měsíčně | Rok 2027 | Proč takhle |
 |---|---|---|---|
 | Red Command | 40k | 480 | léto 38k, podzim 44 až 50k, v listopadu klesá; Jirkův 1 mil. Kč (45k) je horní hranice |
-| Sector Defense | cca 8k | 100 | jen dva měsíce dat (−14k a +17k), nová hra s velkým UA, počítám s poklesem |
+| Sector Defense | 40k | 480 | stejně jako RC (David): polovina RC brutto = náš 50% podíl; podmínkou je UA na úrovni RC |
 | Ostatní portfolio | cca 38k | 460 | dnes 57k, pokles 7 % měsíčně |
-| +5 % na RC a SD | | 29 | podle zadání |
-| **Stávající hry** | | **1 069** | proti 2026 (1 430) o čtvrtinu méně |
+| +5 % na RC a SD | | 48 | podle zadání |
+| **Stávající hry** | | **1 468** | proti 2026 (1 430) zhruba stejně |
 | Reskiny MF (3) | 12k po 3 měsících náběhu | 180 | launch III, V, VII; Sector v nejlepším měsíci 17k |
 | Obnova Hexapolisu | +5k k dnešním 14k | 50 | PvP a City V2 od III |
 | Strategické tituly (2) | | 0 | launch v H2, upside 0 až 60k, hlavní přínos 2028 |
 
-## 4. Zatížení navýšením odměn: minimum a maximum
+## 4. Navýšení odměn a potřebný příspěvek
 
 {{graf:potreba-skladba}}
 
-| Položka (ročně) | Minimum | Maximum | Poznámka |
-|---|---|---|---|
-| Tým + exekutiva (13 lidí): fixy | +0,87 mil. Kč | | 3 kroky up from here, variabilní 0 % |
-| Tým + exekutiva: plné plnění variabilní | | +4,86 mil. Kč | 15,97 proti dnešním 11,11 |
-| Rada tří: navýšení mezd | 0 | +1,0 mil. Kč | předpoklad, čísla dnes dodají DJ |
-| Pool týmu 5 % ze zisku | +1,1 mil. Kč | +1,1 mil. Kč | 5 % z 22 mil. |
-| **Celkem navíc** | **+1,97 mil. Kč (90k USD)** | **+6,96 mil. Kč (316k USD)** | |
-
-- **Při splněném cíli platíme spíš maximum.** Variabilní je navázaná na výsledky, v úspěšném roce lidé plní.
-- **Podíly vedení na zisku (6 × 5 % = 30 %) se platí až ze zisku 1 mil. USD**, do rovnice se nepočítají (David, 1. 12.).
-
-Rozpad navýšení při splněném cíli (můj návrh odměn, variabilní vyplacená naplno):
+Navýšení při splněném cíli (variabilní vyplacená naplno):
 
 | Skupina | mil. Kč ročně | tis. USD |
 |---|---|---|
@@ -64,38 +54,40 @@ Rozpad navýšení při splněném cíli (můj návrh odměn, variabilní vyplac
 | Pool týmu 5 % | +1,10 | 50 |
 | **Celkem** | **+5,63** | **256** |
 
-- **Potřebný příspěvek po UA při splněném cíli: 1 000 + 1 100 + 256 = cca 2,36 mil. USD**, o 18 % víc než Jirkovy 2 mil. Hrubé tržby cca 5,7 mil. USD.
+- Když nikdo variabilní nesplní (jen fixy a pool), je navýšení 3,09 mil. Kč (140k USD). Při splněném cíli ale lidé plní, proto počítám s plnou částkou.
+- **Podíly vedení (6 × 5 % = 30 %) se platí až ze zisku 1 mil. USD**, do rovnice se nepočítají.
+- **Náklady firmy rozhodují o 100k:** při 1,0 mil. (úroveň října, 83k měsíčně) potřebujeme 2,25 mil., při dnešním tempu 1,1 mil. 2,36 mil.
 
-## 5. Potřebný příspěvek a dělení na 4 části
+## 5. Dělení potřebného příspěvku na 4 části
 
 {{graf:donut-minimum}}
 
 {{graf:scenare-4-casti}}
 
-| tis. USD za rok 2027 | Jirka | Minimum | Maximum |
+| tis. USD za rok 2027 | Jirka | Náklady 1,0 | Náklady 1,1 |
 |---|---|---|---|
-| Cíl zisku + náklady + navýšení | 1 000 + 1 000 + 0 | 1 000 + 1 100 + 90 | 1 000 + 1 100 + 316 |
-| **Potřebný příspěvek po UA** | **2 000** | **2 190** | **2 416** |
+| Cíl zisku + náklady + navýšení | 1 000 + 1 000 + 0 | 1 000 + 1 000 + 256 | 1 000 + 1 100 + 256 |
+| **Potřebný příspěvek po UA** | **2 000** | **2 256** | **2 356** |
 | 1 · Red Command | 480 | 480 | 480 |
-| 2 · Sector Defense | 100 | 100 | 100 |
-| 3 · Ostatní portfolio + 5 % na RC a SD | 489 | 489 | 489 |
-| **4 · Zbývá na nové hry** | **931 (47 %)** | **1 121 (51 %)** | **1 347 (56 %)** |
-| hrubé tržby při dnešním poměru (příspěvek 41 % tržeb) | 4,9 mil. | 5,3 mil. | 5,9 mil. |
+| 2 · Sector Defense | 480 | 480 | 480 |
+| 3 · Ostatní portfolio + 5 % na RC a SD | 508 | 508 | 508 |
+| **4 · Zbývá na nové hry** | **532 (27 %)** | **788 (35 %)** | **888 (38 %)** |
+| hrubé tržby při dnešním poměru (příspěvek 41 % tržeb) | 4,9 mil. | 5,5 mil. | 5,7 mil. |
 
-- **Citlivost:** Red Command o 10 % níž = +48k do koláče nových her. Kdyby RC držel Jirkových 45k, koláč klesne o 60k.
+- **Citlivost:** Sector na konzervativních 100k (8k měsíčně) = +380k do koláče nových her. Red Command o 10 % níž = +48k. RC na Jirkových 45k = −60k.
 
 ## 6. Nové hry: mezera a split safe a risk
 
 {{graf:nove-hry-mezera}}
 
-| | Jirka | Minimum | Maximum |
+| | Jirka | Náklady 1,0 | Náklady 1,1 |
 |---|---|---|---|
-| Koláč nových her | 931 | 1 121 | 1 347 |
+| Koláč nových her | 532 | 788 | 888 |
 | Konzervativně dají (3 reskiny 180 + Hex 50) | 230 | 230 | 230 |
-| **Mezera** | **701** | **891** | **1 117** |
-| Safe 60 %: reskiny MF | 559 | 673 | 808 |
-| Risk 40 %: Hex, strategické tituly | 372 | 448 | 539 |
-| **potřeba na reskin a měsíc** (15 produktivních měsíců) | **37k** | **45k** | **54k** |
+| **Mezera** | **302** | **558** | **658** |
+| Safe 60 %: reskiny MF | 319 | 473 | 533 |
+| Risk 40 %: Hex, strategické tituly | 213 | 315 | 355 |
+| **potřeba na reskin a měsíc** (15 produktivních měsíců) | **21k** | **32k** | **36k** |
 
 Potřeba na jeden reskin za měsíc proti tomu, co hry skutečně dělaly:
 
@@ -103,7 +95,7 @@ Potřeba na jeden reskin za měsíc proti tomu, co hry skutečně dělaly:
 
 - **Návrh splitu kapacity 60 : 40 pro reskiny**, dokud reskin #1 neukáže reálné číslo (rozhodnutí 2 měsíce po launchi).
 - **Do cíle 2027 počítat jen safe část.** Strategické tituly jsou upside, přínos je hlavně 2028.
-- Reskin na úrovni Sectoru (12 až 17k) pokryje jen 13 až 19 % koláče. Aby split 60 : 40 platil, musí reskin jet jako MF v nejlepším období. Bez toho je potřeba víc reskinů dřív (#1 už v únoru, čtvrtý reskin).
+- Reskin musí jet nad MF v létě (24k). Na úrovni Sectoru z listopadu (17k) by safe část nestačila. Páky: launch #1 už v únoru, čtvrtý reskin, Sector a MF meta jako základ.
 
 ## 7. Mezera a čím ji zavřít
 
@@ -113,15 +105,16 @@ Potřeba na jeden reskin za měsíc proti tomu, co hry skutečně dělaly:
 | MF zpátky na úroveň léta (UA, City V2, SGB) | 100 až 150k | dnes 12k měsíčně, v létě 24k |
 | India deal (Rise of a Nation, 600k celkem) | 160k v 2027 | upside, pokud se podepíše |
 | Red Command na Jirkových 45k | 60k | závisí na partnerovi |
-| Náklady firmy zpět na 1,0 mil. | 100k | listopad 96k měsíčně |
-| **Celkem páky** | **cca 0,5 až 0,7 mil.** | mezera 0,7 až 1,1 mil. |
+| **Celkem páky** | **cca 0,42 až 0,57 mil.** | mezera 0,56 až 0,66 mil. |
 
-**Ani se všemi pákami se mezera v maximu nezavře.** Na poradě to říct nahlas: buď cíl 1 mil. USD **před** navýšením odměn, nebo navýšení ve krocích za výsledkem (brány), nebo cíl na dva roky.
+- **Při nákladech 1,0 mil. páky mezeru skoro pokryjí** (558k proti 420 až 570k). Při 1,1 mil. chybí cca 0,1 až 0,2 mil.
+- **Dvě podmínky, na kterých to celé stojí:** Sector srazí UA na úroveň RC a náklady firmy se vrátí na 83k měsíčně. Obojí dát jako KPI na rok 2027 (Sector: project lead a marketing, náklady: DJ).
 
 ## 8. Co dnes chci od porady
 
 - Potvrdit, že Jirkovy 2 mil. USD jsou **příspěvek po UA**, ne hrubé tržby.
 - Potvrdit, že cíl 1 mil. USD je **po** navýšení odměn i po poolu 5 %. Podíly vedení 30 % se platí až z něj.
-- Rada tří: kolik si berou (vstup pro maximum v kap. 4).
-- Shoda, že **nové hry mají v plánu jen safe část** a mezeru zavíráme pákami z kap. 7, nebo že se cíl upraví.
+- **Cíl: příspěvek po UA 2,25 mil. USD při nákladech udržených na 1 mil.**
+- Sector = Red Command jako cíl pro Sector a nákladový strop 1 mil. USD jako cíl pro Operations.
+- Rada tří: kolik si berou (dnes počítám jen Mirka na fix 140).
 - Plán po zdrojích (U-23-04) na poradu 10. 12., s tímto jako kostrou.

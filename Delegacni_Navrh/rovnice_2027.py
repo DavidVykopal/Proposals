@@ -7,13 +7,13 @@ OUT = Path(__file__).resolve().parent / 'grafy'
 OUT.mkdir(exist_ok=True)
 
 # --- vstupy (konzervativně, data hub Cashflow 1. 1. až 28. 11. 2026) ---
-RC, SD, OTH = 480, 100, 460            # 40k, cca 8k, cca 38k měsíčně
+RC, SD, OTH = 480, 480, 460            # RC 40k; Sector = RC (David 1. 12.: polovina RC brutto = náš podíl); ostatní cca 38k měsíčně
 GROWTH = round(0.05 * (RC + SD))       # +5 % na RC a SD
-COSTS, COSTS_J = 1100, 1000
-RAISE = {'Jirka': 0, 'Minimum': 90, 'Maximum': 316}
+SCEN = ['Jirka', 'Náklady 1,0', 'Náklady 1,1']
+COST = {'Jirka': 1000, 'Náklady 1,0': 1000, 'Náklady 1,1': 1100}
+RAISE = {'Jirka': 0, 'Náklady 1,0': 256, 'Náklady 1,1': 256}   # navýšení při splněném cíli
 TARGET = 1000
-SCEN = ['Jirka', 'Minimum', 'Maximum']
-need = {s: TARGET + (COSTS_J if s == 'Jirka' else COSTS) + RAISE[s] for s in SCEN}
+need = {s: TARGET + COST[s] + RAISE[s] for s in SCEN}
 existing = RC + SD + OTH + GROWTH
 new = {s: need[s] - existing for s in SCEN}
 RESKINS, HEX = 180, 50                 # 3 reskiny 12k/měs. po 3 měsících náběhu; obnova Hexu +5k od III
@@ -51,7 +51,7 @@ def legend(items, x, y):
     return ''.join(out)
 
 
-def hbars(rows, parts, w=700, label_w=110, unit=''):
+def hbars(rows, parts, w=700, label_w=120, unit=''):
     """rows: [(label, [values...])], parts: [(name, color)]; segmentové vodorovné pruhy, společná osa."""
     bar_h, gap, top = 24, 14, 28
     mx = max(sum(v) for _, v in rows)
@@ -78,7 +78,7 @@ def hbars(rows, parts, w=700, label_w=110, unit=''):
 
 def donut():
     import math
-    s = 'Minimum'
+    s = 'Náklady 1,0'
     parts = [('Red Command', RC, C[0]), ('Sector Defense', SD, C[1]),
              ('Ostatní portfolio + 5 % RC a SD', OTH + GROWTH, C[2]), ('Nové hry', new[s], C[3])]
     tot = sum(v for _, v, _ in parts)
@@ -135,8 +135,8 @@ def monthly():
 
 def reskin_meter():
     rows = [('Sector, listopad', 17, GAP), ('MF, léto 2026', 24, GAP), ('MF, leden až květen', 49, GAP),
-            ('Potřeba: Jirka', per_reskin['Jirka'], C[3]), ('Potřeba: minimum', per_reskin['Minimum'], C[3]),
-            ('Potřeba: maximum', per_reskin['Maximum'], C[3])]
+            ('Potřeba: Jirka', per_reskin['Jirka'], C[3]), ('Potřeba: náklady 1,0', per_reskin['Náklady 1,0'], C[3]),
+            ('Potřeba: náklady 1,1', per_reskin['Náklady 1,1'], C[3])]
     w, lw, bh, g, top = 640, 150, 18, 10, 8
     sc = (w - lw - 60) / 60
     b = []
@@ -152,7 +152,7 @@ charts = {
     'donut-minimum': donut(),
     'scenare-4-casti': hbars([(s, [RC, SD, OTH + GROWTH, new[s]]) for s in SCEN],
                              [('Red Command', C[0]), ('Sector Defense', C[1]), ('Ostatní + 5 %', C[2]), ('Nové hry', C[3])]),
-    'potreba-skladba': hbars([(s, [COSTS_J if s == 'Jirka' else COSTS, RAISE[s], TARGET]) for s in SCEN],
+    'potreba-skladba': hbars([(s, [COST[s], RAISE[s], TARGET]) for s in SCEN],
                              [('Náklady firmy', GAP), ('Navýšení odměn', C[1]), ('Cíl zisku', C[0])]),
     'nove-hry-mezera': hbars([(s, [RESKINS, HEX, new[s] - NEW_REAL]) for s in SCEN],
                              [('Reskiny MF (3)', C[3]), ('Obnova Hexu', C[2]), ('Mezera', GAP)]),
