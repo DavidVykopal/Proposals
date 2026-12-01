@@ -4,12 +4,12 @@
 
 ## 1. V kostce
 
-- **Rada tří dnes bere cca 395 tis. měsíčně, 4,7 mil. ročně.** Co chtějí v 2027, mají dnes říct DJ (U-23-01). Můj návrh: jen Mirek na fix 140 (+0,38 mil. ročně).
+- **Rada tří dnes bere cca 395 tis. měsíčně, 4,7 mil. ročně.** Co chtějí v 2027, mají dnes říct DJ (U-23-01). Můj návrh: Jirka fix 200, ať má nejvíc, a Mirek fix 140 (dohromady +1,58 mil. ročně).
 - **Exekutiva dnes cca 273 tis. měsíčně, 3,3 mil. ročně** (já 111, Kuba 82, DJ 80).
 - **Můj výchozí požadavek (září):** fix 140 a bonus až 40, nebo fix 120 a bonus až 80. Malus od 23. 11. neplatí.
 - **Podíl 3 % při zisku 22 mil. = 55 tis. měsíčně na člověka** (Jirka 5 % = 92 tis.). Je variabilní a závisí na výkonu firmy.
 - **Jirka chce variabilní u exekutivy cca 50 % platu. Návrh:** variabilní ve mzdě = fix minus podíl při cílovém zisku. Polovinu odměny pak tvoří variabilní ve mzdě a podíl dohromady (kap. 4).
-- **Při splněném cíli:** já 240, DJ 220, Kuba 210 tis. měsíčně včetně podílu. Celé vedení 15,6 mil. ročně, z toho podíly 4,4 mil. ze zisku.
+- **Při splněném cíli:** já 240, DJ 220, Kuba 210 tis. měsíčně včetně podílu. Jirka 292 tis. Celé vedení 16,8 mil. ročně, z toho podíly 4,4 mil. ze zisku.
 
 ## 2. Rada tří: kolik si berou
 
@@ -22,7 +22,7 @@
 
 | Návrh pro radu tří | Dnes | Návrh | Navíc ročně | Proč |
 |---|---|---|---|---|
-| Jirka | cca 100 | beze změny | 0 | jako majitel bere hlavně výplatu ze zisku |
+| Jirka | cca 100 | **fix 200** | +1,20 | CEO a majitel má mít nejvyšší odměnu ve vedení (fix i celkem) |
 | Peko | 187 | fix 185 | 0 | už dnes nejvyšší odměna ve firmě; z hodin na fix ve stejné výši |
 | Mirek | 108 | fix 140 | +0,38 | za technického ředitele dnes nejníž; podmínka plný úvazek |
 
@@ -70,11 +70,11 @@ Plnění = zisk 22 / 16,5 / 11 mil. a stejné procento osobních KPI. Podíl 3 %
 | David | 120 | 65 | 240 | 210 | 180 |
 | DJ | 110 | 55 | 220 | 193 | 165 |
 | Kuba | 105 | 50 | 210 | 184 | 158 |
-| Jirka | 100 | | 192 | 169 | 146 |
+| Jirka | **200** | | **292** | **269** | **246** |
 | Peko | 185 | | 240 | 226 | 213 |
 | Mirek | 140 | | 195 | 181 | 168 |
 | **Exekutiva** | 335 | 170 | **669** | **586** | **502** |
-| **Rada tří** | 425 | | **627** | **576** | **526** |
+| **Rada tří** | 525 | | **727** | **676** | **626** |
 
 **Ročně, mil. Kč**
 
@@ -83,13 +83,13 @@ Plnění = zisk 22 / 16,5 / 11 mil. a stejné procento osobních KPI. Podíl 3 %
 | David | 1,53 | 2,88 | 2,52 | 2,16 |
 | DJ | 1,16 | 2,64 | 2,31 | 1,98 |
 | Kuba | 1,18 | 2,52 | 2,21 | 1,89 |
-| Jirka | 1,53 | 2,30 | 2,03 | 1,75 |
+| Jirka | 1,53 | 3,50 | 3,23 | 2,95 |
 | Peko | 2,44 | 2,88 | 2,72 | 2,55 |
 | Mirek | 1,50 | 2,34 | 2,18 | 2,01 |
 | **Exekutiva** | 3,87 | **8,03** | **7,03** | **6,02** |
-| **Rada tří** | 5,47 | **7,52** | **6,92** | **6,31** |
-| **Vedení celkem** | **9,34** | **15,6** | **14,0** | **12,3** |
-| z toho mzdy (náklad firmy) | | 11,2 | 10,7 | 10,1 |
+| **Rada tří** | 5,47 | **8,72** | **8,12** | **7,51** |
+| **Vedení celkem** | **9,34** | **16,8** | **15,2** | **13,5** |
+| z toho mzdy (náklad firmy) | | 12,4 | 11,9 | 11,3 |
 | z toho podíly 20 % (ze zisku) | | 4,4 | 3,3 | 2,2 |
 
 „Dnes“ = odměna za práci + podíl ze zisku 6,6 mil. (3 % = 0,20 mil., Jirka 5 % = 0,33 mil.).
@@ -99,4 +99,5 @@ Plnění = zisk 22 / 16,5 / 11 mil. a stejné procento osobních KPI. Podíl 3 %
 - **Hlavní návrh (kap. 4):** fix 120, variabilní ve mzdě až 65, k tomu 3 % ze zisku. Splní Jirkovo 50 : 50 a celková odměna stojí na výsledku firmy i osobním výkonu zhruba napůl.
 - **Pojistka:** fix + variabilní na plánu nikdy pod dneškem.
 - **Rada tří ve stejné tabulce a ve stejný den** jako exekutiva, schválit otevřeně (R-23-05). Bez jejich čísel nemá DJ rovnici.
-- **Náklad v rovnici:** exekutiva ve mzdách při 100 % +2,78 mil. proti dnešku, s týmem, Mirkem a poolem celkem +6,96 mil. Kč (316k USD).
+- **Náklad v rovnici:** exekutiva ve mzdách při 100 % +2,78 mil. proti dnešku, rada tří +1,58 mil. (Jirka, Mirek), s týmem a poolem celkem +8,16 mil. Kč (371k USD).
+- **Pořadí odměn při plném plnění:** Jirka 292 > David a Peko 240 > Mirek 195 a DJ 220 > Kuba 210. Jirka má nejvyšší fix (200) i nejvyšší celkovou odměnu ve všech třech scénářích plnění.

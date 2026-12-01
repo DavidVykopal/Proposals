@@ -11,7 +11,7 @@ RC, SD, OTH = 480, 480, 460            # RC 40k; Sector = RC (David 1. 12.: polo
 GROWTH = round(0.05 * (RC + SD))       # +5 % na RC a SD
 SCEN = ['Jirka', 'Náklady 1,0', 'Náklady 1,1']
 COST = {'Jirka': 1000, 'Náklady 1,0': 1000, 'Náklady 1,1': 1100}
-RAISE = {'Jirka': 0, 'Náklady 1,0': 316, 'Náklady 1,1': 316}   # navýšení při splněném cíli
+RAISE = {'Jirka': 0, 'Náklady 1,0': 371, 'Náklady 1,1': 371}   # navýšení při splněném cíli
 TARGET = 1000
 need = {s: TARGET + COST[s] + RAISE[s] for s in SCEN}
 existing = RC + SD + OTH + GROWTH
