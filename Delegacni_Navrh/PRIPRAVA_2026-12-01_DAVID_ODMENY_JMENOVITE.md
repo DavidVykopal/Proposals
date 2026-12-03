@@ -99,6 +99,6 @@ Plnění = zisk 22 / 16,5 / 11 mil. a stejné procento osobních KPI. Podíl 3 %
 - **Hlavní návrh (kap. 4):** fix 120, variabilní ve mzdě až 65, k tomu 3 % ze zisku. Splní Jirkovo 50 : 50 a celková odměna stojí na výsledku firmy i osobním výkonu zhruba napůl.
 - **Pojistka:** fix + variabilní na plánu nikdy pod dneškem.
 - **Rada tří ve stejné tabulce a ve stejný den** jako exekutiva, schválit otevřeně (R-23-05). Bez jejich čísel nemá DJ rovnici.
-- **Náklad v rovnici:** exekutiva ve mzdách při 100 % +2,78 mil. proti dnešku, rada tří +0,42 mil. (Jirka +0,60, Peko −0,56, Mirek +0,38), s týmem a poolem celkem +7,00 mil. Kč (318k USD).
+- **Náklad v rovnici:** exekutiva ve mzdách při 100 % +2,78 mil. proti dnešku, rada tří +0,42 mil. (Jirka +0,60, Peko −0,56, Mirek +0,38), s týmem (přemostění Q1, systém od Q2, +1,31 mil.) a poolem celkem +5,61 mil. Kč (255k USD).
 - **Pořadí odměn při plném plnění:** Jirka 242 > David 240 > DJ 220 > Kuba 210 > Peko a Mirek 195. Jirka má nejvyšší fix (150) i celkovou odměnu ve všech třech scénářích, při 100 % ale jen o 2 tis. před Davidem.
 - **Peko si pohorší:** dnes 2,44 mil. ročně, i při splněném cíli 2,34 mil. Bez jeho souhlasu nejde, případně přechod v krocích.
