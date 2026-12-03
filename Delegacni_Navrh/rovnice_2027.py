@@ -11,8 +11,8 @@ RC, SD, OTH = 480, 480, 460            # RC 40k; Sector = RC (David 1. 12.: polo
 GROWTH = round(0.05 * (RC + SD))       # +5 % na RC a SD
 SCEN = ['Jirka', 'Náklady 1,0', 'Náklady 1,1']
 COST = {'Jirka': 1000, 'Náklady 1,0': 1000, 'Náklady 1,1': 1100}
-RAISE = {'Jirka': 0, 'Náklady 1,0': 175, 'Náklady 1,1': 175}   # navýšení mezd při 100 % bez poolu (tým přemostění Q1 + systém od Q2, exekutiva, rada tří)
-REWARDS = {'Jirka': 0, 'Náklady 1,0': 333, 'Náklady 1,1': 333}  # 25 % ze zisku před odměnami 1 333 (vedení 20 %, pool 5 %), aby po nich zůstalo 1 000 (3. 12.)
+RAISE = {'Jirka': 0, 'Náklady 1,0': 205, 'Náklady 1,1': 205}   # navýšení mezd při 100 % bez poolu (tým přemostění Q1 + systém od Q2, exekutiva, rada tří)
+REWARDS = {'Jirka': 0, 'Náklady 1,0': 250, 'Náklady 1,1': 250}  # podíly vedení 20 % + pool týmu 5 % z 1 mil. (3. 12.: EBITDA 1,25, rozdá se 0,25)
 TARGET = 1000                          # firmě po všech odměnách
 need = {s: TARGET + COST[s] + RAISE[s] + REWARDS[s] for s in SCEN}
 existing = RC + SD + OTH + GROWTH
@@ -154,7 +154,7 @@ charts = {
     'scenare-4-casti': hbars([(s, [RC, SD, OTH + GROWTH, new[s]]) for s in SCEN],
                              [('Red Command', C[0]), ('Sector Defense', C[1]), ('Ostatní + 5 %', C[2]), ('Nové hry', C[3])]),
     'potreba-skladba': hbars([(s, [COST[s], RAISE[s], REWARDS[s], TARGET]) for s in SCEN],
-                             [('Náklady firmy', GAP), ('Navýšení mezd', C[1]), ('Odměny ze zisku 25 %', C[3]), ('Firmě po odměnách', C[0])]),
+                             [('Náklady firmy', GAP), ('Navýšení mezd', C[1]), ('Podíly a pool 25 %', C[3]), ('Firmě po odměnách', C[0])]),
     'nove-hry-mezera': hbars([(s, [RESKINS, HEX, new[s] - NEW_REAL]) for s in SCEN],
                              [('Reskiny MF (3)', C[3]), ('Obnova Hexu', C[2]), ('Mezera', GAP)]),
     'mesicne': monthly(),
