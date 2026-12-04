@@ -90,8 +90,11 @@ Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **�
 
 | Položka | Kolik |
 |---|---|
-| Extra účty Claude | 1 až 2 účty na dobu jamu (ke schválení) |
-| Kredity Higgsfield | obrázky, 3D modely, zvuky (ke schválení) |
+| Extra účty Claude | když dojdou limity, účet na dobu jamu |
+| Higgsfield, firemní balík | obrázky, video, 3D modely, zvuky; když kredity dojdou, přístup přes Higgsfield API |
+| Higgsfield, neomezené modely | **obrázky a assety dělej hlavně v nich, máme je ve firemním plánu zdarma a bez limitu:** Nano Banana, Kling O1 Image, Seedream 4.5, Seedream 5.0 Lite, FLUX.2 Pro (2K). Kredity šetři na video a 3D. |
+| Higgsfield, vlastní free účet | denní kredity zdarma spotřebuj jako první |
+| Artlist | koupená licence na stock hudbu a zvukové efekty |
 | Asset pack | do **50 USD na člověka**, jen na požádání (nejvýš 800 USD celkem) |
 
 - **Pomoc s NoxEngine a AI nástroji:** David a Čoud, průběžně celý jam.
