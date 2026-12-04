@@ -1,6 +1,6 @@
 # Produkční strategie NOXGAMES 2027
 
-> **Stav:** pracovní verze 6, 6. 11. 2026: nová kapitola Jak vydat aspoň 5 titulů v 2027 (definice titulu, slate 3 reskiny + 2 nové tituly, kapacita po rolích, pořadí škrtů, KPI), rozdělení lidí z 6. 11. Verze 5 ze 4. 11. 2026 večer, doplněno 5. 11. (SGB nejdřív v Mecha Fortress s releasem do 11. 12.; PvP, City V2 i UGC v původním Hexu implementované do 11. 12. za RC flagy; release freeze 14. až 18. 12. kvůli GameJamu; ceník 60 gemů = 1 USD). Verze 5: HexFort zrušen a obnova původního Hexu, PvP v2 se segmenty Skill only a All-out-power, City V2 jako klon CoC a RoK, CPI pipeline, NoxEngine 0.2). Verze 4: monetizační důvod, snížení rizika, postupný náběh PvP podle Voodoo. Zdroj: voice note Davida (`voice/Strategie.txt`, surový přepis Whisper) + Q4 OKR + exec porada 24. 9.
+> **Stav:** pracovní verze 7, 4. 12. 2026: revize po poradě 3. 12., hovoru s Čoudem 4. 12. a rovnici 2027 (kapitola Revize 4. 12. 2026, upravená tabulka produktů a roadmapa). Zkrácená verze pro porady: `STRATEGIE_2027_ZKRACENE.md`. Verze 6, 6. 11. 2026: nová kapitola Jak vydat aspoň 5 titulů v 2027 (definice titulu, slate 3 reskiny + 2 nové tituly, kapacita po rolích, pořadí škrtů, KPI), rozdělení lidí z 6. 11. Verze 5 ze 4. 11. 2026 večer, doplněno 5. 11. (SGB nejdřív v Mecha Fortress s releasem do 11. 12.; PvP, City V2 i UGC v původním Hexu implementované do 11. 12. za RC flagy; release freeze 14. až 18. 12. kvůli GameJamu; ceník 60 gemů = 1 USD). Verze 5: HexFort zrušen a obnova původního Hexu, PvP v2 se segmenty Skill only a All-out-power, City V2 jako klon CoC a RoK, CPI pipeline, NoxEngine 0.2). Verze 4: monetizační důvod, snížení rizika, postupný náběh PvP podle Voodoo. Zdroj: voice note Davida (`voice/Strategie.txt`, surový přepis Whisper) + Q4 OKR + exec porada 24. 9.
 > **Zdroj pravdy:** tento MD. Z něj vychází: tasky v NoxHubu, wiki (kategorie Strategie), prezentace pro vedení.
 > **Detailní dokumenty:** `KONCEPT_OBNOVA_HEXU.md`, `DESIGN_HEX_PVP.md`, `BALANC_HEX_PVP.md`, `DESIGN_CITY_V2.md`, `BALANC_CITY_V2.md`, `KONCEPT_STRATEGICKA_VETEV.md`, `CPI_PIPELINE.md`, `SHRNUTI_NOXENGINE.md`.
 
@@ -12,20 +12,40 @@
 4. Otevíráme **strategickou větev**: hry mezi složitým Hexem a jednoduchým Mecha Fortressem, víc idle s většími rozhodnutími, PvP tam, kde přirozeně sedí. Cíl 2027: **aspoň 2 unikátní tituly**.
 5. Cíl 2027 je **aspoň 5 nových titulů v soft launchi**: 3 reskiny, strategický titul #1 a titul #5 (strategický #2 nebo koncept z GameJamu). Hexapolis 2 jen když projde gate, a pak místo titulu #5 nebo nad plán. Jak to 16 lidí zvládne, je v kapitole Jak vydat aspoň 5 titulů v 2027. Všechny stojí na tom, co už máme nebo dotáhneme letos, takže jde o posun produkce bez velkého neověřeného rizika. Nové tituly mají nahradit slábnoucí hry z roku 2026.
 
+## Revize 4. 12. 2026: co se změnilo
+
+Zdroje: porada vedení 3. 12. (`Delegacni_Navrh/PORADA_2026-12-03_SHRNUTI.md`), hovor s Čoudem 4. 12. (`voice/SHRNUTI_2026-12-04_CALL_COUD.md`), rovnice 2027 (`Delegacni_Navrh/PRIPRAVA_2026-12-01_DAVID_ROVNICE.md`), Q4 OKR, kontrola čísel hubu 3. 12.
+
+| Téma | Dřív (verze 6) | Teď |
+|---|---|---|
+| **Finanční zadání** | strategie bez čísla | firmě 1 mil. USD EBITDA po odměnách, příspěvek po UA 2,46 mil. USD (+72 %). Stávající hry dají cca 3/5, **nová produkce cca 40 % (0,99 mil.), plán B 50 %**. Reskin musí vydělat cca 39k USD měsíčně |
+| **Časování** | rovnoměrně přes rok | **H1 rozhoduje:** nová hra potřebuje cca 2 měsíce do zisku, launch v H2 do roku skoro nepřispěje. Leden a únor suché, růst od Q2 |
+| **Stávající hry** | live ops běží | **live ops a sociální featury (SGB) do RC, MF a Sectoru jsou nejlevnější růst Q1.** Sector pokračuje (cíl jako RC, musí srazit UA). RC: test verzí, rozhodnutí do Vánoc |
+| **NoxEngine** | letos jen experiment, plán s ním nepočítá | jam běží v NoxEngine, Survivor remake 1 : 1 na 60 fps i na starém telefonu, testuje se automatizace store. **Po Vánocích nasazení ve 3 krocích** (rebundle staré hry, modernizace, nový titul). Reskin #1 v Unity, **reskin #2 a #3 zkusit v NoxEngine** |
+| **Obnova Hexu** | PvP, City V2 a UGC hráčům v I a II 2027 | **letos se nenasadilo**, hráčům v Q1 2027. S NoxEngine je levná a málo riziková. Hexapolis má cca 5 tis. DAU (ne 7). Běží A/B test juice-upu a reklam |
+| **Hexapolis 2** | jen po gate, nad plán | s NoxEngine reálný na úrovni jiného nového titulu. Dlouhodobě (2028) ovládnout tahové strategie. Pořád nad plán 5 titulů |
+| **Kvalita a objem** | 5 titulů | **schopnost vydat desítky her měsíčně, ne cíl.** Vydáváme jen to, co má kvalitu, lidé jsou kontroloři kvality. Umět říct ne (např. „brainrot“ nápady) |
+| **CPI** | test A do 15. 12., test B do 15. 1. | kola běží, další ještě letos. **Výstup Q1: témata pro reskiny a nový Hex.** NoxEngine má dodávat i ASO, screeny, videa a kreativy |
+| **B2B** | Rise of a Nation možná | **Indie skončila** (demo zaplacené). Puppet bez kontaktu. Q1: oslovit publishery, case study z vlastní hry, dealy v Q2. Tinysoft: release do konce května |
+| **Akvizice mimo UA** | ne | CrazyGames a Poki SDK do pipeline (traffic zdarma), SEO weby, playables, PPC znovu v Q1 |
+| **iOS** | ne | OKR Q1: externí know-how pro iOS |
+| **Design** | externí designéři | fulltime designéra nehledáme, konzultace po hodinách, kurzy |
+
 ## Produkty 2027 na jedné stránce
 
 | Produkt | Větev | Myšlenka | Kdy | Stav 4. 11. | Detail |
 |---|---|---|---|---|---|
-| **Reskin #1** (Mecha Fortress / Sector Defense) | MF-branch | ověřený MF recept, nové silné téma, stejná kvalita | téma z CPI do 15. 12., výroba I až II 2027, soft launch III, global V | CPI test cíle A se připravuje | `CPI_PIPELINE.md` |
-| **Reskin #2 a #3** | MF-branch | dtto, téma z dalších CPI testů, reskinová linka | #2 soft launch VI, #3 soft launch X 2027 | plán počítá se 3 reskiny, v NoxHubu zatím 2 | `CPI_PIPELINE.md` |
-| **Obnova Hexapolisu** (PvP, City V2, UGC) | Hexapolis | ověřit v živé hře, co hráči chtějí: hrát proti sobě, stavět, tvořit mapy | implementace všech tří do 11. 12. za RC flagy, hráči PvP a City V2 I 2027, UGC II 2027 | design hotový | `KONCEPT_OBNOVA_HEXU.md` |
+| **Reskin #1** (Mecha Fortress / Sector Defense) | MF-branch | ověřený MF recept, nové silné téma, stejná kvalita, klasická Unity pipeline | téma z CPI (kolo v XII), výroba I až II 2027, soft launch III, global V | CPI kola běží (4. 12.) | `CPI_PIPELINE.md` |
+| **Reskin #2 a #3** | MF-branch | dtto, téma z dalších CPI testů; zkusit v NoxEngine, když projde krok 1 a 2 nasazení | #2 soft launch VI (cíl V), #3 soft launch X 2027 | plán počítá se 3 reskiny, v NoxHubu zatím 2 | `CPI_PIPELINE.md` |
+| **Obnova Hexapolisu** (PvP, City V2, UGC) | Hexapolis | ověřit v živé hře, co hráči chtějí: hrát proti sobě, stavět, tvořit mapy | letos se nenasadilo; PvP a City V2 hráčům Q1 2027, UGC po nich | PvP na SGB (Mirek), City meta (Kubík), A/B juice-upu běží | `KONCEPT_OBNOVA_HEXU.md` |
 | **Hexapolis 2** | Hexapolis | nový projekt: hex gameplay na MF metě (HexFort zrušen) | gate III 2027; když projde, bere slot titulu #5 nebo jde nad plán s externí kapacitou, soft launch nejdřív XII | čeká na data z obnovy | `KONCEPT_OBNOVA_HEXU.md` |
 | **Strategický titul #1** | strategická větev | mezi Hexem a MF: víc idle, větší rozhodnutí, PvP od prvního dne | Q1 prototypy, greenlight III, výroba IV až VIII, soft launch IX, global XI | prototyp Warcamp na NoxEngine | `KONCEPT_STRATEGICKA_VETEV.md` |
 | **Titul #5** (strategický #2 nebo z GameJamu) | strategická větev | druhý nejlepší prototyp z Q1, stojí na kódu titulu #1 | výroba IX až XI, soft launch XII 2027 | koncepty, Game Jam | `KONCEPT_STRATEGICKA_VETEV.md` |
 | City V2 | sdílené | klon Clash of Clans a Rise of Kingdoms, budovy zvyšují meta staty | V1 do 11. 12. (staging MF, import do Hexu za RC flagem), hráči Hexu I 2027, reskiny od II | design hotový | `DESIGN_CITY_V2.md` |
 | SharedGameBackend | sdílené | Nox ID, žebříčky, klany, PvP backend pro všechny hry | nejdřív Mecha Fortress (rozhodnuto 5. 11.), release do 11. 12., pak další hry | integrace do MF běží | |
-| NoxEngine + Warcamp | experiment | vlastní engine a agent-first workflow (Czode) | časově omezená sázka s kill gates | 0.2 proof of concept | `SHRNUTI_NOXENGINE.md` |
-| CPI pipeline | podpora | 1 až 2 testy měsíčně, vlastní knihovna nápadů | test A do 15. 12., test B do 15. 1. | úkoly CPI-17 až CPI-26 | `CPI_PIPELINE.md` |
+| NoxEngine + Warcamp | pipeline | vlastní engine a agent-first workflow (Czode), od nápadu po store | jam XII, po Vánocích 3 kroky nasazení (rebundle, modernizace, nový titul) | jam setup hotový, Survivor 1 : 1, test automatizace store | `SHRNUTI_NOXENGINE.md` |
+| CPI pipeline | podpora | průběžně, vlastní knihovna nápadů | další kolo XII, výstup Q1: témata reskinů a nového Hexu | kola běží (Kuba) | `CPI_PIPELINE.md` |
+| **Live ops stávajících her** | sdílené | sociální featury a live-ops systémy ze SGB do RC, MF a Sectoru | Q1 2027 | výchozí stav a definice do konce roku | |
 
 ## Proč PvP a silná sociální vrstva: monetizace a snížení rizika
 
@@ -72,6 +92,8 @@ Cíl: co nejvíc zrychlit vývoj nových titulů tím, že agenti zvládnou co n
 **Stav a riziko (4. 11.):** verze 0.2 běží na webu, jako Android APK a v iOS simulátoru, s online PvP na Cloudflare. Reklamní a attribution SDK jsou zatím jen mocky a výkon na reálném telefonu ani rychlost vývoje proti Unity nejsou změřené; největší neznámá je napojení reálných SDK na iOS a Androidu (CE6, CE12). Srovnání s alternativami je v `RESEARCH.md`; NoxEngine je pracovní směr s kill gates, ne rozhodnutí. Go / no-go: CE13.
 
 **Rozhodnuto 6. 11.:** NoxEngine je letos čistě experiment (David a Čoud), rozšiřovat ho jde během GameJamu. Plán 5 titulů s ním nepočítá.
+
+**Revize 4. 12.:** GameJam běží v NoxEngine (setup s repy a návodem ověřený), Survivor remake vypadá 1 : 1 jako originál a běží cca 60 fps i na 10 let starém telefonu, testuje se automatizace od promptu po APK na store. Návrh nasazení po Vánocích: **krok 1** stará nebo zrušená hra 1 : 1 jako nový bundle do produkce (ověřit SDK, store, provoz), **krok 2** modernizace staré hry včetně automatizace store listingu a ASO, **krok 3** nový titul (Warcamp nebo hra z jamu) až po kampaně. Plán 5 titulů dál stojí na Unity pro reskin #1; reskin #2 a #3 přejdou do NoxEngine jen se stejnou kvalitou a po krocích 1 a 2. Modulární meta (plug and play) až po jamu.
 
 **Vztah ke strategii:** jde hlavně o strategickou větev, kde se dělají nové tituly od nuly. MF reskiny a Hexapolis zůstávají v Unity, dokud experiment neprokáže, že je to rychlejší a mobilní SDK fungují.
 
@@ -144,7 +166,7 @@ Stálá pipeline: **aspoň 1 test měsíčně, podle potřeby 2**, jeden test b�
 |---|---|---|---|---|
 | **XI 2026** | brief a kreativy CPI testu cíle A | vývoj PvP přímo v Hexu, City V2 V1 ve stagingu MF | Warcamp na NoxEngine 0.2, koncepty | SGB integrace do MF (PvP backend, žebříčky) |
 | **XII 2026** | CPI test cíle A, výběr témat (do 15. 12.) | do 11. 12. PvP, City V2 a UGC v Hexu za RC flagy, pak interní a komunitní test | Game Jam 14. až 18. 12., sada assetů pro CPI cíl B | SGB v MF release a City V2 V1 hotové do 11. 12., release freeze 14. až 18. 12. |
-| **I 2027** | výroba reskinu #1 | **PvP a City V2 k hráčům**, reaktivační kampaň | Q1 prototypy (Warcamp + koncepty z GameJamu, max 2 sprinty na koncept), CPI test cíle B (do 15. 1.) | NoxEngine kill gates, outsourcing grafiky vybraný do 31. 1. |
+| **I 2027** | výroba reskinu #1 (Unity) | **PvP a City V2 k hráčům** (posunuto z XII), reaktivační kampaň | Q1 prototypy (Warcamp + koncepty z GameJamu, max 2 sprinty na koncept), CPI test cíle B (do 15. 1.) | NoxEngine krok 1 (rebundle staré hry do produkce), live ops do RC a Sectoru, outsourcing grafiky vybraný do 31. 1. |
 | **II až III 2027** | **reskin #1 soft launch III**, pre-produkce reskinu #2 | **UGC k hráčům**, data, **rozhodnutí o novém Hexapolis 2** | greenlight titulu #1, kandidát na titul #5 | City V2 do reskinů, CPI 1 až 2 testy měsíčně, kontrolní bod kapacity |
 | **IV až VI 2027** | reskin #2 výroba, **soft launch VI**; reskin #1 global V | Hexapolis 2 design, jen pokud gate projde | titul #1 výroba | City V2 V2 (jednotky) |
 | **VII až IX 2027** | reskin #3 výroba; reskin #2 global VIII | Hexapolis 2 jen místo titulu #5 nebo s externí kapacitou | **titul #1 soft launch IX**, titul #5 pre-produkce a výroba | City V2 V3 (mapa, útoky) |
