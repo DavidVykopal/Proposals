@@ -27,13 +27,14 @@
 Projít zkrácenou strategii (kap. 1 až 3). Klíčové body:
 
 - **Zadání:** příspěvek 2,46 mil. USD, nová produkce cca 40 % (0,99 mil.), plán B 50 %. Konzervativně dají nové hry 0,23 mil., **mezera 0,76 mil.**
-- **4 pilíře:** A stávající hry (live ops a social), B reskiny MF-branch, C Hexapolis, D strategická větev. Sdílený základ SGB, City V2, NoxEngine, CPI.
-- **Princip kvality:** umět vydat hodně, vydávat jen kvalitu, říkat ne.
+- **Pořadí kroků (verze 8):** přelom roku témata MF a Hexu z CPI, Hex nejdřív ověřit a pak přetvořit v NoxEngine. Q1 jeden release pro každou hlavní hru, Sector na úroveň RC, SGB live ops a social v MF a Sectoru s cílem výnosy +10 %, reskin #1 v Unity s AI nástroji. Od Q2 rereleasy starších titulů a nové releasy (jam, idle strategie) z NoxEngine, další reskiny v NoxEngine.
+- **Pilíře:** A stávající hry, B reskiny MF-branch, C Hexapolis, D rereleasy a nové releasy. Sdílený základ SGB, City V2, NoxEngine, CPI.
+- **Princip kvality:** umět vydat hodně, vydávat jen kvalitu, říkat ne. Počet vydání řídí cíl roku.
 
 | # | K rozhodnutí | Návrh |
 |---|---|---|
-| S1 | 4 pilíře a cíl 5 titulů v soft launchi | ano |
-| S3 | Live ops stávajících her jako priorita Q1 | ano, vlastník David |
+| S1 | Pořadí kroků 2027, pilíře A až D, aspoň 5 soft launchů plus rereleasy | ano |
+| S3 | Release pro každou hlavní hru v Q1 a cíl +10 % výnosů MF a Sectoru | ano, vlastník David |
 | B1 | Jak zavřít mezeru 0,76 mil. | launche dřív v H1, víc reskinů, pokud NoxEngine zkrátí výrobu, live ops; na výjezd přinést plán po zdrojích |
 | B2 | Hexapolis 2 dlouhodobě (2028: tahové strategie) | směr ano, v plánu 2027 jen gate |
 
@@ -43,9 +44,10 @@ Kvartály podle zkrácené strategie (kap. 4). Potřebujeme termíny pro timelin
 
 | Měsíc | Událost pro timeline | Dopad na profit |
 |---|---|---|
-| I | PvP a City V2 v Hexu k hráčům, live ops v RC a Sectoru, NoxEngine krok 1 | malý, suchý měsíc |
-| II | NoxEngine krok 2, Q1 prototypy rozhodnuté | suchý měsíc |
+| I | releasy RC, Sector, MF a Hex (PvP, City V2), SGB v MF a Sectoru, NoxEngine krok 1, CPI témat | malý, suchý měsíc |
+| II | NoxEngine krok 2, Q1 prototypy rozhodnuté, +3 % MF a Sector | suchý měsíc |
 | III | **reskin #1 soft launch**, greenlight titulu #1, gate Hexapolis 2 | UA spend, profit později |
+| IV | první rereleasy z NoxEngine, Hex v NoxEngine po ověření, +10 % MF a Sector | |
 | V | reskin #1 global, (reskin #2 soft launch, pokud stihne) | první příspěvek nové produkce |
 | VI | **reskin #2 soft launch** | |
 | IX | **titul #1 soft launch** | |
@@ -62,7 +64,7 @@ Kvartály podle zkrácené strategie (kap. 4). Potřebujeme termíny pro timelin
 
 | # | K rozhodnutí | Návrh |
 |---|---|---|
-| S2 | Nasazení ve 3 krocích od ledna, reskin #2 a #3 v NoxEngine po krocích 1 a 2 | ano |
+| S2 | Nasazení ve 3 krocích od ledna; jen reskin #1 v Unity, další reskiny, rereleasy a Hex v NoxEngine po krocích 1 a 2 | ano |
 | D1 | Která stará hra jde jako krok 1 | návrh Čoud a David do konce jamu |
 
 ## 6. Blok E · GameJam (st 9. až čt 17. 12., vyhodnocení pá 18. 12.)
@@ -83,7 +85,7 @@ Jirka dostával otázky, co je cílem jamu a co se smí. Odpověď pro lidi:
 
 ## 7. Blok F · Ceremonie 13:00
 
-- **Říkáme:** review a retro roku, čísla roku (opravený deck podle kontroly hubu), směr 2027 jen zběžně (pilíře, až 5 titulů), pravidla a témata jamu.
+- **Říkáme:** review a retro roku, čísla roku (opravený deck podle kontroly hubu), SGB a NoxEngine (nové slidy), začátek roku 2027 a pizza zisku jen v procentech (3/5 stávající hry, 2/5 nová produkce), pravidla, témata a nástroje jamu (Claude účty, Higgsfield, Artlist).
 - **Neříkáme:** cíl 22 mil., odměny, bonus 2026 a systém. To až na All Hands 18. 12.
 - **Deck:** year review opravený 4. 12. (revenue 3,14M, H2 +163k), připomínky Kuby z MD zapracovat do 6. 12.
 

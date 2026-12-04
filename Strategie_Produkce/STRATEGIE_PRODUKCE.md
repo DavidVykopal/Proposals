@@ -1,6 +1,6 @@
 # Produkční strategie NOXGAMES 2027
 
-> **Stav:** pracovní verze 7, 4. 12. 2026: revize po poradě 3. 12., hovoru s Čoudem 4. 12. a rovnici 2027 (kapitola Revize 4. 12. 2026, upravená tabulka produktů a roadmapa). Zkrácená verze pro porady: `STRATEGIE_2027_ZKRACENE.md`. Verze 6, 6. 11. 2026: nová kapitola Jak vydat aspoň 5 titulů v 2027 (definice titulu, slate 3 reskiny + 2 nové tituly, kapacita po rolích, pořadí škrtů, KPI), rozdělení lidí z 6. 11. Verze 5 ze 4. 11. 2026 večer, doplněno 5. 11. (SGB nejdřív v Mecha Fortress s releasem do 11. 12.; PvP, City V2 i UGC v původním Hexu implementované do 11. 12. za RC flagy; release freeze 14. až 18. 12. kvůli GameJamu; ceník 60 gemů = 1 USD). Verze 5: HexFort zrušen a obnova původního Hexu, PvP v2 se segmenty Skill only a All-out-power, City V2 jako klon CoC a RoK, CPI pipeline, NoxEngine 0.2). Verze 4: monetizační důvod, snížení rizika, postupný náběh PvP podle Voodoo. Zdroj: voice note Davida (`voice/Strategie.txt`, surový přepis Whisper) + Q4 OKR + exec porada 24. 9.
+> **Stav:** pracovní verze 8, 4. 12. 2026 odpoledne: Davidovo upřesnění pořadí kroků 2027 (kapitola Upřesnění 4. 12. odpoledne). Verze 7, 4. 12. 2026: revize po poradě 3. 12., hovoru s Čoudem 4. 12. a rovnici 2027 (kapitola Revize 4. 12. 2026, upravená tabulka produktů a roadmapa). Zkrácená verze pro porady: `STRATEGIE_2027_ZKRACENE.md`. Verze 6, 6. 11. 2026: nová kapitola Jak vydat aspoň 5 titulů v 2027 (definice titulu, slate 3 reskiny + 2 nové tituly, kapacita po rolích, pořadí škrtů, KPI), rozdělení lidí z 6. 11. Verze 5 ze 4. 11. 2026 večer, doplněno 5. 11. (SGB nejdřív v Mecha Fortress s releasem do 11. 12.; PvP, City V2 i UGC v původním Hexu implementované do 11. 12. za RC flagy; release freeze 14. až 18. 12. kvůli GameJamu; ceník 60 gemů = 1 USD). Verze 5: HexFort zrušen a obnova původního Hexu, PvP v2 se segmenty Skill only a All-out-power, City V2 jako klon CoC a RoK, CPI pipeline, NoxEngine 0.2). Verze 4: monetizační důvod, snížení rizika, postupný náběh PvP podle Voodoo. Zdroj: voice note Davida (`voice/Strategie.txt`, surový přepis Whisper) + Q4 OKR + exec porada 24. 9.
 > **Zdroj pravdy:** tento MD. Z něj vychází: tasky v NoxHubu, wiki (kategorie Strategie), prezentace pro vedení.
 > **Detailní dokumenty:** `KONCEPT_OBNOVA_HEXU.md`, `DESIGN_HEX_PVP.md`, `BALANC_HEX_PVP.md`, `DESIGN_CITY_V2.md`, `BALANC_CITY_V2.md`, `KONCEPT_STRATEGICKA_VETEV.md`, `CPI_PIPELINE.md`, `SHRNUTI_NOXENGINE.md`.
 
@@ -11,6 +11,23 @@
 3. **Hexapolis zůstává civilization-like. HexFort rušíme** a práci vracíme do původního Hexu: přidáme PvP, City V2 a UGC a ověříme, že to hráči chtějí a zaplatí. Když funguje celek, navrhneme **nový Hexapolis 2: hex gameplay na MF metě**.
 4. Otevíráme **strategickou větev**: hry mezi složitým Hexem a jednoduchým Mecha Fortressem, víc idle s většími rozhodnutími, PvP tam, kde přirozeně sedí. Cíl 2027: **aspoň 2 unikátní tituly**.
 5. Cíl 2027 je **aspoň 5 nových titulů v soft launchi**: 3 reskiny, strategický titul #1 a titul #5 (strategický #2 nebo koncept z GameJamu). Hexapolis 2 jen když projde gate, a pak místo titulu #5 nebo nad plán. Jak to 16 lidí zvládne, je v kapitole Jak vydat aspoň 5 titulů v 2027. Všechny stojí na tom, co už máme nebo dotáhneme letos, takže jde o posun produkce bez velkého neověřeného rizika. Nové tituly mají nahradit slábnoucí hry z roku 2026.
+
+## Upřesnění 4. 12. odpoledne (verze 8): pořadí kroků 2027
+
+Zdroj: David po hovoru s Čoudem a poradě 3. 12. Platí přednostně před starším textem níže.
+
+| Kdy | Krok |
+|---|---|
+| přelom roku | vyřešit **témata dalších her MF-branch a Hexu** (CPI testy); **Hex nejdřív ověřit** u hráčů (PvP, City V2), **pak přetvořit v NoxEngine** |
+| Q1 | **jeden release pro každou hlavní hru** (RC, Sector, MF, Hex), hlavní cíl **Sector na úroveň Red Command** |
+| Q1 | **SharedGameBackend v MF a Sectoru** pro lepší live ops a sociální funkce, **cíl: výnosy těchto her +10 %** |
+| Q1 | **jeden reskin MF v Unity** s AI nástroji na optimalizaci výroby; **další reskiny už z NoxEngine** |
+| od Q2 | **kombinace rereleasů starších titulů a nových releasů** (hry z GameJamu, idle strategie z NoxEngine) v takovém počtu, aby se splnil cíl roku při stejné úrovni kvality |
+
+- **Rereleasy** jsou nová kategorie vydání. Vznikají z NoxEngine kroků 1 a 2 (stará hra 1 : 1, modernizace se store a ASO).
+- **Slate 5 titulů** zůstává jako minimum soft launchů; počet vydání nad něj řídí rovnice 2027 (mezera 0,76 mil. USD).
+- **Milníky v OKR** jsou projekce očekávaného stavu k datu (měsíční schody), ne jedna hladina; viz `Delegacni_Navrh/PRIPRAVA_2026-12-10.md`, blok B.
+- Zkrácená verze s roadmapou: `STRATEGIE_2027_ZKRACENE.md`.
 
 ## Revize 4. 12. 2026: co se změnilo
 

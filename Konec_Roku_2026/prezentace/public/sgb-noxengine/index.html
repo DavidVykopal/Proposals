@@ -250,8 +250,8 @@
     <div class="t c-hex"><span class="num">1</span><span>titul #5</span><small>strategický #2 nebo koncept z&nbsp;GameJamu</small></div>
     <div class="t sum"><span class="num">5</span><span>titulů</span><small>každý nový store listing aspoň v&nbsp;soft launchi</small></div>
   </div>
-  <div class="base" style="margin-top:70px"><b>Pod tím</b><div class="pills"><span class="pill">SharedGameBackend: produkce, pro všechny hry</span><span class="pill">NoxEngine: letos experiment, David a&nbsp;Čoud</span></div></div>
-  <aside class="notes">Strategie 2027 počítá s&nbsp;pěti tituly. Všechny mají sdílet stejný základ: Nox ID, klany, žebříčky, PvP backend. To je SharedGameBackend a&nbsp;to je produkce. NoxEngine je jiná kategorie: letos čistě experiment, na kterém dělám já a&nbsp;Čoud, a&nbsp;kvůli němu nic z&nbsp;plánu nevypadává. Titul #5 může vzejít právě z&nbsp;GameJamu.</aside>
+  <div class="base" style="margin-top:70px"><b>Pod tím</b><div class="pills"><span class="pill">SharedGameBackend: produkce, pro všechny hry</span><span class="pill">NoxEngine: od ledna nasazení ve 3 krocích</span></div></div>
+  <aside class="notes">Strategie 2027 počítá s&nbsp;pěti tituly. Všechny mají sdílet stejný základ: Nox ID, klany, žebříčky, PvP backend. To je SharedGameBackend a&nbsp;to je produkce. NoxEngine byl letos experiment, na kterém jsem dělal já a&nbsp;Čoud. Od ledna ho nasazujeme po krocích a&nbsp;nic z&nbsp;plánu na něm nestojí, dokud kroky neprojdou. Titul #5 může vzejít právě z&nbsp;GameJamu.</aside>
 </section>
 
 <!-- 5 (B1) -->
@@ -359,6 +359,7 @@
     </ul></div>
     <div class="m"><h3>Q1 2027</h3><ul>
       <li>k&nbsp;hráčům MF <b>vypnutý</b>, zapínáme funkci po funkci</li>
+      <li><b>live ops a&nbsp;social v&nbsp;MF a&nbsp;Sectoru</b>, cíl výnosy <b>+10&nbsp;%</b></li>
       <li><b>PvP a&nbsp;City V2 v&nbsp;Hexapolisu</b> na SGB</li>
       <li>mapy od hráčů v&nbsp;Hexapolisu</li>
     </ul></div>
@@ -369,7 +370,7 @@
     </ul></div>
   </div>
   <div class="band" style="margin-top:56px"><span>Riziko, které hlídáme:</span><span class="pill">když SGB spadne, týká se to víc her najednou</span><span class="pill">proto zapínání po kouscích, testovací prostředí a&nbsp;zálohy</span></div>
-  <aside class="notes">Upřímný stav: základ backendu je hotový, část modulů běží živě od konce října. Teď ho integrujeme do Mecha Fortress, která je pro SGB staging projekt. Do releasu 11.&nbsp;12. nejde, k&nbsp;hráčům půjde až po svátcích a&nbsp;zapínat ho budeme postupně přes flagy. Pak PvP a&nbsp;City V2 v&nbsp;Hexu, reskiny a&nbsp;nové tituly. Ještě otevřené: šifrování cloud savů, plánované publikování remote configu, turnaje s&nbsp;výplatou do inboxu. Riziko říkáme otevřeně: SGB je jediný bod selhání pro PvP, City V2 i&nbsp;MF. Klíč hry gk_ patří do buildu, admin a&nbsp;serverové klíče nikdy.</aside>
+  <aside class="notes">Upřímný stav: základ backendu je hotový, část modulů běží živě od konce října. Teď ho integrujeme do Mecha Fortress, která je pro SGB staging projekt. Do releasu 11.&nbsp;12. nejde, k&nbsp;hráčům půjde až po svátcích a&nbsp;zapínat ho budeme postupně přes flagy. V&nbsp;Q1 přes SGB zlepšujeme live ops a&nbsp;sociální funkce v&nbsp;Mecha Fortress a&nbsp;Sector Defense, cíl je zvednout výnosy těchto her o&nbsp;10&nbsp;procent. Pak PvP a&nbsp;City V2 v&nbsp;Hexu, reskiny a&nbsp;nové tituly. Ještě otevřené: šifrování cloud savů, plánované publikování remote configu, turnaje s&nbsp;výplatou do inboxu. Riziko říkáme otevřeně: SGB je jediný bod selhání pro PvP, City V2 i&nbsp;MF. Klíč hry gk_ patří do buildu, admin a&nbsp;serverové klíče nikdy.</aside>
 </section>
 
 <!-- 11 -->
@@ -600,7 +601,7 @@
 
 <!-- 22 -->
 <section class="slide" data-part="C" data-who="czode david">
-  <h2 class="sgbn-h2-2">Letos je to experiment.<span>Unity zůstává: MF, reskiny i&nbsp;Hexapolis.</span></h2>
+  <h2 class="sgbn-h2-2">Rok 2026 byl experiment.<span>Od ledna nasazení ve třech krocích.</span></h2>
   <div class="verdict" style="margin-top:44px">
     <div class="g"><b>Ověřené</b><ul class="sgbn-list sm" style="margin-top:12px">
       <li><b>22 z&nbsp;22 testů ovládání agentem</b>: agenti hru ovládají sami</li>
@@ -615,8 +616,9 @@
       <li>iOS na telefonu a&nbsp;TestFlight</li>
     </ul></div>
   </div>
-  <p class="sub" style="margin-top:36px; max-width:1660px">Rozhodnuto 6.&nbsp;11.: dělají na něm David a&nbsp;Čoud, nic z&nbsp;plánu nevypadává. O&nbsp;větší investici rozhodnou předem dané testy (kill gates): telefon, SDK, srovnání s&nbsp;Unity.</p>
-  <aside class="notes">Tohle je důležitý slide. NoxEngine není rozhodnutí přejít z&nbsp;Unity. Mecha Fortress, reskiny i&nbsp;Hexapolis zůstávají v&nbsp;Unity. Nejdůležitější věci pro byznys, tedy výkon na telefonu, reálná SDK a&nbsp;srovnání s&nbsp;Unity, zatím ověřené nejsou. Kill gates jsou předem dané testy: když engine některý nesplní, dál do něj neinvestujeme. GameJam je zatím největší test toho, jestli s&nbsp;enginem umí pracovat víc lidí než dva.</aside>
+  <div class="band" style="margin-top:36px"><span>2027</span><span class="pill">1. stará hra 1&nbsp;:&nbsp;1 do obchodu (SDK, telefony)</span><span class="pill">2. modernizace staré hry se store a&nbsp;ASO</span><span class="pill">3. nová hra od nápadu po kampaň</span></div>
+  <p class="sub" style="margin-top:26px; max-width:1660px">První reskin MF děláme v&nbsp;Unity s&nbsp;AI nástroji. Další reskiny, rereleasy a&nbsp;Hex po ověření pojedou v&nbsp;NoxEngine, až projdou kroky 1 a&nbsp;2.</p>
+  <aside class="notes">Tohle je důležitý slide. Letos to byl experiment a&nbsp;vlevo vidíte, co je ověřené a&nbsp;co ne. Od ledna jdeme po krocích: nejdřív stará hra jedna ku jedné do obchodu, kde ověříme SDK a&nbsp;výkon na telefonech, pak modernizace staré hry s&nbsp;automatizací store listingu a&nbsp;nakonec nová hra až po kampaně. První reskin MF děláme v&nbsp;Unity s&nbsp;AI nástroji, další už z&nbsp;NoxEngine, pokud kroky projdou. Nejdůležitější věci pro byznys, tedy výkon na telefonu, reálná SDK a&nbsp;srovnání s&nbsp;Unity, zatím ověřené nejsou. Každý krok je test: když engine neprojde, všechno pojede dál v&nbsp;Unity. GameJam je zatím největší test toho, jestli s&nbsp;enginem umí pracovat víc lidí než dva.</aside>
 </section>
 
 <!-- 23 -->
@@ -721,7 +723,7 @@ claude mcp add --transport http warcamp http://127.0.0.1:<span class="k">27530</
 <section class="slide sgbn-grow" style="display:flex; flex-direction:column" data-part="E" data-who="david">
   <h2>Titul #5 může začít zítra.</h2>
   <p class="sub">Nejlepší hry z&nbsp;jamu dostanou v&nbsp;lednu slot v&nbsp;CPI testech: reklamou změříme, jestli hra zaujme a&nbsp;kolik stojí jeden hráč.</p>
-  <aside class="notes">Shrnutí: SGB jde po svátcích k&nbsp;hráčům postupně a&nbsp;nese NOX ID, klany a&nbsp;PvP pro všechny tituly 2027. NoxEngine dostane větší investici jen po testech na telefonu, SDK a&nbsp;srovnání s&nbsp;Unity. SGB je jistota, na které stavíme rok 2027, live-ops pak řídíme z&nbsp;dashboardu i&nbsp;agenty. NoxEngine je otevřená otázka a&nbsp;vy jste od zítřka součástí odpovědi: v&nbsp;Q1 přijdou prototypy strategické větve, Warcamp a&nbsp;koncepty z&nbsp;jamu. Když na něm za devět dní vznikne pár dobrých her, je to silný argument. Když ne, víme to levně a&nbsp;včas.</aside>
+  <aside class="notes">Shrnutí: SGB jde po svátcích k&nbsp;hráčům postupně a&nbsp;nese NOX ID, klany a&nbsp;PvP pro všechny tituly 2027. NoxEngine od ledna nasazujeme ve třech krocích, od staré hry v&nbsp;obchodě po novou hru s&nbsp;kampaní. SGB je jistota, na které stavíme rok 2027, live-ops pak řídíme z&nbsp;dashboardu i&nbsp;agenty. NoxEngine je otevřená otázka a&nbsp;vy jste od zítřka součástí odpovědi: v&nbsp;Q1 přijdou prototypy strategické větve, Warcamp a&nbsp;koncepty z&nbsp;jamu. Když na něm za devět dní vznikne pár dobrých her, je to silný argument. Když ne, víme to levně a&nbsp;včas.</aside>
 </section>
 
 <!-- 29 -->

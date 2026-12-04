@@ -77,6 +77,45 @@
 .yr-ne .facts1 p { margin: 0; font-size: 28px; line-height: 1.35; color: var(--muted); }
 .yr-ne .facts1 p b { display: block; color: #fff; font: 800 36px/1.15 Montserrat, sans-serif; margin-bottom: 4px; }
 
+/* 2027 pizza */
+.yr-pz { display: grid; grid-template-columns: 640px 1fr; gap: 90px; align-items: center; margin-top: 40px; }
+.yr-pizza { width: 640px; height: 640px; display: block; overflow: visible; }
+.yr-pizza path { stroke: #001a33; }
+.yr-pizza text { stroke: none; }
+.yr-pizza .yr-pz-dot { stroke: none; fill: rgba(0, 26, 51, 0.28); }
+.yr-pz-l { font: 900 40px Montserrat, sans-serif; fill: #001a33; text-anchor: middle; dominant-baseline: middle; }
+.yr-pz-l.yr-pz-big { font-size: 60px; }
+.slide.active .yr-slice { animation: yr-pz-in 0.7s var(--ease) both; animation-delay: calc(var(--i) * 0.12s); transform-origin: 300px 300px; }
+@keyframes yr-pz-in { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: none; } }
+.yr-pz-leg { display: grid; gap: 22px; }
+.yr-pz-leg .r { display: grid; grid-template-columns: 26px 1fr; column-gap: 20px; align-items: baseline; font-size: 26px; line-height: 1.35; color: var(--muted); }
+.yr-pz-leg .r i { width: 26px; height: 26px; border-radius: 7px; background: var(--k); transform: translateY(4px); }
+.yr-pz-leg .r b { color: #fff; font: 800 32px Montserrat, sans-serif; display: block; }
+.yr-pz-leg .r.new { padding-top: 22px; border-top: 1px solid var(--line); }
+.yr-pz-leg .r.new b { color: var(--cyan); font-size: 38px; }
+.yr-pz-leg .lesson { margin-top: 10px; font-size: 26px; }
+@media (prefers-reduced-motion: reduce) { .slide.active .yr-slice { animation: none; } }
+
+/* 2027 start of year + NoxEngine steps + SGB */
+.yr-tl3 { grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px; }
+.yr-tl3 .m h3 small { display: block; font: 600 22px Inter, sans-serif; color: var(--faint); margin-top: 6px; letter-spacing: 0; }
+.yr-tl3 li { font-size: 25px; }
+.yr-goal { margin-top: 44px; display: flex; align-items: baseline; gap: 26px; padding: 24px 34px; border-radius: 18px; background: rgba(0, 210, 255, 0.08); border: 1px solid rgba(0, 210, 255, 0.4); }
+.yr-goal b { font: 900 64px/1 Montserrat, sans-serif; color: var(--cyan); white-space: nowrap; }
+.yr-goal span { font-size: 27px; line-height: 1.4; color: #d7ebff; }
+.yr-steps { margin-top: 60px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; counter-reset: st; }
+.yr-steps > div { padding: 30px 34px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); position: relative; }
+.yr-steps > div::before { counter-increment: st; content: counter(st); display: block; font: 900 84px/1 Montserrat, sans-serif; color: var(--cyan); margin-bottom: 14px; }
+.yr-steps b { display: block; font: 800 30px/1.2 Montserrat, sans-serif; margin-bottom: 10px; }
+.yr-steps p { margin: 0; font-size: 24px; line-height: 1.42; color: var(--muted); }
+.yr-steps em { display: block; margin-top: 16px; font: 700 18px Inter, sans-serif; font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+.yr-sgb { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 56px; }
+.yr-sgb h3 { font: 800 34px Montserrat, sans-serif; color: var(--cyan); margin: 0 0 22px; }
+.yr-sgb .duo { margin-top: 0; grid-template-columns: 1fr; }
+.yr-sgb .duo li { font-size: 27px; }
+.yr-res { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 22px; }
+.yr-res > span:first-child { color: var(--faint); margin-right: 8px; }
+
 /* 16 photos */
 .yr-photos4 { grid-auto-rows: 310px; }
 
@@ -233,13 +272,13 @@
   <div class="agenda" style="margin-top:50px">
     <div class="row" style="padding:16px 0;font-size:32px"><span class="l">A</span><b>Rok v&nbsp;číslech</b><span></span><span class="t">6 min</span></div>
     <div class="row" style="padding:16px 0;font-size:32px"><span class="l">B</span><b>Hry a releasy 2026</b><span></span><span class="t">8 min</span></div>
-    <div class="row" style="padding:16px 0;font-size:32px"><span class="l">C</span><b>Co jsme postavili</b><span></span><span class="t">4 min</span></div>
+    <div class="row" style="padding:16px 0;font-size:32px"><span class="l">C</span><b>Co jsme postavili</b><span></span><span class="t">6 min</span></div>
     <div class="row" style="padding:16px 0;font-size:32px"><span class="l">D</span><b>Tým a lidé roku</b><span></span><span class="t">5 min</span></div>
     <div class="row" style="padding:16px 0;font-size:32px"><span class="l">E</span><b>Cíle Q4: jak jsme dopadli</b><span></span><span class="t">4 min</span></div>
-    <div class="row" style="padding:16px 0;font-size:32px"><span class="l">F</span><b>Směr 2027, první pohled</b><span></span><span class="t">4 min</span></div>
+    <div class="row" style="padding:16px 0;font-size:32px"><span class="l">F</span><b>Směr 2027, první pohled</b><span></span><span class="t">7 min</span></div>
     <div class="row" style="padding:16px 0;font-size:32px"><span class="l">G</span><b>Konec roku a GameJam</b><span></span><span class="t">4 min</span></div>
   </div>
-  <aside class="notes">Sedm částí, zhruba 35 minut. Vyhodnocení GameJamu uvidíte až 18. 12. na vánočním večírku.</aside>
+  <aside class="notes">Sedm částí, zhruba 40 minut. Vyhodnocení GameJamu uvidíte až 18. 12. na vánočním večírku.</aside>
 </section>
 
 <!-- 3 -->
@@ -471,6 +510,33 @@
   <aside class="notes">Nápad Čouda: místo AI, která pomáhá zvenku, nástroj, kde je agent hlavní uživatel. Obsah je v&nbsp;datech, reskin je jen jiná složka. Letos je to čistě experiment, z&nbsp;plánu kvůli němu nic nevypadlo. Výkon na reálném telefonu a srovnání s&nbsp;Unity ještě nejsou změřené. AI nám letos přinesla první B2B zakázku s&nbsp;minimálními náklady a zrychluje kreativy i&nbsp;vývoj. Rozhodnutí z&nbsp;26. 11.: pro CPI testy reskinů MF a Hexu se dělají klony v&nbsp;NoxEngine. Detail zítra v&nbsp;přednášce State of AI.</aside>
 </section>
 
+<!-- 14b SGB -->
+<section class="slide" data-part="C" data-who="david">
+  <h2>SharedGameBackend: jeden backend pro všechny naše hry</h2>
+  <div class="yr-sgb">
+    <div>
+      <h3>Co umí</h3>
+      <div class="duo"><div><ul>
+        <li><b>Nox ID</b>, přátelé a&nbsp;pozvánky napříč hrami</li>
+        <li><b>žebříčky, klany a&nbsp;eventy</b> bez vlastního serveru pro každou hru</li>
+        <li>funkce se <b>zapíná a&nbsp;vypíná bez nového buildu</b></li>
+        <li>ověřování nákupů a&nbsp;denní zálohy</li>
+      </ul></div></div>
+    </div>
+    <div>
+      <h3>Kam jde</h3>
+      <div class="duo"><div><ul>
+        <li><b>prosinec:</b> interní build Mecha Fortress</li>
+        <li><b>Q1:</b> live ops a&nbsp;sociální funkce do <b>Mecha Fortress a&nbsp;Sector Defense</b></li>
+        <li><b>Q1:</b> PvP a&nbsp;City V2 v&nbsp;Hexapolisu</li>
+        <li><b>během roku:</b> každá nová hra na SGB od prvního dne</li>
+      </ul></div></div>
+    </div>
+  </div>
+  <div class="yr-goal"><b>+10&nbsp;%</b><span>cíl pro výnosy Mecha Fortress a&nbsp;Sector Defense díky lepším live ops a&nbsp;sociálním funkcím</span></div>
+  <aside class="notes">SharedGameBackend je naše společná vrstva pro hráče: účet, přátelé, žebříčky, klany a&nbsp;eventy, které nemusíme stavět v&nbsp;každé hře znovu. Do hry jde vypnutý a&nbsp;zapínáme ho po funkcích. Začátek roku 2027 je hlavně o&nbsp;tom, že ho dostanou Mecha Fortress a&nbsp;Sector Defense pro lepší live ops a&nbsp;sociální funkce, s&nbsp;cílem zvednout výnosy těchto her o&nbsp;10&nbsp;procent. Detail zítra na přednášce SGB a&nbsp;NoxEngine.</aside>
+</section>
+
 <!-- 15 -->
 <section class="slide" data-part="D" data-who="team">
   <h2>Rok 2026 i&nbsp;mimo obrazovku</h2>
@@ -557,22 +623,71 @@
     <div class="b c-hex"><h3>Hexapolis</h3><p>PvP, City V2 a UGC nejdřív v&nbsp;původním Hexu. Když to hráči chtějí a platí, přijde Hexapolis 2.</p><span class="goal">obnova Hexu</span></div>
     <div class="b c-str"><h3>Strategická větev</h3><p>Hry mezi Hexem a MF. Víc idle, větší rozhodnutí, PvP tam, kde sedí.</p><span class="goal">nové tituly</span></div>
   </div>
-  <div class="base"><b>Pod všemi hrami</b><div class="pills"><span class="pill">City V2</span><span class="pill">SharedGameBackend</span><span class="pill">meta z&nbsp;Mecha Fortress</span><span class="pill">NoxEngine jako experiment</span></div></div>
-  <aside class="notes">Jen první pohled, schválená čísla zazní po poradách 10. a 14. 12. Celá strategie je ve wiki, kategorie Strategie. Hlavní obchodní důvod: dnes máme jen PvE hry a nemonetizujeme hráče, kteří chtějí soupeřit s&nbsp;ostatními. PvP a sociální vrstva to mění.</aside>
+  <div class="base"><b>Pod všemi hrami</b><div class="pills"><span class="pill">City V2</span><span class="pill">SharedGameBackend</span><span class="pill">meta z&nbsp;Mecha Fortress</span><span class="pill">NoxEngine po krocích</span></div></div>
+  <aside class="notes">Jen první pohled, schválená čísla zazní po poradách 10. a 14. 12. Celá strategie je ve wiki, kategorie Strategie. Hlavní obchodní důvod: dnes máme jen PvE hry a nemonetizujeme hráče, kteří chtějí soupeřit s&nbsp;ostatními. PvP a sociální vrstva to mění. NoxEngine už není jen experiment: po jamu ho nasazujeme po krocích, viz další slidy.</aside>
+</section>
+
+<!-- 20b start of 2027 -->
+<section class="slide" data-part="F" data-who="david">
+  <h2>Začátek roku 2027</h2>
+  <div class="tl yr-tl3">
+    <div class="m"><h3>Přelom roku<small>prosinec a&nbsp;leden</small></h3><ul>
+      <li><b>témata dalších her MF-branch a&nbsp;Hexu</b> vybereme CPI testy</li>
+      <li><b>Hex nejdřív ověříme</b> u&nbsp;hráčů, pak ho přetvoříme v&nbsp;NoxEngine</li>
+    </ul></div>
+    <div class="m"><h3>Q1<small>jeden release pro každou hlavní hru</small></h3><ul>
+      <li><b>Sector Defense dotáhneme na úroveň Red Command</b></li>
+      <li>live ops a&nbsp;sociální funkce přes <b>SharedGameBackend</b> v&nbsp;MF a&nbsp;Sectoru</li>
+      <li><b>první reskin MF v&nbsp;Unity</b>, s&nbsp;AI nástroji na optimalizaci výroby</li>
+    </ul></div>
+    <div class="m"><h3>Pak<small>od jara</small></h3><ul>
+      <li><b>další reskiny už z&nbsp;NoxEngine</b></li>
+      <li>rereleasy starších titulů</li>
+      <li>nové hry z&nbsp;GameJamu a&nbsp;<b>idle strategie</b> z&nbsp;NoxEngine</li>
+    </ul></div>
+  </div>
+  <div class="lesson"><b>Kolik her?</b> Tolik, kolik potřebujeme na cíl roku. A&nbsp;každá v&nbsp;kvalitě, jakou mají naše hry dnes.</div>
+  <aside class="notes">Na přelomu roku rozhodneme témata dalších her MF-branch a&nbsp;Hexu, výběr dělá CPI test, ne naše chuť. Hex nejdřív ověříme u&nbsp;hráčů a&nbsp;teprve pak ho přetvoříme v&nbsp;NoxEngine. První kvartál: každá hlavní hra dostane jeden release, hlavní cíl je dotáhnout Sector Defense na úroveň Red Command a&nbsp;přes SharedGameBackend zlepšit live ops a&nbsp;sociální funkce v&nbsp;MF a&nbsp;Sectoru. Jeden reskin MF uděláme v&nbsp;Unity s&nbsp;AI nástroji, další už pojedou z&nbsp;NoxEngine. Pak kombinace rereleasů starších her a&nbsp;nových her z&nbsp;jamu nebo idle strategií. Počet řídí cíl, laťku kvality nesnižujeme.</aside>
 </section>
 
 <!-- 21 -->
 <section class="slide" data-part="F" data-who="david">
-  <h2>Cíl: až pět nových titulů</h2>
-  <div class="eq yr-eq" style="margin-top:80px">
-    <div class="t c-mf"><span class="num">3</span><span>reskiny MF-branch</span><small>témata vybere CPI test</small></div>
-    <div class="op" aria-hidden="true">+</div>
-    <div class="t c-str"><span class="num">2</span><span>nové tituly</span><small>strategická větev nebo koncept z&nbsp;GameJamu</small></div>
-    <div class="op" aria-hidden="true">=</div>
-    <div class="t sum"><span class="num">5</span><span>titulů v&nbsp;soft launchi</span><small>Hexapolis 2 jen po gate: místo titulu #5, nebo navíc</small></div>
+  <h2>Co budeme vydávat</h2>
+  <div class="branches" style="margin-top:70px">
+    <div class="b c-mf"><h3>Reskiny MF-branch</h3><p>První v&nbsp;Unity s&nbsp;AI nástroji, další už z&nbsp;NoxEngine. Témata vyberou CPI testy.</p><span class="goal">ověřený recept</span></div>
+    <div class="b c-hex"><h3>Rereleasy</h3><p>Starší tituly v&nbsp;nové podobě. Hex po ověření u&nbsp;hráčů přetvoříme v&nbsp;NoxEngine.</p><span class="goal">známé hry znovu</span></div>
+    <div class="b c-str"><h3>Nové hry</h3><p>Nejlepší hry z&nbsp;GameJamu a&nbsp;idle strategie z&nbsp;NoxEngine.</p><span class="goal">nové segmenty</span></div>
   </div>
-  <div class="band" style="margin-top:80px"><span>V&nbsp;lednu</span><span class="pill">PvP a City V2 k&nbsp;hráčům Hexu</span><span class="pill">výroba reskinu #1</span><span class="pill">prototypy, max 2 sprinty na koncept</span></div>
-  <aside class="notes">Nové tituly mají nahradit slábnoucí hry z&nbsp;roku 2026. Všechno stojí na tom, co už máme nebo letos dotáhneme. Nejlepší hry z&nbsp;GameJamu se můžou stát titulem #5. Jen pokud exekutiva schválí zveřejnění: cíl majitele na 2027 je EBITDA 1 mil. USD (cca 22 mil. Kč). Bez schválení tuto větu vynechat.</aside>
+  <div class="band" style="margin-top:80px"><span>Pravidla</span><span class="pill">každá nová hra aspoň v&nbsp;soft launchi</span><span class="pill">nejdřív CPI test, pak výroba</span><span class="pill">vydáváme jen v&nbsp;naší kvalitě</span><span class="pill">co nejvíc her v&nbsp;první polovině roku</span></div>
+  <aside class="notes">Tři zdroje nových vydání. Reskiny MF-branch: první děláme v&nbsp;Unity, další z&nbsp;NoxEngine. Rereleasy starších titulů, kam patří i&nbsp;Hex po ověření. A&nbsp;nové hry z&nbsp;GameJamu a&nbsp;idle strategie. Strategie počítá zhruba s&nbsp;pěti tituly v&nbsp;soft launchi, ale přesný počet řídí cíl roku, ne číslo na slidu. Čím dřív hra vyjde, tím déle v&nbsp;roce vydělává, proto tlačíme na první polovinu roku. Jen pokud exekutiva schválí zveřejnění: cíl majitele na 2027 je EBITDA 1 mil. USD. Bez schválení vynechat.</aside>
+</section>
+
+<!-- 21b NoxEngine steps -->
+<section class="slide" data-part="F" data-who="david czode">
+  <h2>NoxEngine v&nbsp;roce 2027: tři kroky</h2>
+  <div class="yr-steps">
+    <div><b>Starou hru 1&nbsp;:&nbsp;1 do obchodu</b><p>Ověříme reklamy, analytiku, nákupy a&nbsp;provoz na skutečných telefonech.</p><em>leden</em></div>
+    <div><b>Modernizace staré hry</b><p>Včetně automatického store listingu, ASO a&nbsp;loga. Šetří čas marketingu.</p><em>leden a&nbsp;únor</em></div>
+    <div><b>Nová hra od nápadu po kampaň</b><p>Celý cyklus v&nbsp;NoxEngine: hra, art, marketing a&nbsp;UA.</p><em>jaro</em></div>
+  </div>
+  <div class="lesson">Když projdou všechny tři kroky, <b>další reskiny a&nbsp;nové hry jedou v&nbsp;NoxEngine</b>. Do té doby nic z&nbsp;plánu na enginu nestojí.</div>
+  <aside class="notes">Rok 2026 byl experiment. GameJam je největší test, jestli s&nbsp;enginem umí pracovat celá firma. Od ledna ho nasazujeme po krocích: nejdřív stará hra jedna ku jedné do obchodu, kde ověříme reklamy, nákupy a&nbsp;výkon na telefonech. Pak modernizace staré hry s&nbsp;automatizací store listingu. A&nbsp;nakonec nová hra od nápadu po kampaně. Když to projde, limitem jsou už jen nápady. Pokud ne, všechno pojede v&nbsp;Unity, první reskin MF je v&nbsp;Unity tak jako tak.</aside>
+</section>
+
+<!-- 21c pizza -->
+<section class="slide" data-part="F" data-who="david">
+  <h2>Odkud přijde zisk roku 2027</h2>
+  <div class="yr-pz">
+    <svg class="yr-pizza" viewBox="0 0 600 600" role="img" aria-label="Pizza zisku 2027: Red Command, Sector Defense a starší portfolio po pětině, nová produkce dvě pětiny"><g stroke="#001a33" stroke-width="7" stroke-linejoin="round"><g class="yr-slice" style="--i:0"><path d="M300.0 300.0 L300.0 50.0 A250 250 0 0 1 537.8 222.7 Z" fill="#9ccaff"/><path d="M300.0 300.0 L300.0 76.0 A224 224 0 0 1 513.0 230.8 Z" fill="#5fa8ff"/><circle cx="359.5" cy="116.8" r="10" class="yr-pz-dot"/><circle cx="455.8" cy="186.8" r="10" class="yr-pz-dot"/><circle cx="339.5" cy="245.6" r="10" class="yr-pz-dot"/><text x="382.3" y="186.7" class="yr-pz-l">20 %</text></g><g class="yr-slice" style="--i:1"><path d="M300.0 300.0 L537.8 222.7 A250 250 0 0 1 446.9 502.3 Z" fill="#7fb2ee"/><path d="M300.0 300.0 L513.0 230.8 A224 224 0 0 1 431.7 481.2 Z" fill="#3d82d9"/><circle cx="492.6" cy="300.0" r="10" class="yr-pz-dot"/><circle cx="455.8" cy="413.2" r="10" class="yr-pz-dot"/><circle cx="363.9" cy="320.8" r="10" class="yr-pz-dot"/><text x="433.1" y="343.3" class="yr-pz-l">20 %</text></g><g class="yr-slice" style="--i:2"><path d="M300.0 300.0 L446.9 502.3 A250 250 0 0 1 153.1 502.3 Z" fill="#5f95cf"/><path d="M300.0 300.0 L431.7 481.2 A224 224 0 0 1 168.3 481.2 Z" fill="#2a64a8"/><circle cx="359.5" cy="483.2" r="10" class="yr-pz-dot"/><circle cx="240.5" cy="483.2" r="10" class="yr-pz-dot"/><circle cx="300.0" cy="367.2" r="10" class="yr-pz-dot"/><text x="300.0" y="440.0" class="yr-pz-l">20 %</text></g><g class="yr-slice" style="--i:3"><path d="M279.1 293.2 L132.1 495.5 A250 250 0 0 1 279.1 43.2 Z" fill="#9ff0ff"/><path d="M279.1 293.2 L147.4 474.4 A224 224 0 0 1 279.1 69.2 Z" fill="#00d2ff"/><circle cx="109.1" cy="383.9" r="10" class="yr-pz-dot"/><circle cx="95.9" cy="233.7" r="10" class="yr-pz-dot"/><circle cx="194.9" cy="119.9" r="10" class="yr-pz-dot"/><text x="175.9" y="259.9" class="yr-pz-l yr-pz-big">40 %</text></g></g></svg>
+    <div class="yr-pz-leg">
+      <div class="r" style="--k:#5fa8ff"><i></i><span><b>Red Command</b>pětina</span></div>
+      <div class="r" style="--k:#3d82d9"><i></i><span><b>Sector Defense</b>pětina, když ho dotáhneme na úroveň Red Command</span></div>
+      <div class="r" style="--k:#2a64a8"><i></i><span><b>Starší portfolio</b>pětina, Mecha Fortress, Hexapolis, Tank Arena a&nbsp;další</span></div>
+      <div class="r new" style="--k:#00d2ff"><i></i><span><b>Nová produkce: dvě pětiny</b>reskiny MF, rereleasy, hry z&nbsp;jamu a&nbsp;idle strategie</span></div>
+      <div class="lesson">Hra z&nbsp;března vydělává v&nbsp;roce 2027 devět měsíců, hra ze září jen tři. <b>Proto je nejdůležitější první kvartál.</b></div>
+    </div>
+  </div>
+  <aside class="notes">Takhle je rozdělená pizza zisku na příští rok. Tři pětiny musí dát hry, které už máme: Red Command, Sector Defense a&nbsp;starší portfolio. Dvě pětiny musí přinést nová produkce. Nová hra potřebuje zhruba dva měsíce, než začne vydělávat, takže leden a&nbsp;únor budou suché a&nbsp;růst přijde postupně od jara. Proto chceme co nejvíc výstupů v&nbsp;prvním kvartálu: hry z&nbsp;něj mají nejvíc času vydělat do konce roku. Absolutní čísla tady neříkáme, ta přijdou na All Hands 18. 12.</aside>
 </section>
 
 <!-- 22 -->
@@ -602,7 +717,7 @@
         <li>odevzdání: hratelný build a <b>jedna stránka</b> o&nbsp;hře</li>
         <li>výhra: <b>bonus 5 až 10 tis. Kč</b> a slot v&nbsp;lednové CPI pipeline</li>
       </ul></div></div>
-      <p class="note">Výši bonusu ještě schvaluje exekutiva.</p>
+      <div class="yr-res"><span>Firma přidá</span><span class="pill">extra účty Claude</span><span class="pill">velký balík Higgsfield</span><span class="pill">Artlist: hudba a&nbsp;zvuky</span></div>
     </div>
     <figure>
       <svg class="yr-qr-code" role="img" aria-label="QR kód webu GameJamu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h31v31H0z"/><path stroke="#000000" d="M1 1.5h7m4 0h1m2 0h1m1 0h1m2 0h2m1 0h7M1 2.5h1m5 0h1m5 0h2m1 0h2m5 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h3m3 0h1m3 0h2M1 9.5h1m1 0h5m4 0h1m1 0h1m3 0h1m2 0h1m1 0h5M2 10.5h1m1 0h1m3 0h1m1 0h1m1 0h3m2 0h9m3 0h1M4 11.5h4m1 0h1m1 0h1m1 0h4m2 0h1m4 0h2M4 12.5h3m1 0h1m2 0h2m7 0h2m1 0h2m1 0h1m1 0h1M2 13.5h2m2 0h5m2 0h6m1 0h1m5 0h2M1 14.5h4m4 0h1m7 0h4m1 0h2m1 0h1m3 0h1M1 15.5h1m3 0h1m1 0h3m1 0h2m2 0h4m2 0h2m2 0h3M2 16.5h2m2 0h1m2 0h4m4 0h1m3 0h1m6 0h1M2 17.5h3m2 0h2m1 0h1m3 0h2m2 0h3m3 0h1m1 0h2M1 18.5h1m1 0h1m1 0h2m1 0h2m7 0h9m1 0h1m1 0h1M1 19.5h1m5 0h3m1 0h3m1 0h3m3 0h1m1 0h2m2 0h1M1 20.5h1m3 0h1m2 0h1m3 0h2m1 0h1m1 0h1m6 0h1m3 0h1M1 21.5h1m1 0h2m1 0h3m1 0h2m2 0h6m1 0h5m1 0h3M9 22.5h2m4 0h1m1 0h1m3 0h1m3 0h5M1 23.5h7m5 0h4m2 0h3m1 0h1m1 0h3M1 24.5h1m5 0h1m1 0h5m3 0h1m1 0h3m3 0h1m2 0h2M1 25.5h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h1m2 0h5m1 0h3M1 26.5h1m1 0h3m1 0h1m1 0h2m1 0h3m4 0h1m1 0h1m4 0h4M1 27.5h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h1m1 0h2m1 0h8M1 28.5h1m5 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1M1 29.5h7m1 0h1m1 0h2m1 0h7m3 0h1m2 0h1"/></svg>
@@ -610,7 +725,7 @@
     </figure>
   </div>
   <div class="band" style="margin-top:36px"><span>Témata</span><span class="pill">obnova Hexu</span><span class="pill">strategické hry</span><span class="pill">twisty MF-branch</span><span class="pill">low CPI styly</span><span class="pill">volné</span></div>
-  <aside class="notes">Detail a pravidla jsou v&nbsp;samostatném decku GameJamu a na webu jamu, QR kód vede přímo tam. Kód jamu pro založení účtu je JAM-YXSK, řeknu ho teď a je i&nbsp;v&nbsp;decku GameJamu. Zítra si všichni založí účet a nastaví MCP. Hlasuje celá firma 18. 12., každý dává 3, 2 a 1 bod. Žádné cizí IP. Všechno, co vznikne, patří NOXGAMES.</aside>
+  <aside class="notes">Detail a pravidla jsou v&nbsp;samostatném decku GameJamu a na webu jamu, QR kód vede přímo tam. Kód jamu pro založení účtu je JAM-YXSK, řeknu ho teď a je i&nbsp;v&nbsp;decku GameJamu. Zítra si všichni založí účet a nastaví MCP. Hlasuje celá firma 18. 12., každý dává 3, 2 a 1 bod. Žádné cizí IP. Všechno, co vznikne, patří NOXGAMES. Na jam firma přidá extra účty Claude, velký balík kreditů Higgsfield (a když dojdou, přístup přes API a&nbsp;free paušál) a&nbsp;Artlist na hudbu a&nbsp;zvuky. Detail zítra na přednášce.</aside>
 </section>
 
 <!-- 24 -->
