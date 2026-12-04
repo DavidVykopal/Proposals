@@ -27,7 +27,7 @@
 | # | K rozhodnutí | Návrh | Kdo |
 |---|---|---|---|
 | 3.1 | Výsledné stavy Q4 OKR (podklad pro ceremonii) | stav po segmentech, shrnout do 6 řádků | každý za segment |
-| 3.2 | Zisk 2026 pro prezentaci | potvrdit jedno číslo (hub ukazuje cca 7,8 mil., DJ 6,6 mil.) | DJ |
+| 3.2 | Zisk 2026 pro prezentaci | potvrdit jedno číslo (hub ukazuje cca 8,3 mil., tedy 388k USD za I až XI; DJ 6,6 mil.) | DJ |
 | 3.3 | Bonus 2026: tabulka a termín výplaty | 5 % ze zisku podle tabulky DJ | Jirka, DJ |
 | 3.4 | Bonus pro vítěze GameJamu | 5 až 10 tis. Kč, tým si dělí rovným dílem | Jirka, DJ |
 | 3.5 | Budget jamu | 1 až 2 extra účty Claude, kredity Higgsfield, asset pack do 50 USD na člověka na požádání | Jirka, DJ |
