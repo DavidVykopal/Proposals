@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahák: práce s AI agenty | NOXGAMES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --navy: #001a33; --blue: #004d99; --accent: #0a6fd6; --cyan: #00a8cc; --ink: #0d1b2a; --muted: #4a5d72; --line: #d5e2ef; --tint: #eef5fc; color-scheme: light; }
+* { box-sizing: border-box; }
+@page { size: A4; margin: 0; }
+html { background: #c9d6e3; }
+body { margin: 0; font: 400 9.4pt/1.42 Inter, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; margin: 10mm auto; padding: 11mm 12mm 9mm; background: #fff; position: relative; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 6px 30px rgba(0,26,51,.18); }
+@media print { html { background: #fff; } .page { margin: 0; box-shadow: none; page-break-after: always; } }
+header { display: flex; align-items: center; justify-content: space-between; border-bottom: 2.5pt solid var(--navy); padding-bottom: 3.2mm; margin-bottom: 4mm; }
+header img { height: 9mm; filter: brightness(0); }
+header p { margin: 0; text-align: right; font-size: 7.6pt; color: var(--muted); line-height: 1.35; }
+h1 { font: 900 25pt/1 Montserrat, sans-serif; margin: 0 0 1.6mm; color: var(--navy); letter-spacing: -0.01em; }
+.lead { margin: 0 0 4.5mm; font-size: 10.4pt; color: var(--muted); max-width: 165mm; }
+.lead b { color: var(--ink); }
+h2 { font: 800 11pt/1.15 Montserrat, sans-serif; margin: 0 0 1.8mm; color: var(--navy); display: flex; align-items: baseline; gap: 2mm; }
+h2 .n { font: 800 9pt Montserrat, sans-serif; color: #fff; background: var(--navy); border-radius: 50%; width: 5.4mm; height: 5.4mm; display: inline-flex; align-items: center; justify-content: center; flex: none; transform: translateY(-0.4mm); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.2mm 6mm; }
+section { break-inside: avoid; }
+.wide { grid-column: 1 / -1; }
+ul, ol { margin: 0; padding-left: 4.4mm; }
+li { margin: 0 0 1mm; }
+li::marker { color: var(--cyan); }
+b { font-weight: 700; }
+.q { font-style: normal; color: var(--blue); font-weight: 600; }
+.mono { font: 400 8.3pt/1.48 'JetBrains Mono', ui-monospace, monospace; background: var(--tint); border-left: 2pt solid var(--cyan); padding: 2.4mm 3mm; margin: 0; white-space: pre-wrap; }
+.five { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.4mm; margin: 0 0 2.6mm; }
+.five div { border: 1pt solid var(--line); border-top: 2.5pt solid var(--navy); border-radius: 1.5mm; padding: 2mm 2.4mm; }
+.five b { display: block; font: 800 9.6pt Montserrat, sans-serif; color: var(--navy); margin-bottom: .6mm; }
+.five span { display: block; font-size: 8.2pt; color: var(--muted); line-height: 1.35; }
+.five i { display: block; font-style: normal; font-size: 7.8pt; color: var(--blue); margin-top: 1mm; line-height: 1.3; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+.tbl td { padding: 1.2mm 1.6mm; border-bottom: .6pt solid var(--line); vertical-align: top; }
+.tbl td:first-child { font-weight: 700; white-space: nowrap; color: var(--navy); width: 30mm; }
+.box { background: var(--navy); color: #fff; border-radius: 2mm; padding: 3.2mm 4mm; }
+.box h2 { color: #fff; }
+.box h2 .n { background: var(--cyan); color: var(--navy); }
+.box li::marker { color: var(--cyan); }
+.box .q { color: #8fe6ff; }
+.tip { background: var(--tint); border-radius: 2mm; padding: 3mm 4mm; }
+footer { margin-top: auto; padding-top: 2.6mm; border-top: .6pt solid var(--line); display: flex; justify-content: space-between; font-size: 7.4pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<main class="page">
+  <header>
+    <img src="/assets/noxgames-logo.png" alt="NOXGAMES">
+    <p>Tahák k přednáškám a GameJamu<br>verze 4. 12. 2026 · strana 1 ze 2</p>
+  </header>
+  <h1>Jak pracovat s AI agentem</h1>
+  <p class="lead">Agent není chat, kterému diktuješ každou větu. Je to kolega, kterému dáš <b>cíl, podklady a nástroje</b> a na konci rozhodneš, jestli je výsledek dobrý. Co mu neřekneš, rozhodne za tebe, a to vždycky průměrně.</p>
+
+  <section style="margin-bottom:4.2mm">
+    <h2><span class="n">1</span>Zadání má strukturu: pět částí</h2>
+    <div class="five">
+      <div><b>Cíl</b><span>Co má na konci existovat.</span><i>Hratelný prototyp, jedna mapa, tři věže.</i></div>
+      <div><b>Kontext</b><span>Na čem stavíš, pro koho.</span><i>NoxEngine, základ Sector Defense.</i></div>
+      <div><b>Omezení</b><span>Co nedělat, na co nesahat.</span><i>Zatím bez grafiky. Engine neměň.</i></div>
+      <div><b>Výstup</b><span>V jaké podobě to chceš.</span><i>Web build a pět vět, co se změnilo.</i></div>
+      <div><b>Kontrola</b><span>Jak dokáže, že je hotovo.</span><i>Zahraj dvě vlny přes MCP, pošli screenshot.</i></div>
+    </div>
+    <p class="mono">Cíl: [co má na konci existovat]. Stavíš na [repo, šablona, ukázka]. Je to pro [hráči, marketing, tým].
+Nesahej na [engine, sdílené soubory]. Výstup: [build, soubor, tabulka] a krátké shrnutí změn.
+Hotovo je, až [test, screenshot, zahraná vlna]. Když ti něco chybí, zeptej se, nedomýšlej si.
+Nejdřív mi ukaž plán a počkej na souhlas.</p>
+  </section>
+
+  <div class="grid">
+    <section>
+      <h2><span class="n">2</span>Nejdřív plán, pak práce</h2>
+      <ul>
+        <li><span class="q">„Než začneš, polož mi otázky.“</span> Agent se zeptá na to, co jsi zapomněl napsat.</li>
+        <li><span class="q">„Nejdřív plán, počkej na souhlas.“</span> Plán čti, je to nejlevnější místo na opravu. V Claude Code režim plánu (Shift+Tab).</li>
+        <li><span class="q">„Napiš mi zadání, které bych ti měl dát.“</span> Když nevíš, jak začít.</li>
+        <li><b>Malé kroky:</b> jedna jednotka, ne celá hra. Po každém funkčním kroku commit.</li>
+      </ul>
+    </section>
+    <section>
+      <h2><span class="n">3</span>Nech si to vysvětlit</h2>
+      <ul>
+        <li><span class="q">„Vysvětli mi, co jsi změnil a proč, jako juniorovi.“</span></li>
+        <li><span class="q">„Jak tahle část hry funguje? Ukaž mi soubory.“</span> Agent je nejrychlejší dokumentace k cizímu kódu.</li>
+        <li><span class="q">„Dej mi tři varianty, které se výrazně liší, a doporuč jednu.“</span></li>
+        <li>Nerozumíš chybě nebo pojmu? Zeptej se, než to schválíš. Učíš se tím rychleji než z tutoriálu.</li>
+      </ul>
+    </section>
+    <section>
+      <h2><span class="n">4</span>Krm ho daty, ne dojmy</h2>
+      <ul>
+        <li><b>Přesná chyba</b> celým textem nebo log, ne „nefunguje to“.</li>
+        <li><b>Screenshot</b> toho, co vidíš, a <b>reference</b>: obrázek stylu, video konkurence, starší verze.</li>
+        <li><b>Čísla</b> místo pocitu: data z NoxHubu, CPI, retence. Agent si je přes MCP načte sám.</li>
+        <li><b>Úprava = co a kde:</b> „zvětši HP bar nad jednotkou“, ne „udělej to lepší“.</li>
+      </ul>
+    </section>
+    <section>
+      <h2><span class="n">5</span>Připoj nástroje přes MCP</h2>
+      <ul>
+        <li>MCP je <b>USB-C pro AI</b>: agent sám čte a ovládá nástroj, ty nekopíruješ mezi okny.</li>
+        <li><b>Na jamu:</b> NoxEngine (spustí hru, klikne, screenshot) a web jamu (pravidla, tým, odevzdání).</li>
+        <li><b>Dál:</b> NoxHub (wiki, úkoly, data), Higgsfield (obrázky, video, 3D), Chrome (prohlížeč).</li>
+        <li><span class="q">„Přečti si pravidla jamu přes MCP a zkontroluj, že odevzdání sedí.“</span></li>
+      </ul>
+    </section>
+    <section class="wide tip">
+      <h2>Příklad: zadání první hodiny na jamu</h2>
+      <p class="mono" style="background:#fff">Cíl: hratelný prototyp tower defense s jednou mapou a třemi typy věží, web build.
+Stavíš na ukázce Sector Defense v NoxEngine (repo games, moje složka). Je to pro hlasování celé firmy.
+Nesahej na engine ani na složky ostatních týmů. Grafika zatím jen placeholdery.
+Výstup: web build a pět vět, co jsi udělal a co chybí.
+Hotovo je, až přes MCP NoxEngine zahraješ dvě vlny a pošleš mi screenshot.
+Než začneš, přečti si přes MCP jamu pravidla a polož mi otázky. Pak plán a počkej na souhlas.</p>
+    </section>
+  </div>
+  <footer><span>NOXGAMES · interní tahák · David Vykopal</span><span>Celý tahák a decky: web prezentací konce roku, sekce Tahák</span></footer>
+</main>
+
+<main class="page">
+  <header>
+    <img src="/assets/noxgames-logo.png" alt="NOXGAMES">
+    <p>Tahák k přednáškám a GameJamu<br>verze 4. 12. 2026 · strana 2 ze 2</p>
+  </header>
+
+  <div class="grid">
+    <section class="wide box">
+      <h2><span class="n">6</span>Setup nedělej ručně, udělá ho agent</h2>
+      <div class="grid" style="gap:0 6mm">
+        <ul>
+          <li><span class="q">„Nainstaluj, co potřebuji pro NoxEngine, a ověř, že build běží.“</span></li>
+          <li><span class="q">„Přidej MCP server jamu do Claude Code, token je v souboru .env.“</span></li>
+          <li><span class="q">„Založ repo, napiš README a první commit.“</span></li>
+        </ul>
+        <ul>
+          <li><b>Co děláš podruhé, ať je skript:</b> <span class="q">„Udělej z toho skript build.sh, ať to příště pustím jedním příkazem.“</span></li>
+          <li>Interaktivní přihlášení (gh, gcloud) spusť v Claude Code přes <b>!</b> před příkazem, výstup agent uvidí.</li>
+          <li>Hesla a tokeny nikdy do chatu, jen do <b>.env</b> mimo git.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n">7</span>Hotovo = důkaz</h2>
+      <ul>
+        <li>Agent umí s klidem tvrdit, že je hotovo. <b>Chtěj důkaz:</b> build prošel, test zelený, screenshot ze hry přes MCP.</li>
+        <li><b>Čerstvý kritik:</b> nová session porovná výsledek s referencí a řekne největší mezeru. Oprav, opakuj.</li>
+        <li><span class="q">„Najdi slabá místa a řekni, co bys udělal jinak.“</span></li>
+        <li>Na konci si to <b>zahraj sám</b>. Rozhoduješ ty.</li>
+      </ul>
+    </section>
+    <section>
+      <h2><span class="n">8</span>Pravidla zapiš jednou</h2>
+      <ul>
+        <li><b>CLAUDE.md / AGENTS.md</b> v repu: jak se builduje, co se nesmí, konvence. Agent ho čte při každém startu.</li>
+        <li>Opravuješ agenta potřetí ve stejné věci? <span class="q">„Zapiš si to do CLAUDE.md.“</span></li>
+        <li><b>Skill</b> = složka s návodem na opakovanou práci (build playable, deploy). Agent si ho načte, když se hodí.</li>
+        <li>Diktuj klidně rychle a s překlepy, agent čte záměr. Důležitá fakta ale napiš přesně.</li>
+      </ul>
+    </section>
+    <section>
+      <h2><span class="n">9</span>Když se zasekne</h2>
+      <ul>
+        <li><b>Přeruš</b> (Esc) a upřesni. Opakovat totéž důrazněji nepomáhá.</li>
+        <li>Vlož <b>přesné znění chyby</b> a co jsi čekal.</li>
+        <li><span class="q">„Vrať poslední změnu a zkus to jinak.“</span></li>
+        <li><b>Po třech marných opravách</b> nová session s lepším zadáním. Starý kontext ho mate.</li>
+        <li>Dlouhá session? Ať napíše shrnutí stavu do souboru a pokračuj v nové.</li>
+      </ul>
+    </section>
+    <section>
+      <h2><span class="n">10</span>Bezpečnost a pravidla jamu</h2>
+      <ul>
+        <li>Agent pracuje jen ve <b>vyhrazené složce nebo repu</b>, ne v celém disku.</li>
+        <li><b>Neschvaluj mazání a příkazy, kterým nerozumíš.</b> Zeptej se, co dělají.</li>
+        <li>E-maily, platby a zveřejnění <b>odesílá člověk</b>.</li>
+        <li><b>Žádná cizí IP:</b> kopie her, postav, log a značek. AI je ráda kreslí.</li>
+        <li>Asset packy jen s komerční licencí. Všechno z jamu patří NOXGAMES.</li>
+      </ul>
+    </section>
+
+    <section class="wide">
+      <h2>Co kde použít</h2>
+      <table class="tbl">
+        <tr><td>Claude Code</td><td>Hlavní agent na hru, nástroje a skripty. Pracuje v repu, spouští build, ovládá NoxEngine přes MCP.</td></tr>
+        <tr><td>Claude chat, Design</td><td>Nápad, krátký design hry, texty, jednostránka k odevzdání, prezentace.</td></tr>
+        <tr><td>Higgsfield</td><td>Obrázky a assety hlavně v neomezených modelech zdarma: Nano Banana, Kling O1 Image, Seedream 4.5 a 5.0 Lite, FLUX.2 Pro (2K). Kredity šetři na video a 3D.</td></tr>
+        <tr><td>Artlist</td><td>Licencovaná hudba a zvukové efekty pro hru i trailer.</td></tr>
+        <tr><td>Web jamu</td><td>Pravidla, tým, dokumentace NoxEngine a SharedBackendu, odevzdání. Má vlastní MCP.</td></tr>
+      </table>
+    </section>
+  </div>
+
+  <section class="tip" style="margin-top:4.2mm">
+    <h2>Jedna věta na zapamatování</h2>
+    <p style="margin:0">Dej agentovi <b>cíl, kontext a způsob kontroly</b>, připoj mu nástroje, nech si vysvětlit, čemu nerozumíš, a <b>věř až důkazu</b>, ne jeho slovům. Pomoc: David (AI nástroje, Claude Code, assety), Čoud (NoxEngine).</p>
+  </section>
+  <footer><span>NOXGAMES · interní tahák · David Vykopal</span><span>Zdroje: deck State of AI, pravidla GameJamu, workflow vývoje NOXGAMES</span></footer>
+</main>
+
+</body>
+</html>

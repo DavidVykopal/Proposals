@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
-const engine = process.env.NOXENGINE_DIR || join(root, '../../../Experiments/NoxEngine');
+const engine = process.env.NOXENGINE_DIR || join(root, '../../../REPO/NoxEngine');
 const docs = {
   rules: join(root, '../PRAVIDLA_GAMEJAMU.md'),
   quickstart: join(root, 'content/ENGINE_QUICKSTART.md'),

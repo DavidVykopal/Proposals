@@ -1,6 +1,6 @@
 # NOXGAMES GameJam 2026: pravidla
 
-> **Stav:** 29. 11. 2026, návrh Davida. Body označené (ke schválení) potvrdí exekutiva na poradě 3. 12.
+> **Stav:** 4. 12. 2026. Výhra a nástroje jsou potvrzené; body označené (ke schválení) ještě potvrdí exekutiva.
 > **Pro AI agenty:** tento soubor je zdroj pravdy pro web jamu (`gamejam-web/`, stránka Pravidla a MCP nástroj `jam_rules`) i pro prezentaci GameJamu. Při změně upravit všechna tři místa.
 
 ## 1. V kostce
@@ -11,7 +11,7 @@
 - **Jediná technická podmínka:** výsledná hra **běží v NoxEngine**.
 - **Téma:** čím blíž produktové strategii 2027, tím líp: obnova Hexu, strategické hry, reskiny a twisty MF-branch.
 - **Odevzdání:** přes web jamu nebo přes jeho MCP z Claude Code. Hratelný build + jedna stránka o hře.
-- **Výhra:** vítěz nebo vítězný tým získá **bonus 5 až 10 tis. Kč** (ke schválení) a nejlepší hry dostanou v lednu slot v CPI pipeline.
+- **Výhra:** vítěz nebo vítězný tým získá **bonus 5 až 10 tis. Kč** a nejlepší hry dostanou v lednu slot v CPI pipeline.
 
 ## 2. Harmonogram
 
@@ -77,7 +77,7 @@ Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **�
 - Každý rozdá **3 hlasy: 3 body, 2 body a 1 bod** třem různým hrám. Pro vlastní hru hlasovat nejde.
 - Při hlasování mysli na: **zábavu, napojení na strategii 2027, proveditelnost a potenciál pro CPI test**.
 - **Vyhrává hra s nejvíc body.** Při shodě rozhoduje exekutiva.
-- **Výhra:** bonus **5 až 10 tis. Kč** pro vítěze, tým si ho dělí rovným dílem (ke schválení exekutivou). Nejlepší hry dostanou v lednu slot v CPI pipeline včetně kreativ a o jejich pokračování rozhodne exekutiva.
+- **Výhra:** bonus **5 až 10 tis. Kč** pro vítěze, tým si ho dělí rovným dílem. Nejlepší hry dostanou v lednu slot v CPI pipeline včetně kreativ a o jejich pokračování rozhodne exekutiva.
 - Ukázka každé hry na večírku trvá **nejvýš 3 minuty** (návrh).
 
 ## 8. Web jamu a MCP
@@ -99,3 +99,18 @@ Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **�
 
 - **Pomoc s NoxEngine a AI nástroji:** David a Čoud, průběžně celý jam.
 - **Všechno, co během jamu vznikne, patří NOXGAMES** a může se použít v dalších projektech.
+
+## 10. Jak pracovat s AI agentem (tahák)
+
+Celý tahák na dvě strany A4: [tahak-ai-agenti.pdf](/assets/tahak-ai-agenti.pdf).
+
+1. **Zadání má pět částí:** cíl (co má na konci existovat), kontext (na čem stavíš), omezení (na co nesahat), výstup (v jaké podobě), kontrola (jak dokáže, že je hotovo).
+2. **Nejdřív plán, pak práce:** „Než začneš, polož mi otázky.“ „Ukaž plán a počkej na souhlas.“ Malé kroky a po každém funkčním kroku commit.
+3. **Nech si to vysvětlit:** „Vysvětli mi, co jsi změnil a proč.“ Agent je nejrychlejší dokumentace k cizímu kódu. Čemu nerozumíš, to neschvaluj.
+4. **Krm ho daty, ne dojmy:** přesná chyba nebo log, screenshot, reference stylu, čísla. Úprava = co a kde.
+5. **Připoj nástroje přes MCP:** NoxEngine (spustí hru, klikne, screenshot) a web jamu (pravidla, tým, odevzdání). Agent si přečte sám, ty nekopíruješ.
+6. **Setup nedělej ručně:** instalaci, MCP, repo i build skript ať udělá agent. Co děláš podruhé, ať je skript. Tokeny jen do `.env`.
+7. **Hotovo = důkaz:** build, test, screenshot ze hry. Čerstvá session jako kritik. Na konci si to zahraj sám.
+8. **Pravidla zapiš jednou:** CLAUDE.md v repu, opakovanou opravu tam ať si agent zapíše.
+9. **Když se zasekne:** přeruš (Esc) a upřesni, vlož přesnou chybu, „vrať poslední změnu a zkus to jinak“, po třech marných pokusech nová session.
+10. **Bezpečnost:** jen vyhrazená složka nebo repo, neschvaluj mazání, kterému nerozumíš, žádná cizí IP, e-maily a zveřejnění odesílá člověk.
