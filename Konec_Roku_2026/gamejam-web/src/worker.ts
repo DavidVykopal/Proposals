@@ -278,8 +278,8 @@ ${late ? howTo : `<section class="block split">
 
 <section class="block prize">
   <h2>O co se hraje</h2>
-  <p class="prize-line">Vítěz nebo vítězný tým získá bonus <strong>5 až 10 tis. Kč</strong>.</p>
-  <p class="muted">Částku schvaluje exekutiva, tým si bonus dělí rovným dílem. Nejlepší hry dostanou v lednu slot v CPI pipeline včetně kreativ. Hlasuje celá firma na večírku 18. 12.: každý rozdá 3, 2 a 1 bod třem různým hrám, pro vlastní hlasovat nejde.</p>
+  <p class="prize-line">První tři místa: <strong>10, 5 a 3 tis. Kč</strong>.</p>
+  <p class="muted">Tým si cenu dělí rovným dílem. Tři kategorie: nejlepší vizuál, nejzábavnější hratelnost a největší potenciál pro rok 2027. Cena Jirky (CEO) pro hru, která se mu nejvíc líbí: lahev slivovice. Nejlepší hry dostanou v lednu slot v CPI pipeline včetně kreativ. Hlasuje celá firma na večírku 18. 12.: každý rozdá 3, 2 a 1 bod třem různým hrám, pro vlastní hlasovat nejde.</p>
 </section>
 
 ${howTo}`}`;

@@ -142,6 +142,21 @@
 .gj-prize .cpi { padding-left: 60px; border-left: 2px solid var(--line); }
 .gj-prize .cpi .big { font: 900 104px/0.95 Montserrat, sans-serif; letter-spacing: -0.03em; color: var(--cyan); }
 .gj-prize + .lesson { margin-top: 110px; font-size: 38px; padding: 34px 40px; }
+.gj-pz { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; margin-top: 60px; align-items: end; }
+.gj-pz-pod { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: end; }
+.gj-pz-pod div { border-radius: 18px 18px 0 0; background: var(--panel); border: 1px solid var(--line); border-bottom: 0; display: flex; flex-direction: column; justify-content: flex-start; padding: 30px 16px; text-align: center; }
+.gj-pz-pod .p1 { height: 470px; background: linear-gradient(180deg, rgba(255,189,74,.22), var(--panel)); border-color: rgba(255,189,74,.5); }
+.gj-pz-pod .p2 { height: 360px; } .gj-pz-pod .p3 { height: 280px; }
+.gj-pz-pod b { font: 900 108px/0.9 Montserrat, sans-serif; letter-spacing: -0.04em; color: #fff; }
+.gj-pz-pod .p1 b { color: var(--amber); font-size: 130px; }
+.gj-pz-pod b small { display: block; font-size: 26px; letter-spacing: 0; color: var(--muted); margin-top: 10px; }
+.gj-pz-pod span { font: 700 24px Montserrat, sans-serif; color: var(--faint); margin-top: 18px; }
+.gj-pz-side h3 { font: 800 40px Montserrat, sans-serif; margin: 0 0 18px; }
+.gj-pz-side ul { list-style: none; margin: 0; padding: 0; }
+.gj-pz-side li { font-size: 32px; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+.gj-pz-ceo { margin-top: 40px; padding: 26px 30px; border-radius: 18px; border: 1px solid rgba(255,189,74,.45); background: rgba(255,189,74,.08); }
+.gj-pz-ceo b { display: block; font: 800 34px Montserrat, sans-serif; color: var(--amber); margin-bottom: 6px; }
+.gj-pz-ceo span { font-size: 27px; color: var(--muted); } .gj-pz-ceo em { font-style: normal; color: #fff; font-weight: 600; }
 
 /* budget */
 .gj-budget .facts b small { font: 600 22px Inter, sans-serif; color: var(--muted); display: block; margin-top: 6px; }
@@ -419,12 +434,12 @@
     <div><b>Extra účty Claude<small>když ti dojdou limity</small></b><p>Řekni si Davidovi, účet ti půjčíme na dobu jamu.</p></div>
     <div><b>Velký balík Higgsfield<small>obrázky, video, 3D, zvuky</small></b><p>Obrázky přes 5 neomezených modelů zdarma, kredity šetři na video a&nbsp;3D. Když dojdou, jedeme přes API.</p></div>
     <div><b>Free paušál Higgsfield<small>tvůj vlastní účet</small></b><p>Denní kredity zdarma využij jako první, firemní šetři na finální assety.</p></div>
-    <div><b>Artlist<small>hudba a&nbsp;zvuky</small></b><p>Koupená licence, stock hudba a&nbsp;zvukové efekty pro hru i&nbsp;video.</p></div>
-    <div><b>Asset pack<small>do 50 USD na člověka</small></b><p>Jen na požádání a&nbsp;s&nbsp;komerční licencí.</p></div>
+    <div><b>Artlist<small>hudba a&nbsp;zvuky</small></b><p>Hudbu a&nbsp;zvuky ber odsud, negeneruj. Licence je koupená, pro hru i&nbsp;video.</p></div>
+    <div><b>Asset packy<small>spoustu už máme + 50 USD na tým</small></b><p>Ve větším měřítku je koupit lepší a&nbsp;levnější než generovat. Jen s&nbsp;komerční licencí.</p></div>
     <div><b>David a&nbsp;Čoud<small>pomoc celý jam</small></b><p>AI nástroje, Claude Code a&nbsp;NoxEngine. Všechno z&nbsp;jamu patří NOXGAMES.</p></div>
   </div>
   <div class="band gj-hf"><span>Obrázky a&nbsp;assety zdarma, bez limitu</span><span class="pill">Nano Banana</span><span class="pill">Kling O1 Image</span><span class="pill">Seedream 4.5</span><span class="pill">Seedream 5.0 Lite</span><span class="pill">FLUX.2 Pro (2K)</span></div>
-  <aside class="notes">Co od firmy dostanete. Extra účty Claude pro ty, kdo narazí na limity, stačí si říct. Velký balík kreditů Higgsfield na obrázky, video, 3D a zvuky, a když dojde, máme přístup přes Higgsfield API. Každý si navíc může založit vlastní free účet a denní kredity zdarma využít jako první, firemní kredity šetřete na finální věci. Na obrázky a&nbsp;assety používejte hlavně pět modelů, které máme ve firemním plánu Higgsfieldu bez limitu a&nbsp;zdarma: Nano Banana, Kling O1 Image, Seedream 4.5, Seedream 5.0 Lite a&nbsp;FLUX.2 Pro ve 2K. Kredity tak zůstanou na video a&nbsp;3D. Koupili jsme Artlist, takže hudba a zvuky jsou licencované. Asset pack do padesáti dolarů na požádání. Když se zaseknete, pište mně nebo Čoudovi. Co vznikne, patří firmě, takže z dobré hry může být projekt.</aside>
+  <aside class="notes">Co od firmy dostanete. Extra účty Claude pro ty, kdo narazí na limity, stačí si říct. Velký balík kreditů Higgsfield na obrázky, video, 3D a zvuky, a když dojde, máme přístup přes Higgsfield API. Každý si navíc může založit vlastní free účet a denní kredity zdarma využít jako první, firemní kredity šetřete na finální věci. Na obrázky a&nbsp;assety používejte hlavně pět modelů, které máme ve firemním plánu Higgsfieldu bez limitu a&nbsp;zdarma: Nano Banana, Kling O1 Image, Seedream 4.5, Seedream 5.0 Lite a&nbsp;FLUX.2 Pro ve 2K. Kredity tak zůstanou na video a&nbsp;3D. Koupili jsme Artlist, takže hudbu a zvuky berte odtud, negenerujte je. Asset packů už máme spoustu, zeptejte se mě, a každý tým má navíc padesát dolarů na nákup nových. Když potřebujete desítky jednotek, tileset nebo celé UI, je pack skoro vždycky lepší a levnější než generovat kus po kusu. Když se zaseknete, pište mně nebo Čoudovi. Co vznikne, patří firmě, takže z dobré hry může být projekt.</aside>
 </section>
 
 <!-- 16 -->
@@ -440,7 +455,7 @@
       <li>Každý s&nbsp;účtem rozdá <b>3 hlasy třem různým hrám</b>, i&nbsp;ten, kdo nic neodevzdal.</li>
       <li>Pro <b>vlastní hru</b> hlasovat nejde.</li>
       <li>Ukázka hry na večírku: <b>nejvýš 3 minuty</b> (návrh).</li>
-      <li>Vyhrává nejvíc bodů. Při shodě rozhodne exekutiva.</li>
+      <li>Pořadí podle bodů, ceny pro <b>první tři</b>. Při shodě rozhodne exekutiva.</li>
     </ul>
   </div>
   <div class="band"><span>Mysli na:</span><span class="pill">zábavu</span><span class="pill">napojení na strategii 2027</span><span class="pill">proveditelnost</span><span class="pill">potenciál pro CPI test</span></div>
@@ -450,20 +465,20 @@
 <!-- 17 -->
 <section class="slide" data-part="E" data-who="david">
   <h2>O&nbsp;co se hraje</h2>
-  <div class="gj-prize">
-    <div>
-      <div class="n">5 až 10<small>tis. Kč</small></div>
-      <div class="l">bonus pro vítěze</div>
-      <p>Tým si ho dělí rovným dílem.</p>
-      <p class="gj-tbc">Vyhlášení na vánočním večírku 18. 12.</p>
+  <div class="gj-pz">
+    <div class="gj-pz-pod">
+      <div class="p2"><b>5<small>tis. Kč</small></b><span>2. místo</span></div>
+      <div class="p1"><b>10<small>tis. Kč</small></b><span>1. místo</span></div>
+      <div class="p3"><b>3<small>tis. Kč</small></b><span>3. místo</span></div>
     </div>
-    <div class="cpi">
-      <div class="big">Slot v&nbsp;CPI pipeline</div>
-      <p>Nejlepší hry jdou v&nbsp;lednu do CPI testu i&nbsp;s&nbsp;kreativami. O&nbsp;pokračování rozhodne exekutiva.</p>
+    <div class="gj-pz-side">
+      <h3>Tři kategorie</h3>
+      <ul><li>Nejlepší vizuál</li><li>Nejzábavnější hratelnost</li><li>Největší potenciál pro rok 2027</li></ul>
+      <div class="gj-pz-ceo"><b>Cena Jirky</b><span>hra, která se nejvíc líbí CEO: <em>lahev slivovice</em></span></div>
     </div>
   </div>
-  <div class="lesson">Pátý titul roku 2027 může být <b>tvoje hra z&nbsp;tohohle jamu</b>.</div>
-  <aside class="notes">A teď to hlavní. Vítěz nebo vítězný tým dostane bonus pět až deset tisíc korun, tým si ho dělí. Ale větší cena je vpravo: nejlepší hry dostanou v lednu slot v CPI pipeline včetně kreativ. Když test vyjde, může z vaší jamové hry být jeden z pěti titulů roku 2027.</aside>
+  <div class="lesson" style="margin-top:56px">Tým si cenu dělí rovným dílem. Nejlepší hry jdou v&nbsp;lednu do <b>CPI testu i&nbsp;s&nbsp;kreativami</b>, pátý titul roku 2027 může být tvoje hra.</div>
+  <aside class="notes">O co se hraje. První tři místa podle hlasování: deset, pět a tři tisíce korun, tým si cenu dělí rovným dílem. K tomu tři kategorie: nejlepší vizuál, nejzábavnější hratelnost a největší potenciál pro rok 2027. A speciální cena Jirky: hra, která se nejvíc líbí jemu, dostane lahev slivovice. Vyhlášení je na vánočním večírku 18. 12. A největší cena: nejlepší hry dostanou v lednu slot v CPI pipeline včetně kreativ, takže pátý titul roku 2027 může být vaše jamová hra.</aside>
 </section>
 
 <!-- 18 -->

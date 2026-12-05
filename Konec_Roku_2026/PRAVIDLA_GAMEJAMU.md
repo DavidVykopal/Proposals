@@ -11,7 +11,7 @@
 - **Jediná technická podmínka:** výsledná hra **běží v NoxEngine**.
 - **Téma:** čím blíž produktové strategii 2027, tím líp: obnova Hexu, strategické hry, reskiny a twisty MF-branch.
 - **Odevzdání:** přes web jamu nebo přes jeho MCP z Claude Code. Hratelný build + jedna stránka o hře.
-- **Výhra:** vítěz nebo vítězný tým získá **bonus 5 až 10 tis. Kč** a nejlepší hry dostanou v lednu slot v CPI pipeline.
+- **Výhra:** první tři místa **10, 5 a 3 tis. Kč**, k tomu tři kategorie (nejlepší vizuál, nejzábavnější hratelnost a největší potenciál pro rok 2027) a **cena Jirky: lahev slivovice**. Nejlepší hry dostanou v lednu slot v CPI pipeline.
 
 ## 2. Harmonogram
 
@@ -76,8 +76,11 @@ Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **�
 - **Hlasuje celá firma na webu jamu** během večírku 18. 12., po ukázkách. Hlasovat může každý s účtem, i ten, kdo nic neodevzdal.
 - Každý rozdá **3 hlasy: 3 body, 2 body a 1 bod** třem různým hrám. Pro vlastní hru hlasovat nejde.
 - Při hlasování mysli na: **zábavu, napojení na strategii 2027, proveditelnost a potenciál pro CPI test**.
-- **Vyhrává hra s nejvíc body.** Při shodě rozhoduje exekutiva.
-- **Výhra:** bonus **5 až 10 tis. Kč** pro vítěze, tým si ho dělí rovným dílem. Nejlepší hry dostanou v lednu slot v CPI pipeline včetně kreativ a o jejich pokračování rozhodne exekutiva.
+- **Pořadí podle bodů.** Při shodě rozhoduje exekutiva.
+- **Ceny za umístění:** 1. místo **10 tis. Kč**, 2. místo **5 tis. Kč**, 3. místo **3 tis. Kč**. Tým si cenu dělí rovným dílem.
+- **Tři kategorie:** nejlepší vizuál, nejzábavnější hratelnost, největší potenciál pro rok 2027. Vítěze kategorií vyhlásíme na večírku spolu s pořadím.
+- **Cena Jirky (CEO):** hra, která se nejvíc líbí Jirkovi, dostane **lahev slivovice**.
+- Nejlepší hry dostanou v lednu slot v CPI pipeline včetně kreativ a o jejich pokračování rozhodne exekutiva.
 - Ukázka každé hry na večírku trvá **nejvýš 3 minuty** (návrh).
 
 ## 8. Web jamu a MCP
@@ -95,7 +98,12 @@ Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **�
 | Higgsfield, neomezené modely | **obrázky a assety dělej hlavně v nich, máme je ve firemním plánu zdarma a bez limitu:** Nano Banana, Kling O1 Image, Seedream 4.5, Seedream 5.0 Lite, FLUX.2 Pro (2K). Kredity šetři na video a 3D. |
 | Higgsfield, vlastní free účet | denní kredity zdarma spotřebuj jako první |
 | Artlist | koupená licence na stock hudbu a zvukové efekty |
-| Asset pack | do **50 USD na člověka**, jen na požádání (nejvýš 800 USD celkem) |
+| Asset packy | **spoustu jich už máme**, na stávající se zeptej Davida; k tomu **50 USD na tým** na nákup nových, jen s komerční licencí |
+
+**Jak na assety, ať to stojí málo a vypadá dobře:**
+- **Obrázky a 2D assety:** hlavně neomezené modely Higgsfieldu (Nano Banana, Kling O1 Image, Seedream 4.5 a 5.0 Lite, FLUX.2 Pro), jsou zdarma.
+- **Hudba a zvuky:** Artlist, ne generování.
+- **Asset packy, kde to jde:** ve větším měřítku (desítky jednotek, tilesety, UI, animace) bývá koupený nebo už stažený pack **lepší a levnější** než generovat kus po kusu. Generování nech na to, co v packu není.
 
 - **Pomoc s NoxEngine a AI nástroji:** David a Čoud, průběžně celý jam.
 - **Všechno, co během jamu vznikne, patří NOXGAMES** a může se použít v dalších projektech.

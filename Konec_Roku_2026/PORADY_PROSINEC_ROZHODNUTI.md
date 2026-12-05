@@ -29,8 +29,8 @@
 | 3.1 | Výsledné stavy Q4 OKR (podklad pro ceremonii) | stav po segmentech, shrnout do 6 řádků | každý za segment |
 | 3.2 | Zisk 2026 pro prezentaci | potvrdit jedno číslo (hub ukazuje cca 8,3 mil., tedy 388k USD za I až XI; DJ 6,6 mil.) | DJ |
 | 3.3 | Bonus 2026: tabulka a termín výplaty | 5 % ze zisku podle tabulky DJ | Jirka, DJ |
-| 3.4 | Bonus pro vítěze GameJamu | 5 až 10 tis. Kč, tým si dělí rovným dílem | Jirka, DJ |
-| 3.5 | Budget jamu | 1 až 2 extra účty Claude, kredity Higgsfield, asset pack do 50 USD na člověka na požádání | Jirka, DJ |
+| 3.4 | Ceny GameJamu | rozhodnuto: 1. až 3. místo 10, 5 a 3 tis. Kč, tři kategorie, cena Jirky (lahev slivovice) | Jirka, DJ |
+| 3.5 | Budget jamu | rozhodnuto: extra účty Claude, balík Higgsfield (neomezené obrázkové modely, API), Artlist, asset packy 50 USD na tým | Jirka, DJ |
 | 3.6 | Kdo drží hotfixy a provoz během jamu | Milan a Čoud | David |
 | 3.7 | Účast marketingu a UA na jamu | podle provozu, vývoj a grafika naplno | Kuba |
 | 3.8 | Výjimka z release freeze | jen pád hry, rozbitý nákup nebo rozbitý event; schvaluje David, zástup DJ | exekutiva |

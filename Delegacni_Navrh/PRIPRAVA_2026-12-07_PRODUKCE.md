@@ -80,7 +80,7 @@ Jirka dostával otázky, co je cílem jamu a co se smí. Odpověď pro lidi:
 
 | # | K rozhodnutí | Návrh |
 |---|---|---|
-| E1 | Bonus pro vítěze jamu | 5 až 10 tis. Kč, tým dělí rovným dílem (otevřené od 3. 12.) |
+| E1 | Ceny jamu | rozhodnuto: 1. až 3. místo 10, 5 a 3 tis. Kč (tým dělí rovným dílem), tři kategorie (vizuál, hratelnost, potenciál 2027), cena Jirky lahev slivovice; potvrdit jen názvy kategorií |
 | E2 | Kolik her z jamu dostane slot v CPI testech v lednu | top 1 až 3, při shodě exekutiva |
 
 ## 7. Blok F · Ceremonie 13:00
