@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jak to děláme · NOXGAMES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/deck.css">
+<style>
+/* ukazky deck additions (base copied from state-of-ai, prefix uk-) */
+.uk-src { position: absolute; left: 130px; right: 130px; bottom: 92px; margin: 0; font-size: 20px; line-height: 1.4; color: var(--faint); }
+.uk-src b { color: var(--muted); font-weight: 600; }
+.uk-h3 { font: 800 34px Montserrat, sans-serif; margin: 0 0 14px; }
+.uk-code { font: 500 23px/1.5 ui-monospace, "SF Mono", Menlo, monospace; background: rgba(0, 10, 22, 0.72); border: 1px solid var(--line); border-radius: 16px; padding: 26px 30px; margin: 0; color: #d7ebff; white-space: pre; overflow: hidden; }
+.uk-code .k { color: var(--cyan); } .uk-code .s { color: #ffd27a; } .uk-code .c { color: var(--faint); }
+.uk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; margin-top: 56px; align-items: start; }
+.uk-two.wide-l { grid-template-columns: 1.25fr 1fr; }
+.uk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.uk-list li { font-size: 29px; line-height: 1.4; color: var(--muted); padding-left: 34px; position: relative; }
+.uk-list li::before { content: ''; position: absolute; left: 0; top: 17px; width: 16px; height: 4px; border-radius: 2px; background: var(--cyan); }
+.uk-list li b { color: #fff; font-weight: 600; }
+.uk-list.sm { gap: 16px; } .uk-list.sm li { font-size: 26px; } .uk-list.sm li::before { top: 15px; }
+.uk-list q { color: #fff; quotes: '„' '“'; }
+.uk-flow { margin-top: 70px; display: grid; grid-template-columns: repeat(6, 1fr); }
+.uk-flow .s { position: relative; padding-right: 26px; }
+.uk-flow .s .n { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--cyan); display: grid; place-items: center; font: 900 26px Montserrat, sans-serif; margin-bottom: 20px; background: var(--navy); position: relative; z-index: 1; }
+.uk-flow .s:last-child .n { background: var(--cyan); color: var(--navy); }
+.uk-flow .s::before { content: ''; position: absolute; left: 64px; right: 0; top: 31px; height: 3px; background: var(--line); }
+.uk-flow .s:last-child::before { display: none; }
+.uk-flow .s p { font-size: 24px; line-height: 1.4; color: var(--muted); margin: 0; }
+.uk-flow .s p b { display: block; color: #fff; font: 800 27px Montserrat, sans-serif; margin-bottom: 6px; }
+.uk-inline { white-space: nowrap; }
+.uk-flow .s p code, .uk-inline { font: 500 0.9em ui-monospace, Menlo, monospace; color: var(--cyan); }
+.uk-ex { margin-top: 30px; font-size: 27px; line-height: 1.45; color: var(--muted); max-width: 1600px; }
+.uk-ex b { color: #fff; }
+.uk-qn { display: flex; align-items: baseline; gap: 26px; margin: 6px 0 4px; }
+.uk-qn b { font: 900 96px/1 Montserrat, sans-serif; color: #fff; letter-spacing: -0.03em; white-space: nowrap; flex: none; }
+.uk-qn b.cy { color: var(--cyan); }
+.uk-qn span { font-size: 26px; color: var(--muted); line-height: 1.3; }
+.uk-arrow { font: 800 44px Montserrat, sans-serif; color: var(--faint); margin: 4px 0; }
+.uk-tbl { margin-top: 44px; border-top: 1px solid var(--line); }
+.uk-tbl > div { display: grid; grid-template-columns: 1fr 230px 640px; gap: 40px; align-items: baseline; padding: 19px 0; border-bottom: 1px solid var(--line); font-size: 26px; line-height: 1.35; color: var(--muted); }
+.uk-tbl > div.h { font: 700 20px Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); padding: 0 0 12px; }
+.uk-tbl b { color: #fff; font-weight: 700; }
+.uk-tbl em { font: 900 34px Montserrat, sans-serif; font-style: normal; color: var(--cyan); white-space: nowrap; }
+.uk-day { margin-top: 50px; border-top: 1px solid var(--line); }
+.uk-day > div { display: grid; grid-template-columns: 250px 1fr 620px; gap: 40px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.uk-day time { font: 800 34px Montserrat, sans-serif; color: var(--cyan); font-variant-numeric: tabular-nums; }
+.uk-day b { font: 800 38px/1.15 Montserrat, sans-serif; color: #fff; }
+.uk-day span { font-size: 26px; line-height: 1.4; color: var(--muted); }
+.uk-day .now b { color: var(--cyan); }
+.uk-day .brk time, .uk-day .brk b { color: var(--faint); font-weight: 600; }
+.uk-steps { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; }
+.uk-steps div { border-top: 4px solid var(--line); padding-top: 18px; }
+.uk-steps div:last-child { border-top-color: var(--cyan); }
+.uk-steps b { display: block; font: 900 64px/1 Montserrat, sans-serif; color: #fff; margin-bottom: 10px; }
+.uk-steps div:last-child b { color: var(--cyan); }
+.uk-steps p { margin: 0; font-size: 25px; line-height: 1.4; color: var(--muted); }
+.uk-media { margin-top: 44px; display: grid; grid-template-columns: 1fr auto; gap: 64px; align-items: start; }
+.uk-fig { margin: 0; display: grid; gap: 12px; }
+.uk-fig img, .uk-fig video { display: block; border-radius: 16px; border: 1px solid rgba(0, 210, 255, 0.45); background: #000; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); }
+.uk-fig figcaption { font-size: 22px; line-height: 1.35; color: var(--faint); }
+.uk-fig figcaption b { color: #fff; font-weight: 600; }
+.uk-figs { display: flex; gap: 26px; align-items: flex-start; }
+.uk-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: st; }
+.uk-steps li { counter-increment: st; display: grid; grid-template-columns: 52px 1fr; gap: 14px; font-size: 26px; line-height: 1.35; color: var(--muted); }
+.uk-steps li::before { content: counter(st); width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--cyan); display: grid; place-items: center; font: 900 22px Montserrat, sans-serif; color: #fff; }
+.uk-steps li b { color: #fff; font-weight: 600; }
+.uk-link { display: inline-flex; align-items: center; gap: 14px; margin-top: 18px; font: 700 26px Inter, sans-serif; color: var(--cyan); text-decoration: none; border-bottom: 2px solid rgba(0,210,255,0.4); }
+.uk-refs { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 56px; }
+.uk-refs > div { border-top: 4px solid var(--cyan); padding-top: 20px; }
+.uk-refs b { display: block; font: 800 32px/1.15 Montserrat, sans-serif; color: #fff; margin-bottom: 10px; }
+.uk-refs p { margin: 0; font-size: 24px; line-height: 1.42; color: var(--muted); }
+.uk-refs a { display: inline-block; margin-top: 16px; font: 600 22px Inter, sans-serif; color: var(--cyan); word-break: break-all; }
+.uk-pair { display: flex; gap: 40px; align-items: flex-start; }
+.uk-live { display: inline-block; font: 800 22px Montserrat, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); background: var(--amber); border-radius: 8px; padding: 6px 14px; margin-bottom: 18px; }
+.uk-gtbl > div { grid-template-columns: 70px 190px 1fr; font-size: 25px; }
+.uk-agenda .row { grid-template-columns: 80px 1fr 640px 120px; padding: 18px 0; font-size: 34px; }
+.uk-agenda .row .muted { font-size: 27px; }
+
+</style>
+<script>window.DECK = { parts: [['A', 'Gauntlet'], ['B', 'Blockout a MAGI-2'], ['C', 'Remotion'], ['D', 'Cloudflare'], ['E', 'Od prototypu k datům']] };</script>
+</head>
+<body>
+<div class="viewport"><div class="stage" id="stage">
+<!-- 1 -->
+<section class="slide title" data-part="" data-who="david">
+  <h1>Jak to<br><span class="cyan">děláme</span></h1>
+  <p class="sub">Ukázky workflow naživo: Gauntlet, blockout a&nbsp;MAGI-2, video v&nbsp;Remotion, weby na Cloudflare a&nbsp;CPI test za odpoledne.</p>
+  <p class="note">Den přednášek · út 8. 12. 2026 · 13:00</p>
+  <img class="big-logo" src="/assets/noxgames-logo.png" alt="NOXGAMES">
+  <aside class="notes">Dopoledne jsme si řekli, co AI umí a&nbsp;jak se zadává. Teď to uvidíte vznikat. Každá část má jeden slajd o&nbsp;principu, jeden se skutečným výsledkem z&nbsp;firmy a&nbsp;jednu ukázku naživo. Kdyby něco naživo nevyšlo, mám připravenou zálohu.</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-part="" data-who="david">
+  <h2>Pět ukázek za hodinu</h2>
+  <div class="agenda uk-agenda" style="margin-top:50px">
+    <div class="row"><span class="l">A</span><b>Gauntlet v&nbsp;praxi</b><span class="muted">Block Merge, šablona zadání</span><span class="t">12 min</span></div>
+    <div class="row"><span class="l">B</span><b>Blockout a&nbsp;MAGI-2</b><span class="muted">kvádry v&nbsp;Blenderu, finál od AI, naživo</span><span class="t">18 min</span></div>
+    <div class="row"><span class="l">C</span><b>Video v&nbsp;Remotion</b><span class="muted">jedna šablona, 66 reklam</span><span class="t">10 min</span></div>
+    <div class="row"><span class="l">D</span><b>Hostování na Cloudflare</b><span class="muted">web za pět minut, naživo</span><span class="t">10 min</span></div>
+    <div class="row"><span class="l">E</span><b>Od prototypu k&nbsp;datům</b><span class="muted">CPI test, 12× levnější instalace</span><span class="t">8 min</span></div>
+  </div>
+  <aside class="notes">Pět bloků, zhruba hodina, pak v&nbsp;14:10 jdeme na zakládání účtů a&nbsp;MCP. Nejdelší je blockout s&nbsp;MAGI-2, protože ho postavíme od nuly přímo tady.</aside>
+</section>
+
+<!-- A1 -->
+<section class="slide" data-part="A" data-who="david">
+  <h2>Block Merge: čtyři kola do „naše“</h2>
+  <div class="uk-media" style="grid-template-columns:1fr auto">
+    <div class="uk-tbl uk-gtbl" style="margin-top:10px">
+      <div class="h"><span>Kolo</span><span>Verdikt</span><span>Největší mezera</span></div>
+      <div><span><b>1</b></span><em style="color:var(--amber)">reference</em><span>Auta jsou hladké hračky: chybí poklice, sklo a&nbsp;výstupky kostek.</span></div>
+      <div><span><b>2</b></span><em style="color:var(--amber)">reference</em><span>Jen hranaté kostky, žádné zaoblené díly na kapotách.</span></div>
+      <div><span><b>3</b></span><em style="color:var(--amber)">reference</em><span>Popisky v&nbsp;UI jsou větší než auta.</span></div>
+      <div><span><b>4</b></span><em>naše</em><span>Zbývá drobnost: odznak úrovně u&nbsp;aut na trati.</span></div>
+    </div>
+    <figure class="uk-fig"><video src="/ukazky/blockmerge-gameplay.mp4" poster="/ukazky/blockmerge-gameplay-poster.jpg" muted loop playsinline preload="auto" aria-label="Block Merge, hratelná merge hra z kostek" style="height:520px"></video><figcaption><b>2,5 hodiny</b> od dvou fotek krabice po hratelný web.</figcaption></figure>
+  </div>
+  <p class="uk-src">Zdroj: <b>NoxEngine_Games/gauntlets/block_merge/GAUNTLET_LEDGER.md</b>, 1. 12. 2026 · block-merge.studio-0b0.workers.dev</p>
+  <aside class="notes">Skutečný ledger z&nbsp;1. prosince. Referencí byly fotky krabice se stavebnicí, které poslal Jirka. Kritik třikrát řekl, že reference je lepší, a&nbsp;pokaždé pojmenoval jednu věc: poklice a&nbsp;sklo, pak zaoblené díly, pak moc velké popisky. Ve čtvrtém kole vybral naši verzi. Všimněte si, že ani jednou neřekl „vylepši grafiku“, vždycky jednu konkrétní měřitelnou věc.</aside>
+</section>
+
+<!-- A2 -->
+<section class="slide" data-part="A" data-who="david">
+  <span class="uk-live">Naživo</span>
+  <h2>Gauntlet zadání, které si odneseš</h2>
+  <pre class="uk-code" style="margin-top:34px;font-size:25px">Postav <span class="s">[CÍL]</span>.
+Laťka je <span class="s">[REFERENCE]</span>. Nejdřív si ji otevři a porovnávej proti ní, ne proti popisu.
+Rozděl práci na nejmenší kusy, které jde posoudit samostatně.
+Na každý kus pusť buildera a zvlášť kritika s čistou hlavou.
+Kritik položí výsledek vedle reference bez popisků, řekne <span class="k">naše</span> nebo <span class="k">reference</span>
+a pojmenuje jednu největší mezeru. Chvála není užitečná.
+Opakuj, dokud kritik nevybere naše. Strop: <span class="s">[ČAS, KREDITY]</span>. Postup zapisuj do ledgeru.</pre>
+  <div class="lesson" style="margin-top:40px"><b>Ukázka:</b> vezmeme jednu obrazovku z&nbsp;něčí jam hry a&nbsp;pustíme na ni dvě kola proti hře z&nbsp;obchodu.</div>
+  <aside class="notes">Tohle je celé zadání, nic víc. Tři hranaté závorky vyplníte vy: co chcete, proti čemu se to měří a&nbsp;kolik to smí stát. Naživo: vezmu obrazovku menu z&nbsp;Warcampu, referencí bude screenshot z&nbsp;Clash Royale a&nbsp;pustím dvě kola. Uvidíte, jak kritik pojmenuje jednu mezeru a&nbsp;builder ji opraví. Šablona je i&nbsp;v&nbsp;taháku.</aside>
+</section>
+
+<!-- B1 -->
+<section class="slide" data-part="B" data-who="david">
+  <h2>Blockout: kameru řídíš ty, vzhled AI</h2>
+  <div class="uk-flow" style="grid-template-columns:repeat(5,1fr)">
+    <div class="s"><div class="n">1</div><p><b>Blockout</b>Šedé kvádry v&nbsp;Blenderu: scéna, pohyb, kamera, časování. Postaví ho agent.</p></div>
+    <div class="s"><div class="n">2</div><p><b>Náhled</b>Rychlý render do MP4. Pár sekund.</p></div>
+    <div class="s"><div class="n">3</div><p><b>Styl</b>Jeden obrázek, jak to má vypadat. Nano Banana nebo náš key art.</p></div>
+    <div class="s"><div class="n">4</div><p><b>MAGI-2</b>Náhled jako video reference, obrázek jako vzhled.</p></div>
+    <div class="s"><div class="n">5</div><p><b>Kontrola</b>Sedí kamera, načasování a&nbsp;konec s&nbsp;blockoutem?</p></div>
+  </div>
+  <div class="lesson" style="margin-top:80px"><b>Proč:</b> samotné AI video si po pár sekundách vymýšlí geometrii a&nbsp;kameru. Blockout ji drží a&nbsp;AI dodá jen vzhled.</div>
+  <aside class="notes">Princip, který používá čím dál víc studií. Každý vstup má jednu práci. Blockout z&nbsp;šedých kvádrů určuje, kde co je, jak se to hýbe a&nbsp;kam míří kamera. Obrázek určuje, jak to vypadá. Video model to spojí. Výhoda: záběr je přesně takový, jaký chcete, ne takový, jaký si model vymyslí. A&nbsp;blockout dnes nemusíte modelovat ručně, Claude ho v&nbsp;Blenderu postaví skriptem.</aside>
+</section>
+
+<!-- B2 -->
+<section class="slide" data-part="B" data-who="david">
+  <h2>Jak to dělají jinde</h2>
+  <div class="uk-refs">
+    <div><b>Blender a&nbsp;Claude, pak Seedance</b><p>Claude postaví a&nbsp;rozpohybuje scénu přes Blender MCP, vyrenderuje animatic a&nbsp;Seedance 2.5 z&nbsp;něj udělá finál. Celý postup na videu.</p><a href="https://youtu.be/BExtQ740QgM" target="_blank" rel="noopener">youtu.be/BExtQ740QgM</a></div>
+    <div><b>Z&nbsp;hlíny do akce</b><p>Clay render z&nbsp;Blenderu přes MCP, klíčové snímky z&nbsp;Nano Banana, finál z&nbsp;LTX. 132 renderů, žádný neselhal.</p><a href="https://blog.fal.ai/from-clay-3d-render-to-a-real-action-short-a-3d-to-ai-pipeline-with-total-control/" target="_blank" rel="noopener">blog.fal.ai, 13. 7. 2026</a></div>
+    <div><b>MAGI-2 a&nbsp;kamera z&nbsp;Blenderu</b><p>Kamera na křivce, náhled jako video, reference na vzhled. Kontrola podle orientačních bodů a&nbsp;načasování.</p><a href="https://www.atlascloud.ai/blog/tips/magi-2-camera-control" target="_blank" rel="noopener">atlascloud.ai, 25. 11. 2026</a></div>
+  </div>
+  <p class="uk-src">Zdroje: <b>Curious Refuge</b>, How to Control AI Video Camera Movements With Blender and Claude · <b>fal.ai</b> · <b>Atlas Cloud</b></p>
+  <aside class="notes">Tři zdroje, ať je vidět, že to není náš výmysl. První je video tutoriál Curious Refuge, pustím z&nbsp;něj minutu: Claude v&nbsp;Blenderu postaví scénu s&nbsp;kamerou a&nbsp;Seedance z&nbsp;ní udělá hotový záběr. Druhý je článek od fal.ai, kde to dotáhli do krátkého akčního filmu. Třetí je přímo o&nbsp;MAGI-2 a&nbsp;kameře z&nbsp;Blenderu. Odkazy jsou klikací.</aside>
+</section>
+
+<!-- B3 -->
+<section class="slide" data-part="B" data-who="david">
+  <h2>Náš první MAGI-2: hook za 12,5 kreditu</h2>
+  <div class="uk-media" style="grid-template-columns:1fr auto">
+    <div>
+      <ul class="uk-list">
+        <li><b>Vstup:</b> malovaný key art Dead Sector, voják za barikádou z&nbsp;pytlů.</li>
+        <li><b>MAGI-2 na Higgsfieldu:</b> 5 s, 9:16, 12,5 kreditu. Seedance by stál kolem 35.</li>
+        <li><b>Použití:</b> 2,5s hook na začátku CPI reklamy. Testujeme, jestli se hook vyplatí.</li>
+      </ul>
+    </div>
+    <div class="uk-pair">
+      <figure class="uk-fig"><video src="/ukazky/magi2-raw.mp4" poster="/ukazky/magi2-raw-poster.jpg" muted loop playsinline preload="auto" aria-label="MAGI-2 klip z key artu Dead Sector" style="height:600px"></video><figcaption><b>Výstup MAGI-2</b></figcaption></figure>
+      <figure class="uk-fig"><video src="/ukazky/magi2-ad-9x16.mp4" poster="/ukazky/magi2-ad-9x16-poster.jpg" muted loop playsinline preload="auto" aria-label="Hotová CPI reklama s MAGI-2 hookem" style="height:600px"></video><figcaption><b>Hotová reklama</b></figcaption></figure>
+    </div>
+  </div>
+  <p class="uk-src">Zdroj: <b>NoxEngine/media/cpi/ads.json</b>, varianta deadsector_hook, 6. 12. 2026</p>
+  <aside class="notes">Tohle je zatím nejbližší, co máme: MAGI-2 z&nbsp;obrázku, ne z&nbsp;blockoutu. Vlevo surový výstup, vpravo hotová reklama, kde ty dvě a&nbsp;půl sekundy tvoří úvod a&nbsp;pak jede gameplay z&nbsp;enginu. Stálo to dvanáct a&nbsp;půl kreditu. Blockout přidá to, co tady chybí: kontrolu nad kamerou a&nbsp;pohybem.</aside>
+</section>
+
+<!-- B4 -->
+<section class="slide" data-part="B" data-who="david">
+  <span class="uk-live">Naživo</span>
+  <h2>Od kvádrů k&nbsp;záběru</h2>
+  <div class="uk-media" style="grid-template-columns:1fr 640px;margin-top:30px">
+    <div>
+      <pre class="uk-code" style="font-size:22px"><span class="c">1 · Claude Code</span>
+V Blenderu postav blockout ze šedých kvádrů:
+tank jede po silnici k barikádě, kamera ho
+z boku sleduje a přibližuje se. 6 s, 16:9.
+Vyrenderuj náhled do MP4.
+
+<span class="c">2 · styl</span>  key art Dead Sector nebo Nano Banana
+
+<span class="c">3 · MAGI-2 na Higgsfieldu</span>
+video reference = náhled, obrázek = styl
+<span class="s">„Zničené město, tank v barvách Dead Sector,
+kamera přesně podle reference.“</span></pre>
+    </div>
+    <figure class="uk-fig"><video src="/ukazky/blockout.mp4" poster="/ukazky/blockout-poster.jpg" muted loop playsinline preload="auto" aria-label="Šedý blockout: tank jede k barikádě, kamera sleduje" style="width:640px"></video><figcaption><b>Záloha:</b> blockout z&nbsp;Blenderu, render 12 s. <code class="uk-inline">demo-blockout/render.sh</code></figcaption></figure>
+  </div>
+  <div class="lesson" style="margin-top:30px"><b>Rozpočet ukázky:</b> do 100 kreditů. MAGI-2 renderuje pomaleji, výsledek ukážu na konci bloku.</div>
+  <aside class="notes">Teď naživo. Krok jedna: řeknu Claude Code, ať postaví blockout. Blender umí běžet bez okna a&nbsp;agent napíše skript, takže nic nemodeluji. Kdyby to nešlo, vpravo je záloha, stejná scéna vyrenderovaná skriptem za dvanáct sekund. Krok dvě: styl, vezmu key art Dead Sector. Krok tři: na Higgsfieldu dám MAGI-2 náhled jako video referenci a&nbsp;obrázek jako vzhled. Render trvá pár minut, mezitím pokračuju Remotionem a&nbsp;výsledek ukážu, až doběhne.</aside>
+</section>
+
+<!-- C1 -->
+<section class="slide" data-part="C" data-who="david">
+  <h2>Jedna šablona, 66 reklam</h2>
+  <div class="uk-media" style="grid-template-columns:1fr auto">
+    <div>
+      <div class="uk-flow" style="grid-template-columns:repeat(4,1fr);margin-top:20px">
+        <div class="s"><div class="n">1</div><p><b>Skin</b>Téma hry: barvy, jednotky, logo.</p></div>
+        <div class="s"><div class="n">2</div><p><b>Natočení</b>Engine hraje sám, záběr vždy stejný.</p></div>
+        <div class="s"><div class="n">3</div><p><b>Šablona</b>Střih, titulky, hudba v&nbsp;React kódu.</p></div>
+        <div class="s"><div class="n">4</div><p><b>3 formáty</b>9:16, 4:5 a&nbsp;1:1 jedním příkazem.</p></div>
+      </div>
+      <ul class="uk-list sm" style="margin-top:56px">
+        <li><b>22 témat × 3 formáty = 66</b> CPI reklam. Mění se jen záběry, titulek, písmo a&nbsp;barva.</li>
+        <li>Kreativy pro marketing: <b>48 videí a&nbsp;98 obrázků</b> ze tří sad za jeden večer.</li>
+        <li>Kritik videa: intro NoxEngine prošlo <b>ve třetím kole</b>.</li>
+      </ul>
+    </div>
+    <figure class="uk-fig"><video src="/ukazky/creative-brickwars-9x16.mp4" poster="/ukazky/creative-brickwars-9x16-poster.jpg" muted loop playsinline preload="auto" aria-label="Kreativa Brick Wars 9:16" style="height:640px"></video><figcaption><b>Brick Wars</b>, kreativa 9:16</figcaption></figure>
+  </div>
+  <p class="uk-src">Zdroje: <b>NoxEngine/media/video/src/CpiAd.tsx</b> · <b>media/cpi/</b> · <b>media/creatives/CREATIVE_LEDGER.md</b> · <b>VIDEO_LEDGER.md</b></p>
+  <aside class="notes">Dopoledne jste viděli princip, že střih je kód. Tady je, co z&nbsp;toho plyne v&nbsp;číslech. Jedna šablona CpiAd, dvacet dva témat, tři formáty, šedesát šest reklam a&nbsp;nikdo nic nestříhal ručně. Kreativy pro marketing, čtyřicet osm videí a&nbsp;skoro sto obrázků, vznikly za večer. A&nbsp;i&nbsp;video prochází kritikem.</aside>
+</section>
+
+<!-- C2 -->
+<section class="slide" data-part="C" data-who="david">
+  <span class="uk-live">Naživo</span>
+  <h2>Změň reklamu jednou větou</h2>
+  <div class="uk-two" style="margin-top:40px">
+    <div>
+      <h3 class="uk-h3">Zadání</h3>
+      <pre class="uk-code" style="font-size:23px"><span class="s">„V CpiAd změň titulek na
+‚Postav armádu z kostek‘, akcent
+na oranžovou a konec zkrať o 2 s.
+Vyrenderuj 9:16 a ukaž mi
+tři snímky, než to pošleš dál.“</span></pre>
+    </div>
+    <div>
+      <h3 class="uk-h3">Co agent spustí</h3>
+      <pre class="uk-code" style="font-size:23px"><span class="c"># náhled v prohlížeči</span>
+npx remotion studio
+
+<span class="c"># render jednoho formátu</span>
+npx remotion render CpiAd916 out.mp4
+
+<span class="c"># všechny formáty a skiny</span>
+tools/cpi_render.sh</pre>
+    </div>
+  </div>
+  <div class="lesson" style="margin-top:44px"><b>Na jam:</b> Remotion je v&nbsp;repu NoxEngine. Trailer své hry si můžeš udělat stejně.</div>
+  <aside class="notes">Naživo jedna změna: titulek, barva a&nbsp;délka. Agent upraví kód šablony, spustí render a&nbsp;než řekne hotovo, ukáže tři snímky, to je ten důkaz místo slibu z&nbsp;dopoledne. Celé to trvá pár minut. Na jamu si tím můžete udělat trailer své hry.</aside>
+</section>
+
+<!-- D1 -->
+<section class="slide" data-part="D" data-who="david">
+  <h2>65 webů, deploy za 9 sekund</h2>
+  <div class="uk-two" style="margin-top:44px">
+    <div>
+      <h3 class="uk-h3">Co Cloudflare dává</h3>
+      <ul class="uk-list sm">
+        <li><b>Worker:</b> kód běží na serverech po celém světě, nespravujeme žádný stroj.</li>
+        <li><b>D1:</b> databáze. <b>R2:</b> soubory a&nbsp;buildy. <b>KV:</b> rychlá nastavení.</li>
+        <li><b>Durable Objects:</b> online PvP relay pro Warcamp a&nbsp;Hexapolis.</li>
+        <li><b>Tunnel a&nbsp;Access:</b> build server NoxEngine z&nbsp;kanceláře, jen pro nás.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="uk-h3">Co na něm běží</h3>
+      <ul class="uk-list sm">
+        <li><b>SharedGameBackend</b> od února v&nbsp;produkci.</li>
+        <li><b>Web GameJamu</b>, decky, portál Návrhy 2027.</li>
+        <li><b>Landing pages CPI testů</b> a&nbsp;hratelné prototypy.</li>
+        <li><b>Pitch weby</b> pro B2B partnery.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="lesson" style="margin-top:44px"><b>Jeden příkaz:</b> <code class="uk-inline">npm run cf:deploy</code> v&nbsp;každém projektu. Přístup přes API token, nikdy heslo do chatu.</div>
+  <p class="uk-src">Zdroj: Cloudflare API účtu NOXGAMES, 7. 12. 2026 (65 Workers, 10 Pages, 13 D1) · medián uploadu z&nbsp;67 deployů v&nbsp;session Claude Code</p>
+  <aside class="notes">Proč Cloudflare. Nemáme žádný server, o&nbsp;který se musí někdo starat. Worker je kus kódu, který běží blízko hráče, k&nbsp;tomu databáze, úložiště souborů a&nbsp;pro PvP Durable Objects. Na účtu je šedesát pět Workerů, od SharedGameBackendu po web, na kterém jste teď. Deploy trvá kolem devíti sekund a&nbsp;agent ho dělá sám přes API token.</aside>
+</section>
+
+<!-- D2 -->
+<section class="slide" data-part="D" data-who="david">
+  <span class="uk-live">Naživo</span>
+  <h2>Web pro hru za pět minut</h2>
+  <div class="uk-two wide-l" style="margin-top:34px">
+    <pre class="uk-code" style="font-size:23px"><span class="s">„Udělej jednostránku pro hru Dead Sector:
+key art, tři screenshoty, tlačítko Hrát.
+Cloudflare Worker, statické soubory.
+Nasaď a pošli mi adresu, ověř ji curl.“</span>
+
+<span class="c"># agent pak sám</span>
+npm create cloudflare@latest
+npx wrangler deploy
+curl -I https://…workers.dev</pre>
+    <div>
+      <h3 class="uk-h3">Pasti</h3>
+      <ul class="uk-list sm">
+        <li><b>Video na iPhonu:</b> statické soubory neumí rozsahy, Safari ho nepřehraje. Pomůže malý worker.</li>
+        <li><b>Dva účty:</b> zkontroluj, kam se nasazuje.</li>
+        <li><b>Tajné klíče</b> jen přes <code class="uk-inline">wrangler secret</code>, ne do gitu.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="lesson" style="margin-top:40px"><b>Na jam:</b> vlastní Cloudflare nepotřebuješ. Build nahraješ na web jamu a&nbsp;ten ho hostuje.</div>
+  <aside class="notes">Naživo: jednostránka pro hru od zadání po veřejnou adresu. Agent založí projekt, nasadí a&nbsp;ověří, že adresa odpovídá. Pasti z&nbsp;praxe: video na iPhonu, nasazení na špatný účet a&nbsp;tajné klíče. Na jam vlastní Cloudflare nepotřebujete, build nahrajete na web jamu, ten to hostuje za vás.</aside>
+</section>
+
+<!-- E1 -->
+<section class="slide" data-part="E" data-who="david">
+  <h2>CPI test za odpoledne</h2>
+  <div class="uk-flow">
+    <div class="s"><div class="n">1</div><p><b>Prototyp</b>Hra nebo skin v&nbsp;NoxEngine.</p></div>
+    <div class="s"><div class="n">2</div><p><b>Reklamy</b>Remotion, tři formáty.</p></div>
+    <div class="s"><div class="n">3</div><p><b>Store assety</b>Ikona, feature graphic, 5 screenů.</p></div>
+    <div class="s"><div class="n">4</div><p><b>Landing page</b>Cloudflare, Meta pixel, UTM.</p></div>
+    <div class="s"><div class="n">5</div><p><b>Úkol</b>V&nbsp;NoxHubu, kampaň pouští člověk.</p></div>
+    <div class="s"><div class="n">6</div><p><b>Data</b>SGB a&nbsp;Meta, report do PDF.</p></div>
+  </div>
+  <div class="uk-two" style="margin-top:64px">
+    <div class="uk-qn" style="flex-direction:column;align-items:flex-start;gap:14px"><b class="cy">137 → 11 Kč</b><span>klik na instalaci, červen proti listopadu, za třetinu rozpočtu</span></div>
+    <p class="uk-ex" style="margin:0"><b>Poctivě:</b> agent zjistil, že Meta počítá dvakrát víc leadů, než je lidí. Pixel střílel na každý klik. Opravil ho v&nbsp;produkci a&nbsp;přepsal report.</p>
+  </div>
+  <p class="uk-src">Zdroje: <b>CPI-kola-cerven-vs-listopad-exec.pdf</b>, 24. 11. 2026 · <b>CPI-31_T1_vysledky.pdf</b>, 4. 12. 2026</p>
+  <aside class="notes">Všechno dohromady: prototyp z&nbsp;enginu, reklamy z&nbsp;Remotionu, landing page na Cloudflare a&nbsp;data zpátky do NoxHubu. Výsledek: klik na instalaci z&nbsp;červnových 137 korun na 11 v&nbsp;listopadu, a&nbsp;to za třetinu rozpočtu. A&nbsp;poctivá poznámka: agent sám přišel na to, že Meta počítá dvakrát víc leadů, než je skutečných lidí, opravil pixel a&nbsp;přepočítal report. Kampaň ale vždycky pouští člověk.</aside>
+</section>
+
+<!-- end -->
+<section class="slide end" data-part="E" data-who="david">
+  <h2>Teď vy.<br><span class="cyan">Účty, MCP, týmy.</span></h2>
+  <p class="sub">14:10 příprava na jam: web jamu, Claude Code, MCP enginu. Ve 15:00 končíme, zítra v&nbsp;10:00 start.</p>
+  <aside class="notes">Tím končí ukázky. Teď si každý založí účet na webu jamu, nastaví Claude Code a&nbsp;MCP enginu i&nbsp;webu jamu. Postup je v&nbsp;decku State of AI na slajdu Dnes odpoledne si připrav a&nbsp;na taháku. Čoud a&nbsp;já chodíme mezi vámi.</aside>
+</section>
+
+</div></div>
+<button class="navbtn prev" aria-label="Předchozí slide"></button><button class="navbtn next" aria-label="Další slide"></button>
+<div class="hud"><i id="bar"></i></div>
+<div class="help">← → listování · N poznámky · F celá obrazovka</div>
+<div class="notes-panel" id="notes" aria-live="polite"></div>
+<script src="/assets/deck.js"></script>
+<script>
+(function () {
+  function sync() {
+    document.querySelectorAll('.slide video').forEach(function (v) {
+      if (v.closest('.slide').classList.contains('active')) { v.play().catch(function () {}); }
+      else { v.pause(); }
+    });
+  }
+  var mo = new MutationObserver(sync);
+  document.querySelectorAll('.slide').forEach(function (s) { if (s.querySelector('video')) mo.observe(s, { attributes: true, attributeFilter: ['class'] }); });
+  sync();
+})();
+</script>
+</body>
+</html>

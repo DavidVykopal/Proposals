@@ -6,8 +6,9 @@ NOXGAMES (mobilní herní studio, Brno, ~16 lidí, 250M+ stažení) zakončuje r
 | Deck | Soubor | Kdy | Publikum |
 |---|---|---|---|
 | Year review 2026 + plán 2027 + vyhodnocení GameJamu | `public/year-review/index.html` | ceremonie po 7. 12. 13:00 (sekce GameJamu se doplní na večírek 18. 12.) | celá firma |
-| State of AI | `public/state-of-ai/index.html` | den přednášek út 8. 12. | celá firma |
+| State of AI | `public/state-of-ai/index.html` | den přednášek út 8. 12. 10:00 až 11:30 (program dne je slajd 2) | celá firma |
 | SharedBackend + NoxEngine | `public/sgb-noxengine/index.html` | den přednášek út 8. 12. | celá firma |
+| Jak to děláme (ukázky workflow, část naživo) | `public/ukazky/index.html` | den přednášek út 8. 12. 13:00 | celá firma |
 | GameJam | `public/gamejam/index.html` | ceremonie 7. 12. a start jamu 8. 12. | celá firma |
 
 ## Technika (povinné)

@@ -42,7 +42,9 @@ npm install
 npm run cf:deploy      # nasadí public/ za heslo
 ```
 
-- `public/index.html` rozcestník, decky v `public/<deck>/index.html`: `year-review` (ceremonie 7. 12. + vyhodnocení jamu 18. 12.), `gamejam`, `state-of-ai`, `sgb-noxengine`.
+- `public/index.html` rozcestník, decky v `public/<deck>/index.html`: `year-review` (ceremonie 7. 12. + vyhodnocení jamu 18. 12.), `gamejam`, `state-of-ai`, `sgb-noxengine`, `ukazky` (odpoledne 8. 12., ukázky naživo).
+- Den přednášek 8. 12.: 10:00 State of AI, 11:30 oběd, 12:00 SGB + NoxEngine, 13:00 Jak to děláme, 14:10 příprava na jam, 15:00 konec.
+- Záloha ukázky blockoutu: `prezentace/demo-blockout/render.sh` (Blender bez okna vyrenderuje šedý blockout do `blockout.mp4` za ~12 s; MAGI-2 je na Higgsfieldu).
 - Sdílený engine decků: `public/assets/deck.css` + `deck.js` (stage 1920×1080, `window.DECK.parts`, `data-part`, `data-who`). Ovládání: šipky, `N` poznámky řečníka, `F` celá obrazovka, `#číslo` v URL = slajd. Tisk do PDF z prohlížeče (1 slajd = 1 strana).
 - Pravidla psaní decků pro agenty: `prezentace/BRIEF.md`. Nový deck: zkopírovat `public/_template.html` (na web se nenasazuje).
 - **Year review má místa `[doplnit]`** (prosinec, zisk za rok od DJ, OKR po poradě 3. 12., výsledky jamu 18. 12.): `grep -n doplnit prezentace/public/year-review/index.html`.

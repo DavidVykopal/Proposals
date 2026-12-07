@@ -69,6 +69,41 @@
 .sai-gl b { font: 800 29px/1.15 Montserrat, sans-serif; color: var(--cyan); }
 .sai-gl p { margin: 0; font-size: 25px; line-height: 1.4; color: var(--muted); }
 .sai-gl p em { font-style: normal; color: #fff; }
+.sai-feed { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(6, auto); grid-auto-flow: column; gap: 0 70px; }
+.sai-feed div { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: baseline; padding: 15px 0; border-top: 1px solid var(--line); }
+.sai-feed time { font: 800 24px Montserrat, sans-serif; color: var(--cyan); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sai-feed p { margin: 0; font-size: 24px; line-height: 1.35; color: var(--muted); }
+.sai-feed p b { color: #fff; font-weight: 700; }
+.sai-feed .hot time { color: var(--amber); }
+.sai-qn { display: flex; align-items: baseline; gap: 26px; margin: 6px 0 4px; }
+.sai-qn b { font: 900 96px/1 Montserrat, sans-serif; color: #fff; letter-spacing: -0.03em; white-space: nowrap; flex: none; }
+.sai-qn b.cy { color: var(--cyan); }
+.sai-qn span { font-size: 26px; color: var(--muted); line-height: 1.3; }
+.sai-arrow { font: 800 44px Montserrat, sans-serif; color: var(--faint); margin: 4px 0; }
+.sai-rank { margin-top: 36px; gap: 16px; }
+.sai-rank .r .bar { height: 46px; }
+.sai-nums { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 46px 56px; }
+.sai-nums div { border-top: 4px solid var(--cyan); padding-top: 18px; }
+.sai-nums b { display: block; font: 900 76px/1 Montserrat, sans-serif; color: #fff; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.sai-nums p { margin: 12px 0 0; font-size: 24px; line-height: 1.38; color: var(--muted); }
+.sai-tbl { margin-top: 44px; border-top: 1px solid var(--line); }
+.sai-tbl > div { display: grid; grid-template-columns: 1fr 230px 640px; gap: 40px; align-items: baseline; padding: 19px 0; border-bottom: 1px solid var(--line); font-size: 26px; line-height: 1.35; color: var(--muted); }
+.sai-tbl > div.h { font: 700 20px Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); padding: 0 0 12px; }
+.sai-tbl b { color: #fff; font-weight: 700; }
+.sai-tbl em { font: 900 34px Montserrat, sans-serif; font-style: normal; color: var(--cyan); white-space: nowrap; }
+.sai-day { margin-top: 50px; border-top: 1px solid var(--line); }
+.sai-day > div { display: grid; grid-template-columns: 250px 1fr 620px; gap: 40px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.sai-day time { font: 800 34px Montserrat, sans-serif; color: var(--cyan); font-variant-numeric: tabular-nums; }
+.sai-day b { font: 800 38px/1.15 Montserrat, sans-serif; color: #fff; }
+.sai-day span { font-size: 26px; line-height: 1.4; color: var(--muted); }
+.sai-day .now b { color: var(--cyan); }
+.sai-day .brk time, .sai-day .brk b { color: var(--faint); font-weight: 600; }
+.sai-steps { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; }
+.sai-steps div { border-top: 4px solid var(--line); padding-top: 18px; }
+.sai-steps div:last-child { border-top-color: var(--cyan); }
+.sai-steps b { display: block; font: 900 64px/1 Montserrat, sans-serif; color: #fff; margin-bottom: 10px; }
+.sai-steps div:last-child b { color: var(--cyan); }
+.sai-steps p { margin: 0; font-size: 25px; line-height: 1.4; color: var(--muted); }
 /* the key slide: five parts of a brief */
 .slide.sai-key { background: radial-gradient(1100px 700px at 50% 0%, rgba(0, 210, 255, 0.22), transparent 70%), linear-gradient(180deg, #002a52 0%, var(--navy) 70%); }
 .sai-eyebrow { font: 800 24px Montserrat, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); margin: 0 0 16px; }
@@ -251,18 +286,32 @@
   <aside class="notes">Vítejte na dni přednášek. Tohle je první ze tří přednášek a&nbsp;má jeden cíl: abyste zítra v&nbsp;10:00 na startu jamu věděli, co AI umí, co už máme a&nbsp;jak s&nbsp;tím pracovat. Nebude to přednáška pro programátory, je pro všechny.</aside>
 </section>
 
+<!-- program dne -->
+<section class="slide" data-part="" data-who="david">
+  <h2>Program dne</h2>
+  <div class="sai-day">
+    <div class="now"><time>10:00</time><b>State of AI</b><span>novinky, co máme, Gauntlet, jak zadávat</span></div>
+    <div class="brk"><time>11:30</time><b>Oběd</b><span></span></div>
+    <div><time>12:00</time><b>SGB + NoxEngine</b><span>David a&nbsp;Čoud: backend a&nbsp;engine, který ovládá agent</span></div>
+    <div><time>13:00</time><b>Jak to děláme: ukázky</b><span>blockout a&nbsp;MAGI-2 naživo, Remotion, Cloudflare, důkazy</span></div>
+    <div><time>14:10</time><b>Příprava na jam</b><span>účet na webu jamu, Claude Code, MCP, týmy</span></div>
+    <div class="brk"><time>15:00</time><b>Konec</b><span>zítra st 9. 12. v&nbsp;10:00 start jamu</span></div>
+  </div>
+  <aside class="notes">Celý den do tří hodin. Do oběda tahle přednáška, po obědě SGB a&nbsp;NoxEngine s&nbsp;Čoudem, pak blok ukázek, kde věci uvidíte vznikat naživo. Poslední hodinu si každý založí účet na webu jamu, nastaví Claude Code a&nbsp;MCP a&nbsp;složíte týmy. Ve tři končíme, zítra v&nbsp;deset startuje jam.</aside>
+</section>
+
 <!-- 2 -->
 <section class="slide" data-part="" data-who="david">
   <h2>Kudy půjdeme</h2>
   <div class="agenda sai-agenda">
-    <div class="row"><span class="l">A</span><b>Co se v&nbsp;AI letos děje</b><span class="muted">tři úrovně AI, modely, assety, hry</span><span class="t">10 min</span></div>
-    <div class="row"><span class="l">B</span><b>Co už máme ve firmě</b><span class="muted">nástroje, interní systémy a&nbsp;Orca</span><span class="t">7 min</span></div>
+    <div class="row"><span class="l">A</span><b>Co se v&nbsp;AI děje</b><span class="muted">news okno, modely, kvantum, assety, hry</span><span class="t">20 min</span></div>
+    <div class="row"><span class="l">B</span><b>Co už máme a&nbsp;umíme</b><span class="muted">nástroje, čísla roku, agenti, náklady</span><span class="t">18 min</span></div>
     <div class="row"><span class="l">C</span><b>Pojmy a&nbsp;tři cesty</b><span class="muted">skill, MCP, computer use</span><span class="t">8 min</span></div>
-    <div class="row"><span class="l">D</span><b>Jak zadávat a&nbsp;kontrolovat</b><span class="muted">zadání v&nbsp;pěti částech, kritik</span><span class="t">9 min</span></div>
+    <div class="row"><span class="l">D</span><b>Jak zadávat a&nbsp;kontrolovat</b><span class="muted">pět částí zadání, Gauntlet</span><span class="t">15 min</span></div>
     <div class="row"><span class="l">E</span><b>Ukázka: z&nbsp;enginu video</b><span class="muted">trailer, pipeline, Remotion, skiny</span><span class="t">5 min</span></div>
-    <div class="row"><span class="l">F</span><b>Jak to použít na GameJamu</b><span class="muted">workflow, nastavení, pasti, pomoc</span><span class="t">8 min</span></div>
+    <div class="row"><span class="l">F</span><b>Jak to použít na GameJamu</b><span class="muted">workflow, nastavení, pasti, pomoc</span><span class="t">10 min</span></div>
   </div>
-  <aside class="notes">Šest částí, zhruba pětačtyřicet minut. Nejdřív svět a&nbsp;tři úrovně, na kterých AI dnes funguje, pak co už máme. Potom pár pojmů a&nbsp;hlavně jak AI zadávat práci, protože to rozhoduje víc než výběr modelu. Ukázka a&nbsp;nakonec praktický návod na jam. Otázky klidně průběžně.</aside>
+  <aside class="notes">Šest částí, zhruba hodina a&nbsp;čtvrt plus otázky, do oběda v&nbsp;půl dvanácté. Nejdřív svět a&nbsp;tři úrovně, na kterých AI dnes funguje, pak co už máme. Potom pár pojmů a&nbsp;hlavně jak AI zadávat práci, protože to rozhoduje víc než výběr modelu. Ukázka a&nbsp;nakonec praktický návod na jam. Otázky klidně průběžně.</aside>
 </section>
 
 <!-- 3 -->
@@ -279,6 +328,81 @@
     <div><b>API klíč</b><p>Heslo k&nbsp;placené službě. <em>Nikdy do chatu ani do gitu.</em></p></div>
   </div>
   <aside class="notes">Osm pojmů, které dnes padnou, ať je máte na začátku. Nemusíte si je pamatovat, k&nbsp;slajdu se vrátíme. Nejdůležitější jsou agent a&nbsp;MCP. CLAUDE.md nebo AGENTS.md je soubor, který si agent vždycky přečte jako první, takže tam na jamu patří, co je vaše hra a&nbsp;jak se builduje. Subagent je pomocník na jeden úkol, nejužitečnější je kritik, který neviděl, jak práce vznikala. A&nbsp;API klíč je jako platební karta: nikdy do chatu ani do gitu.</aside>
+</section>
+
+<!-- news okno -->
+<section class="slide" data-part="A" data-who="david">
+  <h2>News okno: posledních 90 dní</h2>
+  <div class="sai-feed">
+    <div><time>22. 9.</time><p><b>Claude 5.5</b>: Opus, Sonnet a&nbsp;Haiku za tři týdny, levnější.</p></div>
+    <div><time>29. 9.</time><p><b>OpenAI DevDay</b>: agenti s&nbsp;vlastním počítačem, Codex jako open source.</p></div>
+    <div><time>15. 10.</time><p><b>Kling 4.0</b>: 30 s videa naráz, ovládá ho agent přes MCP.</p></div>
+    <div><time>27. 10.</time><p><b>Genie 4</b>: hratelný svět z&nbsp;promptu v&nbsp;reálném čase.</p></div>
+    <div class="hot"><time>28. 10.</time><p><b>RSA-2048</b> teoreticky na 22 600 qubitech. Předvedeno zatím nic.</p></div>
+    <div class="hot"><time>9. 11.</time><p><b>Claude Fable 5.2</b>: 1&nbsp;000 agentů formalizovalo Velkou Fermatovu větu za 30 hodin.</p></div>
+    <div><time>17. 11.</time><p><b>GPT-6.2 Astra a&nbsp;Sol</b>. OpenAI sám řadí kyber riziko jako kritické.</p></div>
+    <div><time>18. 11.</time><p><b>Gemini 4 Neon</b>: Google je první v&nbsp;žebříčku coding agentů.</p></div>
+    <div class="hot"><time>24. 11.</time><p><b>MAGI-2</b>: 30 s ve 1080p se zvukem, řídí ho i&nbsp;video. <b>Odpoledne naživo.</b></p></div>
+    <div><time>30. 11.</time><p><b>Cursor</b> koupil SpaceX a&nbsp;přejmenoval na Grok Build.</p></div>
+    <div><time>2. 12.</time><p><b>EU AI Act</b>: výstupy AI generátorů musí být strojově označené.</p></div>
+    <div><time>3. 12.</time><p><b>Qwen4-35B</b>: otevřený model, který běží na Macu.</p></div>
+  </div>
+  <p class="sai-src">Zdroje: <b>anthropic.com</b>, <b>openai.com</b>, <b>blog.google</b>, <b>sand.ai</b>, <b>deepmind.google</b>, <b>IACR ePrint 2026/2665</b>, <b>artificialintelligenceact.eu</b>, <b>TechCrunch</b>, <b>The Next Web</b>, <b>Hugging Face</b></p>
+  <aside class="notes">Na úvod co se stalo za poslední tři měsíce, ať víte, v&nbsp;jakém světě jsme. Tři velké laby vydaly nové špičkové modely během jednoho měsíce. Video modely umí třicet sekund naráz se zvukem a&nbsp;MAGI-2 si odpoledne vyzkoušíme naživo. Google ukázal svět, ve kterém se dá hrát, generovaný v&nbsp;reálném čase. A&nbsp;nejlepší ilustrace, kam se agenti posunuli: Anthropic pustil tisíc agentů na Velkou Fermatovu větu a&nbsp;za třicet hodin ji formálně dokázali v&nbsp;Leanu. Ke třem věcem se teď vrátím podrobněji: kdo je nahoře, otevřené modely a&nbsp;kvantové počítače.</aside>
+</section>
+
+<!-- otevrene modely -->
+<section class="slide" data-part="A" data-who="david">
+  <h2>Otevřené a&nbsp;„unlocked“ modely</h2>
+  <div class="sai-two">
+    <div>
+      <h3 class="sai-h3">Otevřené: stáhneš a&nbsp;pustíš sám</h3>
+      <ul class="sai-list sm">
+        <li><b>Kimi K3.1 Pro</b> (5. 11.): 2,8 bilionu parametrů, nejlepší otevřený model. Jen na server.</li>
+        <li><b>DeepSeek V4.1</b> (17. 10.): licence MIT, dělej si s&nbsp;ním, co chceš.</li>
+        <li><b>Qwen4-35B-A3B</b> (prosinec): Apache 2.0, běží na <b>Macu s&nbsp;32 až 64 GB</b>.</li>
+        <li>Odstup za špičkou: <b>zhruba 18 bodů</b> v&nbsp;nezávislém žebříčku.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sai-h3">Unlocked: bez odmítání</h3>
+      <ul class="sai-list sm">
+        <li><b>Abliterace</b> vyřízne z&nbsp;modelu odmítání. Nástroj Heretic 2.0 to dělá automaticky.</li>
+        <li>Na Hugging Face je <b>přes 3&nbsp;000</b> takových modelů.</li>
+        <li><b>Chytřejší není.</b> Licence platí dál, riziko zneužití nese ten, kdo ho pustí.</li>
+        <li>Opačný směr: <b>Mythos 5.2</b> od Anthropicu má méně pojistek, dostanou ho jen prověřené firmy.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="lesson" style="margin-top:44px"><b>Pro nás:</b> lokální model na citlivá data a&nbsp;offline. Na práci bereme špičku přes Claude Code.</div>
+  <p class="sai-src">Zdroje: <b>TechNode</b>, 5. 11. 2026 · <b>Hugging Face</b> (deepseek-ai, Qwen/Qwen4-35B-A3B) · <b>arXiv 2611.17846</b> · <b>Artificial Analysis</b>, 7. 12. 2026 · <b>anthropic.com</b>, 9. 11. 2026</p>
+  <aside class="notes">Otevřený model je takový, jehož váhy si stáhnete a&nbsp;pustíte u&nbsp;sebe. Nejlepší je dnes čínský Kimi, ale ten na notebooku nespustíte. Zajímavý je Qwen4: aktivuje jen tři miliardy parametrů naráz, takže běží na lepším Macu. Unlocked modely jsou otevřené modely, ze kterých někdo vyřízl schopnost odmítnout. Nejsou chytřejší, jen poslušnější, a&nbsp;odpovědnost je pak vaše. Zajímavé je, že Anthropic jde opačnou cestou: méně omezenou verzi Mytha dává jen prověřeným firmám na bezpečnostní výzkum. Pro nás z&nbsp;toho plyne: lokální model má smysl, když data nesmí ven, jinak špička.</aside>
+</section>
+
+<!-- kvantum -->
+<section class="slide" data-part="A" data-who="david">
+  <h2>Kvantum a&nbsp;RSA: teorie a&nbsp;realita</h2>
+  <div class="sai-two">
+    <div>
+      <h3 class="sai-h3">Kolik qubitů je potřeba na RSA-2048</h3>
+      <div class="sai-qn"><b>20 mil.</b><span>odhad z&nbsp;roku 2019</span></div>
+      <div class="sai-arrow">↓</div>
+      <div class="sai-qn"><b class="cy">22 600</b><span>odhad z&nbsp;28. 10. 2026, teorie</span></div>
+      <p class="sai-ex" style="margin-top:28px">Předvedeno: <b>zhruba 70 logických qubitů</b> (IBM). Prolomeno: <b>nic</b>.</p>
+    </div>
+    <div>
+      <h3 class="sai-h3">Co z&nbsp;toho plyne</h3>
+      <ul class="sai-list sm">
+        <li><b>Sklízej teď, dešifruj později:</b> co se dnes odposlechne, půjde jednou přečíst.</li>
+        <li>Google přechází na post-kvantové šifrování do <b>2029</b>. EU chce rizikové obory do <b>2030</b>.</li>
+        <li>NIST dnešní šifry po <b>2030</b> nedoporučí a&nbsp;po <b>2035</b> zakáže.</li>
+        <li>Klíče od kryptoměn jsou na řadě dřív: Google odhaduje <b>pod 500 tisíc qubitů a&nbsp;pár minut</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="lesson" style="margin-top:30px"><b>Pro nás:</b> nic nehoří. Cloudflare i&nbsp;Chrome už šifrují hybridně post-kvantově.</div>
+  <p class="sai-src">Zdroje: <b>Alice &amp; Bob, IACR ePrint 2026/2665</b> · <b>Gidney, Ekerå</b> 2019 · <b>Google Quantum AI</b> 31. 3. · <b>ScienceDaily</b> 23. 11. · <b>NIST IR 8547</b> · <b>EK</b>, PQC roadmap</p>
+  <aside class="notes">Možná jste zaznamenali titulky, že RSA je prolomené. Není. Odhad, kolik qubitů by na to bylo potřeba, spadl za sedm let z&nbsp;dvaceti milionů na zhruba dvacet tisíc, a&nbsp;to je ta zpráva. Jenže je to výpočet na papíře s&nbsp;optimistickými předpoklady. Nejvíc, co kdo předvedl, je asi sedmdesát logických qubitů a&nbsp;rozbité není nic. Proč to přesto řešit: data, která někdo nahraje dnes, může rozšifrovat za deset let. Proto státy a&nbsp;Google stanovily termíny 2029 až 2035. Pro nás konkrétně: weby na Cloudflare už post-kvantové šifrování mají, takže nic dělat nemusíme.</aside>
 </section>
 
 <!-- 4 -->
@@ -342,33 +466,19 @@
 
 <!-- 7 -->
 <section class="slide" data-part="A" data-who="david">
-  <h2>Velké modely na podzim 2026</h2>
-  <div class="tl">
-    <div class="m">
-      <h3>Anthropic · Claude</h3>
-      <ul>
-        <li><b>Fable 5.2</b> a&nbsp;Mythos 5.2 vyšly 9. 11.</li>
-        <li>o&nbsp;30 % rychlejší, o&nbsp;20 % levnější než 5.1</li>
-      </ul>
-    </div>
-    <div class="m">
-      <h3>OpenAI · GPT</h3>
-      <ul>
-        <li><b>GPT-6 Astra</b> vyšel 3. 9.</li>
-        <li>od října verze Sol a&nbsp;Luna v&nbsp;ChatGPT</li>
-      </ul>
-    </div>
-    <div class="m">
-      <h3>Google · Gemini</h3>
-      <ul>
-        <li><b>Gemini 4</b> je v&nbsp;post-trainingu</li>
-        <li>Google chce vydat ještě letos</li>
-      </ul>
-    </div>
+  <h2>Kdo je teď nahoře</h2>
+  <p class="sub">Nezávislý index, stav k&nbsp;7. 12. Cena v&nbsp;USD za milion tokenů.</p>
+  <div class="rows sai-rank">
+    <div class="r"><span>Claude Fable 5.2 · 8/40</span><div class="bar"><i class="grow-x" style="width:65%;--i:0"></i></div><b>65</b></div>
+    <div class="r"><span>GPT-6.2 Astra · 8/40</span><div class="bar"><i class="grow-x" style="width:62%;--i:1"></i></div><b>62</b></div>
+    <div class="r"><span>Gemini 4 Neon · 3/15</span><div class="bar"><i class="grow-x" style="width:62%;--i:2"></i></div><b>62</b></div>
+    <div class="r"><span>Claude Opus 5.5 · ?/20</span><div class="bar"><i class="grow-x" style="width:59%;--i:3"></i></div><b>59</b></div>
+    <div class="r"><span>GPT-6.2 Sol · 2/10</span><div class="bar"><i class="grow-x" style="width:57%;--i:4"></i></div><b>57</b></div>
+    <div class="r"><span>Kimi K3.1 Pro · otevřený</span><div class="bar"><i class="rc grow-x" style="width:47%;--i:5"></i></div><b>47</b></div>
   </div>
-  <div class="lesson"><b>Co z&nbsp;toho plyne:</b> špička se mění každé dva až tři měsíce. Stavět na nástrojích, které model vyměnit umí.</div>
-  <p class="sai-src">Zdroje: <b>CNBC</b>, 9. 11. 2026 · <b>Axios</b>, 3. 9. 2026 · <b>OpenAI</b>, GPT-6 for everyone, 7. 10. 2026 · <b>9to5Google</b>, 24. 9. 2026</p>
-  <aside class="notes">Tři velcí hráči, tři velké modely. Detaily nejsou důležité, důležitý je rytmus: každých pár měsíců je nový nejlepší model. Mythos je kvůli kyberbezpečnosti jen pro ověřené firmy, OpenAI prodává GPT-6 jako generační skok a Gemini 4 zatím nemá datum ani ceny. Proto u&nbsp;nás LLM voláme přes OpenRouter, kde model vyměníme jedním řádkem.</aside>
+  <div class="lesson" style="margin-top:34px"><b>Co z&nbsp;toho plyne:</b> špička se mění každé dva až tři měsíce. Stavět na nástrojích, kde jde model vyměnit.</div>
+  <p class="sai-src">Zdroje: <b>Artificial Analysis</b>, Intelligence Index, 7. 12. 2026 · ceny: <b>anthropic.com</b>, 9. 11. · <b>openai.com</b>, 17. 11. · <b>blog.google</b>, 18. 11. 2026</p>
+  <aside class="notes">Tohle je nezávislý žebříček, ne marketing výrobců. Nahoře je Claude Fable 5.2, těsně za ním GPT-6.2 a&nbsp;Gemini 4. Rozdíly mezi trojkou jsou malé a&nbsp;za tři měsíce bude pořadí jiné. Všimněte si cen: Gemini Neon a&nbsp;GPT Sol jsou za zlomek ceny a&nbsp;jen o&nbsp;pár bodů horší. Nejlepší otevřený model je o&nbsp;osmnáct bodů pozadu. Proto stavíme na nástrojích jako Claude Code a&nbsp;MCP, kde se model dá vyměnit.</aside>
 </section>
 
 <!-- 8 -->
@@ -413,9 +523,9 @@
   <div class="sai-media">
     <div>
       <ul class="sai-list">
-        <li><b>Kling 3.0</b> (Kuaishou, 5. 2.): nativní 4K a&nbsp;vícejazyčný zvuk.</li>
-        <li><b>Seedance 2.0</b> (ByteDance, 12. 2.): chválí ho i&nbsp;producent Black Myth: Wukong.</li>
-        <li><b>Veo 3.1</b> (Google): 4K, verze Lite od 0,05 USD za sekundu.</li>
+        <li><b>MAGI-2</b> (Sand AI, 24. 11.): 30 s ve 1080p se zvukem, až 20 referencí včetně videa.</li>
+        <li><b>Kling 4.0</b> (Kuaishou, 15. 10.): 30 s naráz, 15 referencí, vlastní MCP pro agenty.</li>
+        <li><b>Seedance 2.5</b> (ByteDance, léto): až 50 referencí, úpravy podle časů ve videu.</li>
       </ul>
       <div class="lesson"><b>A&nbsp;naopak:</b> API pro Sora 2 skončilo 24. 9. 2026. Proto video generujeme přes Higgsfield, který má modelů víc.</div>
     </div>
@@ -424,7 +534,7 @@
       <figcaption><b>Kling 2.6</b> přes Higgsfield: 5 s z&nbsp;jednoho obrázku, bez zvuku. Landing page CPI testu Black Sails.</figcaption>
     </figure>
   </div>
-  <p class="sai-src">Zdroje: <b>WaveSpeed</b>, AI video generation news 2026 · <b>Magic Hour</b>, AI video model release tracker 2026 (listopad 2026) · Video: <b>CPI Black Sails, AI-ASSETS.md</b></p>
+  <p class="sai-src">Zdroje: <b>sand.ai</b>, MAGI-2, 24. 11. 2026 · <b>Let's Data Science</b>, Kling 4.0, 15. 10. 2026 · <b>ByteDance Seed</b>, Seedance 2.5, 31. 7. 2026 · Video: <b>CPI Black Sails, AI-ASSETS.md</b></p>
   <aside class="notes">Video letos udělalo velký skok: model vygeneruje obraz i&nbsp;zvuk najednou, ve 4K. Pro marketing a&nbsp;UA to znamená rychlejší kreativy. Zároveň i&nbsp;OpenAI svůj video model po roce stáhl, proto nestavíme workflow na jednom modelu. Vpravo je skutečně vygenerované video z&nbsp;našeho CPI testu Black Sails: Kling 2.6 přes Higgsfield udělal z&nbsp;jednoho obrázku pětisekundový záběr, za zhruba pět kreditů. Je to starší model bez zvuku, ale na landing page stačil.</aside>
 </section>
 
@@ -433,22 +543,24 @@
   <h2>3D a&nbsp;celé světy z&nbsp;promptu</h2>
   <div class="sai-two" style="margin-top:50px">
     <div>
-      <h3 class="sai-h3">Project Genie · Google DeepMind</h3>
+      <h3 class="sai-h3">Genie 4 · Google DeepMind, 27. 10.</h3>
       <ul class="sai-list sm">
-        <li>Svět z&nbsp;textu, dá se v&nbsp;něm chodit.</li>
-        <li>Zatím <b>60 sekund</b> v&nbsp;720p. Výzkum, ne nástroj.</li>
+        <li>Hratelný svět z&nbsp;textu nebo obrázku, <b>v&nbsp;reálném čase a&nbsp;se zvukem</b>.</li>
+        <li>Počasí, kameru i&nbsp;postavy měníš promptem za běhu.</li>
+        <li>DeepMind sám píše: <b>prototyp hry dřív, než napíšeš kód</b>. Zatím jen pro testery.</li>
       </ul>
     </div>
     <div>
       <h3 class="sai-h3">3D modely pro hry</h3>
       <ul class="sai-list sm">
-        <li><b>Tripo, Meshy, Rodin, Hunyuan3D</b>: model s&nbsp;texturou z&nbsp;obrázku, některé i&nbsp;s&nbsp;kostrou.</li>
+        <li><b>Hy3D 3.6, Meshy 7.5, Tripo H3.5</b>: všechny vyšly v&nbsp;týdnu 24. až 27. 11.</li>
+        <li>Model s&nbsp;texturou z&nbsp;obrázku, některé i&nbsp;s&nbsp;kostrou a&nbsp;animací.</li>
         <li>My máme 3D přes <b>Higgsfield</b>.</li>
       </ul>
     </div>
   </div>
   <p class="sai-big">Props, ikony a&nbsp;pozadí z&nbsp;AI <span>ano.</span><br>Hru z&nbsp;jednoho promptu ne.</p>
-  <p class="sai-src">Zdroje: <b>Google blog</b>, Project Genie, 29. 1. 2026 · <b>TechCrunch</b>, 29. 1. 2026 · <b>Tech Insider</b>, srovnání 3D generátorů, 4. 11. 2026</p>
+  <p class="sai-src">Zdroje: <b>Google DeepMind</b>, Genie 4, 27. 10. 2026 · <b>TechNode</b>, Hy3D 3.6, 27. 11. 2026</p>
   <aside class="notes">Genie je fascinující, ale je to výzkumná hračka na minutu; TechCrunch píše, že je někdy úžasná a&nbsp;jindy úplně mimo. Pro nás jsou užitečnější 3D generátory: z&nbsp;obrázku udělají model s&nbsp;texturou. Vlastní 3D model z&nbsp;AI zatím nemáme čím ukázat, proto tu žádný obrázek není; kdo na jamu nějaký vygeneruje, ukáže ho na večírku. Na jamu tím ušetříte hodiny modelování drobností, hru ale postavíte v&nbsp;enginu.</aside>
 </section>
 
@@ -460,13 +572,13 @@
       <h3>Používá</h3>
       <ul>
         <li>Nejvíc v <b>provozu a&nbsp;businessu (63 %)</b>, <b>marketingu (51 %)</b> a <b>programování (48 %)</b>.</li>
-        <li>Ve free-to-play a&nbsp;na mobilu víc než průměr.</li>
+        <li>Nejvíc ji používají <b>mobil a&nbsp;free-to-play</b>.</li><li><b>34 %</b> lidí z&nbsp;oboru přišlo za dva roky o&nbsp;práci.</li>
       </ul>
     </div>
     <div>
       <h3>Bojí se</h3>
       <ul>
-        <li><b>52 %</b> si myslí, že generativní AI oboru škodí. O&nbsp;rok dřív 30 %.</li>
+        <li><b>55 %</b> si myslí, že generativní AI oboru škodí.</li>
         <li>Jen <b>7 %</b> říká, že je pro obor dobrá.</li>
       </ul>
     </div>
@@ -474,6 +586,27 @@
   <div class="lesson"><b>Náš postoj:</b> AI bereme na nudnou a&nbsp;opakovanou práci, aby lidi měli čas na to, co dělá hru dobrou. Rozhoduje vždycky člověk.</div>
   <p class="sai-src">Zdroje: <b>GDC State of the Industry</b>, přes GamingOnLinux, 13. 11. 2026 · <b>GDC 2026 State of the Game Industry</b>, leden 2026 (2 300+ respondentů), přes TechSpot a&nbsp;80.lv</p>
   <aside class="notes">Tohle je férový obrázek: lidé v&nbsp;herním oboru AI používají čím dál víc a&nbsp;zároveň se jí čím dál víc bojí. Negativní názor roste už třetí rok: 18, 30 a&nbsp;teď 52 procent. Obojí je pochopitelné. U&nbsp;nás je AI nástroj, ne náhrada lidí. Kdo s&nbsp;ní umí, je prostě rychlejší.</aside>
+</section>
+
+<!-- steam -->
+<section class="slide" data-part="A" data-who="david">
+  <h2>Steam: polovina nových her přiznává AI</h2>
+  <div class="split" style="align-items:start;margin-top:60px">
+    <div>
+      <div class="hero-n num cyan" style="font-size:200px">49,9 %</div>
+      <p class="sub" style="font-size:34px">nových her na Steamu v&nbsp;říjnu přiznalo AI obsah. V&nbsp;roce 2024 to bylo 13 %.</p>
+    </div>
+    <div>
+      <ul class="sai-list">
+        <li>Hra s&nbsp;AI štítkem se ke 100 recenzím dostane jen <b>zhruba v&nbsp;polovině případů</b> proti ostatním. Víc her, ne víc hitů.</li>
+        <li><b>The Big Walk</b> přiznal 10 řádků kódu od chatbota a&nbsp;dostal 400 negativních recenzí za dva dny.</li>
+        <li><b>EU AI Act:</b> od 2. 8. musí být jasné, že mluvíš s&nbsp;AI. Od 2. 12. se výstupy generátorů strojově značí.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="lesson"><b>Pro nás:</b> pravidla obchodů a&nbsp;AI Actu dodržíme. Rozhoduje kvalita hry, AI je nástroj.</div>
+  <p class="sai-src">Zdroje: <b>Dexerto</b> a&nbsp;<b>Fragwyz</b>, tři roky AI na Steamu, 2. 11. 2026 · <b>Gigazine</b>, 13. 11. 2026 · <b>artificialintelligenceact.eu</b>, Digital Omnibus</p>
+  <aside class="notes">Na Steamu už polovina nových her přiznává AI obsah. Ale pozor na druhé číslo: hry s&nbsp;AI štítkem se k&nbsp;první stovce recenzí dostanou jen asi v&nbsp;polovině případů. AI tedy přináší víc her, ne víc hitů. A&nbsp;hráči jsou citliví: studio House House přiznalo, že chatbot opravil deset řádků kódu stínů, a&nbsp;dostalo čtyři stovky negativních recenzí, i&nbsp;když hra zůstala velmi kladně hodnocená. K&nbsp;tomu EU: od srpna platí transparentnost a&nbsp;od minulého týdne se výstupy generátorů musí značit. Pro nás: pravidla dodržíme a&nbsp;rozhoduje kvalita hry.</aside>
 </section>
 
 <!-- 13 -->
@@ -605,6 +738,94 @@
   </div>
   <p class="sai-src">Zdroj: repo NoxEngine (README, docs/guides), pravidla GameJamu</p>
   <aside class="notes">NoxEngine je engine, kde každá věc jde ovládat přes MCP, celkem 174 příkazů. Na screenshotu je editor s&nbsp;Warcampem, první hrou v&nbsp;enginu, a&nbsp;dole konzole s&nbsp;příkazy, které poslal agent. Agent tedy nepíše kód naslepo, ale hru si sám zahraje a&nbsp;podívá se na ni. Čoud k&nbsp;enginu řekne víc v&nbsp;další přednášce.</aside>
+</section>
+
+<!-- rok v cislech -->
+<section class="slide" data-part="B" data-who="david">
+  <h2>Rok 2026 v&nbsp;číslech</h2>
+  <div class="sai-nums">
+    <div><b>65</b><p>webů a&nbsp;služeb na Cloudflare. Deploy trvá kolem 9 sekund.</p></div>
+    <div><b>867</b><p>commitů do NoxEngine za 36 dní. Čoud a&nbsp;David s&nbsp;agenty.</p></div>
+    <div><b>12</b><p>her v&nbsp;NoxEngine za pět týdnů.</p></div>
+    <div><b>530</b><p>kol kritika v&nbsp;Gauntletu, každé zapsané v&nbsp;ledgeru.</p></div>
+    <div><b>66</b><p>CPI reklam z&nbsp;jedné šablony v&nbsp;Remotion.</p></div>
+    <div><b>12×</b><p>levnější klik na instalaci v&nbsp;CPI testu. Červen 137 Kč, listopad 11 Kč.</p></div>
+    <div><b>133</b><p>commitů do NoxHubu od Feedback agenta, bez člověka u&nbsp;klávesnice.</p></div>
+    <div><b>58</b><p>nástrojů v&nbsp;našem MCP: BigQuery, wiki, úkoly, A/B testy, nábor.</p></div>
+  </div>
+  <p class="sai-src">Zdroje: Cloudflare API účtu NOXGAMES · <b>git log</b> NoxEngine, NoxEngine_Games, NoxHub · <b>GAUNTLET_LEDGER.md</b> · <b>media/cpi/</b> · <b>CPI-kola-cerven-vs-listopad-exec.pdf</b> (24. 11.)</p>
+  <aside class="notes">Pár čísel, ať je vidět, že tohle není teorie. Šedesát pět webů a&nbsp;služeb na Cloudflare, od webu jamu po landing pages CPI testů. Engine, ve kterém budete dělat jam, má za pět týdnů skoro devět set commitů a&nbsp;dvanáct her. Kritik v&nbsp;Gauntletu proběhl přes pět set kol. A&nbsp;číslo, které má přímý dopad na byznys: klik na instalaci v&nbsp;CPI testu jsme zlevnili dvanáctkrát, protože prototyp, reklamy i&nbsp;landing page dnes udělá agent za odpoledne.</aside>
+</section>
+
+<!-- rychlost -->
+<section class="slide" data-part="B" data-who="david">
+  <h2>Zadání večer, hratelná hra ráno</h2>
+  <div class="sai-tbl">
+    <div class="h"><span>Zadání</span><span>Čas</span><span>Výsledek</span></div>
+    <div><span><b>Block Merge:</b> dvě fotky krabice se stavebnicí od Jirky</span><em>2,5 h</em><span>hratelná 3D merge hra na webu, 15 aut, 4 kola Gauntletu</span></div>
+    <div><span><b>Remaky merge her</b> v&nbsp;NoxEngine s&nbsp;původními assety</span><em>do 20 h</em><span>5 hratelných her na webu, výběr podle dat z&nbsp;NoxHubu</span></div>
+    <div><span><b>Dvě sady CPI testů</b>, tři témata na hru</span><em>4 h</em><span>2 nové skiny, 18 reklam, úkoly v&nbsp;NoxHubu</span></div>
+    <div><span><b>Crownhold:</b> 3D strategie ve stylu Kingshotu</span><em>7,5 h</em><span>hratelný web, 17 minut úvodu</span></div>
+    <div><span><b>UGC mapy</b> v&nbsp;Hexapolisu, Unity přes MCP</span><em>1 den</em><span>23 z&nbsp;23 kroků prošlo proti produkci</span></div>
+    <div><span><b>Web GameJamu</b> s&nbsp;účty, MCP a&nbsp;hlasováním</span><em>3 h</em><span>9 400 řádků včetně čtyř decků, pak 3 kola kritiky</span></div>
+  </div>
+  <p class="sai-src">Zdroje: časy ze session Claude Code a&nbsp;git logu, 12. 11. až 5. 12. 2026 · block-merge, nox-merge, crownhold, nox-gamejam (.studio-0b0.workers.dev)</p>
+  <aside class="notes">Tohle jsou skutečné zakázky z&nbsp;posledního měsíce s&nbsp;časy z&nbsp;logů. Jirka poslal večer dvě fotky krabice se stavebnicí a&nbsp;za dvě a&nbsp;půl hodiny byla na webu hratelná merge hra, kterou kritik čtyřikrát vrátil, než řekl naše. Remaky starých merge her přes noc. Neříkám, že je to hotová hra do obchodu. Říkám, že prototyp, o&nbsp;kterém se dřív mluvilo týden, dnes vidíme druhý den hratelný a&nbsp;rozhodujeme podle něj.</aside>
+</section>
+
+<!-- mimo hry -->
+<section class="slide" data-part="B" data-who="david">
+  <h2>Totéž mimo hry</h2>
+  <p class="sub">Stejný postup na webových aplikacích a&nbsp;zakázkách mimo NOXGAMES. Jeden člověk, za rok.</p>
+  <div class="sai-tbl">
+    <div class="h"><span>Co</span><span>Čas</span><span>Výsledek</span></div>
+    <div><span><b>Aplikace pro trenéry:</b> kalendář, docházka, video s&nbsp;kreslením, AI kvízy</span><em>1 den</em><span>verze 1 venku, k&nbsp;tomu 30s reklama v&nbsp;Remotion</span></div>
+    <div><span><b>Radar veřejných zakázek</b> s&nbsp;hodnocením, jestli se vyplatí</span><em>3 h 20 min</em><span>sám hlídá každé 2 hodiny a&nbsp;posílá e-mail</span></div>
+    <div><span><b>3D programování robota</b> pro základní školy</span><em>3 h</em><span>z&nbsp;„máš nápad?“ na veřejný web</span></div>
+    <div><span><b>Dva produkční systémy</b> z&nbsp;vlastních serverů na Cloudflare</span><em>3 dny</em><span>staré servery zrušené</span></div>
+    <div><span><b>Maskot do reklamy:</b> z&nbsp;plochého loga 3D postava ve skutečném videu</span><em>312 kr.</em><span>89s promo s&nbsp;českým hlasem</span></div>
+  </div>
+  <p class="sai-src">Zdroje: git log a&nbsp;session Claude Code, 2026 · celkem zhruba 83 aplikací na Cloudflare, 1&nbsp;194 commitů za 186 dní</p>
+  <aside class="notes">A&nbsp;aby to nevypadalo, že to funguje jen na hry: stejný postup používám na webové aplikace a&nbsp;zakázky mimo NOXGAMES. Za rok zhruba osmdesát aplikací na Cloudflare. Aplikace pro trenéry od prvního commitu po verzi jedna za den, radar veřejných zakázek za odpoledne. Pointa je stejná: úzké hrdlo už není psaní kódu, ale vědět, co chci, a&nbsp;umět to zkontrolovat.</aside>
+</section>
+
+<!-- autonomni agenti -->
+<section class="slide" data-part="B" data-who="david">
+  <h2>Agent, který pracuje, když spíme</h2>
+  <div class="sai-flow">
+    <div class="s"><div class="n">1</div><p><b>Feedback</b>Kdokoliv napíše v&nbsp;NoxHubu, co mu vadí.</p></div>
+    <div class="s"><div class="n">2</div><p><b>Třídění</b>Levný model rozhodne, jestli to jde udělat sám.</p></div>
+    <div class="s"><div class="n">3</div><p><b>Builder a&nbsp;kritik</b>Claude Code bez okna na vlastní větvi.</p></div>
+    <div class="s"><div class="n">4</div><p><b>Pojistky</b>Jen UI, žádné migrace, přihlášení ani knihovny.</p></div>
+    <div class="s"><div class="n">5</div><p><b>Kontroly</b>Typecheck a&nbsp;hlídání přístupů.</p></div>
+    <div class="s"><div class="n">6</div><p><b>Staging</b>Push a&nbsp;zpráva na Discord. Do produkce pouští člověk.</p></div>
+  </div>
+  <div class="lesson" style="margin-top:70px"><b>133 commitů od srpna.</b> Vedle něj běží agent na nábor: přečte e-mail kandidáta, připraví odpověď, člověk ji schválí.</div>
+  <p class="sai-src">Zdroj: <b>NoxHub/tools/feedback-agent/AGENT_POLICY.md</b> · <b>NoxHub/tools/jobs-agent</b></p>
+  <aside class="notes">Tohle je úroveň tři z&nbsp;úvodu, agent, který běží sám. Když někdo v&nbsp;NoxHubu napíše připomínku, levný model ji roztřídí, a&nbsp;když jde udělat bez rizika, Claude Code ji naprogramuje na vlastní větvi s&nbsp;builderem a&nbsp;kritikem. Má tvrdé mantinely: smí jen na obrazovky, ne na databázi ani přihlášení. Projde kontrolami a&nbsp;skončí na stagingu, do produkce ho pouští člověk. Od srpna sto třicet tři commitů. Stejně funguje agent na nábor: připraví odpověď kandidátovi, ale odeslání schválí člověk.</aside>
+</section>
+
+<!-- naklady -->
+<section class="slide" data-part="B" data-who="david">
+  <h2>Kolik to stojí: lekce za 17 600 kreditů</h2>
+  <div class="sai-two">
+    <div>
+      <div class="sai-qn"><b>17 600</b><span>kreditů Higgsfieldu na video Seedance za den a&nbsp;půl</span></div>
+      <p class="sai-ex">Zhruba 120 klipů, z&nbsp;dvacetitisícového měsíčního balíku. Bez stropu v&nbsp;zadání.</p>
+      <div class="sai-qn" style="margin-top:40px"><b class="cy">12,5</b><span>kreditu za 5 s videa z&nbsp;MAGI-2. Seedance stojí kolem 35.</span></div>
+    </div>
+    <div>
+      <h3 class="sai-h3">Pravidla od té doby</h3>
+      <ul class="sai-list sm">
+        <li><b>Obrázky</b> jsou v&nbsp;předplatném neomezené. Generuj klidně.</li>
+        <li><b>Video, 3D a&nbsp;rig</b> stojí kredity. Až po dotazu a&nbsp;s&nbsp;rozpočtem v&nbsp;zadání.</li>
+        <li>Nejdřív <b>knihovna</b>: 309 koupených Unity balíčků v&nbsp;NoxLib.</li>
+        <li>Agentovi napiš <b>strop</b>: <q>maximálně 200 kreditů, pak se zeptej</q>.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="sai-src">Zdroje: Higgsfield, 30. 11. až 1. 12. 2026 · <b>media/cpi/ads.json</b> (MAGI-2 hook) · <b>NoxEngine/docs/ASSETS.md</b></p>
+  <aside class="notes">Poctivá lekce. Za den a&nbsp;půl odešlo sedmnáct tisíc kreditů z&nbsp;dvaceti na videa v&nbsp;Seedance, protože v&nbsp;zadání nebyl strop. Od té doby platí jednoduchá pravidla: obrázky jsou neomezené, video, 3D a&nbsp;rig až po dotazu, nejdřív sáhnout do knihovny koupených assetů a&nbsp;do každého zadání napsat strop. A&nbsp;dobrá zpráva: MAGI-2, který odpoledne ukážu, stojí zhruba třetinu.</aside>
 </section>
 
 <!-- 18 -->
@@ -759,6 +980,59 @@
   </div>
   <p class="sai-src">Zdroj: <b>gauntlets/G1_battle/GAUNTLET_LEDGER.md</b> (Warcamp, skin tribal, kola 1 a&nbsp;12, výřez místa střetu)</p>
   <aside class="notes">Tohle je Gauntlet loop, náš způsob kontroly kvality. Agent udělá část, pak ji hodnotí čerstvý kritik, který neviděl, jak vznikala. Porovná ji s&nbsp;referenční hrou, řekne jen naše nebo reference a&nbsp;pojmenuje největší mezeru. Agent ji opraví a&nbsp;jde se znovu. Vpravo výřezy ze skutečných snímků Warcampu, kroužek ukazuje místo střetu: v&nbsp;prvním kole se armády jen dotknou a&nbsp;kritik řekl, že zásahy nemají žádnou odezvu; ve dvanáctém kole jsou vidět záblesky zásahů a&nbsp;sloučená čísla poškození a&nbsp;verdikt zní naše. Stejně to funguje u&nbsp;videa: u&nbsp;traileru, který uvidíte za chvíli, kritik napsal, že hra je moc malá, protože 7 z&nbsp;8 záběrů byl jen malý telefon. Vy zadáváte a&nbsp;schvalujete.</aside>
+</section>
+
+<!-- gauntlet princip -->
+<section class="slide" data-part="D" data-who="david">
+  <h2>Gauntlet loop: princip, na kterém teď stavíme</h2>
+  <div class="sai-two">
+    <div>
+      <h3 class="sai-h3">Co smyčka potřebuje</h3>
+      <ul class="sai-list">
+        <li><b>Cíl</b> jako stav, který má platit. <q>Bitva je čitelná na telefonu.</q></li>
+        <li><b>Referenci</b>, kterou kritik otevře a&nbsp;položí vedle. Skutečná hra, ne <q>hezká grafika</q>.</li>
+        <li><b>Hranice:</b> kredity, čas a&nbsp;co agent nesmí. Po dvou stejných chybách změní postup.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sai-h3">Pravidla</h3>
+      <ul class="sai-list">
+        <li>Kdo práci udělal, <b>ji nehodnotí</b>.</li>
+        <li>Kritik má <b>čistou hlavu</b>: vidí jen zadání, referenci a&nbsp;výsledek.</li>
+        <li>Verdikt <b>naše, nebo reference</b> a&nbsp;jedna největší mezera. Žádné body z&nbsp;deseti.</li>
+        <li>Konec, až kritik vybere naše. <b>Nikdy po pevném počtu kol.</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="lesson" style="margin-top:50px"><b>Kde už běží:</b> remaky v&nbsp;NoxEngine (Hexapolis 26 kol), tři reskiny za jeden den, trailer Warcampu, klientské demo.</div>
+  <p class="sai-src">Původ: <b>Matt Shumer, Claude of Duty</b> (FPS v&nbsp;ThreeJS proti Call of Duty) · <b>robonuggets/gauntlet-loop</b> · u&nbsp;nás <b>docs/GAUNTLET_LOOP.md</b>, <b>NoxEngine/gauntlets/</b></p>
+  <aside class="notes">Kritik z&nbsp;minulého slajdu má jméno: Gauntlet loop. Je to princip, na kterém teď stavíme práci s&nbsp;agenty, a&nbsp;NoxEngine je na něm postavený celý, víc o&nbsp;tom řekne Čoud po obědě. Celý trik je v&nbsp;referenci: musí to být skutečná věc, kterou kritik otevře a&nbsp;položí vedle, jinak si srovnání vymyslí a&nbsp;schválí všechno. A&nbsp;nehodnotí se body, protože desetibodové skóre každé kolo samo leze nahoru. Jen naše, nebo reference, a&nbsp;co nejvíc chybí. Funguje to i&nbsp;mimo hry, třeba na dokumenty nebo web.</aside>
+</section>
+
+<!-- human reinforced gauntlet -->
+<section class="slide" data-part="D" data-who="david">
+  <h2>Human reinforced Gauntlet: posledním kritikem je expert</h2>
+  <svg class="sai-diagram" viewBox="0 0 1660 400" aria-label="Agent udělá, AI kritik porovná s referencí, lidský expert dá finální verdikt, jeho připomínka se zapíše do standardu a příští běh začíná odtamtud">
+    <rect class="box" x="0" y="30" width="320" height="170" rx="20"/>
+    <text class="t-h" x="34" y="100">Agent</text><text class="t-s" x="34" y="142">udělá screeny,</text><text class="t-s" x="34" y="174">video, kreativu</text>
+    <rect class="box" x="420" y="30" width="330" height="170" rx="20"/>
+    <text class="t-h" x="454" y="100">AI kritik</text><text class="t-s" x="454" y="142">proti referenci,</text><text class="t-s" x="454" y="174">dokud nevybere naše</text>
+    <rect x="850" y="30" width="360" height="170" rx="20" fill="rgba(255,189,74,0.14)" stroke="#ffbd4a" stroke-width="2"/>
+    <text class="t-h" x="884" y="100">Expert z&nbsp;oboru</text><text class="t-s" x="884" y="142">finální verdikt</text><text class="t-s" x="884" y="174">a&nbsp;co je špatně</text>
+    <rect x="1310" y="30" width="350" height="170" rx="20" fill="rgba(0,210,255,0.14)" stroke="#00d2ff" stroke-width="2"/>
+    <text class="t-h" x="1344" y="100">Standard</text><text class="t-s" x="1344" y="142">připomínka se zapíše</text><text class="t-s" x="1344" y="174">do skillu a&nbsp;pravidel</text>
+    <path class="wire" d="M320 115 H408"/><path d="M404 105 L419 115 L404 125Z" fill="#00d2ff"/>
+    <path class="wire" d="M750 115 H838"/><path d="M834 105 L849 115 L834 125Z" fill="#00d2ff"/>
+    <path class="wire" d="M1210 115 H1298"/><path d="M1294 105 L1309 115 L1294 125Z" fill="#00d2ff"/>
+    <path class="wire dash" d="M1485 200 V320 H160 V214"/><path d="M150 219 L160 204 L170 219Z" fill="#00d2ff"/>
+    <text class="lab" x="420" y="372">příští běh začíná s&nbsp;lepším standardem</text>
+  </svg>
+  <div class="sai-steps">
+    <div><b>5 připomínek</b><p>První běh. Ondra opravuje screeny, Ruda videa, Richi kreativy.</p></div>
+    <div><b>1 připomínka</b><p>Po pár bězích. Co expert řekl, už agent ví.</p></div>
+    <div><b>Napoprvé</b><p>Cíl. Expert nastavuje laťku, nedělá ručně.</p></div>
+  </div>
+  <aside class="notes">Tohle je vylepšená verze, na které teď pracujeme. AI kritik stačí na to, co jde porovnat s&nbsp;referencí. Ale vkus, který máme ve firmě, ten má Ondra u&nbsp;screenů a&nbsp;ASO, Ruda u&nbsp;videí, Richi u&nbsp;kreativ. Proto je u&nbsp;každého kroku posledním kritikem člověk z&nbsp;oboru. Jeho připomínka se nezahodí, zapíše se do standardu, ze kterého agent příště vychází. Napoprvé to bude pět připomínek, po pár bězích jedna a&nbsp;cíl je, aby to sedělo napoprvé. Expert tím nepřichází o&nbsp;práci, posouvá se do role toho, kdo nastavuje kvalitu svého oboru, a&nbsp;jeho vkus se škáluje na deset her místo jedné. Pozor, tohle ještě nemáme všude, začínáme u&nbsp;CPI balíků z&nbsp;NoxEngine.</aside>
 </section>
 
 <!-- 26b -->
@@ -1030,7 +1304,7 @@ claude mcp add --transport http \
       <span class="url">nox-gamejam.<br>studio-0b0.workers.dev</span>
     </div>
   </div>
-  <aside class="notes">Tohle si nechte na očích. Čtyři věci na dnešní odpoledne: účet a&nbsp;tým, Claude Code, MCP enginu i&nbsp;webu jamu s&nbsp;tokenem z&nbsp;profilu a&nbsp;screenshot běžící hry od agenta. Kdo neprogramuje, udělá první dva a&nbsp;zbytek nastavíme s&nbsp;Čoudem. QR kód vede na web jamu. Nástroje máme, teď potřebujeme vaše nápady. Prostor na otázky; po přestávce pokračuje přednáška o&nbsp;SharedBackendu a&nbsp;NoxEngine.</aside>
+  <aside class="notes">Tohle si nechte na očích. Čtyři věci na dnešní odpoledne: účet a&nbsp;tým, Claude Code, MCP enginu i&nbsp;webu jamu s&nbsp;tokenem z&nbsp;profilu a&nbsp;screenshot běžící hry od agenta. Kdo neprogramuje, udělá první dva a&nbsp;zbytek nastavíme s&nbsp;Čoudem. QR kód vede na web jamu. Nástroje máme, teď potřebujeme vaše nápady. Prostor na otázky; pak oběd a&nbsp;ve 12:00 pokračuje přednáška o&nbsp;SharedBackendu a&nbsp;NoxEngine.</aside>
 </section>
 
 </div></div>
