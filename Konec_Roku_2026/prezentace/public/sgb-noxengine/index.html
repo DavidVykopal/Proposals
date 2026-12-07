@@ -66,8 +66,8 @@
 .sgbn-tl4 { grid-template-columns: repeat(4, 1fr); gap: 36px; }
 .sgbn-tl4 li { font-size: 25px; }
 
-.sgbn-vs { margin-top: 50px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 60px; font-size: 27px; line-height: 1.35; }
-.sgbn-vs > div { padding: 19px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+.sgbn-vs { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 60px; font-size: 25px; line-height: 1.3; }
+.sgbn-vs > div { padding: 15px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
 .sgbn-vs .h { font: 800 30px Montserrat, sans-serif; color: #fff; border-bottom: 2px solid rgba(255, 255, 255, 0.3); padding-top: 0; }
 .sgbn-vs .h.n { color: var(--cyan); }
 .sgbn-vs b { color: #fff; font-weight: 600; }
@@ -192,6 +192,43 @@
   .sgbn-pipe > div { border-top: 4px solid var(--cyan, #4fd3ff); padding-top: 22px; font-size: 24px; line-height: 1.4; }
   .sgbn-pipe .n { display: block; font-family: Montserrat, sans-serif; font-size: 54px; font-weight: 800; color: var(--cyan, #4fd3ff); line-height: 1; margin-bottom: 14px; }
   .sgbn-pipe b { display: block; font-family: Montserrat, sans-serif; font-size: 30px; margin-bottom: 8px; }
+
+/* feature slides: why + how */
+.sgbn-why { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 80px; margin-top: 34px; align-items: start; }
+.sgbn-why .k { font: 800 22px Montserrat, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); margin: 0 0 18px; }
+.sgbn-why .p { font-size: 36px; line-height: 1.36; color: #fff; margin: 0; }
+.sgbn-why .p + .p { margin-top: 22px; font-size: 27px; line-height: 1.42; color: var(--muted); }
+.sgbn-why .p b { color: var(--cyan); font-weight: 600; }
+.sgbn-why .sgbn-list.sm { gap: 12px; }
+.sgbn-why .sgbn-list.sm li { font-size: 25px; }
+/* determinism flow */
+.sgbn-det { display: grid; grid-template-columns: 1fr 70px 1fr 70px 1fr; margin-top: 54px; align-items: stretch; }
+.sgbn-det .b { padding: 30px 34px; border-radius: 20px; border: 2px solid var(--line); background: rgba(0, 210, 255, 0.05); }
+.sgbn-det .b.hi { border-color: var(--cyan); background: rgba(0, 210, 255, 0.1); }
+.sgbn-det .b b { display: block; font: 800 34px/1.15 Montserrat, sans-serif; color: #fff; margin-bottom: 12px; }
+.sgbn-det .b p { margin: 0; font-size: 25px; line-height: 1.42; color: var(--muted); }
+.sgbn-det svg { width: 70px; height: 40px; align-self: center; stroke: var(--cyan); fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sgbn-map4 { grid-template-columns: repeat(4, 1fr); gap: 40px 46px; }
+.sgbn-map4 h3 { font-size: 30px; }
+.sgbn-map4 p { font-size: 27px; }
+/* feature grid */
+.sgbn-feat { display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px 40px; margin-top: 44px; }
+.sgbn-feat div { border-top: 3px solid var(--line); padding-top: 14px; }
+.sgbn-feat b { display: block; font: 800 26px Montserrat, sans-serif; color: #fff; margin-bottom: 6px; }
+.sgbn-feat p { margin: 0; font-size: 21px; line-height: 1.4; color: var(--muted); }
+.sgbn-nums4 { grid-template-columns: repeat(4, auto); gap: 80px; }
+.sgbn-nums4 b { font-size: 96px; }
+/* two audiences: tech detail + business meaning */
+.sgbn-dual { display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px; margin-top: 36px; }
+.sgbn-dual > div { padding: 16px 26px 18px; border-radius: 16px; }
+.sgbn-dual span { display: block; font: 800 17px Montserrat, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
+.sgbn-dual p { margin: 0; }
+.sgbn-dual .t { background: rgba(0, 10, 25, 0.6); border: 1px solid var(--line); }
+.sgbn-dual .t span { color: var(--cyan); }
+.sgbn-dual .t p { font: 500 19px/1.55 'JetBrains Mono', ui-monospace, monospace; color: #cfe6ff; }
+.sgbn-dual .m { background: rgba(255, 189, 74, 0.08); border: 1px solid rgba(255, 189, 74, 0.42); }
+.sgbn-dual .m span { color: var(--amber); }
+.sgbn-dual .m p { font-size: 23px; line-height: 1.42; color: #fff; }
 </style>
 <script>window.DECK = { parts: [['A', 'Proč'], ['B', 'SharedGameBackend'], ['C', 'NoxEngine'], ['D', 'Jak začít na jamu'], ['E', 'Kam to roste']] };</script>
 </head>
@@ -213,12 +250,12 @@
   <h2>Program</h2>
   <div class="agenda sgbn-agenda">
     <div class="row"><span class="l">A</span><b>Proč to vůbec děláme</b><span><span class="who david">David</span></span><span class="t">4 min</span></div>
-    <div class="row"><span class="l">B</span><b>SharedGameBackend: proč a&nbsp;co umí</b><span><span class="who david">David</span></span><span class="t">10 min</span></div>
-    <div class="row"><span class="l">C</span><b>NoxEngine: engine pro agenty</b><span><span class="who czode">Čoud</span></span><span class="t">14 min</span></div>
+    <div class="row"><span class="l">B</span><b>SharedGameBackend: proč a&nbsp;co umí</b><span><span class="who david">David</span></span><span class="t">20 min</span></div>
+    <div class="row"><span class="l">C</span><b>NoxEngine: engine pro agenty</b><span><span class="who czode">Čoud</span></span><span class="t">25 min</span></div>
     <div class="row"><span class="l">D</span><b>Jak začít na GameJamu</b><span><span class="who czode">Čoud</span><span class="who david">David</span></span><span class="t">8 min</span></div>
     <div class="row"><span class="l">E</span><b>Kam to roste, otázky</b><span><span class="who david">David</span></span><span class="t">3 min a&nbsp;dál</span></div>
   </div>
-  <aside class="notes">Zhruba 40 minut a&nbsp;pak otázky. Část D je praktická: po ní byste měli umět založit hru, pustit editor a&nbsp;mluvit s&nbsp;agentem přímo v&nbsp;editoru. Kdo nepíše v&nbsp;terminálu, nemusí se bát, instalaci s&nbsp;vámi projdeme hned po přednášce.</aside>
+  <aside class="notes">Zhruba hodina a&nbsp;pak otázky. Část D je praktická: po ní byste měli umět založit hru, pustit editor a&nbsp;mluvit s&nbsp;agentem přímo v&nbsp;editoru. Kdo nepíše v&nbsp;terminálu, nemusí se bát, instalaci s&nbsp;vámi projdeme hned po přednášce.</aside>
 </section>
 
 <!-- 3 -->
@@ -301,7 +338,7 @@
     <div style="--k: var(--ok)"><h3>Peníze</h3><p>ověření nákupů Google, Apple a&nbsp;Xsolla, webshop k&nbsp;NOX ID, reklamy na naše další hry</p></div>
     <div style="--k: var(--amber)"><h3>Obsah a&nbsp;marketing</h3><p>mapy od hráčů v&nbsp;Map Studiu, stránky CPI testů, Gen Studio na assety</p></div>
   </div>
-  <p class="sgbn-lead" style="margin-top:70px">Pro každou novou hru to jsou týdny práce, které odpadnou.</p>
+  <p class="sgbn-lead" style="margin-top:70px">Pro každou novou hru to jsou týdny práce, které odpadnou. Za chvíli projdeme každou část zvlášť.</p>
   <aside class="notes">Hráče, klany a&nbsp;žebříčky jsme viděli, tohle je zbytek. Nemusíte si to pamatovat, důležité je, že většinu věcí, které hra potřebuje online, už máme na jednom místě a&nbsp;nemusíme je stavět znovu. Backend nese i&nbsp;UGC v&nbsp;Hexapolisu: Map Studio na webu s&nbsp;AI chatbotem a&nbsp;moderací. Agent v&nbsp;Claude Code umí backend ovládat přes MCP, třeba vygenerovat mapu z&nbsp;obrysu země nebo založit CPI test a&nbsp;číst jeho výsledky.</aside>
 </section>
 
@@ -341,6 +378,236 @@
     <p class="sgbn-small">Ukázková data z&nbsp;lokálního prostředí.</p>
   </div>
   <aside class="notes">Celý tým pracuje v&nbsp;jednom dashboardu a&nbsp;ten hlídá i&nbsp;kvalitu testů. Tady je přehled hry: rollouty a&nbsp;testy, a&nbsp;vpravo detail experimentu, který backend sám zastavil, protože rozdělení hráčů do skupin nesedělo s&nbsp;nastavením (odborně SRM, sample ratio mismatch). Cíl je, abyste odpověď na otázku, co se děje ve hře a&nbsp;co změnit, našli bez opuštění dashboardu.</aside>
+</section>
+
+<section class="slide" data-part="B" data-who="david">
+  <h2>NOX ID: hráč patří nám, ne jedné hře</h2>
+  <div class="sgbn-why">
+    <div>
+      <p class="k">Proč</p>
+      <p class="p">Hráče, kterého jednou získáme, nechceme ztratit s&nbsp;koncem jedné hry. Další hru mu nabídneme jako <b>známému</b>, ne jako cizímu.</p>
+      <p class="p">Úspěchy a&nbsp;statistiky ze všech her se sčítají na jednom profilu. Hráč má důvod zůstat v&nbsp;našem portfoliu.</p>
+    </div>
+    <div>
+      <p class="k">Jak to funguje</p>
+      <ul class="sgbn-list sm">
+        <li><b>jeden profil</b> propojí účty hráče ze všech našich her</li>
+        <li>přihlášení kódem z&nbsp;e-mailu, nebo přes <b>Google a&nbsp;Apple</b> s&nbsp;ověřeným podpisem</li>
+        <li>achievementy, statistiky a&nbsp;profilová karta <b>napříč hrami</b></li>
+        <li>odměna za registraci a&nbsp;webshop s&nbsp;platbou přes Stripe</li>
+        <li>smazání účtu a&nbsp;export dat podle <b>GDPR</b> přímo ze hry</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sgbn-dual"><div class="t"><span>Pod kapotou</span><p>player_profile_links: jeden profil na organizaci (org_scope), účty her se k&nbsp;němu jen linkují. OTP přes webhook do sgb-otp-mailer (Cloudflare Email). Google a&nbsp;Apple ID tokeny ověřené proti JWKS v&nbsp;KV. Identita přes Google/Apple jen zakládá, nikdy nepřipojí cizí profil.</p></div><div class="m"><span>Co z&nbsp;toho máš</span><p>Hráče, kterého už známe, oslovíme další hrou přímo, místo abychom ho znovu kupovali v&nbsp;kampani. UA a&nbsp;vedení uvidí hodnotu hráče napříč hrami.</p></div></div>
+  <aside class="notes">NOX ID je cross-game účet v&nbsp;rámci celé firmy. Hráč si ho založí v&nbsp;jedné hře a&nbsp;další hra ho rovnou pozná, takže mu umíme nabídnout další titul i&nbsp;odměnu za přechod. Kód přijde e-mailem přes náš vlastní mailer, Google a&nbsp;Apple přihlášení ověřujeme podpisem. Smazání účtu a&nbsp;export dat jsou povinnost podle GDPR a&nbsp;obchodů, máme je vyřešené jednou pro všechny hry.</aside>
+</section>
+
+<section class="slide" data-part="B" data-who="david">
+  <h2>Nikdo nepřijde o&nbsp;postup</h2>
+  <div class="sgbn-why">
+    <div>
+      <p class="k">Proč</p>
+      <p class="p">Ztracený postup je nejrychlejší cesta k&nbsp;<b>odinstalaci</b> a&nbsp;jedné hvězdičce v&nbsp;obchodě.</p>
+      <p class="p">SGB proto hlídá účet a&nbsp;uloženou hru od první minuty, i&nbsp;když hráč nic nevyplní.</p>
+    </div>
+    <div>
+      <p class="k">Jak to funguje</p>
+      <ul class="sgbn-list sm">
+        <li>hráč hraje hned jako <b>host</b>, e-mail, Google nebo Apple připojí později</li>
+        <li>přihlášení vydrží <b>půl roku</b> a&nbsp;samo se obnovuje, host o&nbsp;účet nepřijde ani při výpadku sítě</li>
+        <li>uložená hra v&nbsp;cloudu s&nbsp;kontrolou verze: <b>dvě zařízení si postup nepřepíšou</b></li>
+        <li>ban nebo smazání účtu platí do zhruba <b>30 sekund</b></li>
+        <li>smazaný účet jde <b>14 dní</b> obnovit, pak se data vymažou</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sgbn-dual"><div class="t"><span>Pod kapotou</span><p>Access JWT 1&nbsp;h, refresh 180&nbsp;dní, týdenní rotace se 7denní grace. Savy v&nbsp;R2 s&nbsp;ETag/If-Match. Bany: tabulka user_blocks, každý isolate si ji načte jednou za 30&nbsp;s, takže 0 čtení D1 na request.</p></div><div class="m"><span>Co z&nbsp;toho máš</span><p>Méně ztracených hráčů, méně naštvaných recenzí a&nbsp;méně tiketů na supportu. Hráč může přejít na nový telefon a&nbsp;hrát dál.</p></div></div>
+  <aside class="notes">Základ, který hráč nevidí, dokud se nerozbije. Host účet vzniká automaticky, takže hráč nic nevyplňuje a&nbsp;přesto má postup v&nbsp;cloudu. Obnovovací token platí 180 dní a&nbsp;rotuje se, klient ho nesmí zahodit při chybě sítě, jinak by host o&nbsp;účet přišel. Uložení hry má kontrolu verze, takže když hraješ na telefonu i&nbsp;tabletu, starší zařízení novější postup nepřepíše.</aside>
+</section>
+
+<section class="slide" data-part="B" data-who="david">
+  <h2>Rozhodujeme podle dat, ne podle pocitu</h2>
+  <div class="sgbn-why">
+    <div>
+      <p class="k">Proč</p>
+      <p class="p">Každá změna ve hře je <b>hypotéza</b>. SGB ji pustí části hráčů a&nbsp;změří, jestli pomohla.</p>
+      <p class="p">Event ze hry nikdy nezdrží hráče: backend ho jen přijme a&nbsp;zpracuje ve frontě.</p>
+    </div>
+    <div>
+      <p class="k">Jak to funguje</p>
+      <ul class="sgbn-list sm">
+        <li>nastavení hry <b>na dálku</b>, změna dorazí do hry zhruba do minuty</li>
+        <li>eventy jdou přes frontu do <b>Analytics Engine</b> a&nbsp;do archivu</li>
+        <li><b>segmenty</b> hráčů podle pravidel, přepočet každých 6 hodin</li>
+        <li>A/B testy experimentů i&nbsp;funkcí: retence, konverze a&nbsp;příjem <b>se statistikou</b></li>
+        <li>backend sám pozná <b>špatně rozdělený test</b> a&nbsp;zastaví ho</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sgbn-dual"><div class="t"><span>Pod kapotou</span><p>Ingest validuje a&nbsp;balí eventy (≤&nbsp;96&nbsp;KB) do Queue, consumer zapisuje do Analytics Engine a&nbsp;R2 podle času eventu. Segmenty: vlastní jazyk pravidel, build po dávkách, atomická výměna generace. Config v&nbsp;cache: paměť 15&nbsp;s, KV 60&nbsp;s.</p></div><div class="m"><span>Co z&nbsp;toho máš</span><p>Nabídku, cenu nebo obtížnost otestuješ na části hráčů bez vývojáře a&nbsp;bez nového buildu. Výsledek má statistickou jistotu, ne dojem z&nbsp;grafu.</p></div></div>
+  <aside class="notes">Tohle je místo Firebase Remote Configu a&nbsp;A/B testů. Analytika nikdy nebrzdí hru: event se jen přijme, pošle do fronty a&nbsp;zpracuje se mimo požadavek hráče. Segmenty se počítají podle pravidel a&nbsp;přepočítávají každých šest hodin. Výsledky testů máme hned vedle nastavení, včetně kontroly rozdělení skupin, kterou jsme viděli v&nbsp;dashboardu.</aside>
+</section>
+
+<section class="slide" data-part="B" data-who="david">
+  <h2>Každý nákup ověřený a&nbsp;započítaný</h2>
+  <div class="sgbn-why">
+    <div>
+      <p class="k">Proč</p>
+      <p class="p">Falešný nákup je ztracený příjem a&nbsp;zkreslená čísla pro UA. Bez ověřeného příjmu <b>nevíme, která kampaň se vyplatí</b>.</p>
+      <p class="p">SGB proto každý nákup ověří u&nbsp;obchodu dřív, než hráč dostane odměnu.</p>
+    </div>
+    <div>
+      <p class="k">Jak to funguje</p>
+      <ul class="sgbn-list sm">
+        <li>Apple a&nbsp;Google ověřené <b>přímo u&nbsp;obchodu</b>, Xsolla přes podepsaný webhook</li>
+        <li>jedna účtenka patří <b>jednomu hráči</b>, sdílený nákup jiného účtu backend odmítne</li>
+        <li>vrácené peníze na Google Play nákup <b>samy odeberou</b></li>
+        <li>když obchod neodpoví, nákup počká a&nbsp;nepřidělí se naslepo</li>
+        <li>ověřený příjem jde automaticky do <b>Singularu</b> k&nbsp;vyhodnocení kampaní</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sgbn-dual"><div class="t"><span>Pod kapotou</span><p>StoreKit&nbsp;2 JWS ověřený lokálně proti Apple Root CA G3, Google Play API s&nbsp;acknowledge a&nbsp;RTDN přes Pub/Sub. Idempotence podle (store, transakce). Nové hry fail-closed. Hook → singular_outbox → S2S, retry každou minutu.</p></div><div class="m"><span>Co z&nbsp;toho máš</span><p>UA počítá ROAS ze skutečných peněz, ne z&nbsp;odhadů, a&nbsp;ví, kterou kampaň přidat a&nbsp;kterou vypnout. Finance: refundy se odečtou samy.</p></div></div>
+  <aside class="notes">Ověřování nákupů máme pro Apple, Google i&nbsp;Xsollu. Nová hra má ověřování zapnuté od začátku, starší hry ho zapínají postupně. Účtenku nejde použít dvakrát ani na jiném účtu, refundy na Google Play nákup zruší. A&nbsp;co je pro UA nejdůležitější: ověřený příjem jde sám do Singularu, takže ROAS kampaní počítáme ze skutečných peněz. Herní měna má vlastní účetní knihu, zůstatek nikdy nejde pod nulu.</aside>
+</section>
+
+<section class="slide" data-part="B" data-who="david">
+  <h2>Důvod vrátit se zítra</h2>
+  <div class="sgbn-why">
+    <div>
+      <p class="k">Proč</p>
+      <p class="p">Retenci nedělá jen hra, ale i&nbsp;to, co se kolem ní děje <b>každý den</b>.</p>
+      <p class="p">Všechno tady pouští live-ops z&nbsp;dashboardu, bez nového buildu. Cíl pro Q1: výnosy MF a&nbsp;Sectoru +10&nbsp;%.</p>
+    </div>
+    <div>
+      <p class="k">Jak to funguje</p>
+      <ul class="sgbn-list sm">
+        <li><b>push notifikace</b> přes Firebase i&nbsp;Apple, kampaně se posílají po dávkách</li>
+        <li><b>inbox</b> ve hře s&nbsp;přílohami, odměna jde vyzvednout jen jednou</li>
+        <li>denní odměna za notifikace a&nbsp;týdenní bonus</li>
+        <li><b>promo kódy</b>: jeden sdílený, nebo tisíce unikátních s&nbsp;exportem</li>
+        <li><b>reklamy na naše hry</b>, když mediace nemá reklamu; kdo hru má, ji neuvidí</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sgbn-dual"><div class="t"><span>Pod kapotou</span><p>FCM HTTP v1 a&nbsp;APNs, kampaně v&nbsp;dávkách s&nbsp;leasem (400 na minutu), mrtvé tokeny se označí. Vyzvednutí odměny = podmíněný UPDATE, podruhé nic. Unikátní kódy po 1&nbsp;000 přes json_each. House ads: engine s&nbsp;floor eCPM a&nbsp;simulátorem.</p></div><div class="m"><span>Co z&nbsp;toho máš</span><p>Live-ops naplánuje event, push i&nbsp;odměnu sám z&nbsp;dashboardu. Marketing dá influencerovi vlastní kód a&nbsp;přesně ví, kolikrát ho lidé použili.</p></div></div>
+  <aside class="notes">Live-ops nástroje, které dnes řešíme ručně nebo vůbec. Push a&nbsp;inbox spolu souvisí: notifikace přivede hráče a&nbsp;odměna čeká v&nbsp;inboxu, vyzvednout ji jde jen jednou. Promo kódy umí jeden kód pro influencera i&nbsp;tisíce jednorázových kódů pro kampaň. House ads zaplní místo, kde reklamní síť nic nemá, reklamou na naši další hru, a&nbsp;těm, kdo hru už mají, ji nepustí.</aside>
+</section>
+
+<section class="slide" data-part="B" data-who="david">
+  <h2>Komunita, která drží hráče u&nbsp;hry</h2>
+  <div class="sgbn-why">
+    <div>
+      <p class="k">Proč</p>
+      <p class="p">Hráč, který má ve hře <b>přátele a&nbsp;klan</b>, neodchází tak snadno.</p>
+      <p class="p">A&nbsp;Discord se mění z&nbsp;nástěnky na součást hry.</p>
+    </div>
+    <div>
+      <p class="k">Jak to funguje</p>
+      <ul class="sgbn-list sm">
+        <li><b>přátelé</b> přes kód nebo pozvánku, kdo je zrovna online</li>
+        <li><b>klany s&nbsp;chatem</b>: filtr sprostých slov v&nbsp;češtině i&nbsp;angličtině, umlčení a&nbsp;nahlášení</li>
+        <li><b>žebříčky s&nbsp;ochranou</b>: limity skóre a&nbsp;rychlosti, podezřelé označí</li>
+        <li><b>Community Hub</b>: úkoly, soutěže, hlasování o&nbsp;nápadech, roadmapa, obchod za body</li>
+        <li><b>Discord</b>: propojení účtu, odměna za připojení, rozdávání kódů, role podle hry</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sgbn-dual"><div class="t"><span>Pod kapotou</span><p>Přátelé: dva řádky na vztah, presence zapisuje nejvýš 1× za 60&nbsp;s. Chat klanu v&nbsp;Durable Objectu, filtr EN+CS na jediné cestě zápisu. Anti-cheat: min, max, max_delta, rate, S2S skóre s&nbsp;tokenem. Discord: OAuth2 a&nbsp;bot pro role.</p></div><div class="m"><span>Co z&nbsp;toho máš</span><p>Community manager pouští soutěže, úkoly a&nbsp;odměny bez vývojáře. Discord roste spolu s&nbsp;hrou a&nbsp;hráči v&nbsp;něm dostávají role podle toho, co ve hře dokázali.</p></div></div>
+  <aside class="notes">Sociální vrstva je to, co se nedá levně zkopírovat. Přátelé a&nbsp;klany jsou společné pro všechny hry na SGB, chat má vlastní filtr v&nbsp;češtině i&nbsp;angličtině a&nbsp;moderaci. Žebříčky umí odmítnout nesmyslné skóre a&nbsp;označit podezřelé hráče. Community Hub má vlastní webový portál a&nbsp;je u&nbsp;každé hry ve výchozím stavu vypnutý. Discord umí propojit účet, dát odměnu za připojení a&nbsp;přidělovat role podle toho, co hráč ve hře dokázal.</aside>
+</section>
+
+<section class="slide" data-part="B" data-who="david">
+  <h2>PvP na společném základu</h2>
+  <div class="sgbn-why">
+    <div>
+      <p class="k">Proč</p>
+      <p class="p">Hráči, hodnocení a&nbsp;zápasy patří do SGB. <b>Pravidla konkrétní hry ne</b>: ta běží v&nbsp;jejím vlastním workeru.</p>
+      <p class="p">Chyba nebo nasazení jedné hry tak nikdy neohrozí přihlášení, uložení a&nbsp;nákupy ostatních.</p>
+    </div>
+    <div>
+      <p class="k">Jak to funguje</p>
+      <ul class="sgbn-list sm">
+        <li>klasické PvP: hledání soupeře, zápasy, <b>Elo</b></li>
+        <li><b>tahové PvP pro Hexapolis</b>: tahy se přehrávají na obou zařízeních, hodiny na tah, kapitulace</li>
+        <li>výsledek potvrdí <b>oba hráči</b>, jinak rozhodne lhůta</li>
+        <li>pravidla módů hra publikuje jako <b>konfiguraci</b>, ne kód</li>
+        <li>worker Hexapolisu je <b>nasazený od 7.&nbsp;12.</b>, zatím vypnutý</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sgbn-dual"><div class="t"><span>Pod kapotou</span><p>Route ověří hráče a&nbsp;volá service binding HEX_PVP přes RPC player(caller, call). MatchSession je Durable Object: záznam a&nbsp;tah v&nbsp;jednom put, jeden alarm pro všechny lhůty. Do D1 jde souhrn bez user id. Purge při smazání účtu sahá i&nbsp;do workeru.</p></div><div class="m"><span>Co z&nbsp;toho máš</span><p>PvP pro další hru je hlavně konfigurace, ne nový server a&nbsp;nový tým. Když má jedna hra problém, ostatní hry běží dál.</p></div></div>
+  <aside class="notes">PvP je jádro obnovy Hexu. Architekturu jsme nastavili tak, že společné věci, tedy hráči, Elo a&nbsp;seznam zápasů, jsou v&nbsp;SGB, a&nbsp;pravidla Hexapolisu běží v&nbsp;samostatném workeru, na který platforma volá interně bez veřejné adresy. Stejně budou fungovat další hry: herní logika vždycky do vlastního workeru, ať jádro nebobtná. Worker je nasazený na produkci a&nbsp;zapne se přes feature flag, až bude hra připravená.</aside>
+</section>
+
+<section class="slide" data-part="B" data-who="david">
+  <h2>Obsah, který pro nás tvoří hráči</h2>
+  <div class="sgbn-why">
+    <div>
+      <p class="k">Proč</p>
+      <p class="p">Mapa od hráče nás nestojí nic a&nbsp;dalšímu hráči dává důvod se vrátit. <b>UGC je obsah, který roste sám.</b></p>
+      <p class="p">Moderace a&nbsp;limity jsou součást backendu, ne dodělávka.</p>
+    </div>
+    <div>
+      <p class="k">Jak to funguje</p>
+      <ul class="sgbn-list sm">
+        <li>publikování, verze, stahování, <b>oblíbené a&nbsp;hodnocení</b> 1 až 5 hvězd</li>
+        <li>nahlášení a&nbsp;moderace: bez kontroly, po zveřejnění, nebo <b>před zveřejněním</b></li>
+        <li><b>Map Studio</b> na webu: mapu namaluješ, zkopíruješ, nebo popíšeš AI chatbotovi</li>
+        <li>mapu z&nbsp;<b>obrysu země</b> vygeneruje agent přes MCP</li>
+        <li>AI má <b>denní limity</b> na hráče i&nbsp;celkově, účet nás nepřekvapí</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sgbn-dual"><div class="t"><span>Pod kapotou</span><p>Bloby v&nbsp;R2, náhledy veřejně přes /ugc-thumb. Moderace none, post, pre. Spárování webu a&nbsp;hry: 6znakový kód a&nbsp;secret, jednorázový, 10&nbsp;min. MCP přes JSON-RPC na /mcp. AI přes OpenRouter, stropy v&nbsp;D1 na hráče i&nbsp;den.</p></div><div class="m"><span>Co z&nbsp;toho máš</span><p>Mapy od hráčů jsou obsah zdarma, materiál na sociální sítě a&nbsp;důvod se vracet. Moderace hlídá, aby se v&nbsp;něm neobjevilo nic, za co bychom se styděli.</p></div></div>
+  <aside class="notes">UGC jsme postavili pro Hexapolis a&nbsp;je obecné, takže ho může použít každá hra. Map Studio je samostatný web, kde hráč mapu namaluje nebo popíše chatbotovi, a&nbsp;propojí se se svým herním účtem kódem. AI volání mají denní limity na hráče i&nbsp;celkový strop, takže nás náklady nepřekvapí. Podobně připravujeme Level Studio pro levely Mecha Fortress.</aside>
+</section>
+
+<section class="slide" data-part="B" data-who="david">
+  <h2>Téma otestujeme dřív, než ho postavíme</h2>
+  <div class="sgbn-why">
+    <div>
+      <p class="k">Proč</p>
+      <p class="p">Nejdražší chyba je postavit hru, kterou nikdo nechce. <b>CPI test</b> to řekne za pár dní a&nbsp;za zlomek ceny.</p>
+      <p class="p">A&nbsp;agent umí celý test připravit sám.</p>
+    </div>
+    <div>
+      <p class="k">Jak to funguje</p>
+      <ul class="sgbn-list sm">
+        <li><b>stránky CPI testů</b>: landing ve stylu obchodu, hratelný prototyp, dotazník, waitlist</li>
+        <li>výsledky: návštěvy, <b>délka hraní</b> a&nbsp;trychtýř pro každý test</li>
+        <li><b>CPI MCP</b>: agent založí test, nahraje assety a&nbsp;čte výsledky</li>
+        <li><b>Gen Studio</b> a&nbsp;<b>Reskin Studio</b>: assety a&nbsp;reskiny přes AI z&nbsp;dashboardu</li>
+        <li>obsah od hráčů a&nbsp;AI běží na <b>odděleném webu</b>, mimo admin</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sgbn-dual"><div class="t"><span>Pod kapotou</span><p>Landing pages běží na odděleném originu sgb-content, admin token se k&nbsp;nim nedostane. Délky sessions se počítají při zápisu, souhrn testu nečte celou tabulku eventů. CPI MCP: servisní token → 5min JWT účtu svc_cpi_mcp, každý nástroj = admin route s&nbsp;auditem.</p></div><div class="m"><span>Co z&nbsp;toho máš</span><p>Marketing zjistí, které téma táhne, dřív, než do něj jde vývoj. Test připraví agent za odpoledne, člověk rozhoduje o&nbsp;výsledku.</p></div></div>
+  <aside class="notes">Marketingová část SGB. Landing page CPI testu vypadá jako stránka obchodu a&nbsp;umí pustit i&nbsp;hratelný prototyp. Analytika testu počítá, jak dlouho lidé hráli a&nbsp;kde odpadli. Přes CPI MCP agent založí test od začátku do konce, s&nbsp;právy a&nbsp;auditem stejně jako člověk v&nbsp;dashboardu. Nahraný a&nbsp;AI obsah běží na odděleném webu, aby nemohl ohrozit přihlášení do adminu.</aside>
+</section>
+
+<section class="slide" data-part="B" data-who="david">
+  <h2>Spolehlivý, i&nbsp;když na něm stojí všechny hry</h2>
+  <div class="sgbn-why">
+    <div>
+      <p class="k">Proč</p>
+      <p class="p">Když spadne SGB, týká se to <b>všech her najednou</b>.</p>
+      <p class="p">Proto je postavený tak, aby se chyba ukázala dřív než u&nbsp;hráčů a&nbsp;šla vrátit.</p>
+    </div>
+    <div>
+      <p class="k">Jak to funguje</p>
+      <ul class="sgbn-list sm">
+        <li>každá změna projde <b>871 testy</b>, i&nbsp;proti skutečné databázi se všemi migracemi</li>
+        <li>nasazení se samo <b>zastaví</b>, když na produkci chybí migrace databáze</li>
+        <li><b>staging</b> a&nbsp;denní <b>zálohy</b> databáze, 30 dní zpátky</li>
+        <li><b>27 funkcí</b> pro hráče má vlastní vypínač</li>
+        <li>limity požadavků, sledování chyb, admin jen na pozvánku</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sgbn-dual"><div class="t"><span>Pod kapotou</span><p>Integrační testy spouštějí skutečný worker nad node:sqlite se všemi migracemi. Deploy čte schema_migrations a&nbsp;s&nbsp;čekající migrací odmítne. Workers Rate Limiting po tierech, X-Request-Id, Sentry. Admin JWT 4&nbsp;h s&nbsp;token_version. V&nbsp;produkci od 20.&nbsp;2.&nbsp;2026, 41 modulů.</p></div><div class="m"><span>Co z&nbsp;toho máš</span><p>Méně výpadků, a&nbsp;když se něco pokazí, vypneme jen tu jednu funkci, zbytek her běží dál. Hráči si ničeho nevšimnou.</p></div></div>
+  <aside class="notes">Riziko jednoho bodu selhání bereme vážně. Testy běží v&nbsp;CI na každý push a&nbsp;spouštějí skutečný worker nad databází se všemi migracemi. Deploy odmítne nasadit kód, který by sahal na chybějící tabulku, to je chyba, která nám dřív dělala výpadky. Každá funkce pro hráče má vlastní vypínač, takže problém v&nbsp;jedné části vypneme a&nbsp;zbytek běží dál. SGB je v&nbsp;produkci od 20.&nbsp;února 2026, má 41 modulů a&nbsp;60 migrací databáze.</aside>
 </section>
 
 <!-- 10 (B6) -->
@@ -394,6 +661,21 @@
   <aside class="notes">Předávám Čoudovi. NoxEngine vznikl jako rychlý experiment začátkem listopadu, napsaný v&nbsp;Rustu, dnes verze 0.2 se 174 příkazy a&nbsp;přes 460 commity. Nejde o&nbsp;to postavit lepší grafický engine než Unity, jde o&nbsp;jiné workflow: všechno, co člověk dělá v&nbsp;editoru, umí udělat i&nbsp;agent. Rendering, UI a&nbsp;zvuk jsou hotové open-source knihovny, naše je to, co z&nbsp;toho dělá engine pro agenty.</aside>
 </section>
 
+<section class="slide" data-part="C" data-who="czode">
+  <h2>Jak to funguje uvnitř</h2>
+  <p class="sub" style="max-width:1560px">Napsaný v&nbsp;Rustu nad ověřenými open-source knihovnami. Naše je vrstva, která z&nbsp;nich dělá engine pro agenty.</p>
+  <div class="sgbn-map" style="margin-top:40px; gap:40px 56px">
+    <div style="--k: var(--cyan)"><h3>Příkazy a&nbsp;MCP</h3><p>každá akce má jméno a&nbsp;schéma, volá ji editor, skript i&nbsp;agent</p></div>
+    <div style="--k: var(--cyan)"><h3>Simulace</h3><p>pevný tick, náhoda ze seedu, vstup jen jako akce: deterministická hra</p></div>
+    <div style="--k: var(--cyan)"><h3>Data a&nbsp;skiny</h3><p>balanc a&nbsp;obsah v&nbsp;JSON, vzhled ve složce skinu, obojí se načte za běhu</p></div>
+    <div><h3>ECS</h3><p>hecs a&nbsp;rayon: komponenty po sloupcích, úlohy na všech jádrech</p></div>
+    <div><h3>Grafika</h3><p>wgpu: Metal, Vulkan, DX12, WebGPU i&nbsp;WebGL2 z&nbsp;jednoho kódu</p></div>
+    <div><h3>UI, zvuk, skripty</h3><p>egui s&nbsp;obrazovkami a&nbsp;okny jako v&nbsp;NoxE, kira, Rhai</p></div>
+  </div>
+  <div class="sgbn-dual"><div class="t"><span>Pod kapotou</span><p>Rust, ECS hecs + rayon, render wgpu (Metal, Vulkan, DX12, WebGPU, WebGL2), UI egui, zvuk kira, skripty Rhai. Snímek: příkazy → vstup → UI → pevné ticky → systémy → efekty → uložení → render → screenshoty.</p></div><div class="m"><span>Co z&nbsp;toho máš</span><p>Jeden kód pro web, Android, iOS i&nbsp;počítač. Hra z&nbsp;jamu jde hned hrát v&nbsp;prohlížeči a&nbsp;záběry z&nbsp;ní rovnou do reklamy.</p></div></div>
+  <aside class="notes">Pod kapotou. Engine je v&nbsp;Rustu a&nbsp;rendering, UI, zvuk a&nbsp;ECS jsou hotové a&nbsp;ověřené knihovny, nevymýšleli jsme kolo. Vlastní jsou tři věci nahoře: registr příkazů s&nbsp;MCP, deterministická simulace a&nbsp;to, že obsah i&nbsp;vzhled jsou data. Díky wgpu je jeden kód pro Mac, Windows, Android, iOS i&nbsp;web.</aside>
+</section>
+
 <!-- 12 -->
 <section class="slide" data-part="C" data-who="czode">
   <h2>Co je jinak než v&nbsp;Unity</h2>
@@ -404,15 +686,18 @@
     <div>Balanc se ladí hraním</div><div><b>Simulátor bitev:</b> stovky zápasů botů za chvíli</div>
     <div>Reskin je projekt</div><div><b>Reskin je složka:</b> modely, barvy, fonty, názvy, zvuky</div>
     <div>Kvalitu hodnotí ten, kdo věc udělal</div><div><b>Kritik:</b> kvalitu posoudí jiný agent podle skutečné hry</div>
+    <div>Chyby agenta se ukážou až za běhu</div><div><b>Rust kompilátor</b> chytí většinu chyb před spuštěním</div>
+    <div>Online PvP je samostatný projekt</div><div><b>Deterministický lockstep</b> a&nbsp;relay jsou hotové</div>
+    <div>Licence na vývojáře</div><div><b>Bez licence</b>, kód je náš</div>
   </div>
-  <aside class="notes">Pět rozdílů, ke kterým se teď dostaneme jeden po druhém. Proč by to mohlo být rychlejší: Rust kompilátor chytí většinu chyb agenta ještě před spuštěním, determinismus dovolí agentovi přehrát a&nbsp;ověřit zápas bez člověka a&nbsp;data (JSON s&nbsp;hot reloadem) se mění bez buildu. Jestli je to opravdu rychlejší než Unity, zatím nikdo neměřil.</aside>
+  <aside class="notes">Osm rozdílů, ke kterým se teď dostaneme. Proč by to mohlo být rychlejší: Rust kompilátor chytí většinu chyb agenta ještě před spuštěním, determinismus dovolí agentovi přehrát a&nbsp;ověřit zápas bez člověka a&nbsp;data (JSON s&nbsp;hot reloadem) se mění bez buildu. Jestli je to opravdu rychlejší než Unity, zatím nikdo neměřil.</aside>
 </section>
 
 <!-- 13 -->
 <section class="slide" data-part="C" data-who="czode">
   <h2>Každé tlačítko je příkaz, agent je volá jako ty</h2>
   <p class="sub">174 příkazů. Agent pracuje ve smyčce a&nbsp;hru si umí sám zahrát i&nbsp;zkontrolovat.</p>
-  <div class="loop" style="grid-template-columns: repeat(5, 1fr); margin-top:120px; position:relative">
+  <div class="loop" style="grid-template-columns: repeat(5, 1fr); margin-top:96px; position:relative">
     <div class="sgbn-back" aria-hidden="true"><span>a&nbsp;znovu, dokud to nesedí</span></div>
     <div class="s"><span class="n">1</span><p><b>Podívej se</b>screenshot, přesně to, co vidí hráč</p></div>
     <div class="s"><span class="n">2</span><p><b>Najdi</b>tlačítko v&nbsp;menu nebo jednotku ve scéně</p></div>
@@ -420,8 +705,35 @@
     <div class="s"><span class="n">4</span><p><b>Počkej</b>pár snímků hry</p></div>
     <div class="s"><span class="n">5</span><p><b>Ověř</b>znovu screenshot nebo přečtení stavu</p></div>
   </div>
-  <p class="sgbn-lead" style="margin-top:60px">Editor, asistent v&nbsp;editoru i&nbsp;Claude Code v&nbsp;terminálu volají tytéž příkazy. Funkce bez příkazu pro agenta neexistuje.</p>
+  <p class="sgbn-lead" style="margin-top:26px; font-size:30px">Editor, asistent v&nbsp;editoru i&nbsp;Claude Code v&nbsp;terminálu volají tytéž příkazy. Funkce bez příkazu pro agenta neexistuje.</p>
+  <div class="sgbn-dual"><div class="t"><span>Pod kapotou</span><p>Příkaz = jméno + JSON schéma v&nbsp;registru. Stejný příkaz volá tlačítko editoru, Rhai skript, MCP (rmcp, Streamable HTTP), REST i&nbsp;CLI noxctl. Screenshoty čtou přesně snímek hráče, i&nbsp;headless.</p></div><div class="m"><span>Co z&nbsp;toho máš</span><p>Cokoliv udělá člověk v&nbsp;editoru, udělá i&nbsp;agent. Lidé řeší nápad a&nbsp;kvalitu, opakovanou práci odvede stroj.</p></div></div>
   <aside class="notes">Základní pravidlo enginu. Každá akce je pojmenovaný příkaz se schématem, třeba engine.screenshot, ui.tree, ui.click nebo data.set, a&nbsp;ten samý příkaz volá tlačítko v&nbsp;editoru i&nbsp;agent přes MCP. Skupiny: engine, editor, scéna a&nbsp;entity, prefaby, skripty, UI a&nbsp;vstup, data a&nbsp;skiny, audio, efekty, hra. Screenshoty fungují i&nbsp;bez okna, takže agent může hru hrát a&nbsp;kontrolovat úplně sám.</aside>
+</section>
+
+<section class="slide" data-part="C" data-who="czode">
+  <h2>Proč agentům jde práce rychleji</h2>
+  <div class="sgbn-why" style="grid-template-columns:1fr 1fr; margin-top:56px">
+    <div>
+      <p class="k">Vidí a&nbsp;dělá to, co hráč</p>
+      <ul class="sgbn-list">
+        <li><b>screenshot i&nbsp;bez okna</b>, přesně ten snímek, který vidí hráč</li>
+        <li><b>skutečný tap</b> do UI, ne volání funkce, které hráč nemá</li>
+        <li>agent neslyší, tak si přečte, <b>jaký zvuk hrál</b></li>
+        <li>profiler a&nbsp;časy snímku jako data, ne obrázek</li>
+      </ul>
+    </div>
+    <div>
+      <p class="k">Méně tokenů, méně chyb</p>
+      <ul class="sgbn-list">
+        <li><b>kompaktní MCP</b>: zhruba 2&nbsp;200 tokenů na požadavek místo 46&nbsp;600 za plnou sadu nástrojů</li>
+        <li><b>Rust kompilátor</b> je nejlepší bezplatná kontrola, kterou agent má</li>
+        <li>každá hra má <b>testy a&nbsp;scénáře</b>, agent je pouští sám</li>
+        <li>smoke test ověřuje, že agent engine opravdu ovládá</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sgbn-dual"><div class="t"><span>Pod kapotou</span><p>/mcp/compact: 4 nástroje místo jednoho na příkaz, JSON bez odsazení. Změřeno zhruba 2&nbsp;200 tokenů na požadavek proti 46&nbsp;600, když se načte celá sada. Clippy zakazuje nedeterministické std funkce.</p></div><div class="m"><span>Co z&nbsp;toho máš</span><p>Agent si práci zkontroluje sám, takže člověk schvaluje hotový výsledek, ne každý krok. Méně tokenů = levnější a&nbsp;rychlejší práce.</p></div></div>
+  <aside class="notes">V&nbsp;Unity agent pracuje přes plugin a&nbsp;část práce musí udělat člověk v&nbsp;editoru. Tady agent vidí přesně to, co hráč, i&nbsp;když okno vůbec neběží, a&nbsp;kliká skutečnými tapy. Kompaktní MCP endpoint má jen čtyři nástroje, takže požadavek stojí zhruba 2&nbsp;200 tokenů místo 46&nbsp;600, když se načte celá sada. A&nbsp;Rust kompilátor odmítne velkou část chyb dřív, než se hra vůbec spustí, takže agent dostane zpětnou vazbu hned.</aside>
 </section>
 
 <!-- 14 -->
@@ -445,16 +757,30 @@
 <section class="slide" data-part="C" data-who="czode">
   <h2>Balanc neladíš hraním, ale simulací</h2>
   <p class="sub" style="max-width:1560px">Jednotky, ceny a&nbsp;arény jsou data. Změníš číslo a&nbsp;simulátor odehraje stovky zápasů botů.</p>
-  <div class="sgbn-nums">
+  <div class="sgbn-nums" style="margin-top:30px">
     <div><b>200</b><span>zápasů botů v&nbsp;jednom běhu</span></div>
     <div><b class="cyan">102 : 98</b><span class="k">výhry stran: ≈ férový balanc</span></div>
     <div><b>4:11</b><span>průměrná délka zápasu</span></div>
   </div>
-<pre class="sgbn-code" style="margin-top:56px"><span class="c"># pro programátory: agent zvýší poškození lučištníka, zatím jen v paměti</span>
+<pre class="sgbn-code" style="margin-top:28px; font-size:21px; padding:14px 26px"><span class="c"># pro programátory: agent zvýší poškození lučištníka, zatím jen v paměti</span>
 <span class="k">data__set</span>  {"path":"units/archer/dmg","value":14,"write":false}
 <span class="c"># 200 zápasů bot proti botovi bez okna, souhrn výsledků</span>
 <span class="k">bench__run</span> {"runs":200,"mode":"battle","setup":{"autoplay":true}}</pre>
+  <div class="sgbn-dual"><div class="t"><span>Pod kapotou</span><p>bench.run: N zápasů headless s&nbsp;autoplayem, vrátí souhrn. Díky determinismu dá stejný běh stejný výsledek.</p></div><div class="m"><span>Co z&nbsp;toho máš</span><p>Designér naladí obtížnost a&nbsp;ekonomiku za minuty místo dní testování. Méně hráčů odejde kvůli nefér úrovni.</p></div></div>
   <aside class="notes">Jednotky, karty, ekonomika, arény a&nbsp;efekty jsou JSON soubory, které se načtou za běhu hry. Designér nebo agent změní číslo a&nbsp;hned to vidí. A&nbsp;místo hraní pustí simulátor, který odehraje stovky zápasů botů a&nbsp;řekne, jestli je balanc férový: 102 ku 98 je prakticky půl na půl. Čísla jsou z&nbsp;Warcampu.</aside>
+</section>
+
+<section class="slide" data-part="C" data-who="czode">
+  <h2>Změna bez buildu</h2>
+  <p class="sub" style="max-width:1560px">Hra běží, ty měníš soubory a&nbsp;engine je načte za chodu. Žádné čekání na kompilaci po každé drobnosti.</p>
+  <div class="sgbn-map sgbn-map3" style="margin-top:70px">
+    <div style="--k: var(--cyan)"><h3>Data</h3><p>balanc, jednotky, ekonomika, efekty: JSON se načte hned</p></div>
+    <div style="--k: var(--cyan)"><h3>Skripty a&nbsp;modely</h3><p>Rhai skripty, modely .glb a&nbsp;textury se vymění při uložení souboru</p></div>
+    <div style="--k: var(--cyan)"><h3>Systémy hry</h3><p>i&nbsp;herní kód se během Play přeloží a&nbsp;vymění za běhu</p></div>
+  </div>
+  <div class="band" style="margin-top:56px"><span>Build</span><span class="pill">první build zhruba 3 minuty</span><span class="pill">release build startuje pod sekundu</span><span class="pill">Stop vrátí scénu přesně do původního stavu</span></div>
+  <div class="sgbn-dual"><div class="t"><span>Pod kapotou</span><p>File watcher znovu načte JSON, .rhai, .fx.json, .glb a&nbsp;textury. Herní systémy se během Play přeloží do WASM a&nbsp;vymění. Release build startuje pod sekundu, první build zhruba 3 minuty.</p></div><div class="m"><span>Co z&nbsp;toho máš</span><p>Designér a&nbsp;artista vidí změnu hned, bez čekání na programátora. Víc pokusů za den = lepší hra.</p></div></div>
+  <aside class="notes">Tohle je pro rychlost práce možná nejdůležitější. Designér nebo agent změní číslo v&nbsp;datech a&nbsp;vidí výsledek ve stejném okamžiku, bez buildu. Totéž platí pro skripty, modely a&nbsp;textury. Herní systémy se během Play přeloží do WebAssembly a&nbsp;vymění, takže ani změna logiky nevyžaduje restart. První build trvá zhruba tři minuty, pak už jde všechno rychle.</aside>
 </section>
 
 <!-- 16 -->
@@ -552,6 +878,53 @@
   <aside class="notes">Celý řetězec je skriptovaný, takže další téma je hlavně o&nbsp;zadání. Lidský úsudek byl potřeba jednou: u&nbsp;Dead Sectoru se kritici přetahovali o&nbsp;sytost barev zombíků, tak rozhodnutí necháváme na nás. Videa i&nbsp;screenshoty jsou natočené ze hry, se stejným střihem pro všechna témata, aby CPI test měřil jen téma.</aside>
 </section>
 
+<section class="slide" data-part="C" data-who="czode">
+  <h2>Deterministický: stejný vstup, bitově stejná hra</h2>
+  <div class="sgbn-det" style="margin-top:34px">
+    <div class="b"><b>Seed a&nbsp;akce</b><p>náhoda jen ze seedu uloženého ve hře, vstup hráče jen jako zalogovaná akce</p></div>
+    <svg viewBox="0 0 70 40" aria-hidden="true"><path d="M8 20h50M48 10l10 10-10 10"/></svg>
+    <div class="b hi"><b>Pevný tick</b><p>simulace běží v&nbsp;pevných krocích, typicky 60× za sekundu, nezávisle na fps</p></div>
+    <svg viewBox="0 0 70 40" aria-hidden="true"><path d="M8 20h50M48 10l10 10-10 10"/></svg>
+    <div class="b"><b>Stejný hash</b><p>stejný seed a&nbsp;stejné akce dají bitově stejný stav na každé platformě</p></div>
+  </div>
+  <div class="sgbn-map" style="margin-top:34px; gap:30px 56px">
+    <div><h3>Matematika</h3><p>sinus i&nbsp;odmocnina přes vlastní knihovnu, stejně na každém procesoru</p></div>
+    <div><h3>Kontrola</h3><p>golden test každé hry, přehrání replaye a&nbsp;porovnání webu s&nbsp;nativní verzí</p></div>
+    <div><h3>Ověřeno</h3><p>macOS a&nbsp;web (WebAssembly), Windows a&nbsp;Linux v&nbsp;CI. Telefony zatím ne.</p></div>
+  </div>
+  <div class="sgbn-dual"><div class="t"><span>Pod kapotou</span><p>Tick z&nbsp;game.json (Warcamp 60&nbsp;Hz). RNG streamy ve stavu simulace. f32 + čistě rustový libm, ne fixed-point. Golden hash v&nbsp;CI: macOS, Windows, wasm32.</p></div><div class="m"><span>Co z&nbsp;toho máš</span><p>Hra je jako nahrávka: kdykoliv ji přehrajeme přesně stejně. Proč je to dobré i&nbsp;pro marketing, ukazuje další slajd.</p></div></div>
+  <aside class="notes">Determinismus znamená, že když dvě zařízení dostanou stejný seed a&nbsp;stejné akce, dojdou ke stejnému stavu bit po bitu. Proto náhoda bere jen ze seedu ve stavu hry, vstup hráče se ukládá jako akce a&nbsp;simulace běží v&nbsp;pevném kroku, ne podle fps. Matematiku jako sinus nebo odmocninu počítáme vlastní knihovnou, aby se Intel, Apple a&nbsp;telefon nelišily v&nbsp;posledním bitu. Ověřené je to na Macu a&nbsp;ve webu, na telefonech zatím ne.</aside>
+</section>
+
+<section class="slide" data-part="C" data-who="czode">
+  <h2>Co nám determinismus dává</h2>
+  <div class="sgbn-map sgbn-map4" style="margin-top:60px">
+    <div style="--k: var(--cyan)"><h3>Online PvP</h3><p>posílají se jen akce hráčů, ne celý stav. Relay na Cloudflare porovnává hash a&nbsp;pozná odchylku.</p></div>
+    <div style="--k: var(--cyan)"><h3>Přesný replay</h3><p>chybu nahraješ a&nbsp;přehraješ krok po kroku. Ladí se z&nbsp;nahrávky, ne z&nbsp;popisu.</p></div>
+    <div style="--k: var(--cyan)"><h3>Duchové</h3><p>když nikdo není online, hraješ proti nahrávce skutečného hráče. Engine ověří, že je platná.</p></div>
+    <div style="--k: var(--cyan)"><h3>Simulace</h3><p>stovky zápasů botů se stejným výsledkem při každém spuštění. Balanc se dá změřit.</p></div>
+  </div>
+  <p class="sgbn-lead" style="margin-top:70px">Nová hra dodá jen <b style="color:var(--cyan)">„proveď akci“</b> a&nbsp;<b style="color:var(--cyan)">„hash stavu“</b> a&nbsp;dostane online PvP na stejné infrastruktuře.</p>
+  <aside class="notes">Proč nám na tom tak záleží. Online PvP pak nepotřebuje server, který simuluje hru: posílají se jen akce a&nbsp;relay porovnává hash, takže odchylku pozná okamžitě. Každou chybu umíme přehrát přesně tak, jak se stala. Když nikdo není online, hráč hraje proti nahrávce skutečného hráče, která musí projít ověřením. A&nbsp;simulátor balancu dává opakovatelné výsledky, takže změnu čísla umíme opravdu změřit.</aside>
+</section>
+
+<section class="slide" data-part="C" data-who="czode david">
+  <h2>Determinismus lidsky: proč je super i&nbsp;pro marketing</h2>
+  <div class="sgbn-split" style="grid-template-columns: 1fr 640px; margin-top:30px">
+    <ul class="sgbn-list">
+      <li><b>Stejná bitva v&nbsp;každém skinu.</b> Zápas natočíme jednou a&nbsp;přehrajeme ho v&nbsp;Tribalu i&nbsp;v&nbsp;Meche. CPI test pak srovnává jen téma, ne náhodu v&nbsp;záběru.</li>
+      <li><b>Reklama ze skutečné hry.</b> Záběry natáčí sám engine z&nbsp;hraného zápasu, ne z&nbsp;animace. Co hráč vidí v&nbsp;reklamě, uvidí i&nbsp;ve hře.</li>
+      <li><b>Chyba se ukáže, ne popíše.</b> Hráč pošle replay a&nbsp;my vidíme přesně to, co on.</li>
+      <li><b>PvP bez drahého serveru.</b> Posílají se jen akce hráčů a&nbsp;upravený klient se prozradí sám, protože jeho stav nesedí se soupeřem.</li>
+    </ul>
+    <figure class="sgbn-pair" style="margin:0">
+      <div class="ph"><figure><img src="/state-of-ai/skin-tribal.jpg" alt="Warcamp ve skinu Tribal" style="height:430px"><figcaption>Tribal, čas bitvy 3:09</figcaption></figure><figure><img src="/state-of-ai/skin-mecha.jpg" alt="Warcamp ve skinu Mecha" style="height:430px"><figcaption class="o">Mecha, čas bitvy 3:08</figcaption></figure></div>
+    </figure>
+  </div>
+  <div class="lesson" style="margin-top:22px; font-size:27px; padding:18px 30px"><b>Jednou větou:</b> hra je nahrávka, kterou umíme kdykoliv přesně přehrát. V&nbsp;jiném skinu, na jiném zařízení, nebo pro kontrolu.</div>
+  <aside class="notes">Tohle je slajd pro ty, kdo nepíšou kód. Determinismus znamená, že zápas je vlastně nahrávka. Pro marketing z&nbsp;toho plyne: stejnou bitvu natočíme v&nbsp;různých skinech, takže CPI test porovnává jen téma a&nbsp;ne to, že jeden záběr byl náhodou akčnější. Záběry do reklam natáčí engine ze skutečně hraných zápasů. Support místo popisu chyby dostane replay. A&nbsp;online PvP nepotřebuje drahý server: posílají se jen akce a&nbsp;upravený klient se prozradí, protože jeho stav nesedí se soupeřem.</aside>
+</section>
+
 <!-- 19 -->
 <section class="slide" data-part="C" data-who="czode">
   <h2>Dva hráči spolu online, i&nbsp;web proti aplikaci</h2>
@@ -584,6 +957,48 @@
   <aside class="notes">Jeden kód, víc platforem. Web běží přes WebGPU a&nbsp;WebGL2 živě a&nbsp;odtud se budou hrát i&nbsp;hry z&nbsp;GameJamu. Android APK má bez SDK necelých 6 MB, ale zatím jen na emulátoru, ne na reálném telefonu. Vpravo je záznam bitvy z&nbsp;Warcampu ve skinu Mecha.</aside>
 </section>
 
+<section class="slide" data-part="C" data-who="czode">
+  <h2>Výkon: desítky tisíc jednotek</h2>
+  <div class="sgbn-nums sgbn-nums4">
+    <div><b>485</b><span>fps s&nbsp;10&nbsp;000 jednotkami</span></div>
+    <div><b class="cyan">219</b><span class="k">fps s&nbsp;50&nbsp;000 jednotkami</span></div>
+    <div><b>60</b><span>fps s&nbsp;50&nbsp;000 v&nbsp;Chrome</span></div>
+    <div><b>5,9</b><span>MB Android aplikace</span></div>
+  </div>
+  <ul class="sgbn-list sm" style="margin-top:60px; max-width:1500px">
+    <li><b>MassRender</b> kreslí každou část modelu jednou pro všechny jednotky, chůze se animuje na grafické kartě</li>
+    <li>stejných 10&nbsp;000 jednotek klasickou cestou: 117 fps. <b>Masová cesta je čtyřikrát rychlejší.</b></li>
+    <li>simulace běží na všech jádrech, na webu stejný kód v&nbsp;jednom vlákně</li>
+    <li>první měření na telefonu: remake Survivoru v&nbsp;prohlížeči zhruba <b>60 fps na 10 let starém OnePlus 5</b></li>
+  </ul>
+  <p class="sgbn-small">Měřeno na Apple M5, release build, při běhu dalších agentů. Telefon: jedno měření, ne benchmark.</p>
+  <div class="sgbn-dual"><div class="t"><span>Pod kapotou</span><p>MassRender: frustum culling, 4 úrovně detailu, instancing po dílech modelu, chůze ve vertex shaderu. Simulace přes mass::par_for_each na rayonu, na webu jedno vlákno. Klasická cesta per entity: 117 fps při 10&nbsp;000.</p></div><div class="m"><span>Co z&nbsp;toho máš</span><p>Velké bitvy prodávají v&nbsp;reklamě a&nbsp;hra je unese. Malá aplikace znamená rychlejší stažení.</p></div></div>
+  <aside class="notes">Strategie s&nbsp;velkými armádami potřebují hodně jednotek. Zátěžový test: deset tisíc jednotek 485 fps, padesát tisíc 219 fps na Macu, v&nbsp;Chrome stabilních 60. Klíč je MassRender, který kreslí všechny jednotky naráz. Na telefonu máme zatím jeden údaj, remake Survivoru v&nbsp;prohlížeči na deset let starém OnePlusu kolem šedesáti fps. Pořádné měření na telefonech je první krok nasazení.</aside>
+</section>
+
+<section class="slide" data-part="C" data-who="czode">
+  <h2>Všechno, co engine umí</h2>
+  <div class="sgbn-feat">
+    <div><b>Editor</b><p>Play, Stop, hierarchie, inspektor, gizma, undo, profiler</p></div>
+    <div><b>Assistant</b><p>Claude Code přímo v&nbsp;editoru, vidí výběr</p></div>
+    <div><b>Prefaby</b><p>parametry, varianty, vnoření, přepsání instance</p></div>
+    <div><b>Skripty</b><p>Rhai, jeden krok undo, zkušební běh</p></div>
+    <div><b>Rozšíření</b><p>vlastní panely a&nbsp;nástroje bez rekompilace</p></div>
+    <div><b>Masové jednotky</b><p>desítky tisíc jednotek, úrovně detailu</p></div>
+    <div><b>Částice a&nbsp;splaty</b><p>efekty v&nbsp;JSON, spáleniny a&nbsp;kaluže na zemi</p></div>
+    <div><b>UI</b><p>obrazovky a&nbsp;okna jako v&nbsp;NoxE, 9-slice</p></div>
+    <div><b>Zvuk</b><p>efekty, hudba podle obrazovky, zvuky skinu</p></div>
+    <div><b>Skiny</b><p>modely, barvy, fonty, názvy, zvuky ve složce</p></div>
+    <div><b>Uložení a&nbsp;SGB</b><p>disk, localStorage, backend i&nbsp;náhrada serveru</p></div>
+    <div><b>Online PvP</b><p>lockstep, relay, hodnocené zápasy, duchové</p></div>
+    <div><b>Nástroj nox</b><p>new, run, build, test, doctor, distribute</p></div>
+    <div><b>Assety</b><p>Blender pipeline, modely s&nbsp;pojmenovanými díly</p></div>
+    <div><b>Videa</b><p>záběry ze hry a&nbsp;střih v&nbsp;Remotion na CPI</p></div>
+  </div>
+  <p class="sgbn-small" style="margin-top:34px">Reklamy, analytika a&nbsp;nákupy: moduly pro AppLovin, Firebase, Crashlytics, Billing, Singular a&nbsp;další jsou napsané, na telefonu zatím neověřené.</p>
+  <aside class="notes">Přehled všeho, co je dnes v&nbsp;enginu. Nemusíte si to pamatovat, důležité je, že kdo zná Unity, najde tu většinu věcí, na které je zvyklý. Navíc je tu to, co Unity nemá: náhrada serveru pro testování, deterministické PvP a&nbsp;videa ze hry rovnou pro CPI. Poctivě: moduly pro reklamy a&nbsp;nákupy jsou napsané, ale na skutečném telefonu ještě neprošly.</aside>
+</section>
+
 <!-- 21 -->
 <section class="slide" data-part="C" data-who="czode">
   <h2>Za necelý měsíc v&nbsp;NoxEngine vzniklo šest her</h2>
@@ -597,6 +1012,24 @@
   </div>
   <div class="sgbn-links"><span class="pill">Hrát v&nbsp;prohlížeči: <span class="sgbn-nw">noxengine.studio-0b0.workers.dev</span></span><span class="pill">plus Merge Master Tanks a&nbsp;šablona pro novou hru</span></div>
   <aside class="notes">Za necelý měsíc. Warcamp je první vlastní hra, pak čtyři remaky: Hexapolis, Sector Defense, Merge Master a&nbsp;Merge Truck, a&nbsp;vlastní doodle hra pro CPI testy. Navíc je rozpracovaný Merge Master Tanks a&nbsp;šablona pro novou hru. Všechno jsou složky v&nbsp;repu a&nbsp;můžete na nich na jamu stavět, jen v&nbsp;jednostránce napište, co je nové. Buildy jdou hrát na webu.</aside>
+</section>
+
+<section class="slide" data-part="C" data-who="czode david">
+  <h2>Jak moc to zrychluje práci</h2>
+  <div class="sgbn-nums sgbn-nums4">
+    <div><b>35</b><span>dní od prvního commitu</span></div>
+    <div><b class="cyan">872</b><span class="k">commitů enginu</span></div>
+    <div><b>2&nbsp;017</b><span>testů v&nbsp;enginu</span></div>
+    <div><b>2</b><span>lidi, zbytek agenti</span></div>
+  </div>
+  <ul class="sgbn-list" style="margin-top:70px; max-width:1560px">
+    <li><b>71 commitů</b> za první dva dny, verzi 0.2 stavělo <b>11 agentů paralelně</b></li>
+    <li><b>6 her</b> za necelý měsíc, z&nbsp;toho 4 remaky našich Unity her na úrovni originálu</li>
+    <li><b>3 reskiny za jeden den</b>, hratelné a&nbsp;s&nbsp;CPI balíkem, za zhruba 1&nbsp;800 kreditů</li>
+    <li>poctivě: <b>proti Unity to zatím nikdo neměřil</b>. Na stejném úkolu to změříme při nasazení.</li>
+  </ul>
+  <div class="sgbn-dual"><div class="t"><span>Pod kapotou</span><p>Engine: 238 tisíc řádků Rustu, 389 souborů, 2&nbsp;017 testů. Hry: 56 tisíc řádků, 389 testů. Čísla z&nbsp;gitu 7.&nbsp;12.</p></div><div class="m"><span>Co z&nbsp;toho máš</span><p>Víc pokusů za stejné peníze: nové téma, prototyp i&nbsp;CPI balík v&nbsp;řádu dnů. Co nefunguje, zahodíme levně.</p></div></div>
+  <aside class="notes">Čísla z&nbsp;gitu. Engine začal druhého listopadu, dnes má přes osm set sedmdesát commitů a&nbsp;přes dva tisíce testů. Pracovali na něm dva lidé, kód psali agenti, verzi 0.2 dokonce jedenáct agentů najednou. Za necelý měsíc z&nbsp;toho bylo šest her a&nbsp;za jeden den tři hratelné reskiny. Co zatím nemáme, je férové srovnání s&nbsp;Unity na stejném úkolu, a&nbsp;to je přesně to, co nasazení ve třech krocích změří.</aside>
 </section>
 
 <!-- 22 -->

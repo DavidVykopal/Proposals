@@ -63,6 +63,7 @@
 .uk-fig figcaption { font-size: 22px; line-height: 1.35; color: var(--faint); }
 .uk-fig figcaption b { color: #fff; font-weight: 600; }
 .uk-figs { display: flex; gap: 26px; align-items: flex-start; }
+.uk-pair { display: grid; grid-template-columns: 740px 740px; gap: 50px; margin-top: 22px; }
 .uk-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: st; }
 .uk-steps li { counter-increment: st; display: grid; grid-template-columns: 52px 1fr; gap: 14px; font-size: 26px; line-height: 1.35; color: var(--muted); }
 .uk-steps li::before { content: counter(st); width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--cyan); display: grid; place-items: center; font: 900 22px Montserrat, sans-serif; color: #fff; }
@@ -188,25 +189,14 @@ Opakuj, dokud kritik nevybere naše. Strop: <span class="s">[ČAS, KREDITY]</spa
 <section class="slide" data-part="B" data-who="david">
   <span class="uk-live">Naživo</span>
   <h2>Od kvádrů k&nbsp;záběru</h2>
-  <div class="uk-media" style="grid-template-columns:1fr 640px;margin-top:30px">
-    <div>
-      <pre class="uk-code" style="font-size:22px"><span class="c">1 · Claude Code</span>
-V Blenderu postav blockout ze šedých kvádrů:
-tank jede po silnici k barikádě, kamera ho
-z boku sleduje a přibližuje se. 6 s, 16:9.
-Vyrenderuj náhled do MP4.
-
-<span class="c">2 · styl</span>  key art Dead Sector nebo Nano Banana
-
-<span class="c">3 · MAGI-2 na Higgsfieldu</span>
-video reference = náhled, obrázek = styl
-<span class="s">„Zničené město, tank v barvách Dead Sector,
-kamera přesně podle reference.“</span></pre>
-    </div>
-    <figure class="uk-fig"><video src="/ukazky/blockout.mp4" poster="/ukazky/blockout-poster.jpg" muted loop playsinline preload="auto" aria-label="Šedý blockout: tank jede k barikádě, kamera sleduje" style="width:640px"></video><figcaption><b>Záloha:</b> blockout z&nbsp;Blenderu, render 12 s. <code class="uk-inline">demo-blockout/render.sh</code></figcaption></figure>
+  <div class="uk-pair">
+    <figure class="uk-fig"><video data-pair="blockout" src="/ukazky/blockout.mp4" poster="/ukazky/blockout-poster.jpg" muted playsinline preload="auto" aria-label="Šedý blockout: tank jede k barikádě, kamera sleduje" style="width:740px"></video><figcaption><b>Blockout z&nbsp;Blenderu.</b> Šedé kvádry, jen pohyb a&nbsp;kamera. Render 12&nbsp;s.</figcaption></figure>
+    <figure class="uk-fig"><video data-pair="blockout" src="/ukazky/magi2-blockout.mp4" poster="/ukazky/magi2-blockout-poster.jpg" muted playsinline preload="auto" aria-label="Stejný záběr z MAGI-2: rezavý tank ve zničeném hořícím městě" style="width:740px"></video><figcaption><b>MAGI-2 na Higgsfieldu.</b> Blockout jako reference pohybu, key art Dead Sector jako styl. 15 kreditů.</figcaption></figure>
   </div>
-  <div class="lesson" style="margin-top:30px"><b>Rozpočet ukázky:</b> do 100 kreditů. MAGI-2 renderuje pomaleji, výsledek ukážu na konci bloku.</div>
-  <aside class="notes">Teď naživo. Krok jedna: řeknu Claude Code, ať postaví blockout. Blender umí běžet bez okna a&nbsp;agent napíše skript, takže nic nemodeluji. Kdyby to nešlo, vpravo je záloha, stejná scéna vyrenderovaná skriptem za dvanáct sekund. Krok dvě: styl, vezmu key art Dead Sector. Krok tři: na Higgsfieldu dám MAGI-2 náhled jako video referenci a&nbsp;obrázek jako vzhled. Render trvá pár minut, mezitím pokračuju Remotionem a&nbsp;výsledek ukážu, až doběhne.</aside>
+<pre class="uk-code" style="font-size:20px; margin-top:18px; padding:14px 26px"><span class="c">1 · Claude Code</span>  V Blenderu postav blockout ze šedých kvádrů: tank jede k barikádě, kamera ho z boku sleduje. 6 s.
+<span class="c">2 · styl</span>         key art Dead Sector
+<span class="c">3 · MAGI-2</span>       video = reference pohybu, obrázek = styl  <span class="s">„Zničené město, tank v barvách Dead Sector, kamera podle reference.“</span></pre>
+  <aside class="notes">Teď naživo. Krok jedna: řeknu Claude Code, ať postaví blockout. Blender umí běžet bez okna a&nbsp;agent napíše skript, takže nic nemodeluji. Krok dvě: styl, vezmu key art Dead Sector. Krok tři: na Higgsfieldu dám MAGI-2 blockout jako referenci pohybu a&nbsp;obrázek jako vzhled. Vlevo je blockout, vpravo výsledek z&nbsp;přípravy, obě videa běží synchronně, takže je vidět, že kamera i&nbsp;tank sedí na snímek. Šest sekund stálo 15 kreditů, celý render trvá pár minut, proto mám výsledek připravený a&nbsp;naživo ho pustím znovu, jen když zbude čas. Rozpočet ukázky je do sto kreditů.</aside>
 </section>
 
 <!-- C1 -->
@@ -278,7 +268,7 @@ tools/cpi_render.sh</pre>
       <h3 class="uk-h3">Co na něm běží</h3>
       <ul class="uk-list sm">
         <li><b>SharedGameBackend</b> od února v&nbsp;produkci.</li>
-        <li><b>Web GameJamu</b>, decky, portál Návrhy 2027.</li>
+        <li><b>Web GameJamu</b> a&nbsp;decky z&nbsp;dnešního dne.</li>
         <li><b>Landing pages CPI testů</b> a&nbsp;hratelné prototypy.</li>
         <li><b>Pitch weby</b> pro B2B partnery.</li>
       </ul>
@@ -352,10 +342,23 @@ curl -I https://…workers.dev</pre>
 (function () {
   function sync() {
     document.querySelectorAll('.slide video').forEach(function (v) {
-      if (v.closest('.slide').classList.contains('active')) { v.play().catch(function () {}); }
+      var on = v.closest('.slide').classList.contains('active');
+      if (v.dataset.pair) { if (on && v.paused) { v.currentTime = 0; } }
+      if (on) { v.play().catch(function () {}); }
       else { v.pause(); }
     });
   }
+  // paired videos (data-pair): restart together, so both stay frame-aligned
+  var pairs = {};
+  document.querySelectorAll('video[data-pair]').forEach(function (v) { (pairs[v.dataset.pair] = pairs[v.dataset.pair] || []).push(v); });
+  Object.keys(pairs).forEach(function (k) {
+    var group = pairs[k];
+    group.forEach(function (v) {
+      v.addEventListener('ended', function () {
+        if (group.every(function (x) { return x.ended; })) { group.forEach(function (x) { x.currentTime = 0; x.play().catch(function () {}); }); }
+      });
+    });
+  });
   var mo = new MutationObserver(sync);
   document.querySelectorAll('.slide').forEach(function (s) { if (s.querySelector('video')) mo.observe(s, { attributes: true, attributeFilter: ['class'] }); });
   sync();

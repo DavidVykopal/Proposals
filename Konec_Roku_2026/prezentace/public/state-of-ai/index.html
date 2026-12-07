@@ -155,11 +155,11 @@
 .sai-qr svg { display: block; width: 300px; height: 300px; border-radius: 14px; }
 .sai-qr.sm svg { width: 190px; height: 190px; border-radius: 10px; }
 .sai-qr .url { font: 600 22px ui-monospace, Menlo, monospace; color: var(--cyan); line-height: 1.35; white-space: nowrap; }
-.sai-setup { margin-top: 44px; display: grid; grid-template-columns: 1fr 640px 330px; gap: 50px; align-items: start; }
-.sai-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: st; }
-.sai-steps li { counter-increment: st; display: grid; grid-template-columns: 52px 1fr; gap: 14px; font-size: 26px; line-height: 1.35; color: var(--muted); }
-.sai-steps li::before { content: counter(st); width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--cyan); display: grid; place-items: center; font: 900 22px Montserrat, sans-serif; color: #fff; }
-.sai-steps li b { color: #fff; font-weight: 600; }
+.sai-setup { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1fr) 640px 330px; gap: 50px; align-items: start; }
+.sai-checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: st; }
+.sai-checklist li { counter-increment: st; display: grid; grid-template-columns: 52px 1fr; gap: 14px; font-size: 26px; line-height: 1.35; color: var(--muted); }
+.sai-checklist li::before { content: counter(st); width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--cyan); display: grid; place-items: center; font: 900 22px Montserrat, sans-serif; color: #fff; }
+.sai-checklist li b { color: #fff; font-weight: 600; }
 .sai-setup .sai-code { font-size: 22px; padding: 22px 26px; }
 .sai-np { margin-top: 26px; font-size: 25px; line-height: 1.4; color: #fff; padding: 18px 22px; border-radius: 14px; background: rgba(0, 210, 255, 0.1); border: 1px solid rgba(0, 210, 255, 0.4); }
 .sai-tag { display: inline-block; font: 800 22px Montserrat, sans-serif; color: var(--navy); background: var(--cyan); padding: 4px 12px; border-radius: 8px; margin-right: 8px; }
@@ -481,42 +481,6 @@
   <aside class="notes">Tohle je nezávislý žebříček, ne marketing výrobců. Nahoře je Claude Fable 5.2, těsně za ním GPT-6.2 a&nbsp;Gemini 4. Rozdíly mezi trojkou jsou malé a&nbsp;za tři měsíce bude pořadí jiné. Všimněte si cen: Gemini Neon a&nbsp;GPT Sol jsou za zlomek ceny a&nbsp;jen o&nbsp;pár bodů horší. Nejlepší otevřený model je o&nbsp;osmnáct bodů pozadu. Proto stavíme na nástrojích jako Claude Code a&nbsp;MCP, kde se model dá vyměnit.</aside>
 </section>
 
-<!-- 8 -->
-<section class="slide" data-part="A" data-who="david">
-  <h2>Coding agenti rostou nejrychleji</h2>
-  <p class="sub">Podíl vývojářů, kteří nástroj používají v&nbsp;práci. Claude Code za půl roku dvakrát víc, Codex zhruba pětkrát.</p>
-  <div class="rows">
-    <div class="r"><span>Claude Code, leden</span><div class="bar"><i class="rc grow-x" style="width:18%;--i:0"></i></div><b>18 %</b></div>
-    <div class="r"><span>Claude Code, léto</span><div class="bar"><i class="grow-x" style="width:39%;--i:1"></i></div><b>39 %</b></div>
-    <div class="r"><span>Codex, leden</span><div class="bar"><i class="rc grow-x" style="width:3%;--i:2"></i></div><b>3 %</b></div>
-    <div class="r"><span>Codex, léto</span><div class="bar"><i class="grow-x" style="width:16%;--i:3"></i></div><b>16 %</b></div>
-  </div>
-  <p class="sai-ex"><b>Coding agent</b> není našeptávač kódu. Sám si přečte projekt, napíše kód, spustí testy a&nbsp;opraví chyby.</p>
-  <p class="sai-src">Zdroj: <b>JetBrains Research</b>, AI coding agent adoption 2026, 18. 8. 2026 (leden 2026 proti květnu až červenci 2026)</p>
-  <aside class="notes">Claude Code je nástroj, který používáme my. Za půl roku se jeho používání v&nbsp;práci zdvojnásobilo, Codex rostl z&nbsp;malého základu ještě rychleji. Důležitý rozdíl: dřív AI doplňovala řádky kódu, dnes dostane celý úkol a&nbsp;dotáhne ho. Na jamu ho budete mít všichni, i&nbsp;negrafici a&nbsp;neprogramátoři.</aside>
-</section>
-
-<!-- 9 -->
-<section class="slide" data-part="A" data-who="david">
-  <h2>Obrázky: Nano Banana 2</h2>
-  <div class="sai-media">
-    <div>
-      <ul class="sai-list">
-        <li><b>Google, 26. 2. 2026.</b> Kvalita verze Pro, rychlost a&nbsp;cena Flash.</li>
-        <li>Drží <b>až 5 postav konzistentních</b>. Jedna jednotka vypadá stejně na ikoně i&nbsp;v&nbsp;reklamě.</li>
-        <li>Umí <b>text přímo v&nbsp;obrázku</b>. 4K zhruba za 0,15 USD.</li>
-      </ul>
-      <div class="lesson">U&nbsp;nás výchozí model pro obrázky: <b>Replicate, google/nano-banana-2</b>.</div>
-    </div>
-    <figure class="sai-fig" style="width:420px">
-      <img src="bs-victoria.jpg" alt="Kapitánka Victoria, pirátka na palubě lodi v bouři" style="width:420px;height:563px">
-      <figcaption>Kapitánka Victoria pro CPI test <b>Black Sails</b>. Nano Banana 2 přes Higgsfield.</figcaption>
-    </figure>
-  </div>
-  <p class="sai-src">Zdroje: <b>Google blog</b>, Nano Banana 2, 26. 2. 2026 · <b>TechCrunch</b>, 26. 2. 2026 · Obrázek: <b>CPI/_FINAL/BlackSails/build/v2/AI-ASSETS.md</b> (16. 6. 2026)</p>
-  <aside class="notes">Obrázky se letos posunuly hlavně v&nbsp;konzistenci. Dřív jste dostali pokaždé jinou postavu, dnes model drží stejnou postavu přes víc obrázků. To je pro hry zásadní. Vpravo je kapitánka Victoria z&nbsp;našeho CPI testu Black Sails, vygenerovaná v&nbsp;červnu přes Higgsfield modelem Nano Banana 2; stejný model voláme i&nbsp;přes Replicate. Pozor jen na jedno: AI ráda kreslí cizí IP, k&nbsp;tomu se vrátíme u&nbsp;pastí.</aside>
-</section>
-
 <!-- 10 -->
 <section class="slide" data-part="A" data-who="david">
   <h2>Video: obraz i&nbsp;zvuk najednou</h2>
@@ -714,10 +678,10 @@
   <div class="facts">
     <div><b>NOX AMA</b><p>Zeptáš se lidsky, třeba na retenci nebo tržby, a&nbsp;bot odpoví z&nbsp;BigQuery a&nbsp;dokumentů. I&nbsp;na Discordu.</p></div>
     <div><b>NoxHub + research MCP</b><p>Wiki, úkoly, A/B testy, sprinty a&nbsp;data. Claude je umí číst i&nbsp;zapisovat.</p></div>
-    <div><b>Návrhy 2027</b><p>Portál s&nbsp;návrhy na příští rok. Agent v&nbsp;něm umí hledat a&nbsp;odpovídat na komentáře.</p></div>
+    <div><b>Web GameJamu</b><p>Pravidla, témata a&nbsp;dokumentace NoxEngine. Agent v&nbsp;něm umí hledat, spravovat tým a&nbsp;odevzdat hru.</p></div>
   </div>
   <p class="sai-ex">Společné mají jedno: <b>neotevíráš deset záložek</b>, zeptáš se agenta a&nbsp;ten si data vytáhne sám.</p>
-  <aside class="notes">Tři nástroje, které už běží. AMA je náš datový asistent, NoxHub je hub s&nbsp;wiki a&nbsp;úkoly, kde třeba Claude naplánuje sprint z&nbsp;přepisu porady, a&nbsp;Návrhy 2027 je portál, kde teď exekutiva komentuje strategii. Všechny mají MCP, takže je umí používat i&nbsp;agent.</aside>
+  <aside class="notes">Tři nástroje, které už běží. AMA je náš datový asistent, NoxHub je hub s&nbsp;wiki a&nbsp;úkoly, kde třeba Claude naplánuje sprint z&nbsp;přepisu porady, a&nbsp;web GameJamu, kde jsou pravidla jamu i&nbsp;dokumentace enginu. Všechny mají MCP, takže je umí používat i&nbsp;agent.</aside>
 </section>
 
 <!-- 16 -->
@@ -822,6 +786,33 @@
   <aside class="notes">Tohle je úroveň tři z&nbsp;úvodu, agent, který běží sám. Když někdo v&nbsp;NoxHubu napíše připomínku, levný model ji roztřídí, a&nbsp;když jde udělat bez rizika, Claude Code ji naprogramuje na vlastní větvi s&nbsp;builderem a&nbsp;kritikem. Má tvrdé mantinely: smí jen na obrazovky, ne na databázi ani přihlášení. Projde kontrolami a&nbsp;skončí na stagingu, do produkce ho pouští člověk. Od srpna sto třicet tři commitů. Stejně funguje agent na nábor: připraví odpověď kandidátovi, ale odeslání schválí člověk.</aside>
 </section>
 
+<!-- higgsfield pres claude -->
+<section class="slide" data-part="B" data-who="david">
+  <h2>Higgsfield ovládá Claude. Proč ne jen web?</h2>
+  <div class="sai-two wide-l">
+    <div>
+      <h3 class="sai-h3">Co Claude přidá</h3>
+      <ul class="sai-list sm">
+        <li><b>Lepší prompt.</b> Z&nbsp;věty <q>tank ve zničeném městě</q> udělá přesné zadání a&nbsp;zná parametry modelu: role referencí, délku, poměr stran.</li>
+        <li><b>Drží kontext.</b> Zná tvoji hru, styl, jména postav a&nbsp;předchozí výsledky. Další obrázek sedí k&nbsp;minulému.</li>
+        <li><b>Automatizace.</b> Dvacet ikon jedním zadáním. Výsledky stáhne, pojmenuje, ořízne a&nbsp;uloží rovnou do složky hry.</li>
+        <li><b>Cena předem.</b> Před každou generací zjistí cenu a&nbsp;drží strop, který mu dáš.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sai-h3">Příklad: video na odpolední ukázku</h3>
+      <ul class="sai-list sm">
+        <li>nahrál <b>blockout z&nbsp;Blenderu</b> a&nbsp;key art Dead Sector</li>
+        <li>napsal prompt pro <b>MAGI-2</b>: video jako reference pohybu, obrázek jako styl</li>
+        <li>zjistil cenu, <b>15 kreditů</b>, a&nbsp;teprve pak spustil</li>
+        <li>výsledek uložil <b>rovnou do decku</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="lesson" style="margin-top:30px"><b>Web</b> na zkoušení obrázků, neomezené modely jsou zdarma jen tam. <b>Claude</b>, když výsledek musí skončit ve hře. Přes connector se platí každá generace, i&nbsp;obrázek.</div>
+  <aside class="notes">Higgsfield umíme ovládat dvěma způsoby: ručně na webu, nebo přes Claude, který má Higgsfield připojený jako connector. Na webu píšete prompt sami a&nbsp;výsledek si sami stahujete. Claude prompt vylepší, protože zná parametry modelu, drží kontext vaší hry, takže výsledky k&nbsp;sobě sedí, a&nbsp;celou práci zautomatizuje včetně uložení do projektu. Video, které ukážu odpoledne, vzniklo přesně takhle: blockout a&nbsp;key art nahrál Claude, prompt napsal sám a&nbsp;před spuštěním zjistil cenu. Pozor na jedno: neomezené obrázkové modely jsou zdarma jen na webu, přes Claude se platí kredity za všechno.</aside>
+</section>
+
 <!-- naklady -->
 <section class="slide" data-part="B" data-who="david">
   <h2>Kolik to stojí: lekce za 17 600 kreditů</h2>
@@ -834,7 +825,7 @@
     <div>
       <h3 class="sai-h3">Pravidla od té doby</h3>
       <ul class="sai-list sm">
-        <li><b>Obrázky</b> jsou v&nbsp;předplatném neomezené. Generuj klidně.</li>
+        <li><b>Obrázky</b> jsou neomezené <b>jen na webu</b>. Přes Claude stojí kredity i&nbsp;ony.</li>
         <li><b>Video, 3D a&nbsp;rig</b> stojí kredity. Až po dotazu a&nbsp;s&nbsp;rozpočtem v&nbsp;zadání.</li>
         <li>Nejdřív <b>knihovna</b>: 309 koupených Unity balíčků v&nbsp;NoxLib.</li>
         <li>Agentovi napiš <b>strop</b>: <q>maximálně 200 kreditů, pak se zeptej</q>.</li>
@@ -842,7 +833,7 @@
     </div>
   </div>
   <p class="sai-src">Zdroje: Higgsfield, 30. 11. až 1. 12. 2026 · <b>media/cpi/ads.json</b> (MAGI-2 hook) · <b>NoxEngine/docs/ASSETS.md</b></p>
-  <aside class="notes">Poctivá lekce. Za den a&nbsp;půl odešlo sedmnáct tisíc kreditů z&nbsp;dvaceti na videa v&nbsp;Seedance, protože v&nbsp;zadání nebyl strop. Od té doby platí jednoduchá pravidla: obrázky jsou neomezené, video, 3D a&nbsp;rig až po dotazu, nejdřív sáhnout do knihovny koupených assetů a&nbsp;do každého zadání napsat strop. A&nbsp;dobrá zpráva: MAGI-2, který odpoledne ukážu, stojí zhruba třetinu.</aside>
+  <aside class="notes">Poctivá lekce. Za den a&nbsp;půl odešlo sedmnáct tisíc kreditů z&nbsp;dvaceti na videa v&nbsp;Seedance, protože v&nbsp;zadání nebyl strop. Od té doby platí jednoduchá pravidla: obrázky jsou neomezené jen na webu Higgsfieldu, přes Claude se platí kredity za všechno, video, 3D a&nbsp;rig až po dotazu, nejdřív sáhnout do knihovny koupených assetů a&nbsp;do každého zadání napsat strop. A&nbsp;dobrá zpráva: MAGI-2, který odpoledne ukážu, stojí zhruba třetinu.</aside>
 </section>
 
 <!-- 18 -->
@@ -890,7 +881,7 @@
 <!-- 20 -->
 <section class="slide" data-part="C" data-who="david">
   <h2>MCP: jak se agent připojí k&nbsp;našim nástrojům</h2>
-  <svg class="sai-diagram" style="margin-top:34px" viewBox="0 0 1660 470" aria-label="Claude Code uprostřed, MCP spoje k NoxEngine, webu jamu, SharedGameBackendu, NoxHubu, Návrhům 2027 a Higgsfieldu">
+  <svg class="sai-diagram" style="margin-top:34px" viewBox="0 0 1660 470" aria-label="Claude Code uprostřed, MCP spoje k NoxEngine, webu jamu, SharedGameBackendu, NoxHubu, NOX AMA a Higgsfieldu">
     <path class="wire jam" d="M830 235 L440 55"/><path class="wire jam" d="M830 235 L440 235"/><path class="wire" d="M830 235 L440 415"/>
     <path class="wire" d="M830 235 L1220 55"/><path class="wire" d="M830 235 L1220 235"/><path class="wire" d="M830 235 L1220 415"/>
     <circle class="hub" cx="830" cy="235" r="120"/>
@@ -899,7 +890,7 @@
     <rect class="box jam" x="0" y="185" width="440" height="100" rx="18"/><rect class="tag-bg" x="304" y="202" width="118" height="34" rx="17"/><text class="tag" x="363" y="226" text-anchor="middle">NA JAMU</text><text class="t-h" x="28" y="230">Web jamu</text><text class="t-s" x="28" y="266">pravidla, tým, odevzdání</text>
     <rect class="box" x="0" y="365" width="440" height="100" rx="18"/><text class="t-h" x="28" y="410">SharedGameBackend</text><text class="t-s" x="28" y="446">CPI testy, mapy, assety</text>
     <rect class="box" x="1220" y="5" width="440" height="100" rx="18"/><text class="t-h" x="1248" y="50">NoxHub</text><text class="t-s" x="1248" y="86">wiki, úkoly, data, A/B testy</text>
-    <rect class="box" x="1220" y="185" width="440" height="100" rx="18"/><text class="t-h" x="1248" y="230">Návrhy 2027</text><text class="t-s" x="1248" y="266">hledání, komentáře</text>
+    <rect class="box" x="1220" y="185" width="440" height="100" rx="18"/><text class="t-h" x="1248" y="230">NOX AMA</text><text class="t-s" x="1248" y="266">data, tržby, retence</text>
     <rect class="box" x="1220" y="365" width="440" height="100" rx="18"/><text class="t-h" x="1248" y="410">Higgsfield</text><text class="t-s" x="1248" y="446">obrázky, video, 3D, zvuk</text>
   </svg>
   <p class="sai-ex">MCP je <b>USB-C pro AI</b>: jeden konektor pro každý nástroj, standard celého oboru (Linux Foundation, podporují ho OpenAI, Google i&nbsp;Microsoft). <b>Na jamu zapojíš dva: NoxEngine a&nbsp;web jamu.</b></p>
@@ -1161,7 +1152,7 @@
   <h2>Dnes odpoledne si připrav</h2>
   <div class="sai-setup">
     <div>
-      <ol class="sai-steps">
+      <ol class="sai-checklist">
         <li><span><b>Účet a&nbsp;tým</b> na webu jamu, nejvýš 3 lidi.</span></li>
         <li><span><b>Claude Code</b> nainstalovaný a&nbsp;přihlášený, <b>přístup do repa NoxEngine</b> (řekni si Davidovi nebo Čoudovi).</span></li>
         <li><span><b>NoxEngine MCP + MCP webu jamu</b> (token z&nbsp;profilu na webu).</span></li>
@@ -1233,14 +1224,14 @@ claude mcp add --transport http \
   <h2>Co máš na jam k&nbsp;dispozici</h2>
   <div class="sai-tools">
     <div><b>Extra účty Claude</b><p>Když narazíš na limity, řekni si Davidovi. <em>Na dobu jamu.</em></p></div>
-    <div><b>Velký balík Higgsfield</b><p>Obrázky přes <em>5 neomezených modelů zdarma</em>, kredity na video, 3D a&nbsp;zvuky. Když dojdou, jedeme přes API.</p></div>
+    <div><b>Velký balík Higgsfield</b><p>Kredity na obrázky, video, 3D a&nbsp;zvuky. <em>Přes Claude se platí každá generace.</em> Když dojdou, jedeme přes API.</p></div>
     <div><b>Free paušál Higgsfield</b><p>Založ si vlastní účet a&nbsp;denní kredity zdarma spotřebuj jako první. Firemní šetři na finální assety.</p></div>
     <div><b>Artlist</b><p>Hudbu a&nbsp;zvuky ber odsud, negeneruj. <em>Pro hru i&nbsp;trailer.</em></p></div>
     <div><b>Asset packy</b><p>Spoustu už máme, k&nbsp;tomu <em>50 USD na tým</em>. Ve větším měřítku lepší a&nbsp;levnější než generovat.</p></div>
     <div><b>Výhra</b><p><em>10, 5 a&nbsp;3 tis. Kč</em> pro první tři, tři kategorie, cena Jirky (slivovice) a&nbsp;slot v&nbsp;CPI testech.</p></div>
   </div>
-  <div class="band sai-hf"><span>Higgsfield zdarma, bez limitu</span><span class="pill">Nano Banana</span><span class="pill">Kling O1 Image</span><span class="pill">Seedream 4.5</span><span class="pill">Seedream 5.0 Lite</span><span class="pill">FLUX.2 Pro (2K)</span></div>
-  <aside class="notes">Konkrétně, co máte k&nbsp;dispozici. Extra účty Claude pro ty, kdo vyčerpají limity. Velký balík kreditů Higgsfield, a&nbsp;když dojde, přístup přes Higgsfield API. K&nbsp;tomu si každý založte vlastní free účet a&nbsp;denní kredity zdarma spotřebujte jako první, firemní kredity šetřete na finální assety. Na obrázky a&nbsp;assety používejte hlavně pět modelů, které máme ve firemním plánu Higgsfieldu bez limitu a&nbsp;zdarma: Nano Banana, Kling O1 Image, Seedream 4.5, Seedream 5.0 Lite a&nbsp;FLUX.2 Pro ve 2K. Kredity tak zůstanou na video a&nbsp;3D. Koupili jsme Artlist, takže hudba a&nbsp;zvuky jsou licencované a&nbsp;můžete je použít ve hře i&nbsp;v&nbsp;traileru. Asset packů už máme spoustu a&nbsp;každý tým má padesát dolarů na nové. Když potřebujete hodně jednotek nebo celé UI, pack bývá lepší a&nbsp;levnější než generovat. A&nbsp;o&nbsp;co se hraje: deset, pět a&nbsp;tři tisíce pro první tři, tři kategorie, cena Jirky v&nbsp;podobě slivovice a&nbsp;slot v&nbsp;lednových CPI testech.</aside>
+  <div class="band sai-hf"><span>Zdarma a&nbsp;bez limitu jen na webu Higgsfieldu</span><span class="pill">Nano Banana</span><span class="pill">Kling O1 Image</span><span class="pill">Seedream 4.5</span><span class="pill">Seedream 5.0 Lite</span><span class="pill">FLUX.2 Pro (2K)</span></div>
+  <aside class="notes">Konkrétně, co máte k&nbsp;dispozici. Extra účty Claude pro ty, kdo vyčerpají limity. Velký balík kreditů Higgsfield, a&nbsp;když dojde, přístup přes Higgsfield API. K&nbsp;tomu si každý založte vlastní free účet a&nbsp;denní kredity zdarma spotřebujte jako první, firemní kredity šetřete na finální assety. Pět obrázkových modelů máme bez limitu a&nbsp;zdarma, ale pozor, jen na webu Higgsfieldu: Nano Banana, Kling O1 Image, Seedream 4.5, Seedream 5.0 Lite a&nbsp;FLUX.2 Pro ve 2K. Přes Claude a&nbsp;connector se platí kredity za každou generaci, i&nbsp;za obrázek. Takže hromadné zkoušení obrázků na webu, Claude na to, co má skončit rovnou ve hře. Koupili jsme Artlist, takže hudba a&nbsp;zvuky jsou licencované a&nbsp;můžete je použít ve hře i&nbsp;v&nbsp;traileru. Asset packů už máme spoustu a&nbsp;každý tým má padesát dolarů na nové. Když potřebujete hodně jednotek nebo celé UI, pack bývá lepší a&nbsp;levnější než generovat. A&nbsp;o&nbsp;co se hraje: deset, pět a&nbsp;tři tisíce pro první tři, tři kategorie, cena Jirky v&nbsp;podobě slivovice a&nbsp;slot v&nbsp;lednových CPI testech.</aside>
 </section>
 
 <!-- 34 -->
