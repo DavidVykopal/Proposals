@@ -30,8 +30,10 @@ npm run cf:migrate     # D1 migrace (nox-gamejam)
 - **Admin:** uživatelé z `ADMIN_USERS` ve `wrangler.jsonc` (dnes `david`) vidí `/admin`: přepínání fází, účastníci, projekty, průběžné výsledky. David se musí zaregistrovat s loginem `david`.
 - **Fáze:** registrace → jam → uzavřeno → hlasování → výsledky. Přepíná je admin ručně. Nahrávání buildů se otevře samo v `JAM_START` (st 9. 12. 10:00) a zavře v `JAM_DEADLINE` (čt 17. 12. 18:00). Admini mohou nahrávat vždy (testování).
 - **Hlasování** 18. 12.: v adminu přepnout na Hlasování, po skončení na Výsledky. Každý dá 3, 2 a 1 bod (méně her = méně bodů), ne vlastní hře. Hlasovat se dá jen pro hry s jednostránkou nebo buildem. Při shodě rozhoduje exekutiva.
-- **MCP:** `POST /mcp`, JSON-RPC přes HTTP, osobní token z Profilu (`Authorization: Bearer gj_…`). Nástroje: `jam_info`, `jam_rules`, `jam_themes`, `engine_docs`, `my_project`, `create_project`, `join_team`, `leave_project`, `update_submission`, `get_build_upload_url`, `get_cover_upload_url`, `list_projects`. Upload jde přes jednorázovou adresu `PUT /upload/<build|cover>/<token>` (30 min).
+- **MCP:** `POST /mcp`, JSON-RPC přes HTTP, osobní token z Profilu (`Authorization: Bearer gj_…`). Nástroje: `jam_info`, `jam_rules`, `jam_themes`, `engine_docs`, `my_project`, `create_project`, `join_team`, `leave_project`, `update_submission`, `get_build_upload_url`, `get_apk_upload_url`, `get_video_upload_url`, `get_cover_upload_url`, `list_projects`. Upload jde přes jednorázovou adresu `PUT /upload/<build|cover>/<token>` (30 min).
 - **Build:** ZIP obsahu `<hra>/.nox/web` z `nox build web`, do 80 MB. Web ho rozbalí do R2, hraje se z play domény (oddělený origin, aby nahraný kód neviděl session cookies webu jamu).
+- **APK a video** (migrace 0002): nahrání na stránce projektu nebo přes MCP `get_apk_upload_url` / `get_video_upload_url`, do 95 MB (limit těla requestu Workers je 100 MB). R2 `apks/<projekt>/…apk` (content-disposition attachment) a `videos/<projekt>/…mp4|webm|mov`; formát se pozná z hlavičky souboru. Play worker vrací u videa 206 na Range (jinak iPhone Safari nepřehraje).
+- **Kategorie a cena Jirky:** hlasující kromě 3, 2, 1 bodu vybere hru v každé ze tří kategorií (tabulka `category_votes`). Cenu Jirky zapíše admin v `/admin` (settings `jirka_prize`). Obojí je na `/vysledky` a v adminu.
 - Zapomenuté heslo: smazat uživatele nebo přepsat `pw` v D1 (`npx wrangler d1 execute nox-gamejam --remote --command "…"`), uživatel se zaregistruje znovu.
 - Lokálně: `.dev.vars` s `JAM_CODE=…`, `npm run cf:migrate:local`, `npx wrangler dev`. Session cookie je `Secure`, takže curl na http ji neposílá, posílej ji ručně hlavičkou. Dev server po testu vypni.
 
@@ -42,7 +44,7 @@ npm install
 npm run cf:deploy      # nasadí public/ za heslo
 ```
 
-- `public/index.html` rozcestník, decky v `public/<deck>/index.html`: `year-review` (ceremonie 7. 12. + vyhodnocení jamu 18. 12.), `gamejam`, `state-of-ai`, `sgb-noxengine`, `ukazky` (odpoledne 8. 12., ukázky naživo).
+- `public/index.html` rozcestník, decky v `public/<deck>/index.html`: `year-review` (finální prezentace roku pá 18. 12., včetně vyhodnocení jamu), `gamejam`, `state-of-ai`, `sgb-noxengine`, `ukazky` (odpoledne 8. 12., ukázky naživo).
 - Den přednášek 8. 12.: 10:00 State of AI, 11:30 oběd, 12:00 SGB + NoxEngine, 13:00 Jak to děláme, 14:10 příprava na jam, 15:00 konec.
 - Záloha ukázky blockoutu: `prezentace/demo-blockout/render.sh` (Blender bez okna vyrenderuje šedý blockout do `blockout.mp4` za ~12 s; MAGI-2 je na Higgsfieldu).
 - Sdílený engine decků: `public/assets/deck.css` + `deck.js` (stage 1920×1080, `window.DECK.parts`, `data-part`, `data-who`). Ovládání: šipky, `N` poznámky řečníka, `F` celá obrazovka, `#číslo` v URL = slajd. Tisk do PDF z prohlížeče (1 slajd = 1 strana).

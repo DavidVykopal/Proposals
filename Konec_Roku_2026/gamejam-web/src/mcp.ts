@@ -1,6 +1,6 @@
 import { CONTENT } from './content.generated.ts';
 import {
-  createProject, createUploadToken, gallery, getPhase, joinTeam, leaveProject, LIMITS, membersOf, PHASES, playUrl, projectOf, THEMES, themeLabel, updateSubmission,
+  apkFileUrl, createProject, createUploadToken, gallery, getPhase, joinTeam, leaveProject, LIMITS, membersOf, PHASES, playUrl, projectOf, THEMES, themeLabel, updateSubmission, videoFileUrl,
   type Project,
 } from './store.ts';
 import { json, sha256, type Env, type User } from './util.ts';
@@ -20,11 +20,12 @@ const str = (description: string) => ({ type: 'string', description });
 async function projectView(env: Env, p: Project | null) {
   if (!p) return { project: null, hint: 'Nejsi v žádném projektu. Založ ho (create_project) nebo se přidej do týmu (join_team).' };
   const members = await membersOf(env, p.id);
-  const missing = [!p.onepager && 'jednostránka (onepager)', !p.build_version && 'web build (get_build_upload_url)', !p.cover_key && 'obrázek do galerie (get_cover_upload_url)'].filter(Boolean);
+  const missing = [!p.onepager && 'jednostránka (onepager)', !p.build_version && !p.apk_key && !p.apk_url && 'hratelná verze: web build (get_build_upload_url) nebo APK (get_apk_upload_url)', !p.video_key && !p.video_url && 'video, doporučené (get_video_upload_url)', !p.cover_key && 'obrázek do galerie (get_cover_upload_url)'].filter(Boolean);
   return {
     project: {
       id: p.id, title: p.title, theme: p.theme, theme_label: themeLabel(p.theme), team_code: p.team_code, members: members.map((m) => m.name),
       onepager: p.onepager, apk_url: p.apk_url, video_url: p.video_url,
+      apk_file: p.apk_key ? { url: apkFileUrl(env, p), bytes: p.apk_bytes } : null, video_file: p.video_key ? { url: videoFileUrl(env, p), bytes: p.video_bytes } : null,
       build: p.build_version ? { play_url: playUrl(env, p), files: p.build_files, bytes: p.build_bytes, uploaded_at: p.build_at } : null,
       has_cover: !!p.cover_key, web_url: `${env.PUBLIC_URL}/projekt`,
     },
@@ -150,10 +151,28 @@ const TOOLS: Tool[] = [
     },
   },
   {
+    name: 'get_apk_upload_url',
+    description: `Vrátí jednorázovou adresu (30 min) pro nahrání Android APK (do ${LIMITS.apkMB} MB). Nahraj: curl -X PUT --data-binary @hra.apk "<url>". Nové APK nahradí staré.`,
+    inputSchema: { type: 'object', properties: {} },
+    run: async (env, user) => {
+      const r = await createUploadToken(env, user, 'apk');
+      return typeof r === 'string' ? { error: r } : { ...r, how: `curl -sS -X PUT --data-binary @hra.apk "${r.url}"`, limit_mb: LIMITS.apkMB };
+    },
+  },
+  {
+    name: 'get_video_upload_url',
+    description: `Vrátí jednorázovou adresu (30 min) pro nahrání videa hry: MP4, WebM nebo MOV do ${LIMITS.videoMB} MB (stačí 720p). Nahraj: curl -X PUT --data-binary @video.mp4 "<url>". Nové video nahradí staré.`,
+    inputSchema: { type: 'object', properties: {} },
+    run: async (env, user) => {
+      const r = await createUploadToken(env, user, 'video');
+      return typeof r === 'string' ? { error: r } : { ...r, how: `curl -sS -X PUT --data-binary @video.mp4 "${r.url}"`, limit_mb: LIMITS.videoMB };
+    },
+  },
+  {
     name: 'list_projects',
     description: 'Seznam všech projektů na jamu (název, téma, tým, jestli má build).',
     inputSchema: { type: 'object', properties: {} },
-    run: async (env) => (await gallery(env)).map((p) => ({ title: p.title, theme: themeLabel(p.theme), members: p.members, has_build: !!p.build_version, play_url: playUrl(env, p) || null })),
+    run: async (env) => (await gallery(env)).map((p) => ({ title: p.title, theme: themeLabel(p.theme), members: p.members, has_build: !!p.build_version, has_apk: !!(p.apk_key || p.apk_url), has_video: !!(p.video_key || p.video_url), play_url: playUrl(env, p) || null })),
   },
 ];
 
@@ -195,7 +214,7 @@ async function dispatch(env: Env, user: User, m: Rpc): Promise<object | null> {
         protocolVersion: String(m.params?.protocolVersion || '2025-06-18'),
         capabilities: { tools: {} },
         serverInfo: { name: 'nox-gamejam', version: '1.0.0' },
-        instructions: 'MCP webu GameJamu NOXGAMES 2026. Začni jam_info, pak my_project. Hra musí běžet v NoxEngine (dokumentace: engine_docs). Odevzdání: update_submission + get_build_upload_url.',
+        instructions: 'MCP webu GameJamu NOXGAMES 2026. Začni jam_info, pak my_project. Hra musí běžet v NoxEngine (dokumentace: engine_docs). Odevzdání: update_submission + get_build_upload_url (web) nebo get_apk_upload_url (APK), k tomu get_video_upload_url a get_cover_upload_url.',
       });
     case 'ping':
       return ok({});

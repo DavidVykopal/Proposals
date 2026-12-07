@@ -40,7 +40,7 @@
 
 **Musí se:**
 - **Hra běží v NoxEngine.** Prototyp v Unity, Godotu nebo čistém webu se do soutěže nepočítá. Nástroje kolem (návrh v Claude, assety z Higgsfieldu) jsou v pořádku.
-- **Hratelný build:** ideálně web build (`nox build web <hra>`), aby si ho všichni zahráli v prohlížeči přímo na webu jamu. APK nebo video záznam jako doplněk.
+- **Hratelný build:** ideálně web build (`nox build web <hra>`), aby si ho všichni zahráli v prohlížeči přímo na webu jamu. Místo něj nebo vedle něj můžeš nahrát **APK pro Android** a **video** (gameplay nebo pitch).
 - **Jedna stránka:** co to je, pro koho, jak se hraje, proč by to dávalo smysl v roce 2027 a na co z produktové strategie navazuje.
 - **Vlastní nebo licencované assety.** Asset packy jen s licencí pro komerční použití. **Žádné cizí IP:** žádné kopie existujících her, postav, log ani chráněných značek (pozor u kostičkových stylů na tvar figurek a značku LEGO).
 - Hra vznikne během jamu. Příprava nápadu a skicy předem jsou v pořádku.
@@ -65,9 +65,10 @@ Na webu jamu (nebo přes MCP, kapitola 8) u svého projektu vyplníš:
 |---|---|---|
 | Název hry a téma | ano | téma z tabulky v kapitole 5 |
 | Jednostránka | ano | Markdown, stačí 10 až 20 řádků |
-| Hratelný build | ano | ideálně web build: ZIP složky `.nox/web` z `nox build web`, web ho rozbalí a hra jde hrát v prohlížeči; jinak odkaz na APK nebo video |
-| Odkaz na APK nebo video | jen když není web build | |
+| Hratelný build | ano | web build: ZIP složky `.nox/web` z `nox build web` (do 80 MB), web ho rozbalí a hra jde hrát v prohlížeči; nebo nahrané **APK** (do 95 MB), které si kdokoliv stáhne do telefonu |
+| Video | doporučené | nahrané MP4, WebM nebo MOV do 95 MB (stačí 720p), přehraje se na stránce hry; případně odkaz třeba na YouTube |
 | Obrázek nebo screenshot | doporučené | náhled v galerii |
+| Pitch video | doporučené | ideálně krátké video udělané v Remotion: co je to za hru, pro koho a proč ji hrát; odkaz vlož do jednostránky |
 
 Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **čt 17. 12. 18:00**.
 
@@ -75,11 +76,12 @@ Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **�
 
 - **Hlasuje celá firma na webu jamu** během večírku 18. 12., po ukázkách. Hlasovat může každý s účtem, i ten, kdo nic neodevzdal.
 - Každý rozdá **3 hlasy: 3 body, 2 body a 1 bod** třem různým hrám. Pro vlastní hru hlasovat nejde.
+- K tomu každý vybere jednu hru v každé ze **tří kategorií** (nejlepší vizuál, nejzábavnější hratelnost, největší potenciál pro rok 2027). Může to být i hra, které dal body, jen ne vlastní.
 - Při hlasování mysli na: **zábavu, napojení na strategii 2027, proveditelnost a potenciál pro CPI test**.
 - **Pořadí podle bodů.** Při shodě rozhoduje exekutiva.
 - **Ceny za umístění:** 1. místo **10 tis. Kč**, 2. místo **5 tis. Kč**, 3. místo **3 tis. Kč**. Tým si cenu dělí rovným dílem.
-- **Tři kategorie:** nejlepší vizuál, nejzábavnější hratelnost, největší potenciál pro rok 2027. Vítěze kategorií vyhlásíme na večírku spolu s pořadím.
-- **Cena Jirky (CEO):** hra, která se nejvíc líbí Jirkovi, dostane **lahev slivovice**.
+- **Tři kategorie:** nejlepší vizuál, nejzábavnější hratelnost, největší potenciál pro rok 2027. Vyhrává hra s nejvíc hlasy v kategorii, při shodě rozhodne exekutiva. Vyhlásíme je na večírku spolu s pořadím.
+- **Cena Jirky (CEO):** hra, která se nejvíc líbí Jirkovi, dostane **lahev slivovice**. Vybírá Jirka, David ji zapíše na web do výsledků.
 - Nejlepší hry dostanou v lednu slot v CPI pipeline včetně kreativ a o jejich pokračování rozhodne exekutiva.
 - Ukázka každé hry na večírku trvá **nejvýš 3 minuty** (návrh).
 
@@ -95,13 +97,13 @@ Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **�
 |---|---|
 | Extra účty Claude | když dojdou limity, účet na dobu jamu |
 | Higgsfield, firemní balík | obrázky, video, 3D modely, zvuky; když kredity dojdou, přístup přes Higgsfield API |
-| Higgsfield, neomezené modely | **obrázky a assety dělej hlavně v nich, máme je ve firemním plánu zdarma a bez limitu:** Nano Banana, Kling O1 Image, Seedream 4.5, Seedream 5.0 Lite, FLUX.2 Pro (2K). Kredity šetři na video a 3D. |
+| Higgsfield, neomezené modely | **zdarma a bez limitu jen na webu higgsfield.ai:** Nano Banana, Kling O1 Image, Seedream 4.5, Seedream 5.0 Lite, FLUX.2 Pro (2K). **Přes Claude (connector, MCP) se platí kredity za každou generaci, i za obrázky.** Hromadné zkoušení obrázků dělej na webu, Claude nech na to, co má rovnou skončit ve hře. |
 | Higgsfield, vlastní free účet | denní kredity zdarma spotřebuj jako první |
 | Artlist | koupená licence na stock hudbu a zvukové efekty |
 | Asset packy | **spoustu jich už máme**, na stávající se zeptej Davida; k tomu **50 USD na tým** na nákup nových, jen s komerční licencí |
 
 **Jak na assety, ať to stojí málo a vypadá dobře:**
-- **Obrázky a 2D assety:** hlavně neomezené modely Higgsfieldu (Nano Banana, Kling O1 Image, Seedream 4.5 a 5.0 Lite, FLUX.2 Pro), jsou zdarma.
+- **Obrázky a 2D assety:** zkoušej v neomezených modelech na webu Higgsfieldu (Nano Banana, Kling O1 Image, Seedream 4.5 a 5.0 Lite, FLUX.2 Pro), tam jsou zdarma. Přes Claude stojí kredity i obrázky.
 - **Hudba a zvuky:** Artlist, ne generování.
 - **Asset packy, kde to jde:** ve větším měřítku (desítky jednotek, tilesety, UI, animace) bývá koupený nebo už stažený pack **lepší a levnější** než generovat kus po kusu. Generování nech na to, co v packu není.
 

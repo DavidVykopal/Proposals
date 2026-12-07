@@ -371,3 +371,18 @@ pre { position: relative; }
 .doc { max-width: 64ch; }
 .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
 .results li a { min-height: 44px; justify-content: center; }
+
+/* category voting and awards */
+.cats { border: 0; padding: 28px 0 0; margin: 28px 0 0; border-top: 1px solid var(--line); display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.cats legend { grid-column: 1 / -1; padding: 0; margin-bottom: 4px; }
+.cats legend h2 { margin: 0 0 4px; font-size: 21px; }
+.cats label { display: grid; gap: 8px; font-weight: 600; }
+.cats select { min-height: 44px; font-size: 16px; }
+.awards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 12px 0 40px; }
+.award { padding: 18px 0 0; border-top: 3px solid var(--cyan); }
+.award-label { margin: 0 0 8px; font: 700 13px var(--head); letter-spacing: 0.06em; text-transform: uppercase; color: var(--cyan); }
+.award h3 { margin: 0 0 2px; font-size: 20px; }
+.award h3 a { color: var(--ink); text-decoration: none; }
+.game-video { display: block; width: 100%; max-height: 78vh; margin: 0 0 36px; border-radius: 14px; border: 1px solid var(--line-2); background: #000; }
+.inline-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; margin-bottom: 32px; }
+.inline-form label { flex: 1 1 280px; }

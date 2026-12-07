@@ -19,11 +19,21 @@ export const THEMES: { id: string; label: string; hint: string }[] = [
 ];
 export const themeLabel = (id: string) => THEMES.find((t) => t.id === id)?.label || 'Volné';
 
-export const LIMITS = { teamSize: 3, buildZipMB: 80, buildFiles: 3000, buildUnzippedMB: 200, coverMB: 4, onepager: 8000, title: 80 };
+// videoMB/apkMB stay under the Workers request body limit (100 MB)
+export const LIMITS = { teamSize: 3, buildZipMB: 80, buildFiles: 3000, buildUnzippedMB: 200, coverMB: 4, videoMB: 95, apkMB: 95, onepager: 8000, title: 80 };
+
+export const CATEGORIES: { id: Category; label: string }[] = [
+  { id: 'vizual', label: 'Nejlepší vizuál' },
+  { id: 'hratelnost', label: 'Nejzábavnější hratelnost' },
+  { id: 'potencial', label: 'Největší potenciál pro rok 2027' },
+];
+export type Category = 'vizual' | 'hratelnost' | 'potencial';
+export type MediaKind = 'video' | 'apk';
 
 export interface Project {
   id: string; title: string; theme: string; onepager: string; apk_url: string; video_url: string; team_code: string; owner_id: string;
   build_version: string | null; build_files: number; build_bytes: number; build_at: string | null; cover_key: string | null; created_at: string; updated_at: string;
+  video_key: string | null; video_bytes: number; apk_key: string | null; apk_bytes: number;
 }
 export interface Member { id: string; name: string; username: string }
 
@@ -101,6 +111,8 @@ export async function leaveProject(env: Env, user: User): Promise<string | null>
     await env.DB.prepare('DELETE FROM projects WHERE id = ?').bind(p.id).run();
     await deletePrefix(env, `builds/${p.id}/`);
     await deletePrefix(env, `covers/${p.id}/`);
+    await deletePrefix(env, `videos/${p.id}/`);
+    await deletePrefix(env, `apks/${p.id}/`);
   } else if (p.owner_id === user.id) {
     await env.DB.prepare('UPDATE projects SET owner_id = ? WHERE id = ?').bind(rest[0].id, p.id).run();
   }
@@ -176,6 +188,58 @@ export async function storeCover(env: Env, projectId: string, data: Uint8Array, 
   return null;
 }
 
+const slug = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'hra';
+
+function sniffVideo(head: Uint8Array): { ext: string; type: string } | null {
+  if (head[0] === 0x1a && head[1] === 0x45 && head[2] === 0xdf && head[3] === 0xa3) return { ext: 'webm', type: 'video/webm' };
+  if (String.fromCharCode(...head.slice(4, 8)) === 'ftyp') {
+    return String.fromCharCode(...head.slice(8, 12)) === 'qt  ' ? { ext: 'mov', type: 'video/quicktime' } : { ext: 'mp4', type: 'video/mp4' };
+  }
+  return null;
+}
+
+/** Stores an uploaded video (MP4, WebM, MOV) or Android APK for the project; replaces the previous one. */
+export async function storeMedia(env: Env, projectId: string, kind: MediaKind, body: Blob | ReadableStream, size: number): Promise<{ bytes: number } | string> {
+  const limit = kind === 'video' ? LIMITS.videoMB : LIMITS.apkMB;
+  if (!size) return 'Soubor je prázdný.';
+  if (size > limit * 1024 * 1024) return `Soubor je větší než ${limit} MB.${kind === 'video' ? ' Zkrať nebo zmenši video (stačí 720p).' : ''}`;
+  const p = await projectById(env, projectId);
+  if (!p) return 'Projekt neexistuje.';
+  const tmp = `${kind}s/${projectId}/${Date.now().toString(36)}.upload`;
+  let stream: Blob | ReadableStream = body;
+  if (!(body instanceof Blob)) {
+    const fixed = new FixedLengthStream(size);
+    body.pipeTo(fixed.writable).catch(() => {});
+    stream = fixed.readable;
+  }
+  await env.BUCKET.put(tmp, stream as ReadableStream);
+  const headObj = await env.BUCKET.get(tmp, { range: { offset: 0, length: 12 } });
+  const head = headObj ? new Uint8Array(await headObj.arrayBuffer()) : new Uint8Array();
+  const fmt = kind === 'video' ? sniffVideo(head) : head[0] === 0x50 && head[1] === 0x4b ? { ext: 'apk', type: 'application/vnd.android.package-archive' } : null;
+  if (!fmt) {
+    await env.BUCKET.delete(tmp);
+    return kind === 'video' ? 'Video musí být MP4, WebM nebo MOV.' : 'Soubor není APK (Android balíček).';
+  }
+  const key = tmp.replace(/\.upload$/, `.${fmt.ext}`);
+  const obj = await env.BUCKET.get(tmp);
+  if (!obj) return 'Nahrání selhalo, zkus to znovu.';
+  await env.BUCKET.put(key, obj.body, {
+    httpMetadata: { contentType: fmt.type, ...(kind === 'apk' ? { contentDisposition: `attachment; filename="${slug(p.title)}.apk"` } : {}) },
+  });
+  await env.BUCKET.delete(tmp);
+  const old = kind === 'video' ? p.video_key : p.apk_key;
+  await env.DB.prepare(`UPDATE projects SET ${kind}_key = ?, ${kind}_bytes = ?, updated_at = datetime('now') WHERE id = ?`).bind(key, size, projectId).run();
+  if (old) await env.BUCKET.delete(old);
+  return { bytes: size };
+}
+
+export async function removeMedia(env: Env, projectId: string, kind: MediaKind): Promise<void> {
+  const p = await projectById(env, projectId);
+  const old = kind === 'video' ? p?.video_key : p?.apk_key;
+  await env.DB.prepare(`UPDATE projects SET ${kind}_key = NULL, ${kind}_bytes = 0, updated_at = datetime('now') WHERE id = ?`).bind(projectId).run();
+  if (old) await env.BUCKET.delete(old);
+}
+
 async function deletePrefix(env: Env, prefix: string): Promise<void> {
   let cursor: string | undefined;
   do {
@@ -187,8 +251,12 @@ async function deletePrefix(env: Env, prefix: string): Promise<void> {
 
 export const playUrl = (env: Env, p: Pick<Project, 'id' | 'build_version'>) => (p.build_version ? `${env.PLAY_ORIGIN}/builds/${p.id}/${p.build_version}/index.html` : '');
 export const coverUrl = (env: Env, p: Pick<Project, 'cover_key'>) => (p.cover_key ? `${env.PLAY_ORIGIN}/${p.cover_key}` : '');
+export const videoFileUrl = (env: Env, p: Pick<Project, 'video_key'>) => (p.video_key ? `${env.PLAY_ORIGIN}/${p.video_key}` : '');
+export const apkFileUrl = (env: Env, p: Pick<Project, 'apk_key'>) => (p.apk_key ? `${env.PLAY_ORIGIN}/${p.apk_key}` : '');
 
-export async function createUploadToken(env: Env, user: User, kind: 'build' | 'cover'): Promise<{ url: string; expires_at: string } | string> {
+export type UploadKind = 'build' | 'cover' | MediaKind;
+
+export async function createUploadToken(env: Env, user: User, kind: UploadKind): Promise<{ url: string; expires_at: string } | string> {
   const p = await projectOf(env, user.id);
   if (!p) return 'Nejdřív založ projekt nebo se přidej do týmu.';
   const block = await editBlock(env, user, 'upload');
@@ -215,7 +283,7 @@ export interface GalleryItem extends Project { members: string; votable: number 
 export async function gallery(env: Env): Promise<GalleryItem[]> {
   const r = await env.DB.prepare(
     `SELECT p.*, (SELECT GROUP_CONCAT(u.name, ', ') FROM members m JOIN users u ON u.id = m.user_id WHERE m.project_id = p.id) AS members,
-     (p.build_version IS NOT NULL OR p.onepager <> '') AS votable
+     (p.build_version IS NOT NULL OR p.onepager <> '' OR p.video_key IS NOT NULL OR p.apk_key IS NOT NULL) AS votable
      FROM projects p ORDER BY p.title COLLATE NOCASE`,
   ).all<GalleryItem>();
   return r.results;
@@ -226,7 +294,12 @@ export async function myVotes(env: Env, userId: string): Promise<Record<number, 
   return Object.fromEntries(r.results.map((v) => [v.points, v.project_id]));
 }
 
-export async function castVotes(env: Env, user: User, picks: Record<number, string>): Promise<string | null> {
+export async function myCategoryVotes(env: Env, userId: string): Promise<Partial<Record<Category, string>>> {
+  const r = await env.DB.prepare('SELECT category, project_id FROM category_votes WHERE voter_id = ?').bind(userId).all<{ category: Category; project_id: string }>();
+  return Object.fromEntries(r.results.map((v) => [v.category, v.project_id]));
+}
+
+export async function castVotes(env: Env, user: User, picks: Record<number, string>, cats: Partial<Record<Category, string>> = {}): Promise<string | null> {
   if ((await getPhase(env)) !== 'hlasovani') return 'Hlasování teď neběží.';
   const mine = await projectOf(env, user.id);
   const options = (await gallery(env)).filter((p) => p.votable && p.id !== mine?.id).map((p) => p.id);
@@ -238,9 +311,14 @@ export async function castVotes(env: Env, user: User, picks: Record<number, stri
   if (new Set(ids).size !== ids.length) return 'Každý bod musí jít jiné hře.';
   if (mine && ids.includes(mine.id)) return 'Pro vlastní hru hlasovat nejde.';
   if (ids.some((id) => !options.includes(id))) return 'Některá z vybraných her v hlasování není.';
+  const missing = CATEGORIES.filter((c) => !cats[c.id]);
+  if (missing.length) return `Vyber hru i v kategorii ${missing.map((c) => c.label.toLowerCase()).join(', ')}.`;
+  if (CATEGORIES.some((c) => !options.includes(cats[c.id]!))) return mine && Object.values(cats).includes(mine.id) ? 'V kategoriích nejde hlasovat pro vlastní hru.' : 'Některá hra v kategoriích v hlasování není.';
   await env.DB.batch([
     env.DB.prepare('DELETE FROM votes WHERE voter_id = ?').bind(user.id),
+    env.DB.prepare('DELETE FROM category_votes WHERE voter_id = ?').bind(user.id),
     ...points.map((pt) => env.DB.prepare('INSERT INTO votes (voter_id, project_id, points) VALUES (?, ?, ?)').bind(user.id, picks[pt], pt)),
+    ...CATEGORIES.map((c) => env.DB.prepare('INSERT INTO category_votes (voter_id, category, project_id) VALUES (?, ?, ?)').bind(user.id, c.id, cats[c.id])),
   ]);
   return null;
 }
@@ -255,4 +333,29 @@ export async function results(env: Env): Promise<{ rows: Result[]; voters: numbe
   ).all<Result>();
   const v = await env.DB.prepare('SELECT COUNT(DISTINCT voter_id) AS n FROM votes').first<{ n: number }>();
   return { rows: r.results, voters: v?.n || 0 };
+}
+
+export interface CategoryResult { category: Category; label: string; leaders: { id: string; title: string; members: string; votes: number }[]; total: number }
+
+/** Winner(s) per category: most votes, ties listed together. */
+export async function categoryResults(env: Env): Promise<CategoryResult[]> {
+  const r = await env.DB.prepare(
+    `SELECT cv.category, p.id, p.title, (SELECT GROUP_CONCAT(u.name, ', ') FROM members m JOIN users u ON u.id = m.user_id WHERE m.project_id = p.id) AS members, COUNT(*) AS votes
+     FROM category_votes cv JOIN projects p ON p.id = cv.project_id GROUP BY cv.category, p.id ORDER BY votes DESC, p.title COLLATE NOCASE`,
+  ).all<{ category: Category; id: string; title: string; members: string; votes: number }>();
+  return CATEGORIES.map((c) => {
+    const rows = r.results.filter((x) => x.category === c.id);
+    const top = rows[0]?.votes || 0;
+    return { category: c.id, label: c.label, leaders: rows.filter((x) => x.votes === top && top > 0), total: rows.reduce((n, x) => n + x.votes, 0) };
+  });
+}
+
+export async function getJirkaPrize(env: Env): Promise<Project | null> {
+  const row = await env.DB.prepare("SELECT value FROM settings WHERE key = 'jirka_prize'").first<{ value: string }>();
+  return row?.value ? projectById(env, row.value) : null;
+}
+
+export async function setJirkaPrize(env: Env, projectId: string): Promise<void> {
+  if (!projectId) { await env.DB.prepare("DELETE FROM settings WHERE key = 'jirka_prize'").run(); return; }
+  await env.DB.prepare("INSERT INTO settings (key, value) VALUES ('jirka_prize', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(projectId).run();
 }
