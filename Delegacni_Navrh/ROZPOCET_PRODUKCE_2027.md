@@ -1,19 +1,19 @@
 # Rozpočet Produkce 2027 · návrh Davida k výjezdu 10. 12. 2026
 
-> Doplňuje blok D v `PRIPRAVA_2026-12-10.md`. Ročně v mil. Kč, kurz 22 Kč za USD. Všechny ne-mzdové položky jsou odhady k ověření v Q1. Dokument je zároveň vzor pro rozpočty ostatních segmentů: struktura, pravidla čerpání a checklist v kapitole 5 se dají převzít.
+> Doplňuje blok D v `PRIPRAVA_2026-12-10.md`. Ročně v mil. Kč, kurz 22 Kč za USD. Mzdy jsou konečné: 6,34 je celý náklad na lidi, nic navíc. Ostatní položky jsou odhady k ověření v Q1. Dokument je zároveň vzor pro rozpočty ostatních segmentů: struktura, pravidla čerpání a checklist v kapitole 5 se dají převzít.
 
 ## 1. Shrnutí
 
-- **Celkem 8,97 mil. Kč:** mzdy 6,34 a ostatní náklady 2,63 (cca 120 tis. USD) včetně 10 % rezervy.
-- **Proti prvnímu návrhu:** ostatní náklady rostou z cca 0,08 na 2,63 mil. Kč. První návrh měl oceněné jen assety a research, zbytek byl „k doplnění“. Největší nové položky jsou outsourcing grafiky (1,06) a AI kredity nad rámec subscription (0,32).
-- **Změny podle Davida 7. 12.:** nákup assetů zdvojnásoben na 300 USD měsíčně. Přidán rozpočet na AI špičky (jam, experimenty, B2B): kredity, API a dočasné účty Claude nad rámec subscription, které platí Operations. Přidána práce na zakázku (externí designéři a specialisté).
+- **Celkem 8,50 mil. Kč:** mzdy 6,34 (konečné) a ostatní náklady 2,16 (cca 98 tis. USD) včetně 10 % rezervy.
+- **Proti prvnímu návrhu:** ostatní náklady rostou z cca 0,08 na 2,16 mil. Kč. První návrh měl oceněné jen assety a research, zbytek byl „k doplnění“. Největší položky jsou rezerva na vlastní grafiky (0,63) a AI kredity nad rámec subscription (0,32).
+- **Změny podle Davida 7. 12.:** nákup assetů zdvojnásoben na 300 USD měsíčně. Přidán rozpočet na AI špičky (jam, experimenty, B2B): kredity, API a dočasné účty Claude nad rámec subscription, které platí Operations. Přidána práce na zakázku (externí designéři a specialisté). Outsourcing grafiky nebude, díru v grafice kryje AI pipeline a rezerva na vlastní grafiky.
 
 ## 2. Rozpočet po položkách
 
 | Položka | Ročně | Jak spočteno | Stav |
 |---|---|---|---|
-| **Mzdy týmu Produkce** | **6,34** | při 100 % plnění, fixy 5,85, dnes 5,19; přemostění Q1, systém od Q2 | beze změny |
-| **Outsourcing grafiky** | **1,06** | díra cca 10 ČM: 10 × 160 h × 30 USD; jednotky, budovy, store assety podle art direction Peka | nové číslo, schvaluje Jirka, partner do 31. 1. |
+| **Mzdy týmu Produkce** | **6,34** | při 100 % plnění, fixy 5,85, dnes 5,19; přemostění Q1, systém od Q2; celý náklad, nic navíc | konečné |
+| **Rezerva na 1 až 2 grafiky** | **0,63** | horní hranice z 0,38 až 0,63; jen při potřebě, kryje díru v grafice cca 10 ČM spolu s AI pipeline | z prvního návrhu, místo outsourcingu |
 | Externí designéři na zakázku | 0,21 | review game designu a monetizace u gate 5 titulů (5 × 30 h × 50 USD) plus 40 h ad hoc | nové |
 | Externí specialisté | 0,18 | zvuk nad rámec Artlistu, animace, UI polish, cca 8 tis. USD | nové |
 | Nákup assetů | 0,08 | **300 USD měsíčně** (dříve 150), asset packy s komerční licencí | zdvojnásobeno |
@@ -26,8 +26,8 @@
 | Školení a konference | 0,12 | kurzy produktového myšlení pro leady, 1 až 2 konference | nové |
 | Placené tryouty kandidátů | 0,03 | testovací úkoly při náboru do Produkce | nové |
 | Interní jamy | 0,05 | 2 ročně, ceny 18 tis. plus asset packy 50 USD na tým | nové |
-| **Rezerva 10 %** | **0,24** | z ne-mzdových položek, protože jsou to odhady | upřesněno z 5 až 10 % |
-| **Celkem** | **8,97** | z toho ostatní náklady 2,63 | |
+| **Rezerva 10 %** | **0,20** | z ne-mzdových položek, protože jsou to odhady | upřesněno z 5 až 10 % |
+| **Celkem** | **8,50** | z toho ostatní náklady 2,16 | |
 
 **AI kredity nad rámec subscription (0,32 mil. Kč):**
 
@@ -38,21 +38,20 @@
 | Špičky | 4 500 | 3 akce × 1 500 USD: jam, experimenty, B2B sprint (extra účty Claude na měsíc, kredity) |
 | Dočasné seaty | 2 400 | 12 seat-měsíců × 200 USD: noví lidé před nástupem do subscription, externisté, B2B tým |
 
-**Alternativa k outsourcingu:** rezerva na 1 až 2 vlastní grafiky (0,38 až 0,63) kryje stejnou díru. Je to buď, anebo. Do celku se počítá outsourcing; pokud se do 31. 1. nenajde partner, peníze se přesunou na nábor.
+**Grafika bez outsourcingu:** díru cca 10 ČM kryje AI pipeline (Higgsfield na koncepty, 2D a 3D, grafik dělá art direction a čištění) a rezerva na vlastní grafiky. Rezerva se čerpá jen tehdy, když kontrola koncem března na reskinu #1 ukáže, že AI nestačí. Do celku je započtená horní hranice 0,63.
 
 ## 3. Kritika rozpočtu: co bylo nízko nebo chybělo
 
 | # | Nález | Riziko | Návrh |
 |---|---|---|---|
-| K1 | Outsourcing grafiky neměl číslo, přitom je to největší díra plánu 5 titulů | bez něj padá titul #5 nebo reskin | 1,06 mil. Kč, kontrola na skutečných ČM reskinu #1 koncem března, při překročení navýšit |
+| K1 | Díra v grafice cca 10 ČM bez outsourcingu stojí na AI pipeline a rezervě na grafiky | když AI úsporu nedá, padá titul #5 nebo reskin | rezerva 0,63 v celku, kontrola na skutečných ČM reskinu #1 koncem března; při nedostatku titul #5 mění na reskin #4 |
 | K2 | Práce na zakázku nebyla nikde: externí designéři, zvuk, animace | ad hoc nákupy bez krytí | 0,39 mil. Kč, cílené na gate titulů, ne dlouhodobá kapacita (viz vyhodnocení externích designérů) |
-| K3 | AI kredity počítaly jen se subscription | jam, experimenty a B2B už letos vyžadovaly extra účty a kredity | samostatná řádka 0,32 mil. Kč s pravidlem čerpání (kap. 4) |
+| K3 | AI kredity počítaly jen se subscription | jam, experimenty a B2B už letos vyžadovaly extra účty a kredity; bez outsourcingu nese AI i díru v grafice | samostatná řádka 0,32 mil. Kč s pravidlem čerpání (kap. 4) |
 | K4 | Úspora 40 % artu z AI pipeline předpokládá kredity na 3D a video, které nejsou v balíku zdarma | úspora se nekoná, díra v grafice roste | v AI řádce 3 tis. USD na tituly; po reskinu #1 přepočítat |
-| K5 | Mzdy 6,34: není jasné, jestli jsou s odvody | při hrubé mzdě je skutečný náklad cca 1,34krát vyšší, tedy cca 8,5 mil. | DJ potvrdí, v jakém tvaru jsou čísla ve všech segmentech, ať se sčítá stejné |
-| K6 | Rozpočet je v USD, náklady částečně taky | posun kurzu o 2 Kč mění ne-mzdové náklady o cca 10 % | počítá se v rezervě, ověřit při čtvrtletní kontrole |
-| K7 | Provoz SGB a NoxEngine roste s live ops ve všech hrách | nikdo ho nemá v rozpočtu | 0,05 mil. Kč v Produkci, nebo převést do Operations |
-| K8 | Rise of a Nation a další B2B: art přes outsourcing | B2B náklady by se míchaly s vlastními hrami | B2B náklady jdou do nákladů projektu a hradí se z dealu, ne z tohoto rozpočtu |
-| K9 | Hexapolis 2 s externím týmem | v rozpočtu není | samostatná investice po gate, mimo rozpočet segmentu |
+| K5 | Rozpočet je v USD, náklady částečně taky | posun kurzu o 2 Kč mění ne-mzdové náklady o cca 10 % | počítá se v rezervě, ověřit při čtvrtletní kontrole |
+| K6 | Provoz SGB a NoxEngine roste s live ops ve všech hrách | nikdo ho nemá v rozpočtu | 0,05 mil. Kč v Produkci, nebo převést do Operations |
+| K7 | Rise of a Nation a další B2B: extra kredity, účty a práce na zakázku | B2B náklady by se míchaly s vlastními hrami | B2B náklady jdou do nákladů projektu a hradí se z dealu, ne z tohoto rozpočtu |
+| K8 | Hexapolis 2 s externím týmem | v rozpočtu není | samostatná investice po gate, mimo rozpočet segmentu |
 
 **K ověření u ostatních segmentů (Produkce předpokládá, že to nesou jinde):**
 
@@ -65,7 +64,8 @@
 - **Do 500 USD na položku** rozhoduje David v rámci schválené řádky. Nad 500 USD a všechno mimo řádky schvaluje Jirka.
 - **AI špičky:** před akcí (jam, experiment, B2B sprint) se určí strop a vlastník. Dočasné účty se po akci ruší, nevyčerpané peníze zůstávají v řádce.
 - **B2B:** každý extra nákup na B2B se eviduje na projekt a přefakturuje nebo započte do marže dealu.
-- **Outsourcing:** objednávky jen přes vybraného partnera, s art direction a odhadem hodin předem. Měsíčně skutečnost proti plánu ČM.
+- **Rezerva na grafiky:** nábor jen po kontrole konec března, schvaluje Jirka.
+- **Práce na zakázku:** vždy s odhadem hodin a výstupem předem, schvaluje David do limitu.
 - **Rezerva:** čerpá se jen se souhlasem Jirky. Co zbude, nepřechází do dalšího roku automaticky.
 - **Kontrola:** čtvrtletně skutečnost proti rozpočtu, první velká kontrola konec března po reskinu #1.
 
@@ -73,8 +73,8 @@
 
 Na co nezapomenout, ať nic nechybí. Každý vedoucí může projít tento seznam proti svému návrhu.
 
-- **Lidé:** mzdy dnes a při 100 %, s odvody nebo bez (sjednotit), nábor a nástupy během roku, placené tryouty.
-- **Externí kapacita:** outsourcing, práce na zakázku, konzultanti, freelanceři na špičky.
+- **Lidé:** mzdy dnes a při 100 % jako celý náklad, nábor a nástupy během roku, placené tryouty.
+- **Externí kapacita:** práce na zakázku, konzultanti, freelanceři na špičky.
 - **Nástroje a AI:** co je v subscription, co jde nad rámec (kredity, API, dočasné účty), růst počtu lidí.
 - **Obsah a licence:** assety, hudba, fonty, stock, licence s komerčním použitím.
 - **Provoz a infrastruktura:** servery, cloud, zařízení na testování, hardware.
