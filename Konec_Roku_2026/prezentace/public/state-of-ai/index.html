@@ -673,6 +673,23 @@
   <aside class="notes">Tohle je prostředí, ve kterém dnes vyvíjíme. Orca pouští víc agentů vedle sebe, každý ve vlastním worktree, takže si nepřepisují práci. Vlevo vidím, kdo pracuje, kdo čeká na mě a&nbsp;co je hotové, a&nbsp;přepínám mezi nimi. Výstup kontroluju v&nbsp;diffu, k&nbsp;řádku napíšu poznámku a&nbsp;agent ji zapracuje. NoxEngine má přímo hook pro Orca worktrees. Na jamu ji nikdo mít nemusí, Claude Code v&nbsp;terminálu stačí, ale kdo chce dělat na víc věcech najednou, ať se ozve.</aside>
 </section>
 
+<!-- kde pracovat -->
+<section class="slide" data-part="B" data-who="david">
+  <h2>Kde s&nbsp;agentem pracovat</h2>
+  <div class="sai-mx">
+    <div class="h"></div>
+    <div class="h"><span class="n">Doporučuju</span><b>Orca</b><small>většina týmu</small></div>
+    <div class="h"><span class="n">Terminál</span><b>Claude Code CLI</b><small>část vývojářů</small></div>
+    <div class="h"><span class="n">Aplikace</span><b>Claude Desktop</b><small>pár lidí</small></div>
+    <div class="l">Pro koho</div><div>Každý, kdo chce pustit víc agentů a&nbsp;mít přehled.</div><div>Kdo žije v&nbsp;terminálu a&nbsp;chce plnou kontrolu.</div><div>Kdo začíná a&nbsp;chce okno jako chat.</div>
+    <div class="l">Paralelní práce</div><div><b>Worktree jedním kliknutím</b>, každý agent na své větvi.</div><div>Worktree musíš založit ty, nebo říct agentovi.</div><div>Spíš jeden úkol naráz.</div>
+    <div class="l">Kontrola</div><div>Diff, poznámka k&nbsp;řádku, commit a&nbsp;PR v&nbsp;aplikaci.</div><div>Git a&nbsp;diff v&nbsp;terminálu.</div><div>Výsledek v&nbsp;okně, git řeší agent.</div>
+    <div class="l">Na jam</div><div><b>Ano, start s&nbsp;ní.</b></div><div>Ano.</div><div>Ano, s&nbsp;MCP enginu i&nbsp;webu jamu.</div>
+  </div>
+  <div class="lesson" style="margin-top:40px"><b>Jde všechno.</b> Pod kapotou je stejný Claude, stejná MCP a&nbsp;stejný CLAUDE.md. Orca přidává hlavně jednoduché worktrees.</div>
+  <aside class="notes">Kde s&nbsp;agentem pracovat. Většina týmu už přešla na Orcu a&nbsp;já ji doporučuju, hlavně kvůli worktrees: každý úkol jedním kliknutím ve vlastní složce a&nbsp;větvi, takže můžete pustit tři agenty najednou a&nbsp;nepřepíšou si práci. Část lidí jede čistě v&nbsp;Claude Code v&nbsp;terminálu a&nbsp;je to v&nbsp;pořádku, a&nbsp;někdo používá Claude Desktop, to je nejjednodušší start. Funguje všechno, pod kapotou je stejný model a&nbsp;stejné MCP. Co je worktree, vysvětlím na decku GameJamu.</aside>
+</section>
+
 <section class="slide" data-part="B" data-who="david">
   <h2>Chaty ovládám odkudkoliv</h2>
   <div class="sai-remote" role="img" aria-label="Mac s&nbsp;Orcou, přes Tailscale propojený s&nbsp;telefonem a&nbsp;notebookem">

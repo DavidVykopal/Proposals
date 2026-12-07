@@ -178,8 +178,43 @@
 .gj-end .next b { color: #fff; }
 .gj-end .qrbox { position: absolute; right: 130px; top: 50%; transform: translateY(-50%); }
 .gj-end .gj-qr { width: 330px; height: 330px; padding: 22px; }
+
+/* git a worktrees */
+.gj-git { margin-top: 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
+.gj-terms { display: grid; gap: 0; }
+.gj-terms div { display: grid; grid-template-columns: 230px 1fr; gap: 26px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line); }
+.gj-terms b { font: 800 30px Montserrat, sans-serif; color: var(--cyan); }
+.gj-terms p { margin: 0; font-size: 25px; line-height: 1.4; color: var(--muted); }
+.gj-terms p em { font-style: normal; color: #fff; }
+.gj-svg { width: 100%; display: block; }
+.gj-svg text { font-family: Inter, sans-serif; fill: #fff; }
+.gj-svg .h { font: 800 27px Montserrat, sans-serif; }
+.gj-svg .s { font-size: 21px; fill: var(--muted); }
+.gj-svg .lab { font: 700 21px Inter, sans-serif; fill: var(--cyan); }
+.gj-svg .lab.a { fill: var(--amber); }
+.gj-svg .ln { stroke: var(--cyan); stroke-width: 6; fill: none; stroke-linecap: round; }
+.gj-svg .ln.a { stroke: var(--amber); }
+.gj-svg .box { fill: rgba(0, 77, 153, 0.28); stroke: rgba(0, 210, 255, 0.45); stroke-width: 2; }
+.gj-svg .box.a { fill: rgba(255, 189, 74, 0.12); stroke: rgba(255, 189, 74, 0.6); }
+.gj-svg .wire { stroke: rgba(0, 210, 255, 0.55); stroke-width: 3; fill: none; stroke-dasharray: 8 8; }
+.gj-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.gj-list li { font-size: 27px; line-height: 1.4; color: var(--muted); padding-left: 34px; position: relative; }
+.gj-list li::before { content: ''; position: absolute; left: 0; top: 16px; width: 16px; height: 4px; border-radius: 2px; background: var(--cyan); }
+.gj-list li b { color: #fff; font-weight: 600; }
+.gj-say { display: grid; gap: 14px; }
+.gj-say q { display: block; font: 500 25px/1.4 'JetBrains Mono', ui-monospace, Menlo, monospace; color: #ffd27a; quotes: '„' '“'; padding: 15px 22px; border-radius: 12px; background: rgba(0, 10, 22, 0.6); border: 1px solid var(--line); }
+.gj-say q small { display: block; font: 500 19px Inter, sans-serif; color: var(--faint); margin-top: 4px; }
+.gj-h3 { font: 800 34px Montserrat, sans-serif; margin: 0 0 22px; }
+.gj-steps { margin-top: 70px; display: grid; grid-template-columns: repeat(5, 1fr); }
+.gj-steps .st { position: relative; padding-right: 26px; }
+.gj-steps .n { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--cyan); display: grid; place-items: center; font: 900 26px Montserrat, sans-serif; margin-bottom: 20px; background: var(--navy); position: relative; z-index: 1; }
+.gj-steps .st:last-child .n { background: var(--cyan); color: var(--navy); }
+.gj-steps .st::before { content: ''; position: absolute; left: 64px; right: 0; top: 31px; height: 3px; background: var(--line); }
+.gj-steps .st:last-child::before { display: none; }
+.gj-steps p { font-size: 24px; line-height: 1.4; color: var(--muted); margin: 0; }
+.gj-steps p b { display: block; color: #fff; font: 800 28px Montserrat, sans-serif; margin-bottom: 6px; }
 </style>
-<script>window.DECK = { parts: [['A', 'Jam'], ['B', 'Pravidla'], ['C', 'Témata'], ['D', 'Jak na to'], ['E', 'Výhra']] };</script>
+<script>window.DECK = { parts: [['A', 'Jam'], ['B', 'Pravidla'], ['C', 'Témata'], ['D', 'Jak na to'], ['E', 'Git a worktrees'], ['F', 'Výhra']] };</script>
 </head>
 <body>
 <div class="viewport"><div class="stage" id="stage">
@@ -442,8 +477,102 @@
   <aside class="notes">Co od firmy dostanete. Extra účty Claude pro ty, kdo narazí na limity, stačí si říct. Velký balík kreditů Higgsfield na obrázky, video, 3D a zvuky, a když dojde, máme přístup přes Higgsfield API. Každý si navíc může založit vlastní free účet a denní kredity zdarma využít jako první, firemní kredity šetřete na finální věci. Na obrázky a&nbsp;assety používejte hlavně pět modelů, které máme ve firemním plánu Higgsfieldu bez limitu a&nbsp;zdarma: Nano Banana, Kling O1 Image, Seedream 4.5, Seedream 5.0 Lite a&nbsp;FLUX.2 Pro ve 2K. Kredity tak zůstanou na video a&nbsp;3D. Koupili jsme Artlist, takže hudbu a zvuky berte odtud, negenerujte je. Asset packů už máme spoustu, zeptejte se mě, a každý tým má navíc padesát dolarů na nákup nových. Když potřebujete desítky jednotek, tileset nebo celé UI, je pack skoro vždycky lepší a levnější než generovat kus po kusu. Když se zaseknete, pište mně nebo Čoudovi. Co vznikne, patří firmě, takže z dobré hry může být projekt.</aside>
 </section>
 
-<!-- 16 -->
+<!-- git 1 -->
 <section class="slide" data-part="E" data-who="david">
+  <h2>Git: uložené pozice tvé hry</h2>
+  <div class="gj-git">
+    <div class="gj-terms">
+      <div><b>Repozitář</b><p>Složka hry, která si pamatuje <em>celou historii</em>.</p></div>
+      <div><b>Commit</b><p>Uložená pozice s&nbsp;popisem. <em>„Boss ve vlně 5.“</em> Kdykoliv se k&nbsp;ní vrátíš.</p></div>
+      <div><b>Větev</b><p>Paralelní pokus. Hlavní verze <em>main</em> zůstane hratelná.</p></div>
+      <div><b>Merge</b><p>Pokus vyšel, spojíš ho zpátky do main.</p></div>
+      <div><b>Push a&nbsp;pull</b><p>Pošleš a&nbsp;stáhneš změny z&nbsp;GitHubu, ať je má celý tým.</p></div>
+    </div>
+    <svg class="gj-svg" viewBox="0 0 760 520" aria-label="Hlavní linie main s uloženými pozicemi, z ní odbočí větev pokus-boss se třemi commity a vrátí se zpátky mergem">
+      <path class="ln" d="M20 360 H740"/>
+      <path class="ln a" d="M200 360 C260 360 260 170 330 170 H530 C600 170 600 360 660 360"/>
+      <g fill="#00d2ff"><circle cx="70" cy="360" r="20"/><circle cx="200" cy="360" r="20"/><circle cx="420" cy="360" r="20"/><circle cx="660" cy="360" r="24"/></g>
+      <g fill="#ffbd4a"><circle cx="350" cy="170" r="18"/><circle cx="430" cy="170" r="18"/><circle cx="510" cy="170" r="18"/></g>
+      <text class="lab" x="20" y="430">main: hratelná verze</text>
+      <text class="lab a" x="300" y="120">větev pokus-boss</text>
+      <text class="s" x="30" y="320">start</text>
+      <text class="s" x="372" y="320">oprava</text>
+      <text class="s" x="610" y="430">merge</text>
+      <text class="s" x="320" y="225">boss</text><text class="s" x="400" y="225">útok</text><text class="s" x="478" y="225">balanc</text>
+    </svg>
+  </div>
+  <aside class="notes">Na jamu budou dělat i&nbsp;lidi, kteří s&nbsp;gitem nikdy nepracovali, tak krátce. Git je jako ukládání ve hře: každý commit je uložená pozice s&nbsp;popisem a&nbsp;kdykoliv se k&nbsp;ní vrátíte. Větev je paralelní pokus: hlavní verze main zůstane hratelná, a&nbsp;když pokus vyjde, spojíte ho zpátky, tomu se říká merge. Push a&nbsp;pull jsou poslání a&nbsp;stažení změn z&nbsp;GitHubu, aby je měl celý tým. Ruční příkazy znát nemusíte, za chvíli ukážu proč.</aside>
+</section>
+
+<!-- git 2 -->
+<section class="slide" data-part="E" data-who="david">
+  <h2>Worktree: každý pokus na vlastním stole</h2>
+  <div class="gj-git" style="grid-template-columns:1fr 820px">
+    <ul class="gj-list">
+      <li><b>Bez worktree:</b> dva agenti v&nbsp;jedné složce si navzájem přepisují soubory.</li>
+      <li><b>S&nbsp;worktree:</b> každý úkol má vlastní složku a&nbsp;větev. Historie je společná.</li>
+      <li>Hlavní složka zůstane <b>hratelná</b>, pokusy běží vedle.</li>
+      <li>Hotovo: <b>merge do main</b> a&nbsp;worktree smažeš.</li>
+      <li><b>V&nbsp;Orce</b> je nový worktree jedno kliknutí. Proto ji doporučuju.</li>
+    </ul>
+    <svg class="gj-svg" viewBox="0 0 820 520" aria-label="Jeden repozitář s historií a tři složky worktree: main s hratelnou verzí, boss s prvním agentem a menu s druhým agentem">
+      <rect class="box" x="0" y="190" width="230" height="140" rx="18"/>
+      <text class="h" x="28" y="250">Repozitář</text><text class="s" x="28" y="290">společná historie</text>
+      <path class="wire" d="M230 260 C300 260 300 75 360 75"/><path class="wire" d="M230 260 H360"/><path class="wire" d="M230 260 C300 260 300 445 360 445"/>
+      <rect class="box" x="360" y="10" width="460" height="130" rx="18"/>
+      <text class="h" x="390" y="62">hra/</text><text class="s" x="390" y="104">main · hratelná verze, tady testuješ</text>
+      <rect class="box a" x="360" y="195" width="460" height="130" rx="18"/>
+      <text class="h" x="390" y="247">hra-boss/</text><text class="s" x="390" y="289">větev boss · pracuje Agent 1</text>
+      <rect class="box a" x="360" y="380" width="460" height="130" rx="18"/>
+      <text class="h" x="390" y="432">hra-menu/</text><text class="s" x="390" y="474">větev menu · pracuje Agent 2</text>
+    </svg>
+  </div>
+  <aside class="notes">Worktree je důvod, proč doporučuju Orcu. Když pustíte dva agenty do jedné složky, přepisují si soubory a&nbsp;rozbijí hru. Worktree je druhá pracovní složka stejné hry na vlastní větvi: historie je společná, soubory oddělené. Hlavní složka zůstane hratelná, v&nbsp;jedné vedle agent dělá bosse, v&nbsp;druhé menu. Když je hotovo, spojíte to do main a&nbsp;worktree smažete. V&nbsp;Orce to je jedno kliknutí, v&nbsp;terminálu stačí říct agentovi, ať worktree založí.</aside>
+</section>
+
+<!-- git 3 -->
+<section class="slide" data-part="E" data-who="david">
+  <h2>Git za tebe dělá agent</h2>
+  <div class="gj-git" style="margin-top:40px">
+    <div>
+      <h3 class="gj-h3">Stačí říct</h3>
+      <div class="gj-say">
+        <q>Commitni to a&nbsp;popiš, co jsi změnil.</q>
+        <q>Založ worktree pokus-boss a&nbsp;pracuj tam.</q>
+        <q>Ukaž mi, co se od rána změnilo.</q>
+        <q>Vrať hru do stavu před posledním commitem.</q>
+        <q>Spoj pokus-boss do main a&nbsp;vyřeš konflikty.</q>
+      </div>
+    </div>
+    <div>
+      <h3 class="gj-h3">Pravidla</h3>
+      <ul class="gj-list">
+        <li><b>Commit po každé věci, která funguje.</b> Čím častěji, tím méně ztratíš.</li>
+        <li>Před riskantní změnou <b>nejdřív commit</b>, pak pokus.</li>
+        <li><b>Nic tajného do gitu:</b> API klíče a&nbsp;hesla patří mimo repo.</li>
+        <li><b>Build a&nbsp;velká videa</b> do gitu nedávej. Build nahraješ na web jamu.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Dobrá zpráva pro všechny, kdo git nikdy neviděli: příkazy psát nemusíte. Řeknete agentovi česky, co chcete, a&nbsp;on to udělá. Důležitá jsou čtyři pravidla. Commitujte často, po každé věci, která funguje. Před riskantní změnou nejdřív commit, ať se máte kam vrátit. Žádné klíče a&nbsp;hesla do gitu. A&nbsp;hotový build do gitu nepatří, ten se nahrává na web jamu.</aside>
+</section>
+
+<!-- git 4 -->
+<section class="slide" data-part="E" data-who="david">
+  <h2>Tým na jamu: jak si nelézt do práce</h2>
+  <div class="gj-steps">
+    <div class="st"><div class="n">1</div><p><b>Jedno repo</b>Založí ho jeden z&nbsp;týmu, soukromé na GitHubu.</p></div>
+    <div class="st"><div class="n">2</div><p><b>Každý svou větev</b>Ve vlastním worktree, ideálně v&nbsp;Orce.</p></div>
+    <div class="st"><div class="n">3</div><p><b>Malé commity</b>Často a&nbsp;s&nbsp;popisem. Push na konci bloku.</p></div>
+    <div class="st"><div class="n">4</div><p><b>Merge přes agenta</b>Konflikt: dva změnili totéž. Agent navrhne, rozhodneš ty.</p></div>
+    <div class="st"><div class="n">5</div><p><b>Build z&nbsp;main</b>Na web jamu jde vždy verze z&nbsp;main.</p></div>
+  </div>
+  <div class="lesson" style="margin-top:80px"><b>Sám?</b> Stačí git v&nbsp;jedné složce a&nbsp;worktree jen na větší pokusy. Zaseklý git vyřešíme s&nbsp;Čoudem za pět minut.</div>
+  <aside class="notes">Pro týmy po dvou nebo třech. Jeden založí soukromé repo, každý pracuje ve své větvi a&nbsp;ve vlastním worktree. Malé commity, na konci bloku push. Spojování dělá agent, a&nbsp;když dva změnili stejné místo, vznikne konflikt: agent navrhne řešení, vy rozhodnete. Na web jamu jde vždycky build z&nbsp;main. Kdo dělá sám, nic z&nbsp;toho složitého nepotřebuje. A&nbsp;když se git zasekne, přijďte, vyřešíme to za pět minut.</aside>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-part="F" data-who="david">
   <h2>Hlasuje celá firma</h2>
   <div class="gj-vote">
     <div class="gj-podium">
@@ -463,7 +592,7 @@
 </section>
 
 <!-- 17 -->
-<section class="slide" data-part="E" data-who="david">
+<section class="slide" data-part="F" data-who="david">
   <h2>O&nbsp;co se hraje</h2>
   <div class="gj-pz">
     <div class="gj-pz-pod">
