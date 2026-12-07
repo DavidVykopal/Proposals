@@ -12,14 +12,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "Q4Plan"))
 from render import md_to_body, inline, PRINT_CSS  # noqa: E402
 
-LANES = [
-    ("Stávající hry", "#3f6e8c"),
-    ("Hexapolis", "#6b7a2e"),
-    ("Sdílený základ", "#7d7468"),
-    ("Ověření NoxEngine", "#2f7a6b"),
-    ("Remake portfolia", "#b4532a"),
-    ("Reskiny", "#a07a1f"),
-    ("Nové releasy", "#8a4f6e"),
+LANES = [  # (name, colour, rows)
+    ("Stávající hry", "#3f6e8c", 2),
+    ("Hexapolis", "#6b7a2e", 2),
+    ("Sdílený základ", "#7d7468", 2),
+    ("Ověření NoxEngine", "#2f7a6b", 2),
+    ("Remake portfolia", "#b4532a", 2),
+    ("Reskiny", "#a07a1f", 3),
+    ("Nové hry", "#8a4f6e", 2),
 ]
 # id: (lane, row, start, end, label)
 BARS = {
@@ -27,13 +27,16 @@ BARS = {
     "sgb": (0, 1, 1.0, 3.0, "SGB live ops a social"),
     "lo": (0, 1, 3.0, 13.0, "live ops, cíl +5 až 10 % MF a Sector"),
     "pvp": (1, 0, 0.05, 0.9, "PvP test"),
-    "hexp": (1, 0, 1.0, 3.0, "PvP a City V2 u hráčů"),
-    "hexn": (1, 1, 4.0, 7.0, "Hex v NoxEngine"),
+    "hexu": (1, 0, 1.0, 1.9, "Update Hexu"),
+    "heval": (1, 0, 1.9, 3.0, "vyhodnocení"),
+    "hex2d": (1, 1, 2.0, 3.0, "Hex 2 design"),
+    "hex2": (1, 1, 3.0, 6.0, "Hexapolis 2 výroba v NoxEngine"),
+    "hex2l": (1, 1, 6.1, 13.0, "Hexapolis 2 live ops"),
     "city": (2, 0, 0.05, 0.9, "City V2 PoC"),
     "cityr": (2, 0, 4.0, 7.0, "City V2 do reskinů"),
     "city3": (2, 0, 7.0, 10.0, "City V2 V3"),
     "cpi": (2, 1, 0.1, 1.0, "CPI Doodle"),
-    "cpi2": (2, 1, 1.0, 3.0, "CPI témat MF a Hexu"),
+    "cpi2": (2, 1, 1.0, 13.0, "CPI před každou výrobou"),
     "k1": (3, 0, 0.05, 0.75, "Krok 1"),
     "k2": (3, 1, 0.75, 1.6, "Krok 2"),
     "k3": (3, 0, 1.6, 2.9, "Krok 3 nová hra + UA"),
@@ -42,38 +45,53 @@ BARS = {
     "aot": (4, 1, 3.0, 5.0, "AoT a příbuzné"),
     "mrg": (4, 1, 5.0, 8.0, "Merge hry"),
     "oziv": (4, 1, 8.0, 13.0, "Oživení stažených"),
-    "r1u": (5, 0, 2.0, 4.0, "Reskin #1 Unity"),
-    "r2": (5, 0, 4.3, 6.9, "Reskin #2 NoxEngine"),
-    "r3": (5, 0, 7.2, 10.8, "Reskin #3"),
-    "rs": (5, 1, 2.0, 5.0, "Reskin Sectoru NoxEngine"),
+    "r1u": (5, 0, 2.0, 3.9, "Reskin #1 Unity"),
+    "rh2": (5, 0, 7.0, 12.6, "další reskiny"),
+    "mfr": (5, 1, 2.0, 6.6, "3 až 4 MF reskiny"),
+    "rs": (5, 2, 2.0, 4.4, "Reskin Sectoru"),
     "jam": (6, 0, 0.3, 0.6, "Jam"),
-    "proto": (6, 0, 1.0, 3.0, "Q1 prototypy"),
-    "t1": (6, 0, 4.0, 9.6, "Nový titul #1"),
-    "t5": (6, 0, 10.4, 12.9, "Titul #5"),
+    "proto": (6, 0, 1.0, 2.0, "Prototypy"),
+    "newh": (6, 0, 2.0, 6.6, "3 až 4 nové hry"),
+    "newh2": (6, 1, 7.0, 12.6, "další nové hry"),
 }
 # (lane, row, month, label)
 MILESTONES = [
-    (1, 0, 4.0, "gate Hex 2"),
+    (1, 1, 6.05, "SL"),
+    (3, 0, 2.95, "SL"),
     (4, 0, 2.5, "14. 2."),
     (5, 0, 4.0, "SL"),
-    (5, 0, 5.5, "global"),
-    (5, 0, 7.0, "SL"),
-    (5, 0, 10.9, "SL"),
-    (5, 1, 5.0, "SL"),
-    (6, 0, 9.7, "SL IX"),
-    (6, 0, 13.0, "SL"),
+    (5, 0, 10.8, "SL"),
+    (5, 0, 12.2, "SL"),
+    (5, 1, 3.5, "SL"),
+    (5, 1, 4.5, "SL"),
+    (5, 1, 5.5, "SL"),
+    (5, 1, 6.5, "SL"),
+    (5, 2, 4.5, "SL"),
+    (6, 0, 3.5, "SL"),
+    (6, 0, 5.0, "SL"),
+    (6, 0, 6.5, "SL"),
+    (6, 1, 10.8, "SL"),
+    (6, 1, 12.2, "SL"),
 ]
 DEPS = [
-    ("pvp", "hexp"), ("city", "hexp"), ("hexp", "hexn"), ("hexp", "cityr"),
+    ("pvp", "hexu"), ("city", "hexu"), ("heval", "hex2"), ("hexu", "cityr"),
     ("k1", "k2"), ("k2", "k3"), ("jam", "k3"), ("k1", "ta"),
-    ("k2", "rs"), ("k2", "aot"), ("cpi2", "r1u"), ("rel", "r1u"),
-    ("r1u", "r2"), ("proto", "t1"),
+    ("k2", "rs"), ("k2", "mfr"), ("k2", "aot"), ("k2", "hex2d"), ("cpi", "r1u"), ("rel", "r1u"),
+    ("r1u", "rh2"), ("proto", "newh"), ("newh", "newh2"),
 ]
 GATE = 2.0
 TODAY = 0.22
 COLS = ["XII", "I", "II", "III", "IV", "V", "VI", "Q3", "Q4"]
 
-W, X0, HEAD, LANE_H, BAR_H = 1000, 128, 34, 58, 20
+W, X0, HEAD, BAR_H = 1000, 128, 34, 20
+
+
+def lane_h(i):
+    return 8 + LANES[i][2] * 25
+
+
+def lane_top(i):
+    return HEAD + sum(lane_h(j) for j in range(i))
 
 
 def mx(m):
@@ -83,11 +101,11 @@ def mx(m):
 
 
 def row_y(lane, row):
-    return HEAD + lane * LANE_H + 7 + row * 25
+    return lane_top(lane) + 7 + row * 25
 
 
 def svg():
-    H = HEAD + len(LANES) * LANE_H + 6
+    H = lane_top(len(LANES)) + 6
     o = [f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Roadmapa 2027 v plaveckých drahách" '
          'xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif">',
          '<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">'
@@ -99,8 +117,8 @@ def svg():
         o.append(f'<text x="{(a+b)/2}" y="{HEAD-12}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">{c}</text>')
     o.append(f'<text x="{mx(0.5)}" y="12" text-anchor="middle" font-size="10" fill="var(--ink-2)">2026</text>')
     o.append(f'<text x="{mx(1)+4}" y="12" font-size="10" fill="var(--ink-2)">2027</text>')
-    for i, (name, col) in enumerate(LANES):
-        y = HEAD + i * LANE_H
+    for i, (name, col, _) in enumerate(LANES):
+        y, LANE_H = lane_top(i), lane_h(i)
         o.append(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="var(--rule)" stroke-width="0.8"/>')
         o.append(f'<rect x="0" y="{y+4}" width="4" height="{LANE_H-8}" fill="{col}"/>')
         o.append(f'<text x="10" y="{y+LANE_H/2+4}" font-size="12" font-weight="600" fill="var(--ink)">{html.escape(name)}</text>')
