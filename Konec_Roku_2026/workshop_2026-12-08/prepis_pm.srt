@@ -1,0 +1,6308 @@
+1
+00:00:00,000 --> 00:00:04,000
+Vyhlasem latinskej překon, myslím, že je to nejlepší, než bylo u GTA 5.
+
+2
+00:00:04,000 --> 00:00:06,000
+Kamera, poslouchejte.
+
+3
+00:00:06,000 --> 00:00:08,000
+A myšlím, že je to nejlepší, než bylo u GTA 5.
+
+4
+00:00:08,000 --> 00:00:10,000
+A myšlím, že je to nejlepší, než bylo u GTA 5.
+
+5
+00:00:10,000 --> 00:00:12,000
+A myšlím, že je to nejlepší, než bylo u GTA 5.
+
+6
+00:00:12,000 --> 00:00:14,000
+A myšlím, že je to nejlepší, než bylo u GTA 5.
+
+7
+00:00:14,000 --> 00:00:16,000
+A myšlím, že je to nejlepší, než bylo u GTA 5.
+
+8
+00:00:16,000 --> 00:00:18,000
+A myšlím, že je to nejlepší, než bylo u GTA 5.
+
+9
+00:00:18,000 --> 00:00:20,000
+A myšlím, že je to nejlepší, než bylo u GTA 5.
+
+10
+00:00:20,000 --> 00:00:22,000
+roads dependence
+
+11
+00:00:22,000 --> 00:00:24,000
+roads dependence
+
+12
+00:00:24,000 --> 00:00:26,000
+roads dependence
+
+13
+00:00:26,000 --> 00:00:28,000
+roads dependence
+
+14
+00:00:28,000 --> 00:00:30,000
+roads dependence
+
+15
+00:00:30,000 --> 00:00:32,000
+roads dependence
+
+16
+00:00:32,000 --> 00:00:34,000
+the two
+
+17
+00:00:34,000 --> 00:00:36,000
+the two
+
+18
+00:00:36,000 --> 00:00:38,000
+The two
+
+19
+00:00:38,000 --> 00:00:40,000
+the two
+
+20
+00:00:40,000 --> 00:00:42,000
+the two
+
+21
+00:00:42,000 --> 00:00:44,000
+the two
+
+22
+00:00:44,000 --> 00:00:46,000
+the two
+
+23
+00:00:46,000 --> 00:00:48,000
+the two
+
+24
+00:00:48,000 --> 00:00:50,000
+Přesně tak.
+
+25
+00:00:54,000 --> 00:00:58,000
+Dobře, tak já zkontroluji, že mě bude slyšet i tady.
+
+26
+00:01:02,000 --> 00:01:04,000
+Asi hádám, že mě deslyší docela dobře, že jo?
+
+27
+00:01:04,000 --> 00:01:06,000
+Takže asi cajk.
+
+28
+00:01:06,000 --> 00:01:08,000
+Fajné, fajné, fajné.
+
+29
+00:01:08,000 --> 00:01:10,000
+DJ se na mě destratil, nevadí.
+
+30
+00:01:10,000 --> 00:01:12,000
+On mě něco psal.
+
+31
+00:01:12,000 --> 00:01:14,000
+Hej, mrdání prdelý zdar!
+
+32
+00:01:14,000 --> 00:01:16,000
+Přesně tak.
+
+33
+00:01:16,000 --> 00:01:18,000
+Se rychle podívám, co mě psal.
+
+34
+00:01:18,000 --> 00:01:20,000
+Opustíme se do toho.
+
+35
+00:01:20,000 --> 00:01:22,000
+Hej, mrdání prdelý zdar!
+
+36
+00:01:30,000 --> 00:01:32,000
+Pokračuju a pak dojdu.
+
+37
+00:01:32,000 --> 00:01:34,000
+Ok, tak pokračujeme.
+
+38
+00:01:36,000 --> 00:01:40,000
+Dám si vyklazenou količku a jdeme na to.
+
+39
+00:01:40,000 --> 00:01:42,000
+Takže, druhé pasáži.
+
+40
+00:01:42,000 --> 00:01:44,000
+Teďka to bude takový trochu slišnější.
+
+41
+00:01:44,000 --> 00:01:46,000
+To z tej doby je takový dlouhý, hodně jsem si to vysvětloval.
+
+42
+00:01:46,000 --> 00:01:48,000
+Teď to bude takový živější.
+
+43
+00:01:48,000 --> 00:01:50,000
+Protože, tak nás čekají vlastně tyhle dvě prezentace.
+
+44
+00:01:50,000 --> 00:01:52,000
+Přičemž vidíte, že ta druhá je velice rychla.
+
+45
+00:01:52,000 --> 00:01:54,000
+Tadle má sice hodně slajdu, ale ty slajdy pojdem docela rychle.
+
+46
+00:01:54,000 --> 00:01:56,000
+Takže, to bude v cajku.
+
+47
+00:01:56,000 --> 00:01:58,000
+Uděláme si tu prezentaci na ten Shared Backend
+
+48
+00:01:58,000 --> 00:02:00,000
+a na Nox Engine.
+
+49
+00:02:00,000 --> 00:02:02,000
+A pak ta druhá prezentace je vlastně, že se vrátíme ke všemu, co jsme tak nějak probírali.
+
+50
+00:02:02,000 --> 00:02:04,000
+A ukážeme si, jak fakticky ty věci fungujou, jak se dělají, jak se k tomu přistupuje.
+
+51
+00:02:04,000 --> 00:02:14,000
+Rejlet je taková, že toho zas tady moc nemám co ukázat, protože ve finále je to přesně, jak jsem si říkal.
+
+52
+00:02:14,000 --> 00:02:18,000
+Když si správně nastavíte ty nástroje, tak je to jenom o tom, že řeknete, a již, protože to má udělat, on to udělá.
+
+53
+00:02:18,000 --> 00:02:20,000
+Každopádně, co se týče Shared Backendu a Nox Engine, jdem se na to mrknout.
+
+54
+00:02:20,000 --> 00:02:24,000
+Bude to spíš takový preview, abyste zase chápali, co všechno to dovoluje, co všechno to bude dovolovat, jak se to bude využívat.
+
+55
+00:02:24,000 --> 00:02:36,000
+Aby když potom s tím budete pracovat, tak abyste zase mohli využívat ten knowledge toho, že to znáte.
+
+56
+00:02:36,000 --> 00:02:43,000
+Tak, že já ještě jednou zkontroluji naposled, že nahrávám. Nahrávám, kamera, to taky nahrávám, to jsem pouštěl.
+
+57
+00:02:43,000 --> 00:02:44,000
+Je to červený?
+
+58
+00:02:44,000 --> 00:02:45,000
+Je tam červený.
+
+59
+00:02:45,000 --> 00:02:47,000
+Ok, tak to asi nahrávám.
+
+60
+00:02:47,000 --> 00:02:51,000
+Když tak na streamu není kamera, tak si to prehledu.
+
+61
+00:02:51,000 --> 00:02:53,000
+A, dobře, dáme, ať víte, že to je červený.
+
+62
+00:02:53,000 --> 00:02:54,000
+A, dobře, dáme, ať víte, že to je červený.
+
+63
+00:02:54,000 --> 00:02:56,000
+A, dobře, dáme, ať víte, že to je červený.
+
+64
+00:02:56,000 --> 00:02:58,000
+To jsem úplně zapomněl.
+
+65
+00:02:58,000 --> 00:03:01,000
+Čekaj, když to mě vidíte, je to blíkat červeně.
+
+66
+00:03:01,000 --> 00:03:02,000
+Já to mám vypnutý, protože jsou...
+
+67
+00:03:02,000 --> 00:03:04,000
+Já to rekordujím, jestli chcete to pouštět.
+
+68
+00:03:04,000 --> 00:03:06,000
+Jo? A, dobře, tak jo, fajn.
+
+69
+00:03:06,000 --> 00:03:08,000
+Tak jo.
+
+70
+00:03:08,000 --> 00:03:10,000
+Tak jo, tak jo, tak jo.
+
+71
+00:03:10,000 --> 00:03:12,000
+Tak jdem na to.
+
+72
+00:03:12,000 --> 00:03:14,000
+Zkontrolováno, nahráváme.
+
+73
+00:03:14,000 --> 00:03:15,000
+Tak.
+
+74
+00:03:15,000 --> 00:03:19,000
+Povedeme tady ten shared game backend, protože ten je takovej, jakože, víc okrajovej.
+
+75
+00:03:19,000 --> 00:03:22,000
+To asi není pro vás tak extra podstatný, s tím nebudete úplně všichni pracovat.
+
+76
+00:03:22,000 --> 00:03:27,000
+Ale ať máte představu, že něco takovýho vzniká, stále to vzniká, jo?
+
+77
+00:03:27,000 --> 00:03:31,000
+A není to úplně hotový, ale nějaká základní myšlenka už je.
+
+78
+00:03:31,000 --> 00:03:33,000
+Takže řekneme, proč ty věci děláme.
+
+79
+00:03:33,000 --> 00:03:36,000
+Co shared backend všechno umí a proč to máme.
+
+80
+00:03:36,000 --> 00:03:38,000
+To stejný pro Nox engine.
+
+81
+00:03:38,000 --> 00:03:43,000
+No a pak tam mám zase nějaký věci, co to vlastně znamená pro ten náš game jam a podobně.
+
+82
+00:03:43,000 --> 00:03:45,000
+Tak.
+
+83
+00:03:45,000 --> 00:03:48,000
+My vycházíme z toho, že nás brzdějí dvě věci potenciálně.
+
+84
+00:03:49,000 --> 00:03:51,000
+Není to ideální.
+
+85
+00:03:51,000 --> 00:03:56,000
+Co se týče backendu, zase a pro lidi, co nejsou techničtí, co je backend?
+
+86
+00:03:56,000 --> 00:03:58,000
+Úplně základním.
+
+87
+00:03:58,000 --> 00:04:01,000
+Rozložení je něco frontend, něco backend.
+
+88
+00:04:01,000 --> 00:04:07,000
+V případě hry je frontend to, co vy vidíte na tom telefonu, klikáte, nějaký tlačítko, nějaká postavička něco dělá.
+
+89
+00:04:07,000 --> 00:04:14,000
+A na backendu je třeba zkontrolovaný, že takovou postavičku vy můžete vlastnit a že má nějakou třeba sílu například, no.
+
+90
+00:04:14,000 --> 00:04:18,000
+Tak je úplně jakože basic rozdělení.
+
+91
+00:04:18,000 --> 00:04:19,000
+My.
+
+92
+00:04:19,000 --> 00:04:28,000
+Historicky používáme raketu různých cizích nástrojů na právě tady ty jako webový věci, jako na analytiku.
+
+93
+00:04:28,000 --> 00:04:34,000
+Nějaký právě cloudový služby, jako jsou loginy do Google, leaderboardy a podobně.
+
+94
+00:04:34,000 --> 00:04:37,000
+Používáme třeba Firebase, některé ty game services.
+
+95
+00:04:37,000 --> 00:04:40,000
+V minulosti jsme používali i PlayFab a všechno možný.
+
+96
+00:04:40,000 --> 00:04:43,000
+Co je samozřejmě nejvýhodná téhle služba?
+
+97
+00:04:43,000 --> 00:04:48,000
+Nejvýhodná je taková, že jsou brutálně široký, jsou udělaný tak, aby je mohl používat každej.
+
+98
+00:04:48,000 --> 00:04:50,000
+A většinu třeba nejsou ani určený pro mobilní hry.
+
+99
+00:04:50,000 --> 00:04:55,000
+Třeba takový Firebase není určený pro mobilní hry, to je hlavně pro mobilní aplikace.
+
+100
+00:04:55,000 --> 00:04:57,000
+Hlavně pro prodejní aplikace.
+
+101
+00:04:57,000 --> 00:05:03,000
+No, protože, že jo, Google jde hlavně i Mark i eShopy a prostě takový pičoviny.
+
+102
+00:05:03,000 --> 00:05:07,000
+Samozřejmě jsou tam nějaký featurey i pro nás jako pro herní tvorbu, ale není to na to určený.
+
+103
+00:05:07,000 --> 00:05:13,000
+Jo, proto například třeba A-B testy nám vždycky na Firebase moc nefunguje, protože nejsou určený, aby řešili herní A-B testy.
+
+104
+00:05:13,000 --> 00:05:22,000
+Unity game services jsou samozřejmě lepší, protože to je od Unity, je to vyměšlený na hry, ale taky je to prostě široký a některé věci tam třeba v hodně nejsou a nebo se dělají složitě.
+
+105
+00:05:24,000 --> 00:05:35,000
+To pak samozřejmě způsobuje to, že naši hráči majou svoje účty napříč i s platformama, není k ním jak propojený, i když my to samozřejmě nějak částečně agregujeme třeba na téhle analytické vrstvě.
+
+106
+00:05:35,000 --> 00:05:41,000
+Ale znamená to, že potom musíme složitě implementovat všechny featurey napříč s různýma systémama.
+
+107
+00:05:41,000 --> 00:05:44,000
+Pak máme X provideru na stejnou věc a podobně.
+
+108
+00:05:45,000 --> 00:05:53,000
+Co se týče potom vývoje v Unity, to se samozřejmě posouvá. Ještě pár měsíců až třeba let zpátky to bylo úplně pain.
+
+109
+00:05:53,000 --> 00:06:01,000
+Pak začaly vycházet nějaké první MCPčka, i samotný Unity má v současnosti už CLI přístup, mají i nějaký ten svůj program Unity Muse.
+
+110
+00:06:01,000 --> 00:06:10,000
+Takže se to samozřejmě zlepšuje, ale není to furt úplně dokonalý. Unity prostě nebylo dělaný na to, aby fungovalo s AIčkama a bude asi nějakou dobu trvat, než bude úplně vytvořit.
+
+111
+00:06:11,000 --> 00:06:21,000
+Takže to samozřejmě nějak jako vlastně fungovat jako hodně dobře. Vy samozřejmě máte svoje zkušenosti, že se s tím krásně dá pracovat, ale uvidíte, že to jde i líp vlastně.
+
+112
+00:06:22,000 --> 00:06:34,000
+Nehledně na to, že prostě některé věci jsou tam tak nějak zvláštně zadrátované, některé věci třeba vůbec nejdou dělat a v reskinování je taky prostě pain, musí se to složit i těm těm branchkama, jinýma projektama a podobně.
+
+113
+00:06:35,000 --> 00:06:40,000
+Tak, teď já trošičku už zabrouzdám právě do toho vlastně, kde tady tohle se stalo.
+
+114
+00:06:41,000 --> 00:06:50,000
+Takže se potkává s nějakýma našima cílema na příští rok. Samozřejmě na Vánoce si to řeknem trošku víc do detailu, ale úplný základ je, že se bez nové tvorby neobejdeme.
+
+115
+00:06:51,000 --> 00:07:10,000
+To se týče nějakého našeho plánu, tak abychom byli schopni splnit nějaké naše závazky vůči vám, zaručit nějaký růst firmy, jaký byl byt firmy i dál, tak v současnosti budeme mířit zhruba na nějaký 60 až 70% růst firmní, což je relativně ještě furt konzervativní růst.
+
+116
+00:07:11,000 --> 00:07:18,000
+V moment, kdy budeme počítat nějaké už současné příjmy a nějaké třeba budoucí příjmy z toho, co máme, tak na ten růst prostě nestačí.
+
+117
+00:07:19,000 --> 00:07:39,000
+A to snadhle znamená, že budeme muset buď to nějak vylepšit naše současné tituly, to je řekněme myšlenka toho shared back-endu, že můžeme díky tomu jednoduše ještě dělat life-hopy, můžeme líp kontrolovat nákupy, můžeme líp optimalizovat nějaké nákupy, přidávat feature-y třeba nějakého sociálního aspektu do třeba sektoru, mechafortu a podobných her,
+
+118
+00:07:39,000 --> 00:07:51,000
+a tím zvyšovat jejich nějaké množství revenue a nějakou hodnotu. No a pak samozřejmě teda nás taky čeká to, že ideálně budeme muset přijít i s nějakýma novýma titulama. A když to budou reskiny toho, co máme, tak i úplně nový tituly.
+
+119
+00:07:52,000 --> 00:07:59,000
+No a tam samozřejmě přichází problém, když to budeme dělat tak, jak jsme to děláme doteďka, tak jich za ten rok zase tak moc nestíhneme.
+
+120
+00:08:00,000 --> 00:08:08,000
+Víte, že vlastně jsme udělali fakt jako super práci, celý tým se konou toho sem, jsme byli schopni vlastně za kvartál od úplně jako od třeba,
+
+121
+00:08:09,000 --> 00:08:15,000
+od myšlenky, že chceme udělat hru a vlastně nevíme jakou, po hotovou hru jsme vlastně udělali sektor, což jsme mysleli bylo jako super práce.
+
+122
+00:08:16,000 --> 00:08:23,000
+Každopádně, pokud bychom tohle měli dělat příští rok, tak i s nějakýma vylepšeníma, nebo pomocí AI, ten náš nějaký output bude omezený.
+
+123
+00:08:24,000 --> 00:08:35,000
+A bude omezený hlavně tou produkční sílou, co jsme schopni udělat, ne takovou kreativitou nebo možnostmi. Což do toho potom vstupuje ten nějaký Nox engine, který nám s tím může trošku pomoct.
+
+124
+00:08:37,000 --> 00:08:38,000
+Další efekt.
+
+125
+00:08:39,000 --> 00:09:01,000
+Další efekt je, že samozřejmě přes iCrossy budou moci udělat hry i ostatní lidi. Ten trh bude činně zaturovaný a pro nás vlastně musí být důležité si začít stavět nějakou, řekněme takovou, nějaký val nebo nějakou zeď, kterou se budeme bránit proti těm levným útokům menších studií, jednotlivců a podobně.
+
+126
+00:09:02,000 --> 00:09:06,000
+No a samozřejmě do toho vstupuje, co my můžeme dělat jinak, než dělají tady tyhle malinké týmy.
+
+127
+00:09:07,000 --> 00:09:09,000
+My samozřejmě nemáme výhodu toho, že bychom byli obrovský sníh.
+
+128
+00:09:10,000 --> 00:09:18,000
+Studiou jako je Voodoo, EA a podobné obrovské giganti, kteří prostě ostatní převálcou svými budžetami, nějakými spoluprácemi se značkami a podobně.
+
+129
+00:09:19,000 --> 00:09:25,000
+Takže my prostě na tuhle velikost nemáme. Každopádně výhodu, kterou máme je, že aspoň nějakou velikost máme.
+
+130
+00:09:26,000 --> 00:09:37,000
+Můžeme si dovolit relativně, když budeme mít ten produkt relativně neomezeně spendovat do nějaké propagace, už to je samostatně výhoda, kterou máme oproti třeba individuálním vývojářům.
+
+131
+00:09:38,000 --> 00:09:39,000
+Kdyby se někdo řekl, hele já prostě budu mít ten produkt.
+
+132
+00:09:40,000 --> 00:09:47,000
+Kdyby já měl Fortress sám, tak byl hezký, ale nemá třeba takový kontakty v Google, v Apple a podobně, nedostane prostě tak výhodný nabídky na ten marketing.
+
+133
+00:09:48,000 --> 00:09:51,000
+A v dnešní době prostě mobilní trh je z velké části marketing.
+
+134
+00:09:52,000 --> 00:10:07,000
+No a samozřejmě další věc je, díky tomu taková hra bude mít výrazně méně lidí a nemůže si dovolit potom dělat věci, jako jsou právě třeba nějaký, jako plnohodnotný PvPčko, plnohodnotný žebříčky, sociální featury, klony, jo.
+
+135
+00:10:08,000 --> 00:10:09,000
+Věci, kdy interakte to stále.
+
+136
+00:10:10,000 --> 00:10:18,000
+Což jsou věci, a i podle průzkumu jsou věci, které vytváří vlastně tu hodnotu, ale jsou možný jenom vlastně v nějakých established produktech.
+
+137
+00:10:19,000 --> 00:10:32,000
+Nehledě teda taky na to, že my utěžíme z velké škály našeho současného portfolia a když se podíváte, tak vlastně všichni velký herní vyvářet tak mají a to tak, že se snaží ty hráče propojit mezi těmi jednotlivými hrama.
+
+138
+00:10:33,000 --> 00:10:38,000
+Dělají to i třeba naši kolegové z Pixelu na Slovensku, dělají to Supersale, všichni.
+
+139
+00:10:39,000 --> 00:10:47,000
+A když už toho člověka jednou koupí, drže v tom portfoliu co nejdýl, samozřejmě vyždíme co nejvíc hodnoty.
+
+140
+00:10:48,000 --> 00:11:03,000
+A vlastně i to je nějaká myšlenka nějakého Nox ID, kdy vlastně člověk má jeden účet u nás, který mu funguje napříč těma hrama a nám to umožňuje líb na něho cílit, je samozřejmě jeden z efektů, který ten Shared Backend pro nás může taky přiníst.
+
+141
+00:11:06,000 --> 00:11:08,000
+Potom druhá věc, kterou nám Shared Backend přidává.
+
+142
+00:11:09,000 --> 00:11:13,000
+Je jedno nějaký centralizovaný místo, kde tyhle věci už jsou nachystané.
+
+143
+00:11:14,000 --> 00:11:22,000
+Protože zase, když bychom si přišli na to, že si tady na Game Jamu budete dělat všechny svoje nějaké hry, a toto není ani taky jako extra podstatné z toho pohledu Game Jamu,
+
+144
+00:11:23,000 --> 00:11:28,000
+protože na Game Jamu pravděpodobně nebudete nikdo z váš nutně potřebovat tady ten Shared Backend.
+
+145
+00:11:29,000 --> 00:11:37,000
+To je spíš věc už pro jako produkční hru, protože Nox Engine vám takovej jako kdyby backend-like poskytne sám o sobě.
+
+146
+00:11:37,000 --> 00:11:40,000
+Takže jste schopni nějaké online featurey dělat i bez tohohle.
+
+147
+00:11:41,000 --> 00:11:47,000
+Tak každopádně zase, když už potom budeme dělat věci, jako že máme teďka Mechaford hry, máme nějaké naše staré hry, budou nějaké nové hry,
+
+148
+00:11:48,000 --> 00:11:51,000
+tak vlastně ten Shared Backend je opravdu to, co má v názvu. Je to sdílený hrdní backend.
+
+149
+00:11:52,000 --> 00:11:59,000
+A takové ty věci, jako jsou ukládání her, účty, nákupy, žebříčky, to jsou věci, které můžou být z velké části sdílené.
+
+150
+00:11:59,000 --> 00:12:05,000
+A my samozřejmě potom ušetříme nákladné na jejich vývoj, nákladné na jejich údržbu.
+
+151
+00:12:06,000 --> 00:12:16,000
+A tím, že je to náš vlastní software, tak vlastně ušetříme i za provoz, protože samozřejmě my platíme fakt čistě jenom ten hardware-ovej provoz.
+
+152
+00:12:17,000 --> 00:12:23,000
+A samozřejmě taky, když potřebujeme se to nějak upravit, aby to fungovalo pro nás, tak si to prostě uděláme tak, aby to fungovalo pro nás.
+
+153
+00:12:24,000 --> 00:12:28,000
+Jo, a to opak, že samozřejmě každá nějaká další hra má třeba ještě svůj nějakej, jak kdyby sekundární backend,
+
+154
+00:12:29,000 --> 00:12:37,000
+například v případě multiplayeru v Hexapolisu, to pak funguje tak, že velká část feature, který mají nějakou online stopu, běží přes ten shared backend,
+
+155
+00:12:38,000 --> 00:12:42,000
+a pak vlastně ta samotná hra má nějaký ještě svůj malinký servřík na handlování třeba té hranní logiky,
+
+156
+00:12:43,000 --> 00:12:52,000
+protože to samozřejmě potom už, že jo, je trošku něco jinýho mít multiplayer v Mecha Fortressu, něco jiného mít multiplayer v Mecha Fortressu a trochu něco jiného v jiné hře.
+
+157
+00:12:53,000 --> 00:12:58,000
+Jo. A a a... tohle by bylo potřeba.
+
+158
+00:12:59,000 --> 00:13:08,000
+A to samozřejmě teda taky na to, že ten shared backend řeší i nějaký boční věci, jakožto třeba, že to je místo, přes který nám běží celý ten CPI test flow, jo,
+
+159
+00:13:09,000 --> 00:13:18,000
+vlastně na to poskytujeme místo, kde máme zahostovaný všechny ty naše naše weby, nějaký analytiky k tomu toho počítání nákladu na akvizice a podobný, podobný shrandy.
+
+160
+00:13:19,000 --> 00:13:26,000
+Jo, takže vlastně si to můžete trošku tu analogii vzít, že shared backend je cokoliv, co Nox potřebuje, ale je to online,
+
+161
+00:13:27,000 --> 00:13:28,000
+a Nox Engine je cokoliv, co Nox potřebuje, ale je to online.
+
+162
+00:13:29,000 --> 00:13:30,000
+Uvázím počítači.
+
+163
+00:13:30,000 --> 00:13:31,000
+Má MCP?
+
+164
+00:13:31,000 --> 00:13:38,000
+Ano, samozřejmě. Samozřejmě má shared backend MCPčko, prakticky všechno jste schopni dělat přes agent a na něm.
+
+165
+00:13:40,000 --> 00:13:51,000
+Tak, jenom taky rychlý info, má samozřejmě v současnosti, se nedokážu říct, že to jsou určitě desítky feature od věcí, jako inboxy, friendové, analytiky,
+
+166
+00:13:52,000 --> 00:13:58,000
+podobný další shrandy, všechny, každý jednotlivý funkce shared backendu jsou moduly, které jsou vypnutelný, rolloutovatelný,
+
+167
+00:13:59,000 --> 00:14:07,000
+A-B testovatelný napříč těma hrama, s tím, že mají graceful fail, takže se to stane, tak se tomu hráči vlastně ta hra nerozbije,
+
+168
+00:14:07,000 --> 00:14:14,000
+a nám to umožňuje potom si takhle vykonfigurovat tu hru z jednoho místa a vlastně ji takhle jakože upgradejít o nějaký společný feature,
+
+169
+00:14:14,000 --> 00:14:21,000
+které se nemusí vyvíjet pro každou hru, zvlášť. Samozřejmě se vždycky zvlášť musí vyvinout ten konektor mezi tou hrou a tím systémem,
+
+170
+00:14:21,000 --> 00:14:25,000
+ale to je v dnešní době AI, to je jako kratší práce.
+
+171
+00:14:25,000 --> 00:14:27,000
+A...
+
+172
+00:14:27,000 --> 00:14:32,000
+Co se týče A-B testů, tak vlastně, že jo, je to nějaký i další krok, co se týče A-B testů,
+
+173
+00:14:32,000 --> 00:14:38,000
+protože to je systém, který je postavený na to, aby právě byl optimalizovaný pro testování mobilních her,
+
+174
+00:14:38,000 --> 00:14:43,000
+takže to je další věc, kterou tady máme, a nejenom čistě A-B testovat, třeba do budoucna i nějakých lifehubů,
+
+175
+00:14:43,000 --> 00:14:51,000
+věci, kterými jsme tady dělali třeba manuálně, počítali si, který lifehub je nejlepší, v Hexapolisu, co nejvíc vydělává, co lidi mají zájem,
+
+176
+00:14:51,000 --> 00:14:56,000
+tady to je vlastně nějaký poloutomatický systém, který je schopný ty data sbírat a vyhodnocovat.
+
+177
+00:14:56,000 --> 00:15:04,000
+OXID už jsme si říkali, ráčkneme ho a jindou přijde, my si ho zaháčkujeme a držíme si ho potom napříč těma našema hrama,
+
+178
+00:15:04,000 --> 00:15:10,000
+což mu samozřejmě zvyšuje příjem z toho jednoho daného člověka, nějakou návratnost.
+
+179
+00:15:10,000 --> 00:15:15,000
+Jsme schopni ho třeba získat například od něj e-mail nebo něco?
+
+180
+00:15:15,000 --> 00:15:16,000
+Jo, jo, jo, přesně.
+
+181
+00:15:16,000 --> 00:15:20,000
+A byste mu poslali třeba e-mail, že máme novou hojovou nebo něco podobného?
+
+182
+00:15:20,000 --> 00:15:26,000
+Praxitou to potom vypadá, že vlastně každý člověk, když přijde do toho hry, tak se mu vytvoří jako kdyby anonymní účet
+
+183
+00:15:26,000 --> 00:15:31,000
+a když potom má zájem o nějakou extra odměnu, kterou mu nabídneme, za to, že si ten účet připojí naplno,
+
+184
+00:15:31,000 --> 00:15:37,000
+právě jméno, telefonní číslo, další údaje, tak to jsou přesně potom už takový ty praktiky těch velkých korporací,
+
+185
+00:15:37,000 --> 00:15:42,000
+že samozřejmě tyhle údaje jsou pro nás cený, protože jsou to věci, které byli jsme buď to jinak nebyli schopni legálně získat,
+
+186
+00:15:42,000 --> 00:15:49,000
+nebo byly extrémně drahý. Takhle my ty informace o tom člověku máme, jsme schopni si ho spojit třeba s tím, jak hraje nějakou jinou naši hru,
+
+187
+00:15:49,000 --> 00:15:56,000
+jsme schopni mu třeba dávat nějaké cross-nabídky, jsme schopni mu upozornit na novou hru, upozorňovat ho na updaty a podobné věci.
+
+188
+00:15:56,000 --> 00:16:04,000
+Je to praxe, kterou určitě udělají prakticky všichni velcí publisheri a zase to, že my jsme technologicky schopni tohle udělat,
+
+189
+00:16:04,000 --> 00:16:09,000
+nám vlastně umožňuje se vlastně posouvat blíž k té úrovni toho velkého hráče.
+
+190
+00:16:09,000 --> 00:16:11,000
+Už jste přišel třeba na to e-cross-promo?
+
+191
+00:16:11,000 --> 00:16:13,000
+Jo, určitě.
+
+192
+00:16:13,000 --> 00:16:20,000
+Ono se to nezdá, ale sice všichni říkali, že e-mail marketing je tak, že to už je kojmetriál, ale reálně to spoustu firm vydělává brutální firmě,
+
+193
+00:16:20,000 --> 00:16:22,000
+protože e-mail máš vlastně napořád.
+
+194
+00:16:22,000 --> 00:16:31,000
+Přímo i ten shared backend má v sobě vyložený cross-promo systém, protože teďka jsme ho často dělali třeba přes Firebase, složitě přes Remote Config,
+
+195
+00:16:31,000 --> 00:16:35,000
+nefungovalo to, teďka máme vyložený separátně postavený cross-promo systém.
+
+196
+00:16:35,000 --> 00:16:37,000
+Super.
+
+197
+00:16:37,000 --> 00:16:39,000
+Samozřejmě zase.
+
+198
+00:16:39,000 --> 00:16:45,000
+A také výstupního rozdílení progresů, taky věc, kterou řešila právě teďka přes Unity Games Services, máme možnost do budoucna přejít na vlastní systém,
+
+199
+00:16:45,000 --> 00:16:48,000
+který zase dělá věci jednodušší, replikování nějakých problémů.
+
+200
+00:16:48,000 --> 00:16:55,000
+Je to prostě celý postavený tak, aby to opravdu to, co my potřebujeme, ne to, co si někdo nějaký produkták v Unity řekl, že hranní studia potřebují.
+
+201
+00:16:55,000 --> 00:17:05,000
+Když tak potom tu prezentaci budete procházet, dělal jsem to tak jako chytře, protože vím, že tady prostě je něco rozdíl, když budu něco vysvětlovat Rudovi a Mirkovi.
+
+202
+00:17:05,000 --> 00:17:09,000
+Mirka spíš třeba zajímá, jak je to vlastně postavený, jak to funguje, jak to je vytvořený.
+
+203
+00:17:09,000 --> 00:17:13,000
+Rudu třeba spíš zajímá takový ten sedlácký, co to teda pro mě vlastně znamená.
+
+204
+00:17:13,000 --> 00:17:17,000
+Já tady dneska Rudu používám jako takovou panenku.
+
+205
+00:17:17,000 --> 00:17:23,000
+Tak když to potom budete procházet, tak vždycky tam dole máte tady vlevo pod kapotou, to je jakože pro technický lidi.
+
+206
+00:17:23,000 --> 00:17:28,000
+A vpravo, co z toho máš, a to je zase pro lidi, jakože, kteří tomu třeba nemusí úplně jako rozumět.
+
+207
+00:17:28,000 --> 00:17:32,000
+Jo, já to trochu jako říkám svýma slovama, ale vlastně říkám to, co tam je napsaný.
+
+208
+00:17:32,000 --> 00:17:42,000
+Jo, takže pro lidi, co by to zajímalo pak z té technické stránky, buď to si vztáhněte Shared Backend a podívejte se do kódu, nebo si projděte tady takový rychlý nějaký tady výstupy.
+
+209
+00:17:42,000 --> 00:17:51,000
+Jo, velká část z toho je právě i kdyby celý náš vlastně nový analytický engine, který bude pomáhat agregovat data nejenom z té hry, ale právě už přímo automaticky.
+
+210
+00:17:51,000 --> 00:18:01,000
+Ze Singularu, z ostatních nějakých našich providerů, přímo prostě odevšel odkud tyto tam máme a mít jedno centrální místo, kde se tady tohle všechno spojuje a pracuje.
+
+211
+00:18:01,000 --> 00:18:11,000
+Ať už pro AB testy, ať už pro ostatní věci vůbecně, abychom prostě mohli dělat víc jakože rozhodnutí podle dat.
+
+212
+00:18:11,000 --> 00:18:20,000
+A samozřejmě taky to, že ty data jsou centralizovaný tedy a my víme, kdo ten konkrétní hráč je, tak to pak samozřejmě umožňuje vysokou úroveň personalizace toho produktu pro toho člověka.
+
+213
+00:18:20,000 --> 00:18:25,000
+A personalizace znamená vyšší zisk.
+
+214
+00:18:25,000 --> 00:18:35,000
+Oveřování nákupů, taky věc, kterou jsme v minulosti nedělali možnost v nějakých třeba i prostě v nějakých dalších bran.
+
+215
+00:18:35,000 --> 00:18:38,000
+My to máme, ale vždycky je to udělaný ad hoc pro konkrétní produkt.
+
+216
+00:18:38,000 --> 00:18:40,000
+Jo, není to nějak v jednom sdíleném prostoru.
+
+217
+00:18:40,000 --> 00:18:42,000
+ShelfBack.com taky nabízí.
+
+218
+00:18:42,000 --> 00:18:47,000
+Podpora právě pro nějaký reachout těch lidí.
+
+219
+00:18:47,000 --> 00:18:54,000
+Takže samozřejmě když mají ty účty s náma, jsme schopni je jako kdyby reachoutovat i mimo tu hru.
+
+220
+00:18:54,000 --> 00:19:07,000
+Každopádně i když budou přímo v té hře, tak konečně budeme mít unifikovaný systém na push notifikace, unifikovaný systém na inboxy, unifikovaný systém na denní odměny za příchody, promocódy, reklamy případně na naše vlastní hry.
+
+221
+00:19:07,000 --> 00:19:09,000
+Tak jedna z věcí, o kterých jsme se vlastně bavili.
+
+222
+00:19:10,000 --> 00:19:18,000
+Právě všichni velkí publisheri v současnosti vlastní nějaký malej ad network, aby si byli schopni cross promovat vlastní hry v reklamách.
+
+223
+00:19:18,000 --> 00:19:20,000
+My tohle taky chceme.
+
+224
+00:19:20,000 --> 00:19:28,000
+A v praxi to pak funguje tak, že pokud my vlastně nabízíme hráči možnost se dívat na reklamy, tak my jsme schopni prediktovat nebo i vidět, kolik nám ta reklama vlastně vydělává.
+
+225
+00:19:28,000 --> 00:19:38,000
+A pokud ten výdělech z té reklamy je tak nízký, že se nám nevyplatí a je třeba nižší, než vyplatíme za reklamu normálně, tak budeme schopni v té reklamě zobrazit vlastně reklamu na naší vlastní hru.
+
+226
+00:19:38,000 --> 00:19:42,000
+Taky jak kdyby cross promo, ale v rámci nějakého placeného placementu vlastně.
+
+227
+00:19:42,000 --> 00:19:46,000
+Takže tohle všechno tohle taky nabízí.
+
+228
+00:19:46,000 --> 00:19:56,000
+A hned je taky na to, tím, že celý Shared Game backend je automatizovaný, ovládatelný agentama, tak samozřejmě pak si dokážete představit, že například správu lifehopů, optimalizaci lifehopů,
+
+229
+00:19:56,000 --> 00:20:08,000
+nebo správu nějakých push notifikací a inboxu hráčům můžou stravovat autonomní agenti, kteří dostanou nějaké jasné zadání, podle čeho mají pracovat a pracovat tak potom můžou.
+
+230
+00:20:08,000 --> 00:20:18,000
+Takže potom nebudeme muset ryčí vymyšlet, kdy mám posílat push notifikace, nebudeme muset dělat furt nějaké promocody, všechno se to potom může v rámci nějakých pravidelná mám nastavené dělat vlastně samo.
+
+231
+00:20:18,000 --> 00:20:33,000
+Komunita, to je velká část, o které vlastně se bavíme, že je to přesně to, co to, že jsme takový řekněme mid-sized studio umožňuje, protože už máme tu možnost tam nahnat ty lidi a jsme schopni s nimi nějak pracovat dál.
+
+232
+00:20:33,000 --> 00:20:47,000
+A samozřejmě pokud těm hráčům umožníme hrát s přátelama, tvořit si nějaký přáteli, mít nějaký komunikace s těmi lidmi, mít ty žebříčky, mít klany, mít i třeba nějaký komunitní hub, což je řekněme-li nějaký prostor mimo tu hru jako to je.
+
+233
+00:20:48,000 --> 00:20:58,000
+A takovou, kde můžou interagovat s těmi lidmi, ať už je to Discord, nebo je to přímo platforma, která je tady jak kdyby vytvořená, kde vlastně ten člověk vyjde vložit na webu a tam si může dělat, získávat nějaké věci do té hry.
+
+234
+00:20:58,000 --> 00:21:03,000
+Tohle všechno se taky Shared Game Backend poskytuje pro nás.
+
+235
+00:21:03,000 --> 00:21:18,000
+PvP na společném základu, to je spíš ta myšlenka, že když se budete bavit a budete třeba přemýšlet nad tím, že budete dělat nějakou hru v tom Game Jamu, tak se případně nebojte i možností reálního PvPčka, i případně real time PvPčka.
+
+236
+00:21:18,000 --> 00:21:24,000
+Samozřejmě turn-based je vždycky takový jednodušší, ale máme to uvěřený, funguje to.
+
+237
+00:21:24,000 --> 00:21:31,000
+Samozřejmě ta nejlepší prakce je, když se o tom bavíme o nějakém vývoji produktu, je to takový to, co nás naučilo už v Voodoo.
+
+238
+00:21:31,000 --> 00:21:39,000
+Pokud uděláte PvP hru, nebo hru, která se tváří jako PvP, rozhodně by v úvodní části té hry neměla být PvP.
+
+239
+00:21:39,000 --> 00:21:50,000
+Ve smyslu, uděláte hru, představte si třeba LOL, kdybyste dělali na telefon, tak ideálně třeba nejde o prvních pět zápasů, byste měli hrát jen proti botům.
+
+240
+00:21:50,000 --> 00:21:53,000
+Postupně silnějším botům, ale proti botům.
+
+241
+00:21:53,000 --> 00:21:58,000
+To neje třeba úplně příznáně, může se to tvářit jako jsou to lidi, ale neměli by to být lidi. Proč?
+
+242
+00:21:58,000 --> 00:22:05,000
+Protože nemáte šanci, že narazíte nějakého griffra, někoho, kdo je hodně jinde skillem, nějakého smurfa, to je prostě špatně.
+
+243
+00:22:05,000 --> 00:22:16,000
+Takže, možnost PvPčka, dělejte, mějte to jako možnost a počítejte s tím, že vlastně případně do budoucna se to potom dá takhle krásně postavit tady na našem nějakém společním základu.
+
+244
+00:22:16,000 --> 00:22:21,000
+Jedna z velkých částí je potom taky zase spojená s tou komunitou a to je obsah vytvořený hráčema.
+
+245
+00:22:21,000 --> 00:22:32,000
+Jo, pokud budeme mít hry, které to nějak jako podporují ve smyslu Hexapolis, můžete mít nějaké mapy, můžete mít kampaně, v Mecha Fortressu můžete mít custom udělané challenge a podobně,
+
+246
+00:22:32,000 --> 00:22:40,000
+tak zase vlastně Shared Back End poskytuje ten nějaký východzí bod, v který se dá vytvářet UGC, jako User Generated Content.
+
+247
+00:22:40,000 --> 00:22:50,000
+V současnosti už na experimentálních větvích vlastně je verze pro Hexapolis, kde si člověk může vytvářet vlastně jak kdyby mapy, taky jak kdyby scénáře, co potom můžete v Hexu hrát.
+
+248
+00:22:50,000 --> 00:23:03,000
+A dokonce máme i experimentální verzi pro Mecha Fortress, kde si člověk s takým jednoduchým editorům vlastně něčím, co trochu stojí na tom, co se vlastně dělá kubík, si vlastně na webovce nadefinuje jak kdyby zápas a pak si ho vlastně může odehrát.
+
+249
+00:23:03,000 --> 00:23:13,000
+Samozřejmě ta možnost po tom využití je, že třeba máme nějaký denní zápasy, nějaký matche týdne a ti lidi se můžou předhánět tom, jak dobře zahrají nějaký konkrétní...
+
+250
+00:23:13,000 --> 00:23:16,000
+Říkej, že ty máš jako předřejmě jen definovaný level, jak se bude chovat.
+
+251
+00:23:16,000 --> 00:23:17,000
+Jo.
+
+252
+00:23:17,000 --> 00:23:20,000
+A tohle se potom je opět?
+
+253
+00:23:20,000 --> 00:23:28,000
+Jo, normálně se to definujete na webu. Máte webovou appku, kde si nadefinujete ty zápasy, u HEXu ty mapy, jo, a pak to vlastně v té hře hrajete.
+
+254
+00:23:28,000 --> 00:23:35,000
+A tu jak kdyby translation layer, to jak kdyby jak to funguje, kde to je uložený, to řeší ten shared gamepacking vlastně.
+
+255
+00:23:35,000 --> 00:23:46,000
+Pak jsme se bavili o tom, že to je něco, co už v současnosti běží, jsou to CPI testy, kdy my vlastně i teďka nově díky právě Nox engine, předtím díky AIčkům, v současnosti díky Nox engine vlastně vytváříme...
+
+256
+00:23:46,000 --> 00:23:58,000
+...vlouké množství nějakých reskinů, nebo nějakých nových tématik, stylů, twistů, který jsme schopni potom vlastně pomocí AI vytvořených, ne vygenerovaných, ale vytvořených kreativ...
+
+257
+00:23:58,000 --> 00:24:07,000
+...otestovat na reálných lidech v rámci kampaní, zjistit jak to je drahý a vlastně si řadit jednotlivý tématiky a říkat si, co se nám vlastně vyplatí dělat více.
+
+258
+00:24:07,000 --> 00:24:15,000
+A zase to celý, ten celý backend, kde ty stránky jsou zahostované, kdo to trackuje, kdo vyhodnocuje, to všechno běží na shared gamebackendu, už v současnosti tedy.
+
+259
+00:24:16,000 --> 00:24:20,000
+...a...
+
+260
+00:24:20,000 --> 00:24:22,000
+...potřeba...
+
+261
+00:24:22,000 --> 00:24:26,000
+...co se týče nějakého plánu, tak hrubý plán je vlastně nějakou, že jo...
+
+262
+00:24:26,000 --> 00:24:36,000
+...nějaká velká část je hotová, v současnosti vlastně Milan pracuje na dopracování nějakých jakože dalších ještě věcí a ověření, že ty věci všechny jsou funkční, tak jak mají fungovat...
+
+263
+00:24:36,000 --> 00:24:46,000
+...s tím, že vlastně na začátku příštího roku bychom měli být schopni právě využít ty základy, co nám to nabízí, k nějakému jakože hromadnému...
+
+264
+00:24:46,000 --> 00:24:49,000
+...zlepšení, ano, těch současných produktů.
+
+265
+00:24:49,000 --> 00:24:56,000
+Tak, to je teda shared gamebackend, má někdo nějaké otázky, nech skočím na ten Nox Engine?
+
+266
+00:24:56,000 --> 00:24:59,000
+...na co?
+
+267
+00:24:59,000 --> 00:25:03,000
+...to berte jako hodně, jakože...
+
+268
+00:25:03,000 --> 00:25:05,000
+...hodně...
+
+269
+00:25:05,000 --> 00:25:07,000
+...obecně.
+
+270
+00:25:07,000 --> 00:25:10,000
+...tohle je in progress, takže to nemusíme teďka vlastně v rámci gamebackenu...
+
+271
+00:25:10,000 --> 00:25:12,000
+...Nox Engine podporuje, když to budeme.
+
+272
+00:25:12,000 --> 00:25:16,000
+...jo, jo, jo, právě Nox Engine v základu má takový jak kdyby...
+
+273
+00:25:16,000 --> 00:25:24,000
+...takový jako jednoduchý věci, které vám umožňují udělat tady ty věci, jako jsou leaderboardy a PvPčko, i vlastně bez toho shared gamebackendu.
+
+274
+00:25:24,000 --> 00:25:27,000
+...to bys jen vždycky po prezentaci, jako slyší celý měník.
+
+275
+00:25:27,000 --> 00:25:38,000
+...jo, takže to jste schopni udělat, případně pokud byste v těch hře, měli prostě jednoduchý leaderboardy, není asi úplně vhodné hnedka jako natvrdo tlačit nějaký shared gamebackend,
+
+276
+00:25:38,000 --> 00:25:49,000
+jsou nějaký jednoduchý způsoby, jak to udělat, nějakým řekněme prototypovým nastavením, ten shared gamebackend je spíš ta myšlenka, že to je už trošku takový víc heavy řešení pro to produkční nastavení.
+
+277
+00:25:49,000 --> 00:26:00,000
+...jo, pro to prototypování to nutně není potřeba, ale ano, Nox Engine v základu je už postavený tak, aby fungoval ať už s těma našima starýma technologiema, tak i samozřejmě tým, že je všechno přes ty naše.
+
+278
+00:27:35,000 --> 00:27:39,000
+který je deterministický a pro PvP hry ideálně stavěný.
+
+279
+00:27:39,000 --> 00:27:44,000
+Jakože ještě hraješ k čemu?
+
+280
+00:27:44,000 --> 00:27:53,000
+Jakože ještě hraješ k čemu?
+
+281
+00:27:53,000 --> 00:27:57,000
+Ve finále si myslím, že by byl problém si nechat pustit dvě verze,
+
+282
+00:27:57,000 --> 00:28:00,000
+jak by instance té hry u sebe na počítači hrála,
+
+283
+00:28:00,000 --> 00:28:03,000
+jak kdyby sám proti sobě PvP, když bys chtěl.
+
+284
+00:28:03,000 --> 00:28:07,000
+Mám to nějakého AI bota?
+
+285
+00:28:07,000 --> 00:28:10,000
+Takže si pustím dvakrát proti sobě,
+
+286
+00:28:10,000 --> 00:28:13,000
+když mi z toho bude hrát, potom si to nechám.
+
+287
+00:28:33,000 --> 00:28:35,000
+A to se zase základní hra sama řeší.
+
+288
+00:28:35,000 --> 00:28:40,000
+Běžte to tak, že ten Shared Game Backend nabízí základ pro ten multiplayer,
+
+289
+00:28:40,000 --> 00:28:44,000
+ale každá hra v tom multiplayeru dělá něco jiného.
+
+290
+00:28:44,000 --> 00:28:47,000
+To už si potom řeší ta vaše hra na základě nějakých předchystaných věcí,
+
+291
+00:28:47,000 --> 00:28:49,000
+co jí poskytne ten Backend.
+
+292
+00:28:49,000 --> 00:28:52,000
+Ještě posledního, ještě na ten ston.
+
+293
+00:28:52,000 --> 00:28:55,000
+Můžu tam trénovat AI, pro těch, které mu hrají?
+
+294
+00:28:55,000 --> 00:28:58,000
+Záleží, co si vedeš pod slovem trénovat.
+
+295
+00:28:58,000 --> 00:29:01,000
+Trénovat, jak bude zkušeně trénat?
+
+296
+00:29:01,000 --> 00:29:02,000
+Třeba easy hard?
+
+297
+00:29:02,000 --> 00:29:09,000
+No, tak to spíš jde potom o to, že například to AI jde takhle využít i k balancu té hry jako takové,
+
+298
+00:29:09,000 --> 00:29:14,000
+protože samozřejmě hrajete PvP hru, která by měla být nějak vybalancovaná,
+
+299
+00:29:14,000 --> 00:29:16,000
+ale ty dvě strany nejsou úplně symetrický,
+
+300
+00:29:16,000 --> 00:29:20,000
+jakože mají třeba jiný jednotky, ta mapa není úplně zrcadlová,
+
+301
+00:29:20,000 --> 00:29:24,000
+tak to umožňuje právě tomu třeba ten zápas, je to tam potom později napsaný,
+
+302
+00:29:24,000 --> 00:29:28,000
+pustit třeba 10 000x a vidět, jaký je win rate, pokud to hrají stejné AI,
+
+303
+00:29:28,000 --> 00:29:31,000
+a úplně stejně pak si můžeš udělat, že moje nějaké AI,
+
+304
+00:29:31,000 --> 00:29:35,000
+ve finále ty AI, co ovládají tohle, jsou logické stromy ve většině případů,
+
+305
+00:29:35,000 --> 00:29:39,000
+protože je v velké množství nějakých ifů a nějakých state machine,
+
+306
+00:29:39,000 --> 00:29:42,000
+což vlastně ty s tím vlastně výkuješ,
+
+307
+00:29:42,000 --> 00:29:47,000
+ale ta výhoda je, že ty si teda necháš třeba AI napsat nějaký ten algoritmus pro to tvoje AI,
+
+308
+00:29:47,000 --> 00:29:50,000
+jako MPC, a pak vlastně necháš tu simulaci běžet tolikrát,
+
+309
+00:29:50,000 --> 00:29:54,000
+aby si si myslel, jestli teda opravdu je třeba dvakrát silnější, než ta druhá.
+
+310
+00:29:54,000 --> 00:29:58,000
+A udělat si tady takhle, to, to, to, to, to, to, to, to.
+
+311
+00:29:58,000 --> 00:29:59,940
+Co mě dá?
+
+312
+00:30:00,000 --> 00:30:04,000
+Warcamp má aplikativní server?
+
+313
+00:30:16,000 --> 00:30:20,000
+Šel by Warcamp hrát 2v2?
+
+314
+00:31:00,000 --> 00:31:05,000
+No tak oni spolu komunikují skrz tu platformu.
+
+315
+00:31:05,000 --> 00:31:06,000
+Pohodí.
+
+316
+00:31:10,000 --> 00:31:11,000
+To je někdo z kouzla práci, že?
+
+317
+00:31:11,000 --> 00:31:12,000
+Ne!
+
+318
+00:31:13,000 --> 00:31:15,000
+Ok, tak jo, skočíme teda dál.
+
+319
+00:31:16,000 --> 00:31:18,000
+Tak, co se týče NoxEngine.
+
+320
+00:31:21,000 --> 00:31:22,000
+Jak to vzniklo vlastně?
+
+321
+00:31:22,000 --> 00:31:25,000
+Pojď vtipně, jsme měli s Čoudem spolu jedna jedničku.
+
+322
+00:31:25,000 --> 00:31:29,000
+Bavili jsme se prostě o tom, jak Čoudová práce se redukovala na to, že
+
+323
+00:31:30,000 --> 00:31:33,000
+promptuje AI a pak kontroluje jeho práci.
+
+324
+00:31:33,000 --> 00:31:36,000
+A že to je vlastně vtipný, ale že to je vlastně cool a tak.
+
+325
+00:31:36,000 --> 00:31:42,000
+No a pak jsme se vlastně bavili o tom, že třeba není nějaký engine, který by třeba fungoval líp s tím AI, než to Unity.
+
+326
+00:31:42,000 --> 00:31:45,000
+Třeba prostě nevím, Godot nebo něco takovýho.
+
+327
+00:31:46,000 --> 00:31:55,000
+No a z toho pak vlastně vznikla myšlenka, že tyjo, hele prostě, jakože, když máme prostě hub, máme spoustu věcí, co jsme si udělali,
+
+328
+00:31:55,000 --> 00:31:58,000
+je opravdu v dnešní době takový problém, abych si udělal vlastní engine.
+
+329
+00:31:58,000 --> 00:32:07,000
+A postavit si od základu tak, aby byl jak kdyby vytvořený pro dobu AI a vlastně pro to, že bude z velké části ovládanej AI
+
+330
+00:32:07,000 --> 00:32:11,000
+a vlastně bude fungovat v jiným nějakým jako myšlenkovým směru.
+
+331
+00:32:11,000 --> 00:32:21,000
+Za využití třeba nějakých jakože velice efektivních, ale náročných technologií, jako je třeba to, že ten celý engine a vlastně částečně i třeba ty hry
+
+332
+00:32:21,000 --> 00:32:26,000
+můžou být psaný v Rustu, což není úplně jako jazyk, kterým byste chtěli normálně fungovat.
+
+333
+00:32:27,000 --> 00:32:28,000
+Tak se tak nějak vzniklo.
+
+334
+00:32:28,000 --> 00:32:31,000
+Tak ověřilo, že je, že to možný je.
+
+335
+00:32:31,000 --> 00:32:39,000
+Neříkám, že to nahradí všechno, ale minimálně to má dobře na to naběhnutý.
+
+336
+00:32:39,000 --> 00:32:41,000
+Jsou samozřejmě věci, které je potřeba ověřit.
+
+337
+00:32:41,000 --> 00:32:49,000
+Ten engine není ještě úplně kompletní a hlavně důležitá věc není ověřený, jak se říká, jako v...
+
+338
+00:32:49,000 --> 00:32:50,000
+Life.
+
+339
+00:32:50,000 --> 00:32:51,000
+Life vlastně.
+
+340
+00:32:51,000 --> 00:32:57,000
+Jo, každopádně ve své podstatě už jenom průvod toho, že jsme vlastně udělali nějaký remakey současných her.
+
+341
+00:32:57,000 --> 00:32:58,000
+Takže...
+
+342
+00:32:58,000 --> 00:33:00,000
+Remakey konkurenčních her.
+
+343
+00:33:00,000 --> 00:33:01,000
+Je jeden prův.
+
+344
+00:33:01,000 --> 00:33:11,000
+To, že máme zaimplementovaný takový ty věci, jako jsou nějaký reklamy, nákupy, analytiky, zase za použití našich systémů a za použití cizích systémů, je jedna věc.
+
+345
+00:33:11,000 --> 00:33:19,000
+A samozřejmě v současnosti, a je to krok, který se bude dít dnes odpoledne, potažno zítra, je pak samozřejmě dostej nasazení v praxi.
+
+346
+00:33:19,000 --> 00:33:25,000
+Na telefonech spoustě lidí, na reálných sítích prostě jako Play a podobně.
+
+347
+00:33:25,000 --> 00:33:27,000
+Ověření, že to funguje.
+
+348
+00:33:27,000 --> 00:33:34,000
+Takže z nějaké myšlenky tady dvou lidí vlastně vzniklo něco během jakože fakt krátkého dobu.
+
+349
+00:33:34,000 --> 00:33:36,000
+Já nevím, když jsme to s Chowdem měli.
+
+350
+00:33:36,000 --> 00:33:39,000
+Tady v té prezentaci je napsané, že to prvé bylo 2.11.
+
+351
+00:33:39,000 --> 00:33:41,000
+Což mi přijde zvláštně, ale možná.
+
+352
+00:33:41,000 --> 00:33:44,000
+Nevím, jestli si Chowd pamatuje, jestli tam je, protože možná u Zubaře.
+
+353
+00:33:44,000 --> 00:33:46,000
+Ale...
+
+354
+00:33:46,000 --> 00:33:48,000
+Určitě to, myslím, že tak ten zubový měsíc.
+
+355
+00:33:48,000 --> 00:33:51,000
+To jsme jako úplně tu původní myšlenku měli.
+
+356
+00:33:51,000 --> 00:33:53,000
+Mezitím, myslím, že tady někde je...
+
+357
+00:33:53,000 --> 00:33:55,000
+No ten potom dál.
+
+358
+00:33:55,000 --> 00:33:57,000
+Mezitím fakt vzniklo jakože...
+
+359
+00:33:57,000 --> 00:34:00,000
+Raketa her. Vlastně tady 8 nějakých her.
+
+360
+00:34:00,000 --> 00:34:03,000
+Přes desítky nějakých reskinů.
+
+361
+00:34:03,000 --> 00:34:05,000
+A vlastně...
+
+362
+00:34:05,000 --> 00:34:07,000
+Už jste nějaký věci z toho viděli. Tady vidíte ukázky.
+
+363
+00:34:07,000 --> 00:34:09,000
+Vlastně Hexu.
+
+364
+00:34:09,000 --> 00:34:11,000
+Ukázku z toho Sektor defenzu.
+
+365
+00:34:11,000 --> 00:34:13,000
+To je nějakého Warcampu.
+
+366
+00:34:13,000 --> 00:34:15,000
+Potom dál tam ukázka jako další.
+
+367
+00:34:15,000 --> 00:34:17,000
+Že by byla už toho raketa reskinů.
+
+368
+00:34:17,000 --> 00:34:19,000
+Že byla toho raketa reskinů, ano.
+
+369
+00:34:19,000 --> 00:34:23,000
+Už to mu dostal přístup Bírka, takže se množství obsahu ještě zvýšilo násobně.
+
+370
+00:34:23,000 --> 00:34:25,000
+A...
+
+371
+00:34:25,000 --> 00:34:27,000
+Jinak teda co se týče potom uvnitř.
+
+372
+00:34:27,000 --> 00:34:29,000
+Zase.
+
+373
+00:34:29,000 --> 00:34:31,000
+Jsou tady nějaký trošku popis pro...
+
+374
+00:34:31,000 --> 00:34:34,000
+Techničtější lidi. Kdo chce fakt jako porozumět.
+
+375
+00:34:34,000 --> 00:34:36,000
+Stáhněte si ten engine.
+
+376
+00:34:36,000 --> 00:34:38,000
+Nechte si AIčkem vysvětlit nějaký části.
+
+377
+00:34:38,000 --> 00:34:40,000
+Projděte si to prostě víc do detailu.
+
+378
+00:34:40,000 --> 00:34:44,000
+Každopádně úplně v základu je, že ten engine celý se snaží fungovat víc na nějaké datové vrstvě.
+
+379
+00:34:44,000 --> 00:34:49,000
+Pro jiné technické lidi, tak jsme tady nějaké 2 roky zpátky se snažili rozchodit...
+
+380
+00:34:49,000 --> 00:34:52,000
+...Doc a ECS na Unity.
+
+381
+00:34:52,000 --> 00:34:54,000
+Tak to vlastně funguje na...
+
+382
+00:34:54,000 --> 00:34:56,000
+Stejným myšlenkovým principu.
+
+383
+00:34:56,000 --> 00:34:58,000
+Akorát prostě trošku jinak.
+
+384
+00:34:58,000 --> 00:35:00,000
+A...
+
+385
+00:35:00,000 --> 00:35:03,000
+Celý to vlastně funguje na principu nějakých příkazů.
+
+386
+00:35:03,000 --> 00:35:07,000
+Což je super pro vlastně MCPčka, který ty příkazy se musí takhle volat.
+
+387
+00:35:07,000 --> 00:35:11,000
+Máme deterministickou simulaci té hry.
+
+388
+00:35:11,000 --> 00:35:14,000
+Takže máme nějaký jasný pevný tyk, který se děje.
+
+389
+00:35:14,000 --> 00:35:16,000
+To je super pro ty PVPčkové věci.
+
+390
+00:35:16,000 --> 00:35:18,000
+Je to super pro i fyzikální věci.
+
+391
+00:35:18,000 --> 00:35:22,000
+A pro nějakou jako replikovatelnost toho stavu.
+
+392
+00:35:22,000 --> 00:35:23,000
+Celý by...
+
+393
+00:35:23,000 --> 00:35:24,000
+Celý by...
+
+394
+00:35:24,000 --> 00:35:30,000
+Celý to vlastně funguje tak, že ten stav a ta hra je vlastně jenom jako správně zabalený množství dat.
+
+395
+00:35:30,000 --> 00:35:34,000
+A tři plně nějaký reskiny a podobně jsou vlastně...
+
+396
+00:35:34,000 --> 00:35:36,000
+Jsou vlastně jako kdyby jenom další data.
+
+397
+00:35:36,000 --> 00:35:39,000
+Který jako upravují ten stav té hry.
+
+398
+00:35:39,000 --> 00:35:46,000
+To ECS jako takový vzáklad prostě znamená, že je to prostě jako...
+
+399
+00:35:46,000 --> 00:35:49,000
+Jednoduše popsané, že jsme prostě schopni dělat jako...
+
+400
+00:35:49,000 --> 00:35:52,000
+Věci v trošku jiným měřítku.
+
+401
+00:35:52,000 --> 00:35:53,000
+Ve smyslu prostě v Unity to vždycky.
+
+402
+00:35:53,000 --> 00:35:57,000
+Takhle tlačilo, že hele, bum, máte tady 50 tisíc jednotek a všechny fungují.
+
+403
+00:35:57,000 --> 00:35:58,000
+Nezávislé na sobě.
+
+404
+00:35:58,000 --> 00:35:59,000
+Tak prostě takhle.
+
+405
+00:35:59,000 --> 00:36:03,000
+Jo, asi jednodušejiště techničtější rozhodnutí je trošku takový dal.
+
+406
+00:36:03,000 --> 00:36:09,000
+Co se týče nějaké grafiky, tak vlastně využíváme normálně...
+
+407
+00:36:09,000 --> 00:36:12,000
+Vlastně renderer, který běží jenom na Rustu.
+
+408
+00:36:12,000 --> 00:36:14,000
+Ale je to vlastně jenom jak klasicky knihovna.
+
+409
+00:36:14,000 --> 00:36:16,000
+Maintinovaná jako open source.
+
+410
+00:36:16,000 --> 00:36:21,000
+A vlastně jsme schopni podporovat prakticky všechny grafický enginy.
+
+411
+00:36:21,000 --> 00:36:22,000
+Ať už je to prostě Metal, Vulkan, Daytree.
+
+412
+00:36:22,000 --> 00:36:24,000
+WebGPU.
+
+413
+00:36:24,000 --> 00:36:27,000
+Hry na web se vlastně balí jako WebAssembly.
+
+414
+00:36:27,000 --> 00:36:38,000
+Takže jsme vlastně schopni z jednoho nějakého source codu potom mít zabalený relativně jako co nejvíc optimalizovaný v formě nějakých platformových částí.
+
+415
+00:36:38,000 --> 00:36:43,000
+Plus samozřejmě velká část toho engine je postavená na základě source codu našeho Noxe.
+
+416
+00:36:43,000 --> 00:36:46,000
+Nějakých dalších skriptů, který jsme třeba používali.
+
+417
+00:36:46,000 --> 00:36:51,000
+A i ten samotný engine je dal rozšiřitelný i takovou formou plug-inu.
+
+418
+00:36:51,000 --> 00:36:52,000
+Jako plug-inu.
+
+419
+00:36:52,000 --> 00:36:55,000
+A taky nějaký extension, který si tam můžete dodělávat vlastně.
+
+420
+00:36:57,000 --> 00:36:59,000
+Zjednodušeně to je.
+
+421
+00:36:59,000 --> 00:37:02,000
+Jeden kód funguje na webu, Androidu, počítači.
+
+422
+00:37:02,000 --> 00:37:06,000
+Jste schopni jedním promptem vytvořit hru rovnou i distribuovat.
+
+423
+00:37:06,000 --> 00:37:08,000
+Všechno vám tam funguje.
+
+424
+00:37:08,000 --> 00:37:16,000
+A z pohledu toho, že vás prostě promptujete, tak vy nemusíte prostě řešit přesně tady to, jaký to má používat rendering engine.
+
+425
+00:37:16,000 --> 00:37:17,000
+Na čem to má postavený.
+
+426
+00:37:17,000 --> 00:37:18,000
+Jakým to má být jazyků.
+
+427
+00:37:18,000 --> 00:37:20,000
+Jak má být strukturovaná ta hra.
+
+428
+00:37:20,000 --> 00:37:21,000
+To všechno vám poskytuje ten engine.
+
+429
+00:37:22,000 --> 00:37:23,000
+Jako?
+
+430
+00:37:23,000 --> 00:37:28,000
+Kdyby to bylo na PKčku, může to někdo zase zekontrolovat, nebo jsou tam nějaký takový dvě věci?
+
+431
+00:37:28,000 --> 00:37:32,000
+Nějaká základní ochrana tam je, ale ještě to není úplně, že to dodělám.
+
+432
+00:37:32,000 --> 00:37:33,000
+Mám spíš otázky.
+
+433
+00:37:33,000 --> 00:37:35,000
+Má to hlavně něco takového?
+
+434
+00:37:35,000 --> 00:37:36,000
+Jo, tak určitě.
+
+435
+00:37:38,000 --> 00:37:39,000
+No taky že...
+
+436
+00:37:39,000 --> 00:37:40,000
+Pomohli to výkonu, nebo tak něco?
+
+437
+00:37:40,000 --> 00:37:43,000
+No tak samozřejmě, tohle vždycky nějak omezuje ten výkon.
+
+438
+00:37:43,000 --> 00:37:44,000
+To jo.
+
+439
+00:37:44,000 --> 00:37:51,000
+No ale nehledně, samozřejmě na to, že nějakou obfuskaci tam můžeme mít, ale taky není dokonal.
+
+440
+00:37:51,000 --> 00:37:54,000
+To vždycky má nějaký zábrany.
+
+441
+00:37:54,000 --> 00:38:01,000
+Protože pokud ten telefon má být schopný rozpoznat, co ta hra má být, tak to samozřejmě vždycky jde nějak zengineernout zpátky to, co to bylo.
+
+442
+00:38:01,000 --> 00:38:05,000
+Takže každá obfuskace jenom zpomaluje to, jak se k tomu ten nějaký útočník dostane.
+
+443
+00:38:05,000 --> 00:38:09,000
+Asi by bylo dobré, prostě, jestli je ta hranice správná.
+
+444
+00:38:09,000 --> 00:38:12,000
+Když to přeženeš, tak vlastně ono stejně neskatí to.
+
+445
+00:38:12,000 --> 00:38:17,000
+Jak jste viděli SRA, tak každý ti to dneska dokáže prostě nějakým způsobem otevřít.
+
+446
+00:38:17,000 --> 00:38:22,000
+A asi myslím, že vlastně to, že on má tu appu, tak to nic neznamená.
+
+447
+00:38:22,000 --> 00:38:24,000
+Ještě dneska už prostě, jo.
+
+448
+00:38:24,000 --> 00:38:26,000
+To bylo koukníčko.
+
+449
+00:38:26,000 --> 00:38:28,000
+No, vlastně, to je tak.
+
+450
+00:38:28,000 --> 00:38:31,000
+Já jsem zeptal, jak se věděli, že nedělá nejvlastně, teda?
+
+451
+00:38:31,000 --> 00:38:32,000
+Jo.
+
+452
+00:38:32,000 --> 00:38:33,000
+OK.
+
+453
+00:38:33,000 --> 00:38:35,000
+Jo.
+
+454
+00:38:35,000 --> 00:38:41,000
+To je takový trošku soupis, soupis nějaký jako rozdíl mezi jinými.
+
+455
+00:38:41,000 --> 00:38:42,000
+Ty ještě nevím, jak to je.
+
+456
+00:38:42,000 --> 00:38:45,000
+Já jsem nevím, jak to je s tím enginem, ale ten je asi za mě nějak extra důležitý.
+
+457
+00:38:45,000 --> 00:38:54,000
+Tady ten základní nějaký paradigma toho, že teda vlastně cokoliv, co se vlastně jak kdyby děje v tom enginu, je prostě nějaký příkaz.
+
+458
+00:38:54,000 --> 00:38:58,000
+Takže ty úplně stejně, jak vy to můžete dělat, tak to může vlastně dělat ten agent, jo.
+
+459
+00:38:58,000 --> 00:39:05,000
+Takže ten editor, který k tomu je, protože k tomu je i klasický prostě editor, tak vlastně kdyby není potřeba používat.
+
+460
+00:39:05,000 --> 00:39:10,000
+Protože vlastně cokoliv, co vy potřebujete přes ten editor udělat, tak ten agent jde schopný udělat bez toho editoru, jo.
+
+461
+00:39:10,000 --> 00:39:16,000
+Takže zase tím se trošku vytváří nějaká trošku, nějaký jiný přístup k tomu, jo, že v Unity jste schopni klidně důpracovat do Unity.
+
+462
+00:39:16,000 --> 00:39:19,000
+No tak otevřu Unity editor a jdu něco dělat, doklikám to po něm.
+
+463
+00:39:19,000 --> 00:39:25,000
+Tady jste vlastně schopni od nuly po hotovou distribuovanou hru to udělat bez toho, abyste ten engin nikoliv otevřeli.
+
+464
+00:39:25,000 --> 00:39:28,000
+Nebo ten editor nikoliv otevřeli. Takže ten engin může běžet nějakým na pozadí.
+
+465
+00:39:28,000 --> 00:39:37,000
+Ale úplně stejně, si naopak můžete ten editor otevřít a dělat nějaký jako finishing touches přímo v tom editoru, ale taky za pomocí AI.
+
+466
+00:39:37,000 --> 00:39:46,000
+Například toho, že si vyberete nějaký konkrétní element, to jste tam viděli, jak jsem tady pouštěl to videjko od toho čouda, tak dodával pozory na to, co je reálně v tom videu.
+
+467
+00:39:46,000 --> 00:39:52,000
+Tak tam byla vlastně ukázka toho, že vy si vyberete vyloženě element vašeho UI, řekněte, že to je potřeba nějak upravit, nebo že tam je potřeba přidat.
+
+468
+00:39:52,000 --> 00:39:56,000
+A vlastně je integrovaný asistent i přímo do toho enginu jako takovýho.
+
+469
+00:39:56,000 --> 00:40:02,000
+A...
+
+470
+00:40:02,000 --> 00:40:21,000
+Tak. Jo, zase ta výhoda, proč, protože ta výhoda tím, že my tam máme vlastně expoznutý to MCBčko, tak vlastně jak kdyby to AIčko nemusí ty hry testovat, nemusí si ověřovat tu svoji práci nějakýma screenshotama, automatizacema kliků a podobně, což jsou věci, které trvají čas, zabírá to něco.
+
+471
+00:40:21,000 --> 00:40:25,000
+On je vlastně schopný si to celé vlastně vytvořit, ty test cases a vlastně testovat si ty test cases.
+
+472
+00:40:25,000 --> 00:40:29,000
+A vlastně testovat si to jako celý vlastně automaticky. Jo?
+
+473
+00:40:29,000 --> 00:40:36,000
+Takže zase to prostě snižujeme plnoštví kroků, snižujeme náročnost na ty kredity a i na nějaký prosto prostě prochybu.
+
+474
+00:40:36,000 --> 00:40:43,000
+Tam těch 2200 tokenů na to, to je na to testování?
+
+475
+00:40:43,000 --> 00:40:44,000
+No to je...
+
+476
+00:40:44,000 --> 00:40:45,000
+Na ty MCP?
+
+477
+00:40:45,000 --> 00:40:48,000
+No tak to je jakože, že jo...
+
+478
+00:40:48,000 --> 00:40:51,000
+Jako kdyby...
+
+479
+00:40:51,000 --> 00:40:53,000
+Jak to popsat?
+
+480
+00:40:53,000 --> 00:41:04,000
+Zase, to stejné jak se skillama, když máte jak kdyby nějaký MCPčko, tak to MCPčko je prakticky jenom jakože jinak zabalený jako skill.
+
+481
+00:41:04,000 --> 00:41:10,000
+Takže v moment, kdy máte obrovský MCPčko, který má spoustu věcí, tak on to zase žere ten context window.
+
+482
+00:41:10,000 --> 00:41:13,000
+Jo? Zase to prostě nějaká další informace, který ten AIčko musí načíst.
+
+483
+00:41:13,000 --> 00:41:21,000
+Tady ta výhoda je, že ten vlastně jako... ten server je jako velice kompaktní a nežere právě ty...
+
+484
+00:41:21,000 --> 00:41:22,000
+... ten context window.
+
+485
+00:41:23,000 --> 00:41:33,000
+Což je právě jeden z těch důvodů, který vlastně by třeba do budoucna umožňoval ty hry buď to vyvíjet, nebo úplně celý dělat i na nějakých třeba slabších AIčkách.
+
+486
+00:41:33,000 --> 00:41:41,000
+Jo? Protože třeba ty open source AIčka dost často právě trpěj hlavně na to, že jste... že mají prostě nižší contextový okno.
+
+487
+00:41:41,000 --> 00:41:51,000
+A nebo dokonce na AIčkách, který jsou lokální. Protože, že jo, na takovýhle laptopů, jak mám já, tak sice rozjedete nějaký model, ale většinou budete capnutý na třeba 32 až 64 tisíc tokenů.
+
+488
+00:41:51,000 --> 00:41:58,000
+Což je docela málo, pokud by vám mělo 100 tisíc stov vzít 26 kg, jo? Protože proto je i tady ta kompaktnost toho celého systému jako výhoda.
+
+489
+00:42:00,000 --> 00:42:11,000
+Tak, tady vidíte ten editor, ten je samozřejmě, on teda už je trošku vypadá zase taky trošičku jinak, ale vypadá takhle jako, že v základu, když se to dělalo, tak byl cíl to udělat aspoň trošku nějak připodobnit Unity.
+
+490
+00:42:11,000 --> 00:42:20,000
+Ale samozřejmě jako nevnímal bych to tak, že je to prostě jako druhý Unity. Ten způsob, jak se s tím pracuje je prostě jiný. Jo? Je to prostě jiná myšlenka.
+
+491
+00:42:20,000 --> 00:42:29,000
+Ale je to tak udělaný, že jsou ty věci aspoň pojmenovaný tak zhruba stejně, jak by byly pojmenovaný v Unity, aby to pro nás bylo aspoň trošku nějaký jako přirozený, jo?
+
+492
+00:42:29,000 --> 00:42:40,000
+Že jsou nějaký hierarchie, jsou nějaký inspektory a podobně, no nějaký playmode a tak. Ale vlastně není to úplně ani pokus být 1 k 1. My nechceme být 1 k 1.
+
+493
+00:42:40,000 --> 00:42:48,000
+No ten cíl je jako být lepší, jo? Ne, prostě 1 k 1. Ale taky věci jako nějaký prefaby, profilery a takovýhle srandy tam jako jsou.
+
+494
+00:42:50,000 --> 00:42:54,000
+Tak, tady je právě ukázka.
+
+495
+00:42:54,000 --> 00:42:59,000
+Takže když se dávka třeba vyhodne, tak se tam pouští nějaký profile nebo tak?
+
+496
+00:42:59,000 --> 00:43:02,000
+No, jsi schopný si to napíchnout, jo.
+
+497
+00:43:02,000 --> 00:43:03,000
+Vyžádáš si to?
+
+498
+00:43:03,000 --> 00:43:05,000
+Mhm.
+
+499
+00:43:05,000 --> 00:43:12,000
+Tady je pak právě ukázka toho, co se vlastně dělalo, když se vlastně vyvíjel nějakej ten Warcamp, jo?
+
+500
+00:43:12,000 --> 00:43:19,000
+Že vlastně teda dělal se nějakej test vlastně teda toho balancu, takže se pustilo 200 vlastně zápasů.
+
+501
+00:43:19,000 --> 00:43:24,000
+Ta výhoda, že ty zápasy běží vlastně zase bez té grafické vrstvy, jo?
+
+502
+00:43:24,000 --> 00:43:31,000
+Protože se všechno, že jo, děje deterministickým vlastně už jak kdyby, v tomto svým způsobem přednevíme podle toho seedu, jaký bude výsledek, jo?
+
+503
+00:43:31,000 --> 00:43:33,000
+Takže on se vlastně uděje.
+
+504
+00:43:33,000 --> 00:43:44,000
+A jsme schopní potom vlastně si teda napočítat, že jo, že levá strana do 112 na 98, že tam samozřejmě nějaká úroveň náhody, jo?
+
+505
+00:43:44,000 --> 00:43:47,000
+Což je asi jako v pohodě, jo? Víme třeba jak dlouho ty zápasy trvaj.
+
+506
+00:43:47,000 --> 00:43:48,000
+Jo?
+
+507
+00:43:48,000 --> 00:43:52,000
+Takže si můžete představit, že kdyby tohle bylo na úrovni třeba prostě nejmechafortresu, jo?
+
+508
+00:43:52,000 --> 00:43:54,000
+Který není v současnosti deterministický, jo?
+
+509
+00:43:54,000 --> 00:43:56,000
+Ta náhoda tam hraje nějakou větší roli.
+
+510
+00:43:56,000 --> 00:44:04,000
+Tak vlastně byste přesně byli schopní takhle si to pustit a spočítat na základě nějakých třeba prostě parametrů, kolik trvají zápasy, jo?
+
+511
+00:44:04,000 --> 00:44:10,000
+A nemuseli byste to fakticky jako simulovat, fakticky nechat běžet, aby vlastně tam zakomponovali tu náhodu.
+
+512
+00:44:10,000 --> 00:44:14,000
+Ale vlastně byste to byli schopni jako výrazně rychlejiž jako takhle proletět.
+
+513
+00:44:18,000 --> 00:44:22,000
+Já jsem taky nebyl deterministický, když by se mu to krásně hodilo, aby byl.
+
+514
+00:44:22,000 --> 00:44:26,000
+No a právě týpeček se ptal, že to jako máte dělaný, on je vlastně Slovak, jo?
+
+515
+00:44:26,000 --> 00:44:31,000
+Takže přesně vlastně říkal, že to by bylo asi fajn, kdybyste to měli deterministický.
+
+516
+00:44:31,000 --> 00:44:33,000
+Já říkal, no fajn by to bylo, ale nemáme, jo?
+
+517
+00:44:33,000 --> 00:44:42,000
+Takže samozřejmě pro nějaké balancování, zkoušení nějakých nových myšlenek je to prostě super, že jste schopni si to takhle jak kdyby zautomatizovat.
+
+518
+00:44:45,000 --> 00:44:47,000
+Nějaké jako, že hotswapy, jo?
+
+519
+00:44:47,000 --> 00:44:54,000
+Jste schopni vlastně i za chodu, jedna věc, kterou si sižmenete oproti Unity, furt se to nemusí složitě rekompilovat.
+
+520
+00:44:54,000 --> 00:44:57,000
+Ty rekompilace, když se dějou, tak jsou velice krátký.
+
+521
+00:44:57,000 --> 00:45:07,000
+Jste schopni si ty věci upravovat i třeba za chodu a jak kdyby je to prostě taky jako víc přívětivý, než prostě když pracujete s Unity.
+
+522
+00:45:07,000 --> 00:45:09,000
+A zas výhoda, ten agent je schopný tohle dělat taky.
+
+523
+00:45:09,000 --> 00:45:17,000
+Takže můžete tedy říct, hele, teďka prostě jdeš polišovat nějakou část hry, hraj to furt dookola, opravuj to, dokud to vlastně nebude podle nějaké mé představy, třeba.
+
+524
+00:45:17,000 --> 00:45:33,000
+Jak už jsem říkal, nějaké jako reskiny jsou vlastně jenom jako složky s nějakýma informacema o tom, jaký mají být nějaký jiný asety použitý, nějaký jiný barvy, nějaký mechaniky a podobně.
+
+525
+00:45:33,000 --> 00:45:37,000
+A vlastně můžou žít společně.
+
+526
+00:45:37,000 --> 00:45:38,000
+Je to takový trošku...
+
+527
+00:45:39,000 --> 00:45:46,000
+Ne úplně, ale to je trošku podobně, jak fungovala pro lidi, co jsou ve firmě D.I.L.E. Game Factory, co ještě v mergerech.
+
+528
+00:45:46,000 --> 00:45:52,000
+Taková myšlenka, že máte in place replacement těch asetů.
+
+529
+00:45:52,000 --> 00:46:00,000
+Prostě trošku jinak, než fungují teďka reskiny, protože teďka každá hra má vlastní branžku a nejsou kompatibilní, musí se mezi nimi mergeovat.
+
+530
+00:46:00,000 --> 00:46:02,000
+Teďka to vlastně běží všechno z jednoho místa.
+
+531
+00:46:02,000 --> 00:46:05,000
+Ta myšlenka zůstává s těmi reskiny.
+
+532
+00:46:05,000 --> 00:46:07,000
+Yes.
+
+533
+00:46:07,000 --> 00:46:08,000
+Ehm...
+
+534
+00:46:09,000 --> 00:46:13,000
+Pak tady jsme znovu ten gauntlet zopakovanej, který v praxi...
+
+535
+00:46:13,000 --> 00:46:19,000
+Který v praxi vlastně teda znamená, že vy máte nějakého buildera, nějakého kritika, nějaký verdict a tu opravu.
+
+536
+00:46:19,000 --> 00:46:27,000
+Jo, a to je vlastně to kolečko, to jsme si říkali. Něco někdo postaví, někomu to skritizuje, udělá se ten verdict, jestli to teda OK, nebo není to OK, musí se to opravit.
+
+537
+00:46:27,000 --> 00:46:28,000
+A...
+
+538
+00:46:28,000 --> 00:46:31,000
+Takhle to prostě jede do kolečka. Jo.
+
+539
+00:46:31,000 --> 00:46:33,000
+To jsme si vlastně vždycky říkali.
+
+540
+00:46:33,000 --> 00:46:37,000
+Tady máte nějaký ty remakey, remakey těch her.
+
+541
+00:46:37,000 --> 00:46:38,000
+Ehm...
+
+542
+00:46:38,000 --> 00:46:43,000
+Kdybychom to prodávali, tak bychom to samozřejmě prodávali na statických obrázcích, protože ty vidíte, tyhle jsou skoro úplně stejný.
+
+543
+00:46:43,000 --> 00:46:47,000
+Samozřejmě když už se to potom hejbe, to úplně identický třeba není.
+
+544
+00:46:47,000 --> 00:46:48,000
+Jo.
+
+545
+00:46:48,000 --> 00:46:51,000
+Ale je to samozřejmě všechno otázku nějakého poliše.
+
+546
+00:46:51,000 --> 00:46:57,000
+Do tady tohohle stavu, to vlastně oboje by bylo dostané prakticky na 2-3 prompty například.
+
+547
+00:46:57,000 --> 00:47:01,000
+Jo, samozřejmě tam je napisane nějaký 127 kód toho gauntleta.
+
+548
+00:47:01,000 --> 00:47:02,000
+Ale...
+
+549
+00:47:02,000 --> 00:47:08,000
+Co se týče čistě času vývojáře, který to dělal, tak to bylo ideálně vlastně napsání třech zpráv.
+
+550
+00:47:08,000 --> 00:47:09,000
+Jo.
+
+551
+00:47:09,000 --> 00:47:12,000
+Takže samozřejmě potom, ano, dopolíšovat, že efekty jsou trošku jinak.
+
+552
+00:47:12,000 --> 00:47:14,000
+Jo, že tady to se chová trošku jinak.
+
+553
+00:47:14,000 --> 00:47:21,000
+Už by byl nějaký další krok, ale do takovéhoto hrubého stavu se dostanete jako velice rychle.
+
+554
+00:47:21,000 --> 00:47:25,000
+A máte nějaká potom ukázka nějakých reskinů.
+
+555
+00:47:25,000 --> 00:47:29,000
+Jo, ten vlastně jsme poprvé zkoušeli, jak by vypadal HEX 2D Asitama.
+
+556
+00:47:29,000 --> 00:47:31,000
+Tak vypadal by dobře.
+
+557
+00:47:32,000 --> 00:47:33,000
+Jo.
+
+558
+00:47:33,000 --> 00:47:38,000
+Plus samozřejmě zase, v moment, kdy vy máte to, že nějaký úsek práce pro vás dělá to AIčko,
+
+559
+00:47:38,000 --> 00:47:50,000
+tak zase se dostáváte do toho stavu, že vy můžete myšlenkově se přepnout do toho, že vy poskytujete nápad, nástroje, podklady a očekáváte výstup.
+
+560
+00:47:50,000 --> 00:47:56,000
+Takže třeba, když děláte reskin, tady tohle byl třeba reskin pro vlastně jak kdyby Mecha Fortress do zombi tématiky,
+
+561
+00:47:56,000 --> 00:48:01,000
+tak jsem to nedělal v tom stylu, že hele, no tak dobrý, tak já si to dělám.
+
+562
+00:48:01,000 --> 00:48:08,000
+Tak já si teďka udělám nějaké koncepty, pak si udělám nějaké jako postavičky, pak si udělám background.
+
+563
+00:48:08,000 --> 00:48:13,000
+Ne, já jsem popsal, jaký z toho má být feel, jaký z toho má být reference, k čemu se to má přiblížit
+
+564
+00:48:13,000 --> 00:48:16,000
+a vlastně jsem nechal ten jeden pás to AIčko vlastně udělat.
+
+565
+00:48:16,000 --> 00:48:23,000
+A už jsem pak případně jenom dohlaďoval ty věci, které teda vlastně jak kdyby nefungovaly nebo byly jinak vůči tomu, co já jsem vlastně popsal.
+
+566
+00:48:23,000 --> 00:48:24,000
+Jo.
+
+567
+00:48:24,000 --> 00:48:32,000
+Takže ten postup byl, že samozřejmě AIčko teda OK, zpracoval nějaký vstup, nachystalo si ten koncept, nachystalo si nějaký takový concept arty,
+
+568
+00:48:32,000 --> 00:48:42,000
+zkontroloval je vůči té originální grafice a když je potřeba, tak si prostě udělal ty 3Dčka, udělal si animace, buď to si je vytáhla z původních projektů, nebo si je udělal znovu,
+
+569
+00:48:42,000 --> 00:48:49,000
+dal to do té hry, kritik to zkontroloval vůči tomu, jak to má vypadat, jestli to fakt tak vypadá a vlastně takhle to vytvořilo tu hru.
+
+570
+00:48:49,000 --> 00:48:57,000
+A potom, jelikož to samozřejmě ví informaci, když já mu řeknu, hele já potřebuju balíček pro CPIčka, co jsou vlastně ty naše testy na náklady na akvizici,
+
+571
+00:48:57,000 --> 00:49:07,000
+tak vlastně ví, že potřebuje, potřebuje jak kdyby takovou ikonku, potřebuje takovýhle screeny, mělo by tam být tahle část hra a tahle věci a tohle všechno to vlastně automaticky udělal do toho stavu,
+
+572
+00:49:07,000 --> 00:49:18,000
+že já řeknu, hele já potřebuji tohle a dám potřebný kontext a za nějaký čas mi prostě vyskočí odkaz se všemi hotovými podkladami pro ten CPI test.
+
+573
+00:49:18,000 --> 00:49:31,000
+Tak, tady potom nějakým prostě jako další informací k tomu determinismu, to důležité pro vás je prostě to, že když se stanou stejné akce a bude stejný vstup, tak bude stejný výsledek, vždycky.
+
+574
+00:49:31,000 --> 00:49:35,000
+To prostě v případě unit name, pravda.
+
+575
+00:50:07,000 --> 00:50:15,000
+A v Plustar tak jste schopni simulovat velké množství běžících her vedle sebe i na relativně jakrbitlivém hardware.
+
+576
+00:50:15,000 --> 00:50:23,000
+Kdybyste měli teď pustit vedle sebe 100 Unity editorů, tak na to asi potřebujete ještě výrazně silnější počítač, že Devstar.
+
+577
+00:50:23,000 --> 00:50:29,000
+Takže takhle by vám to mělo všechno běžet i u vás na počítači.
+
+578
+00:50:29,000 --> 00:50:37,000
+Už zbytečně moc dohloubky. Jasně, to jsme si říkali, lidi můžou hrát prostě proti sobě.
+
+579
+00:50:37,000 --> 00:50:41,000
+Tady jsme viděli prostě jak nějakej test, 502 tahů, nebyla tam jediná odchylka.
+
+580
+00:50:41,000 --> 00:50:48,000
+Úplně stejně pak toho hráče je schopný nahradit i AIčko.
+
+581
+00:50:48,000 --> 00:50:53,000
+A díky tomu vlastně někdo postavený, tak jsme si schopni mít PvPčko ve hře prakticky úplně jako zdarma.
+
+582
+00:50:53,000 --> 00:50:56,000
+Díky té architektoři, jak je to postavená.
+
+583
+00:50:56,000 --> 00:50:58,000
+Kde to bylo?
+
+584
+00:50:58,000 --> 00:50:59,000
+Kde to bylo?
+
+585
+00:50:59,000 --> 00:51:01,000
+Kde to bylo? Běží. Běží to vlastně všude.
+
+586
+00:51:01,000 --> 00:51:07,000
+Už není ani pravda to, že je Android ověřený jenom na emulátoru, že to běží lutej na reálním zařízení.
+
+587
+00:51:07,000 --> 00:51:10,000
+Takže vlastně jsme opravdu multiplatformní.
+
+588
+00:51:10,000 --> 00:51:14,000
+Kůlý věc je, že třeba naše buildy na Androidu jsou třeba 6 MB.
+
+589
+00:51:14,000 --> 00:51:19,000
+Což je jako fajn, že jo? Když si vezmete, když vybuildíte čistý Unity projekt, tak je to 35.
+
+590
+00:51:19,000 --> 00:51:21,000
+Čistý Unity projekt, jo?
+
+591
+00:51:21,000 --> 00:51:24,000
+Takže to jde i s assetama, se vším, jsme na 6 MB.
+
+592
+00:51:24,000 --> 00:51:30,000
+Takže samozřejmě v moment, kdy to bude reálný produkční produkt, tak to taky budou asi pár desítek MB.
+
+593
+00:51:30,000 --> 00:51:34,000
+Víte, vždycky nejvíc na tom jsou prostě 2D asety, to je prostě největší bolest, jo?
+
+594
+00:51:34,000 --> 00:51:37,000
+Ale nějaký prostě overhead velký tam není.
+
+595
+00:51:37,000 --> 00:51:42,000
+Jsme schopni jít na web, jsme schopni na webu vlastně běžíme jako WebAssembly hrát, což je taky velice výkonný.
+
+596
+00:51:42,000 --> 00:51:49,000
+Grafika, pokud to podporuje, tak WebGPU, což ve finále v určitých verzích dovoluje i DLSS a taky pičoviny, jo?
+
+597
+00:51:49,000 --> 00:51:53,000
+Co se týče toho Androidu, iOSu, tak to je jasný.
+
+598
+00:51:53,000 --> 00:52:00,000
+Máme i nativní buildy do Macu, protože, že jo, když na tom chci pracovat já, tak si to chci, aby mi to běžlo hezky u počítači, že?
+
+599
+00:52:00,000 --> 00:52:08,000
+A vlastně máme i prostě ukázky, my jsme to vlastně včera tam měli v té prezentaci, obrovské množství jednotek a prostě to krásně běží.
+
+600
+00:52:08,000 --> 00:52:13,000
+Kdo si pak to bude chtít třeba vyzkoušet, to Tanksurvar, proč je v tom předělaný, tak taky.
+
+601
+00:52:13,000 --> 00:52:20,000
+Zajímavý, myslím, že je to i napsaný na jako prostě starým Androidovým telefonu, tam prostě jako raketa jednotek a ten telefon prostě krásně běží, jo?
+
+602
+00:52:20,000 --> 00:52:32,000
+Tady desítky ECS jednotek, vysoký prostě FPS, jo, zase je to prostě způsobený nějakýma optimalizacema v tom způsobu, jak je to jako rendrovaný,
+
+603
+00:52:32,000 --> 00:52:37,000
+jak je právě ta celá datová vrstva řešená v tom ECS a podobně, jo?
+
+604
+00:52:37,000 --> 00:52:46,000
+Teď vidíte, že jsme drželi Remake Survivora na 10 let starým OnePlusu, to je telefon, co mám a čou, ten to zdělal on, normálně na 160 FPS.
+
+605
+00:52:46,000 --> 00:52:49,000
+A to byly jako 2D spryty nebo už?
+
+606
+00:52:49,000 --> 00:52:50,000
+I to 3Dčko.
+
+607
+00:52:50,000 --> 00:52:52,000
+I to LEGO takhle vyžil.
+
+608
+00:52:52,000 --> 00:53:04,000
+A ještě jedna otázka, když tam můžeme mít tolik jednotek, tak my tam můžeme mít třeba podobné množství, třeba když máš ExaPolis, tak tam můžeš mít faktiku třeba v dálkou mapu?
+
+609
+00:53:04,000 --> 00:53:06,000
+Jo, jasně, není to...
+
+610
+00:53:06,000 --> 00:53:07,000
+V Hexu jsme na...
+
+611
+00:53:07,000 --> 00:53:08,000
+Jo, jo, jo, chápu, jo, jo.
+
+612
+00:53:08,000 --> 00:53:09,000
+...věřím, že...
+
+613
+00:53:09,000 --> 00:53:11,000
+I guess, já si myslím, že to není úplně extra problém.
+
+614
+00:53:11,000 --> 00:53:17,000
+...to bude ještě bake'nuty a tak dále, tady to vypadá, že máš jednotky, to znamená, že jsou to interaktivní objekty, které si tady musí dát...
+
+615
+00:53:17,000 --> 00:53:25,000
+Není to ověřený, ale z podstaty toho, jak je to prostě celý optimalizovaný, bych neviděl asi problému. Ale samozřejmě, to je prostě věc, která se potřeba vyzkoušet, že?
+
+616
+00:53:25,000 --> 00:53:30,000
+Jo, zas prostě by se tam asi muselo hrát s nějakýma level of detail, prostě optimalizacíma, které měl včera ten Šout, že jo?
+
+617
+00:53:30,000 --> 00:53:40,000
+Že prostě, když máte screen prostě z vesmíru, chci dívat na obrovskou armádu, prostě 100 000 jednotek, tak vy nepotřebujete mít naloudovaný high level detailový modely.
+
+618
+00:53:40,000 --> 00:53:50,000
+Takže máte naloudovaný malinký čtvereček a jediný, co potřebujete, aby to drželo ten determinismus, takže vám to počítá každou tu jednotku zvlášť a tu grafiku, která je ta náročná část, to vlastně počítat nemusíte, že jo?
+
+619
+00:53:50,000 --> 00:53:56,000
+No a když pak nazoomujete, tak to počítá zas už prostě možná nějakou menší část té hry a podobně.
+
+620
+00:53:56,000 --> 00:54:06,000
+Co jste řekl? Ono to počítá každou jednotku zvlášť? Nebo to dělá nějaké skupinky, no tak třeba, nevím, mám orka, takže tohle znamená 500 jednotek orka, které se chová stejně?
+
+621
+00:54:06,000 --> 00:54:12,000
+A nebo to počítá to každou, toho orka zvlášť? Nebo skupinově?
+
+622
+00:54:12,000 --> 00:54:19,000
+To mě kdo chtěl promluvit, nevím jestli, nevím jestli proto chtěl něco říct, čo, protože jsem tam slyšel někoho se odmutovat.
+
+623
+00:54:19,000 --> 00:54:31,000
+Jo, já si možná jenom chtěl říct, že tam v té ukázce jsem ukazoval, tak to bylo jako každej separátní, každý měl nějaké své chování, ale tady tady chlost je právě díky tomu ECS, že tam v Unity bys měl jednotku,
+
+624
+00:54:31,000 --> 00:54:43,000
+jako prostě objekt, který si všechno řídí sám, ale to ECS je prostě hromada dat, jako který se prostě prochází jedno za druhým a není to tak, že by se, jako v praxi to funguje tak, že každá jednotka dělá vlastní rozhodnutí,
+
+625
+00:54:43,000 --> 00:54:53,000
+ale prostě na pozadí dělají tak, aby to bylo efektivní, takže každá má své rozhodnutí, ale zabere to mnohem méně jako paměti a...
+
+626
+00:54:53,000 --> 00:55:06,000
+Ve finále, každá se chová jako individuální jednotka, ale je to udělaný prostě díky tomu, jak je to celý orchestrovaný datově, že jak kdyby ten počítač to nemusí počít, tady jak kdyby každá jednotka měla vlastní rozhodování, ale z pohledu gameplay má.
+
+627
+00:55:06,000 --> 00:55:07,000
+Ok.
+
+628
+00:55:07,000 --> 00:55:09,000
+Tam se počítají nějaký vektory a tak.
+
+629
+00:55:09,000 --> 00:55:11,000
+Jo, to je super shit, zkomplikovaný.
+
+630
+00:55:11,000 --> 00:55:12,000
+To je speciální.
+
+631
+00:55:12,000 --> 00:55:17,000
+Super shit, zkomplikovaná matematika píčoviny, jo, jako... Tak no.
+
+632
+00:55:17,000 --> 00:55:27,000
+Pro nás je důležitý ten efekt, který to má a zas prostě to bylo unlocknutý tím, že tak na to nemusíme být jako nějakýho typka, co to celý svůj život studuje a prostě to jako funguje, no.
+
+633
+00:55:27,000 --> 00:55:28,000
+Rudá?
+
+634
+00:55:28,000 --> 00:55:37,000
+Jsem jistý, že nějakým z těch, že bych měl nějakou hru, kde potřebuji co je těžší, AIčka, jako by ten PC měl.
+
+635
+00:55:37,000 --> 00:55:38,000
+Jasný.
+
+636
+00:55:38,000 --> 00:55:41,000
+Tak když jako řeknu OK, tak potřebuji, že by tady nějak...
+
+637
+00:55:42,000 --> 00:55:56,000
+Jako ideální, ale klasická je to ústav od her, že? Tam, jestli AIčka musí být nějakou inteligenci, tak jako když řeknu potřebuji, aby AIčko byl kompetentní na tady 100, tak mi to vyhodí nějakej jako výstup a teďka jak to jako pozná i tím dohledem, jestli to uchtará opovídající,
+
+638
+00:55:56,000 --> 00:56:01,000
+tak já si budu to testovat rušně a zjistím, jakomu ji reagovat, jako jak nějakou...
+
+639
+00:56:01,000 --> 00:56:02,000
+To není pravda.
+
+640
+00:56:02,000 --> 00:56:06,000
+Nebo když to upevně zatočíte třeba Pathfinding, že jo? Samoposobně úplně široký AIčů.
+
+641
+00:56:06,000 --> 00:56:07,000
+No však to je, ale...
+
+642
+00:56:07,000 --> 00:56:09,000
+Jestli to umí jako to AIčko...
+
+643
+00:56:09,000 --> 00:56:35,000
+Zase bavíme o tom, že ať už řekněme rozhodovací strom nějakýho, nějakýho guarda v nějaké hře, kterej teda je prostě, že by měl reagovat na, a teďka ponem, ve smyslu lás do vás, že to reaguje na stín, reaguje na zvuk, kterej je reálně Path, jako, jakože Path traceovanej, reaguje prostě na všechno, co ty chceš, tak je ve finále jenom nějaký algoritmus, kde ty tady všechny tyhle věci kontroluješ, vlastně ve finále, jo?
+
+644
+00:56:35,000 --> 00:56:36,000
+To stejný...
+
+645
+00:56:36,000 --> 00:56:37,000
+Protože je to AIčko?
+
+646
+00:56:37,000 --> 00:56:39,000
+To je, jakoby, ten plot, napíše to AIčko tomu...
+
+647
+00:56:39,000 --> 00:56:40,000
+Jojojojo...
+
+648
+00:56:40,000 --> 00:56:50,000
+Plus, plus samozřejmě to stejný je nějakej, nějakej, jakože Pathfinding, zase jdeš nějakým stylem, nevím, A-star, nebo něco takovýho, se to optimalizeš pro tu tvou konkrétní hru.
+
+649
+00:56:50,000 --> 00:57:11,000
+Výhoda tady tohle je, ty to můžeš vytvořit, tu, tu logiku, a pak ji můžeš v nějakých testcasech, kde ty si vlastně budeš dál generovat nějakým kódem, ověřovat, a mít třeba jistotu, že ty uděláš tu logiku, zjistíš, kdy to funguje, máš třeba test na něj, třeba 100 místností, nebo nějakej 100 scénářů, který ta hra odehraje za tebe, a ověřeš, že si ta tvoje logika furt funguje.
+
+650
+00:57:11,000 --> 00:57:24,000
+Protože ty si pak třeba řekl, no, ale já bych vlastně třeba chtěl, aby třeba předtím měl tu logiku, že zvuk fungoval jenom jako distance based, jo, že prostě pokud mě došlapal 10 metrů od tebe, tak jsem ho slyšel.
+
+651
+00:57:24,000 --> 00:57:40,000
+Ale ta hra ti na tom funguje. A ty se za rok rozhodneš, že to chceš předělat na jako ray traceovaný zvuk, což jako v některých hry v dnešní době dělají, že fakt počítají odrazy zvuku, ale v ten moment by se ti ta logika rozbila, protože by tě třeba detekovaly i v moment, kdy jsi čekal, že by tě neměli detekovat.
+
+652
+00:57:40,000 --> 00:57:47,000
+Podle toho, co ty si rozhodneš jako kritik. A tohle ta hra je schopná to pro tebe jako konstantně furt testovat. Díky tomu, že je to schopný simulovat.
+
+653
+00:57:47,000 --> 00:57:59,000
+Takže to je ten efekt, který má vliv v nějaký designový rozhodnutí, technologický rozhodnutí, takže si to můžete takhle prostě testovat.
+
+654
+00:57:59,000 --> 00:58:01,000
+Tak jako automatizovaný test.
+
+655
+00:58:06,000 --> 00:58:16,000
+Jo, tady potom nějaký seznam. Ve své podstatě, Showdown tam potom ještě spoustu nějakých věcí dělal. Pro podstaty vývoje mobilní hry by to snad jako mělo mít úplně všechno, co potřebujete.
+
+656
+00:58:16,000 --> 00:58:23,000
+Samozřejmě chybí tam věci jako nesmyslný věci jako nejáme potroporu pro DLSS a tady takovýhle nesmysly.
+
+657
+00:58:23,000 --> 00:58:33,000
+Jo, ale proto když chcete dělat nějakou hru, tak prostě nějaký prostě particle systémy, prefaby a tady takovýhle věci, to prostě všechno má.
+
+658
+00:58:37,000 --> 00:58:45,000
+Samozřejmě se vzájemně může stát je, možná budete dělat nějakou niche hru, nebo máte třeba nějaký trošku větší domenový knowledge typu, že prostě Peko je zvyklý třeba.
+
+659
+00:58:46,000 --> 00:58:54,000
+Můžete dělat třeba nějakou drobnou věc v úpravě u spritů v Unity a chtěli by to dělat tady a nepůjde to, to je jako reálná věc, co se může stát.
+
+660
+00:58:54,000 --> 00:58:59,000
+Jeden z efektů toho Game Jamu bude, že vy vlastně budete všichni beta testeři toho engineu.
+
+661
+00:58:59,000 --> 00:59:01,000
+Řeknete nám, jestli vám vlastně něco chybělo.
+
+662
+00:59:01,000 --> 00:59:11,000
+Pokud vám to bude chybět, tak buď to vám toto AI dodělá na té vaší brančce a budete v pohodě a my pak vlastně už jenom s Chowdem projdeme ty vaše změny, které vy jste dělali.
+
+663
+00:59:11,000 --> 00:59:15,000
+A když se vám toto vzpomíná, tak tady prostě Pekovi chybělo třeba tady tahle feature v tom engineu.
+
+664
+00:59:15,000 --> 00:59:18,000
+Tady Kubíkovi chybělo tahle věc, nebo Kubík se tady na čem zasekl.
+
+665
+00:59:18,000 --> 00:59:21,000
+Proto budeme vlastně i s vámi nějak komunikovat.
+
+666
+00:59:21,000 --> 00:59:29,000
+A jeden z těch efektů toho Game Jamu je prostě i takové ostré nasazení, že tady prostě 15 lidí na tom také bude snažit se něco vytvořit.
+
+667
+00:59:29,000 --> 00:59:36,000
+A třeba tím prostě uvažujete trošku jinak, než jako my jako stvořitelé toho a zjistíme ty nějaké limity například.
+
+668
+00:59:36,000 --> 00:59:41,000
+Takže určitě se nebojte, když budete něco dělat a nebude to fungovat, nebo to nebude tak, jak jste si představovali.
+
+669
+00:59:41,000 --> 00:59:51,000
+Rozhodně dejte vědět. Jo, výhoda je, ten engine má v sobě přímo zapečený feedback systém, takže jste schopni to feedbackovat nám přímo.
+
+670
+00:59:51,000 --> 00:59:58,000
+A tady potom ukázka, co vlastně nějak vzniklo za ten nějaký necelý měsíc, i samozřejmě toho vývoje jako takovýho.
+
+671
+00:59:58,000 --> 00:59:59,960
+Takže máme Workcamp, což je takový účel.
+
+672
+01:00:00,000 --> 01:00:05,440
+Tady takový kdyby od vůdu inspirovaný, oni tomu říkají Tribal Clash, prostě máte...
+
+673
+01:00:05,440 --> 01:00:06,240
+Tribal Rush.
+
+674
+01:00:06,300 --> 01:00:06,840
+Tribal Rush.
+
+675
+01:00:07,320 --> 01:00:14,380
+Máte prostě dvě strany, vybíráte nějaké schopnosti, stavíte si takový městečko a kdo toho druhého převálcuje, tak vyhrál.
+
+676
+01:00:14,720 --> 01:00:19,660
+Takovej 3D Age of War, nějaký komplexnější moderní Age of War.
+
+677
+01:00:20,440 --> 01:00:25,420
+Pak máme Hexapolis, který je předělaný z našeho source code klasického unitářského projektu.
+
+678
+01:00:25,420 --> 01:00:29,420
+To stejný Sector Defense. Máme Sector Defense potom vlastně v nějakých dalších vizuálech.
+
+679
+01:00:30,000 --> 01:00:31,280
+To stejné máme udělaný.
+
+680
+01:00:31,280 --> 01:00:33,480
+Mergee máme předělaný do toho nového systému.
+
+681
+01:00:33,480 --> 01:00:35,480
+I Merge Master máme předělaný do toho systému.
+
+682
+01:00:35,480 --> 01:00:39,680
+Plus už máme i vlastně kdyby novou generaci ještě trošku jinak fungujících mergerů.
+
+683
+01:00:40,480 --> 01:00:48,120
+Chouz potom vlastně dělal i ten Tank Survivor, kde vlastně tady vidíte ukázku i Tank Survivora udělanýho v 3Dčku pomocí LEGO kostiček.
+
+684
+01:00:48,120 --> 01:00:55,600
+A já jsem potom ještě dělal takovou ukázku, takového King Shot gameplaye, který jde taky potom dělat.
+
+685
+01:00:55,600 --> 01:00:56,100
+Jo.
+
+686
+01:00:56,100 --> 01:01:00,580
+Pro vás toto znamená je možná nějaký prův toho, že opravdu ty hry na tom udělat jdou.
+
+687
+01:01:00,580 --> 01:01:10,580
+A pro vás samozřejmě pokud jste třeba chtěli už dělat, nevím, trošku tweeknout Sector Defense nebo udělat něco podobného jak Hex, tak jste možná můžli vycházet už z toho, co je hotový.
+
+688
+01:01:10,580 --> 01:01:12,580
+Že nemusíte dělat to od začátku.
+
+689
+01:01:12,580 --> 01:01:15,580
+Ještě fun fact, jak tam jsou ty tematiky.
+
+690
+01:01:15,580 --> 01:01:21,580
+Jsme dělali nějaký CPI testy a nejlevný na akvizice vyšel ten Doodle Defense.
+
+691
+01:01:21,580 --> 01:01:23,580
+Ten kreslený karton.
+
+692
+01:01:23,580 --> 01:01:25,580
+Je to tak.
+
+693
+01:01:26,100 --> 01:01:28,100
+A jak udrubě nejlevnější byl ten Lego.
+
+694
+01:01:28,100 --> 01:01:30,100
+Je to tak, je to tak.
+
+695
+01:01:30,100 --> 01:01:34,100
+Jak moc rychluje z práci, to asi...
+
+696
+01:01:34,100 --> 01:01:36,100
+...nextra potřeba.
+
+697
+01:01:36,100 --> 01:01:40,100
+Rok 2026 byl experiment.
+
+698
+01:01:40,100 --> 01:01:44,100
+Teď vlastně ještě do konce roku, když vy budete vlastně pracovat na tom k jamu,
+
+699
+01:01:44,100 --> 01:01:53,100
+tak já vlastně ještě budu právě dodělávat tady ty finální testy toho, abychom si objeřili, že to je viable cesta, že nás nic nepojebe v realitě, v nějakým reálním nasazení.
+
+700
+01:01:53,100 --> 01:01:55,100
+Ať je to potom právě připravený pro nějaký test.
+
+701
+01:01:55,100 --> 01:01:56,100
+Ať je to potom právě připravený pro nějaký test.
+
+702
+01:01:56,100 --> 01:02:04,100
+Takže je to tak, že já mám nějakou tu myšlenku, že samozřejmě pokud se nám v tom bude vyvíjet dobře, uvidíme, že ta efektivita v tom stoupá, že držíme tu nějakou kvalitativní křivku,
+
+703
+01:02:04,100 --> 01:02:08,100
+a že jsme schopni případně jít s tou kvalitou těch her ještě dál, díky tomu, že na to máme víc času,
+
+704
+01:02:08,100 --> 01:02:15,100
+tak samozřejmě asi vidíte, že by bylo jako velice výhodný v tom prostě ty hry dělat.
+
+705
+01:02:15,100 --> 01:02:19,100
+Když to samozřejmě bude... když ta teorie se ověří a bude fungovat i v praxi.
+
+706
+01:02:19,100 --> 01:02:23,100
+Tak.
+
+707
+01:02:23,100 --> 01:02:25,100
+Co se týče nějakého startu.
+
+708
+01:02:26,100 --> 01:02:32,100
+Já potom hodím, nebo už jsem házel, ale určitě hodím PDF, kde jsou vlastně všechny údaje.
+
+709
+01:02:32,100 --> 01:02:39,100
+Vy to PDF vezmete, mrnete ho svýmu AI, vaší preference, a to by mělo udělat prakticky, co všechno potřebujete.
+
+710
+01:02:39,100 --> 01:02:48,100
+Jednoduchá věc ale je, stáhnete si prostě to repo toho engine, pak máme ještě jedno repo, kde jsou přiděleny ty hry.
+
+711
+01:02:48,100 --> 01:02:53,100
+V praxi vy potom na tom game jamu vlastně budete pracovat tak, že budete mít vlastní repořitář,
+
+712
+01:02:53,100 --> 01:02:55,100
+nebo vlastně pozvat vlastní brančku na Nox Engineu.
+
+713
+01:02:55,100 --> 01:02:56,100
+Tak.
+
+714
+01:02:56,100 --> 01:03:00,100
+A takhle budete vlastně fungovat.
+
+715
+01:03:00,100 --> 01:03:01,100
+Jo.
+
+716
+01:03:01,100 --> 01:03:06,100
+S tím, že vlastně, abyste si mezi sebou nedělali bordel, ale abyste mezi sebou případně mohli ty věci přejímat.
+
+717
+01:03:06,100 --> 01:03:08,100
+Jo.
+
+718
+01:03:08,100 --> 01:03:11,100
+A jinak k tomu návodu potom je jako, že všechno v ostatní.
+
+719
+01:03:11,100 --> 01:03:17,100
+Vůbec se nebojte tady toho, že budete muset pamatovat nějaký příkazy, že se editor pustí, tečka, run, sh.
+
+720
+01:03:17,100 --> 01:03:20,100
+Řeknete AIčku, pust mi ten editor, no vám pustí.
+
+721
+01:03:20,100 --> 01:03:21,100
+Jo.
+
+722
+01:03:21,100 --> 01:03:23,100
+Takhle.
+
+723
+01:03:23,100 --> 01:03:25,100
+A, a, a.
+
+724
+01:03:25,100 --> 01:03:26,100
+Povídej.
+
+725
+01:03:26,100 --> 01:03:33,100
+To je jenom takhle, můj poznatek s tím, jak jsem s tím pracoval, tak vlastně jo, snažili jsme to udělat, aby se v tom editoru dalo všechno dělat.
+
+726
+01:03:33,100 --> 01:03:42,100
+Ale jako v praxi, pak když jsem předělával nějaký hry, nebo třeba něco tweakoval, zkoušel, tak vlastně mě ten editor byl více měnat, abych jako rychle viděl tu hru.
+
+727
+01:03:42,100 --> 01:03:47,100
+Ale ty věci v tom editoru jsem jako skoro nevyužíval, protože ten agent to dělá všechno jako rychlejce.
+
+728
+01:03:47,100 --> 01:03:48,100
+Hm.
+
+729
+01:03:48,100 --> 01:03:50,100
+A líp, než já, když bych tam vytvíkával.
+
+730
+01:03:50,100 --> 01:03:55,100
+Takže jako ta možnost tam je, ale v praxi si myslím, že většina lidí to fakt stejně používat nebude.
+
+731
+01:03:55,100 --> 01:04:05,100
+Jo, běžte to spíš jako, že to je framework už předchystaných věcí, framework rozhodnutí a těch správných postupů, které využíváte k dosažení nějaké vaše cíle.
+
+732
+01:04:05,100 --> 01:04:08,100
+Ne, že nutně to máte jako nový Unity, jo.
+
+733
+01:04:08,100 --> 01:04:14,100
+Prostě v momenty, kdy to budete se snažit použít jako Unity, tak to za mě bude furt lepší a efektivnější, ale ne tak moc, jak by mohlo být.
+
+734
+01:04:17,100 --> 01:04:18,100
+Tak.
+
+735
+01:04:20,100 --> 01:04:25,100
+Jediným co, na co by ten editor mohl být fajn, je třeba nějaký fajn tweakování UI a podobně.
+
+736
+01:04:25,100 --> 01:04:33,100
+To tam je potom jako fajn, že si už můžete s tím příložně počítat, s tím výložně komunikovat s kontextem toho, co vy vlastně vidíte v tom editoru.
+
+737
+01:04:33,100 --> 01:04:34,100
+Co to jako fajn.
+
+738
+01:04:34,100 --> 01:04:39,100
+To, to vám s tím určitě to ajíčko taky jako pomůže.
+
+739
+01:04:39,100 --> 01:04:45,100
+Co se týče potom vlastně, co se týče potom toho, když budete vlastně připravovat ten build.
+
+740
+01:04:45,100 --> 01:04:47,100
+A já jsem vlastně potom dal možnost v rámci toho jamu odevzdát tu hudbu.
+
+741
+01:04:47,100 --> 01:04:52,100
+Prakticky v jakémkoliv formatu budete chtít.
+
+742
+01:04:52,100 --> 01:04:54,100
+Ať už apkčko nebo webbuild.
+
+743
+01:04:54,100 --> 01:04:57,100
+V základu ta apka počítala s tím, že to budou webbuildy.
+
+744
+01:04:57,100 --> 01:05:03,100
+Jo, abyste si to mohli jednoduše třeba i vy všichni zahrát přímo na té stránce toho jamu.
+
+745
+01:05:03,100 --> 01:05:05,100
+Jo, jako embednutou apku.
+
+746
+01:05:05,100 --> 01:05:07,100
+Ale ještě tam dáte jako apkčky, tak si to prostě vyzkoušíme.
+
+747
+01:05:07,100 --> 01:05:13,100
+Zase, když budeme řešit, že potřebujete tu věc udělat tak, jak to uděláte.
+
+748
+01:05:13,100 --> 01:05:16,100
+No ale prostě to napišete tomu ajíčku, ať vám nachystá build.
+
+749
+01:05:16,100 --> 01:05:17,100
+Tak.
+
+750
+01:05:17,100 --> 01:05:19,100
+A ideálně ho nahraje na ten už web.
+
+751
+01:05:19,100 --> 01:05:21,100
+Jo, protože k tomu máme přístup.
+
+752
+01:05:21,100 --> 01:05:26,100
+Kdo z nějakých důvodů to bude si chtít vypsát sám, tak tady máte i napsaný command, který tím docílíte taky.
+
+753
+01:05:26,100 --> 01:05:29,100
+Jo, ale jakože, nevím proč byste to dělali.
+
+754
+01:05:29,100 --> 01:05:31,100
+Já jsem ten command co ani nikdy nepsal já ručně tady tohle, jo.
+
+755
+01:05:31,100 --> 01:05:33,100
+Takže to můžete.
+
+756
+01:05:33,100 --> 01:05:35,100
+Jinak tady potom je ten vodkraz na ten web.
+
+757
+01:05:35,100 --> 01:05:41,100
+Já to taky pošlu zase jako separátní ještě dokument, který vám popíše, jak se tam přihlásíte.
+
+758
+01:05:41,100 --> 01:05:44,100
+Kde si vezmete ten token, který dáte tomu ajíčku, aby on s tím mohl interagovat.
+
+759
+01:05:44,100 --> 01:05:46,100
+A takhle budete fungovat vlastně.
+
+760
+01:05:46,100 --> 01:05:51,100
+V praxi to funguje tak, že vy se na ten web dostanete.
+
+761
+01:05:51,100 --> 01:05:53,100
+Já se teďka nepamatuji jak.
+
+762
+01:05:53,100 --> 01:05:55,100
+Ale nějak to funguje.
+
+763
+01:05:57,100 --> 01:05:59,100
+Já už jsem tam přihlášený, no.
+
+764
+01:05:59,100 --> 01:06:01,100
+A prostě potom takhle tady vidíte.
+
+765
+01:06:01,100 --> 01:06:03,100
+A tam vlastně založíte účet.
+
+766
+01:06:03,100 --> 01:06:05,100
+Ano, vy si vypílíte účet.
+
+767
+01:06:05,100 --> 01:06:07,100
+A normálně se tam potom jako zapojíte.
+
+768
+01:06:07,100 --> 01:06:09,100
+Jo.
+
+769
+01:06:09,100 --> 01:06:10,100
+Takže.
+
+770
+01:06:11,100 --> 01:06:13,100
+Tak tomuhle.
+
+771
+01:06:13,100 --> 01:06:15,100
+Ten kód Jamu mě kde?
+
+772
+01:06:15,100 --> 01:06:17,100
+Kód Jamu dostanete s tím přístupem.
+
+773
+01:06:17,100 --> 01:06:20,100
+To je právě jediná taková ochrana, aby na tom nelezli cizí lidi.
+
+774
+01:06:20,100 --> 01:06:22,100
+Kdyby se náhodou tam nějak někdo dostal.
+
+775
+01:06:22,100 --> 01:06:29,100
+Ta webovka samozřejmě není indexovaná, takže jediný způsob jak se tam dostat je, že by někdo uhodl adresu tohle.
+
+776
+01:06:29,100 --> 01:06:31,100
+Taky robot kryt.
+
+777
+01:06:31,100 --> 01:06:32,100
+Tak samozřejmě, jo.
+
+778
+01:06:32,100 --> 01:06:34,100
+To právě může stát samozřejmě.
+
+779
+01:06:34,100 --> 01:06:38,100
+Ale proto tam je ten kód, který vlastně vy dostanete, abyste se tam dostali.
+
+780
+01:06:38,100 --> 01:06:46,100
+Co se týče potom, ten Nox Engine má i svoji jako kdyby webovou verzi.
+
+781
+01:06:46,100 --> 01:06:47,100
+Nebo ne webovou verzi.
+
+782
+01:06:47,100 --> 01:06:50,100
+Tak kdyby svoj web.
+
+783
+01:06:54,100 --> 01:06:55,100
+Jo.
+
+784
+01:06:55,100 --> 01:06:56,100
+Kam vy se tak vlastně dostanete.
+
+785
+01:06:56,100 --> 01:07:00,100
+To je noxengine.noxgames.ai.com
+
+786
+01:07:00,100 --> 01:07:03,100
+Tady jsou nějaké takové jako cloudový funkce.
+
+787
+01:07:03,100 --> 01:07:06,100
+Semka se dostanete úplně jednoduše.
+
+788
+01:07:06,100 --> 01:07:08,100
+Chce to po vás, abyste jim dali jako.
+
+789
+01:07:08,100 --> 01:07:10,100
+Mně teda, jo.
+
+790
+01:07:10,100 --> 01:07:13,100
+Abyste mně dali váš jako firmní e-mail.
+
+791
+01:07:13,100 --> 01:07:16,100
+Takže e-mail, co vám končí na zavinářnoxgames.com.
+
+792
+01:07:16,100 --> 01:07:19,100
+A já vám na ten e-mail pošlu potvrzovací kód a tím se přihlásíte.
+
+793
+01:07:19,100 --> 01:07:23,100
+Takže vlastně tím je zařízený, že jsem dostal jenom lidí, co mají přístup na noxácký e-mail.
+
+794
+01:07:23,100 --> 01:07:26,100
+A vlastně tady potom vlastně vidíte všechny buildy.
+
+795
+01:07:26,100 --> 01:07:28,100
+Herky, které jsou vybuilděné.
+
+796
+01:07:28,100 --> 01:07:32,100
+Pomocí cloudbuildu, protože máme setupnutý, že nemusíte nutně buildit u sebe.
+
+797
+01:07:32,100 --> 01:07:37,100
+Ale vlastně tak, jak se teďka buildí přes Team City, tak je vlastně podobná služba rozjetána Devstaru a buildí se to tam.
+
+798
+01:07:37,100 --> 01:07:41,100
+Je tady pak ta knihovna vlastně všech těch asetů, který máme.
+
+799
+01:07:41,100 --> 01:07:44,100
+Je jich tady snad něco přes 396 tisíc.
+
+800
+01:07:44,100 --> 01:07:47,100
+Takže asi najdete, co potřebujete doufám většinou.
+
+801
+01:07:47,100 --> 01:07:49,100
+Minimálně pro nějaký prototyp.
+
+802
+01:07:49,100 --> 01:07:52,100
+Plus samozřejmě v tomhle umí hledat to AIčko.
+
+803
+01:07:52,100 --> 01:07:55,100
+Záložku editory neřešte.
+
+804
+01:07:55,100 --> 01:07:58,100
+My máme jakože do budoucna nachystaný, že si ten editor budete moc nainstalovat.
+
+805
+01:07:58,100 --> 01:08:02,100
+Nebudete muset řešit právě tady nějaký source kody a píčoviny.
+
+806
+01:08:02,100 --> 01:08:04,100
+Pak je tady záložka na ty feedbacky.
+
+807
+01:08:04,100 --> 01:08:08,100
+A je tady potom i záložka do budoucna.
+
+808
+01:08:08,100 --> 01:08:10,100
+Vlastně tam je nachystaná i taková Firebase distribuce.
+
+809
+01:08:10,100 --> 01:08:12,100
+Přímo v rámci toho systému.
+
+810
+01:08:12,100 --> 01:08:14,100
+Aby vlastně se pušovalo přímo k nám na telefon.
+
+811
+01:08:14,100 --> 01:08:18,100
+Nemuseli jsme tady řešit nějaký produkt od Firebase kvůli takové píčovině.
+
+812
+01:08:18,100 --> 01:08:20,100
+Tady je nějaký návod.
+
+813
+01:08:24,100 --> 01:08:26,100
+Tak, jak jsem říkal.
+
+814
+01:08:26,100 --> 01:08:28,100
+Na ten gem nutně nepotřebujete ten backend.
+
+815
+01:08:28,100 --> 01:08:32,100
+Ten gem v sobě je nějakou základní náhradou, jak kdyby má.
+
+816
+01:08:32,100 --> 01:08:38,100
+A plus, já vám vlastně ještě budu ukazovat, jak jste případně schopni si třeba i nějakou malinkou věc,
+
+817
+01:08:38,100 --> 01:08:43,100
+co i kdybyste chtěli tu hru si zahostovat na web, jak můžete udělat.
+
+818
+01:08:46,100 --> 01:08:48,100
+Tipy na gem.
+
+819
+01:08:50,100 --> 01:08:54,100
+Ideálně, když budete něco dělat a bude to nějak blíž skoně čemu, co už vlastně hotový,
+
+820
+01:08:54,100 --> 01:08:56,100
+tak to použijte trošku jako...
+
+821
+01:08:56,100 --> 01:08:58,100
+Tak to použijte trošku jako...
+
+822
+01:08:58,100 --> 01:09:00,100
+Tak to použijte trošku jako...
+
+823
+01:09:00,100 --> 01:09:02,100
+Takový výchozí vod.
+
+824
+01:09:02,100 --> 01:09:04,100
+Využivejte ty nástroje jako prostě to simulování.
+
+825
+01:09:04,100 --> 01:09:07,100
+To, že vlastně jste schopni to definovat, všechno pomocí nějakých dat.
+
+826
+01:09:07,100 --> 01:09:09,100
+Všechno se bavte s tím AIčkem.
+
+827
+01:09:09,100 --> 01:09:17,100
+On ví, měl by mít pomocí těch skillů naučený ty správný věci, který by to jako mělo dělat.
+
+828
+01:09:17,100 --> 01:09:19,100
+Vlastně vy jste ani...
+
+829
+01:09:19,100 --> 01:09:23,100
+Když mu to řeknete vědomě, hele, použijí na to prostě Gauntlet Loop, tak on to udělá.
+
+830
+01:09:23,100 --> 01:09:28,100
+Ale i když mu to neřekne, tak je velká šance, díky tomu, co je to vlastně všechno v tom engineu zadokumentovaný,
+
+831
+01:09:28,100 --> 01:09:33,100
+že to udělá i vlastně jako sám. Už jenom z té podstaty, že pracuje tady s tím nástrojem.
+
+832
+01:09:35,100 --> 01:09:37,100
+Tak.
+
+833
+01:09:37,100 --> 01:09:39,100
+Umíte česky, ne?
+
+834
+01:09:39,100 --> 01:09:41,100
+Umíte česky.
+
+835
+01:09:41,100 --> 01:09:43,100
+Říkám, stojí to na...
+
+836
+01:09:43,100 --> 01:09:46,100
+Celý to stojí na základu jako jazykovýho modelu.
+
+837
+01:09:46,100 --> 01:09:49,100
+Jakýhokoliv ty si vybereš, požívá ten, co ty máš.
+
+838
+01:09:49,100 --> 01:09:52,100
+Takže když mu budeš psat korejsky, tak bude mít i korejsky.
+
+839
+01:09:53,100 --> 01:09:59,100
+Takže fun fact, já bych to tady jenom říkal, ale jeden ze způsobů optimalizace usg tokenu je umět čínsky.
+
+840
+01:09:59,100 --> 01:10:04,100
+Jo, protože stejné množství textů v angličtině vs. číňštině je zhruba poloviční.
+
+841
+01:10:04,100 --> 01:10:11,100
+Takže jsou i skilly, které překládají vaše prompty do číňštiny a dávají potom jakože do...
+
+842
+01:10:11,100 --> 01:10:13,100
+Není tam trošku to?
+
+843
+01:10:13,100 --> 01:10:14,100
+Co?
+
+844
+01:10:14,100 --> 01:10:17,100
+Jakože ten překlad nemusí být úplně...
+
+845
+01:10:17,100 --> 01:10:20,100
+No, tak samozřejmě, jo, ano. To asi nebude úplně perfecto,
+
+846
+01:10:20,100 --> 01:10:22,100
+ale jako je prostě realita taková,
+
+847
+01:10:22,100 --> 01:10:23,100
+že číňani mají...
+
+848
+01:10:23,100 --> 01:10:25,100
+Defaultně, oni mají takový...
+
+849
+01:10:25,100 --> 01:10:30,100
+Když jste někdy hráli Age of Empires, tak oni mají prostě národní buff, že prostě mají levnější AIčka.
+
+850
+01:10:30,100 --> 01:10:31,100
+Protože mluví číňsky.
+
+851
+01:10:31,100 --> 01:10:34,100
+Takže je jako štipný, štipný point.
+
+852
+01:10:34,100 --> 01:10:39,100
+Hlavně mají kýpný space se všema majitelma AI, které nejámejí AI.
+
+853
+01:10:39,100 --> 01:10:42,100
+Ano. To je druhej buff.
+
+854
+01:10:42,100 --> 01:10:44,100
+Tak, a poslední věc, která...
+
+855
+01:10:44,100 --> 01:10:48,100
+Kdo se dneska já podíváme, já mám nějakou ještě tady něco ohoďku.
+
+856
+01:10:50,100 --> 01:10:52,100
+Je teda tady...
+
+857
+01:10:52,100 --> 01:10:53,100
+Ekta...
+
+858
+01:10:53,100 --> 01:10:54,100
+Uděláme.
+
+859
+01:10:58,100 --> 01:11:01,100
+Já to nejdřív projdu a pak postupně si ty věci zadáme,
+
+860
+01:11:01,100 --> 01:11:03,100
+protože nevím jestli teda to AIčko stíne všechno doďat,
+
+861
+01:11:03,100 --> 01:11:06,100
+ale ať prostě vidíte, jsme si slyšeli, co všechno tady je.
+
+862
+01:11:06,100 --> 01:11:10,100
+Tady třeba taková krásná ukázka, když se vlastně dělali tady ty...
+
+863
+01:11:10,100 --> 01:11:11,100
+Mergery.
+
+864
+01:11:12,100 --> 01:11:15,100
+Mergery vlastně z LEGA.
+
+865
+01:11:15,100 --> 01:11:18,100
+Tak to nebyla zrovna ukázka jako dobrýho promptu,
+
+866
+01:11:18,100 --> 01:11:22,100
+ale vidíte, že díky tomu engine to vlastně stejně fungovalo.
+
+867
+01:11:22,100 --> 01:11:24,100
+A já jsem vlastně...
+
+868
+01:11:24,100 --> 01:11:27,100
+Jediný co jsem řekl, hele máme jako merger hry,
+
+869
+01:11:27,100 --> 01:11:29,100
+já bych chtěl mít LEGů,
+
+870
+01:11:29,100 --> 01:11:32,100
+chtěl bych, aby to byly individuální kostičky,
+
+871
+01:11:32,100 --> 01:11:34,100
+aby se to nějak hezky animovalo,
+
+872
+01:11:34,100 --> 01:11:39,100
+a jediný co jsem překládal jako referenci byly dvě fotky LEGO krabic od Jirky.
+
+873
+01:11:39,100 --> 01:11:43,100
+Takže reference pro tenhle projekt byla fotka krabice.
+
+874
+01:11:43,100 --> 01:11:48,100
+A reálně ano, to jedno autíčko, ten autobus, to tam je fakt jako...
+
+875
+01:11:48,100 --> 01:11:50,100
+Jak kdyby to bylo z té fotky.
+
+876
+01:11:50,100 --> 01:11:51,100
+Jo.
+
+877
+01:11:51,100 --> 01:11:53,100
+A vlastně se tím, že to používalo ten engine,
+
+878
+01:11:53,100 --> 01:11:57,100
+tím, že to používalo v základu tu Gauntletovou loopu,
+
+879
+01:11:57,100 --> 01:11:59,100
+tak se to vlastně jako dopracovalo k nějakému stavu,
+
+880
+01:11:59,100 --> 01:12:03,100
+který vlastně za mě byl napoprvé vlastně schvalitelný.
+
+881
+01:12:03,100 --> 01:12:05,100
+No.
+
+882
+01:12:05,100 --> 01:12:07,100
+Eee...
+
+883
+01:12:07,100 --> 01:12:09,100
+Tady je potom taková jako ukázka,
+
+884
+01:12:09,100 --> 01:12:13,100
+já nejsem úplně nějaký extra fanoušek tady jako sdílení přímo promptů.
+
+885
+01:12:13,100 --> 01:12:18,100
+Mně to přijde, že to potom jako hrozně limituje nějakou kreativitu,
+
+886
+01:12:18,100 --> 01:12:20,100
+ale spíš, když se na to potom podíváte,
+
+887
+01:12:20,100 --> 01:12:22,100
+tak vlastně jsou tady ty všechny věci,
+
+888
+01:12:22,100 --> 01:12:25,100
+který by ten prompt vlastně, kdyby měl mít,
+
+889
+01:12:25,100 --> 01:12:27,100
+pokud chcete pracovat jako s tím Gauntletem.
+
+890
+01:12:27,100 --> 01:12:28,100
+Jo.
+
+891
+01:12:28,100 --> 01:12:30,100
+Zase prostě dáváte mu, co je cíl,
+
+892
+01:12:30,100 --> 01:12:32,100
+co je pro vás nějaká ta laťka takový,
+
+893
+01:12:32,100 --> 01:12:34,100
+takže to je vlastně teda už dobrý.
+
+894
+01:12:34,100 --> 01:12:35,100
+Jo.
+
+895
+01:12:35,100 --> 01:12:37,100
+Jaký dáváte reference, co to má dělat.
+
+896
+01:12:37,100 --> 01:12:38,100
+Jo.
+
+897
+01:12:38,100 --> 01:12:40,100
+A že tam jsou třeba nějaký stropy a podobně.
+
+898
+01:12:40,100 --> 01:12:41,100
+Jo.
+
+899
+01:12:43,100 --> 01:12:45,100
+Pak jsme se...
+
+900
+01:12:45,100 --> 01:12:47,100
+Ještě tam tady. Jo.
+
+901
+01:12:47,100 --> 01:12:49,100
+Eee...
+
+902
+01:12:49,100 --> 01:12:52,100
+Pak jsme se vlastně bavili o tom konceptu toho blockoutu,
+
+903
+01:12:52,100 --> 01:12:55,100
+kdy to vlastně včera zmínil Čout,
+
+904
+01:12:55,100 --> 01:12:58,100
+že to je jeden ze způsobů, jak vlastně iterovat na nějaké videosceně,
+
+905
+01:12:58,100 --> 01:13:03,100
+bez toho, abyste museli platit za 30 milionů tokenů CDNC.
+
+906
+01:13:03,100 --> 01:13:05,100
+A ta základní myšlenka je, že vy vlastně,
+
+907
+01:13:05,100 --> 01:13:09,100
+pomocí toho, že AIčko je schopný pomocí MCPčka ovládat Blender,
+
+908
+01:13:09,100 --> 01:13:15,100
+tak vy vlastně řeknete, hele, já budu dělat scénu prostě čehokoliv,
+
+909
+01:13:15,100 --> 01:13:17,100
+udělej mi to prostě jako v blockoutu,
+
+910
+01:13:17,100 --> 01:13:19,100
+což je prostě jako nějaký prostě kript,
+
+911
+01:13:19,100 --> 01:13:21,100
+kvádry, takové úplně základní primitivní tvary,
+
+912
+01:13:21,100 --> 01:13:25,100
+náanimuj mi to, jo, nějakým konkrétním jako scénářem.
+
+913
+01:13:25,100 --> 01:13:27,100
+On to nějak udělá a třeba řeknete,
+
+914
+01:13:27,100 --> 01:13:31,100
+hele, ale já jsem chtěl, aby to bylo úhel z levýho pohledu,
+
+915
+01:13:31,100 --> 01:13:34,100
+aby tady ta část byla větší,
+
+916
+01:13:34,100 --> 01:13:37,100
+aby ta kamera pak třeba nějak proletěla mezi těma objektama a podobně.
+
+917
+01:13:37,100 --> 01:13:42,100
+Ono to upraví tu animaci a vlastně iterověte nad jako věcí,
+
+918
+01:13:42,100 --> 01:13:46,100
+která je iterovatelná na úrovni toho, že je jako jasně definovaná.
+
+919
+01:13:46,100 --> 01:13:49,100
+A až když jste potom spokojení s tím, jak to funguje,
+
+920
+01:13:49,100 --> 01:13:53,100
+tak to, co vám z toho vyleze, použijte jako referenci pro ten AI model
+
+921
+01:13:53,100 --> 01:13:56,100
+a jenom řeknete, hele, tohle udělej,
+
+922
+01:13:56,100 --> 01:14:00,100
+ale vlastně, že jo, ten velký hnědej blob nebude prostě,
+
+923
+01:14:00,100 --> 01:14:04,100
+vole, hnědej blob, ale bude to třeba tank, nebo něco takovýho.
+
+924
+01:14:04,100 --> 01:14:06,100
+A můžeš mít celý ten...
+
+925
+01:14:06,100 --> 01:14:07,100
+To video.
+
+926
+01:14:07,100 --> 01:14:08,100
+...to video.
+
+927
+01:14:08,100 --> 01:14:09,100
+Ne, to je to video.
+
+928
+01:14:09,100 --> 01:14:10,100
+...to video.
+
+929
+01:14:10,100 --> 01:14:13,100
+Jo, takže vlastně ty můžeš vyjadrýt kreativní rozhodnutí,
+
+930
+01:14:13,100 --> 01:14:16,100
+jak široký úhel to má být jako záběr,
+
+931
+01:14:16,100 --> 01:14:19,100
+kde to zoomovat, jak má být nějaký timing, jo.
+
+932
+01:14:19,100 --> 01:14:23,100
+A právě proto jsem říkal, že to fakt to teďka jako hodně vybouchlo
+
+933
+01:14:23,100 --> 01:14:25,100
+i s tím MAGI 2 modelem,
+
+934
+01:14:25,100 --> 01:14:28,100
+ale já si myslím, že to funguje s jakýmkoliv modelem,
+
+935
+01:14:28,100 --> 01:14:31,100
+který je schopnej jakožto video generovat si model
+
+936
+01:14:31,100 --> 01:14:33,100
+a funguje to i na fotky, teda, bai dve, jo.
+
+937
+01:14:33,100 --> 01:14:35,100
+Samozřejmě stejný koncept jde použít i na statický kreativ,
+
+938
+01:14:35,100 --> 01:14:39,100
+když si to postavíte z nějakých prostě, v blendru, z nějakých čtverečků,
+
+939
+01:14:39,100 --> 01:14:42,100
+nebo z nějakých assetů, co třeba třeba najdete na internetu, jo.
+
+940
+01:14:42,100 --> 01:14:46,100
+Třeba prostě najdete něco, naskládáte to v blendru nějak na hrubo,
+
+941
+01:14:46,100 --> 01:14:50,100
+vyfotíte fotku a tu fotku použijete jako referenci, tak to taky funguje, jo.
+
+942
+01:14:50,100 --> 01:14:53,100
+Takže vlastně pokud máte model, který je schopnej přijímat video,
+
+943
+01:14:53,100 --> 01:14:57,100
+anebo fotky jako screeny, tak jste schopni si to nachystat
+
+944
+01:14:57,100 --> 01:14:59,100
+a dát mu to jako referenci vlastně, jo.
+
+945
+01:14:59,100 --> 01:15:04,100
+Takže pokud byste, protože některý jako videomodely neumějou vloženě přijímat video jako referenci,
+
+946
+01:15:04,100 --> 01:15:07,100
+ta, anebo třeba potřebujete first a last frame,
+
+947
+01:15:07,100 --> 01:15:10,100
+no tak first a last frame si nejdřív uděláte blockoutem,
+
+948
+01:15:10,100 --> 01:15:13,100
+reálnou fotku, až pak uděláte to video, jo.
+
+949
+01:15:13,100 --> 01:15:19,100
+A zase potom zkontrolujete, případně jako iterujete dál, jo.
+
+950
+01:15:19,100 --> 01:15:22,100
+A, a, a.
+
+951
+01:15:22,100 --> 01:15:26,100
+Se pokud můžeme ještě tak mrknout.
+
+952
+01:15:26,100 --> 01:15:32,100
+Tady potom jako ukázka do toho, že, že jo, vám to může pomoct nějak jako editovat i ty,
+
+953
+01:15:32,100 --> 01:15:36,100
+i ty videa, jo, když to potom vlastně dáte do toho remotionu,
+
+954
+01:15:36,100 --> 01:15:39,100
+tak ono to vlastně, že jo, nějakou část si to vygeneruje,
+
+955
+01:15:39,100 --> 01:15:40,100
+nějakou část si to nahraje, jo.
+
+956
+01:15:40,100 --> 01:15:42,100
+A z toho prakticky tak funguje prostě ruda, jo.
+
+957
+01:15:42,100 --> 01:15:46,100
+A vygeneruje, něco si nahraje, přesto dá nějaký texty a podobně.
+
+958
+01:15:46,100 --> 01:15:49,100
+A z toho pak dělá jakože nějakou, nějakou kreativu, že jo.
+
+959
+01:15:49,100 --> 01:15:53,100
+A tady potom vlastně nějaká jako ukázka.
+
+960
+01:15:53,100 --> 01:15:55,100
+Tahle teda se zrovna jako extra nepovedla.
+
+961
+01:15:55,100 --> 01:15:57,100
+To si uděláme asi líp to.
+
+962
+01:15:57,100 --> 01:16:01,100
+Abyste jako pochopili tu, tu myšlenku, jo.
+
+963
+01:16:01,100 --> 01:16:06,100
+Že vlastně, hm, tady to zrovna jako nevypadá zase tak jako dobře.
+
+964
+01:16:06,100 --> 01:16:09,100
+Ale, abyste pochopili tu myšlenku, jak má vypadat ten blockout,
+
+965
+01:16:09,100 --> 01:16:12,100
+a jak potom vypadá nějaká ta realita.
+
+966
+01:16:12,100 --> 01:16:14,100
+Ukradl vidíte, že teďka to zaznamená úplně jako až tak moc neodpovídá,
+
+967
+01:16:14,100 --> 01:16:17,100
+krom to, že tam je nějaká bariéra a takhle, jo.
+
+968
+01:16:17,100 --> 01:16:24,100
+Ale, ale to samozřejmě, zase, jako, ono to nebude nikdy asi jakože úplně jednak u jedné,
+
+969
+01:16:24,100 --> 01:16:28,100
+ale na druhou stranu by to množství, jak byste museli naprompovat,
+
+970
+01:16:28,100 --> 01:16:30,100
+aby to aspoň dosáhlo nějakého takového výsledku,
+
+971
+01:16:30,100 --> 01:16:34,100
+bylo pravděpodobně taky jakože asi víc než na, na jednou, jo.
+
+972
+01:16:34,100 --> 01:16:36,100
+A to není všechno, takže.
+
+973
+01:16:36,100 --> 01:16:38,100
+No, jasně.
+
+974
+01:16:38,100 --> 01:16:40,100
+A...
+
+975
+01:16:40,100 --> 01:16:43,100
+Počkej, já se nevím, jestli se něco skipnu.
+
+976
+01:16:43,100 --> 01:16:47,100
+Já si myslím, že jsem tady dával, jestli to je to video, co jsem na sebe tady díval.
+
+977
+01:16:58,100 --> 01:17:01,100
+To je to asi ono, to je až na koncu, myslím tady, no.
+
+978
+01:18:06,100 --> 01:18:12,100
+Takže budeme se trochu představit problému a dostat věcí do základního videa.
+
+979
+01:18:12,100 --> 01:18:18,100
+Takže plot není perfektní a CDANCE se budou stát velmi blíž ke základním videům.
+
+980
+01:18:36,100 --> 01:18:42,100
+To už je potom asi na odzkoušení.
+
+981
+01:18:42,100 --> 01:18:52,100
+Pak tady právě nějaká ukázka, která nevyžaduje žádné generování obsahu přes Higgs Field,
+
+982
+01:18:52,100 --> 01:18:58,100
+ale naopak právě skrz to, že my jsme schopni v Nox Engine nasimulovat některé ty věci,
+
+983
+01:18:58,100 --> 01:19:02,100
+nechat je přehrát automaticky, nechat je to nahrát, nechat z toho vytvořit videa,
+
+984
+01:19:02,100 --> 01:19:06,100
+tak z některého konkrétního reskriptu,
+
+985
+01:19:06,100 --> 01:19:10,100
+z nějakých pár námětů na scénáře, si ajíčko dodělalo scénáře,
+
+986
+01:19:10,100 --> 01:19:16,100
+nachystalo šablony, natočilo podklady, dodělalo grafický efekt jako nějaký texty,
+
+987
+01:19:16,100 --> 01:19:22,100
+přechody a podobně a vlastně vytvořilo seznam prostě kreativ podle nějakých pravidel.
+
+988
+01:19:22,100 --> 01:19:26,100
+A vlastně v tomhle zase jediné, co k tomu potřebujete,
+
+989
+01:19:26,100 --> 01:19:30,100
+a vlastně byste k tomu ani nutně nepotřebovali jak kdyby Nox Engine,
+
+990
+01:19:30,100 --> 01:19:32,100
+je mít to Remotion, mít prostě Cloud Code.
+
+991
+01:19:32,100 --> 01:19:34,100
+Zase, Remotion, jak ho získáte?
+
+992
+01:19:34,100 --> 01:19:36,100
+No, řekněte Cloud, ať vám to stává.
+
+993
+01:19:36,100 --> 01:19:42,100
+A dáte nějaký ten iniciální kreativní podklad, že potřebujete 10 kreativ,
+
+994
+01:19:42,100 --> 01:19:44,100
+potřebujete nějaký zábavný, nějaký podle něčeho,
+
+995
+01:19:44,100 --> 01:19:48,100
+případně dáte i referenci, jak třeba vypadá nějaká současná dobrá kreativa,
+
+996
+01:19:48,100 --> 01:19:52,100
+a ono by vám to mělo nachystat zase nějaký podklady.
+
+997
+01:19:52,100 --> 01:19:56,100
+Tady by se úplně stejně, ta myšlenka šla použít i s tím blockoutem,
+
+998
+01:19:56,100 --> 01:20:02,100
+nechat vlastně ajíčko udělat ty scény jako nápady na kreativy v rámci toho blockoutu,
+
+999
+01:20:02,100 --> 01:20:04,100
+a pak jenom ty, co se vám přijde, že jo, tohle to vypadá jako dobrá kreativa,
+
+1000
+01:20:04,100 --> 01:20:08,100
+tak až to vlastně nechat třeba přegenerovat.
+
+1001
+01:20:08,100 --> 01:20:14,100
+To je, si myslím, myšlenka, která by v podstatě měla takhle fungovat.
+
+1002
+01:20:14,100 --> 01:20:17,100
+Kdybyste říkali, hele, já chci prostě video, kde půjde člověk, zakopne,
+
+1003
+01:20:17,100 --> 01:20:22,100
+teď ho zašlápne brouk prostě, a teď ho sestřelí prostě nějaký sniper,
+
+1004
+01:20:22,100 --> 01:20:26,100
+tak zase vy si to můžete zadefinovat tomu cloudu, on má udělat ten scénář,
+
+1005
+01:20:26,100 --> 01:20:30,100
+vytvoří vám v tom blendru tu blockout scénu, aby si to pak většinou,
+
+1006
+01:20:30,100 --> 01:20:33,100
+to je zase potom ještě další celá věc, jak kdyby generujete v nějakých,
+
+1007
+01:20:33,100 --> 01:20:37,100
+jakože nízké kvalitě, abyste viděli, jestli vám funguje vlastně to, co máte,
+
+1008
+01:20:37,100 --> 01:20:41,100
+pak to přegenerováváte, nebo třeba upscarilete do nějaké vyššího rozlišení a podobně.
+
+1009
+01:20:41,100 --> 01:20:43,100
+Jo.
+
+1010
+01:20:43,100 --> 01:20:49,100
+Takže, tak tomuhle.
+
+1011
+01:20:49,100 --> 01:20:55,100
+Co se teda potom týče nějakého, nějaké práce s Cloudflare,
+
+1012
+01:20:55,100 --> 01:20:59,100
+tak Cloudflare je, je fajn, že je takový jako hodně AI friendly,
+
+1013
+01:20:59,100 --> 01:21:02,100
+všechno se s tím dá dělat jako velice jednoduše,
+
+1014
+01:21:02,100 --> 01:21:10,100
+jsou dva způsoby, zase, ani to není úplně navázané třeba jenom čistě na ten game jam,
+
+1015
+01:21:10,100 --> 01:21:12,100
+to vy vlastně si v nějaké způsobů nebudete potřebovat,
+
+1016
+01:21:12,100 --> 01:21:20,100
+ale spíš i třeba prostě na, když byste si dělali nějaké nástroje tady na práci do budoucna, jo,
+
+1017
+01:21:20,100 --> 01:21:23,100
+nebo byste třeba někomu chtěli sdílet nějakou, nějakou práci,
+
+1018
+01:21:23,100 --> 01:21:27,100
+udělat si třeba, no, maximálně, co mě napadá, že by bylo fajn, kdybyste chtěli,
+
+1019
+01:21:27,100 --> 01:21:30,100
+uděláte nějakou hru, chtěli byste ji udělat jako nějakou prezentační webovku,
+
+1020
+01:21:30,100 --> 01:21:36,100
+tak byste to takhle mohli udělat, jako Nox máme normálně účet na Cloudflare,
+
+1021
+01:21:36,100 --> 01:21:39,100
+no, abyste tam měli mít přístup na Passboltu,
+
+1022
+01:21:39,100 --> 01:21:43,100
+a vy jste schopni buď to si vlastně vytvořit jak kdyby API token,
+
+1023
+01:21:43,100 --> 01:21:47,100
+který dáte tomu AIčku, on potom vlastně ty věci jako deploy,
+
+1024
+01:21:47,100 --> 01:21:51,100
+nastavení těch serverů vlastně řeší on,
+
+1025
+01:21:51,100 --> 01:21:54,100
+anebo jste schopni si stáhnout na počítač,
+
+1026
+01:21:54,100 --> 01:21:57,100
+nebo AIčka vám stáhne, jmenuje se to Wrangler,
+
+1027
+01:21:57,100 --> 01:21:59,100
+je to takový jak kdyby nástroj do terminálu,
+
+1028
+01:21:59,100 --> 01:22:03,100
+který vlastně umí nějakých pár jak kdyby akcí provádět,
+
+1029
+01:22:03,100 --> 01:22:06,100
+třeba právě deployment nových stránek,
+
+1030
+01:22:06,100 --> 01:22:09,100
+a vlastně vy se tam jenom lognete přístupem do Cloudflare,
+
+1031
+01:22:09,100 --> 01:22:14,100
+a pak řeknete, hele, já tady mám prostě nějakou jak kdyby webovku,
+
+1032
+01:22:14,100 --> 01:22:18,100
+co tady mám lokálně, a chtěl bych jí mít prostě na tom Cloudflare,
+
+1033
+01:22:18,100 --> 01:22:22,100
+a v praxi vám to potom vlastně dá takhle nějakou adresu,
+
+1034
+01:22:22,100 --> 01:22:28,100
+jo, vidíte, že vlastně tady tohle je taky jak kdyby zaheslem daný prostě na webu,
+
+1035
+01:22:28,100 --> 01:22:29,100
+a normálně,
+
+1036
+01:22:29,100 --> 01:22:32,100
+vidíte nějaká adresa, vidíte tady to workers.dev,
+
+1037
+01:22:32,100 --> 01:22:36,100
+a vlastně z toho vlastně potom jedete, jo,
+
+1038
+01:22:36,100 --> 01:22:40,100
+máte doma i klasicky online dostupnou adresu.
+
+1039
+01:22:40,100 --> 01:22:45,100
+Jo, a zase, nemusíte ve své podstatě chápat,
+
+1040
+01:22:45,100 --> 01:22:50,100
+kdyby tu podstatu, jak to funguje, a kde to funguje, jak to poběží,
+
+1041
+01:22:50,100 --> 01:22:54,100
+tady tohle za vás řeší, řeší to AIčko, řeší to potom za vás to nějaké rozhodnutí,
+
+1042
+01:22:54,100 --> 01:22:58,100
+přes jaký typ databázy se co dělá,
+
+1043
+01:22:58,100 --> 01:22:59,100
+jestli na to stačí,
+
+1044
+01:22:59,100 --> 01:23:01,100
+jak řeší stránka, nebo spíš worker,
+
+1045
+01:23:01,100 --> 01:23:04,100
+jak řeší nějaký online věci,
+
+1046
+01:23:04,100 --> 01:23:08,100
+tohle všechno vlastně řeší, řeší za vás ten Cloudflare.
+
+1047
+01:23:08,100 --> 01:23:13,100
+Jo, ale vlastně v současnosti na tom stojí spousta věcí, co děláme,
+
+1048
+01:23:13,100 --> 01:23:18,100
+a fakt je to tam uvěřený ze spousty věcí, že je to fakt jako funkční,
+
+1049
+01:23:18,100 --> 01:23:22,100
+stabilní způsob, jak se dají dělat jako online věci.
+
+1050
+01:23:22,100 --> 01:23:25,100
+Jo, takže zase, když by vás to potom zajímalo třeba blíž,
+
+1051
+01:23:25,100 --> 01:23:28,100
+zase, doptejte se AIčka, určitě vám bude schopný zodpovědět,
+
+1052
+01:23:28,100 --> 01:23:30,100
+je to fakt jako že za mě asi nejjednodušší způsob,
+
+1053
+01:23:30,100 --> 01:23:33,100
+jak v dnešní době něco jako hostovat někde,
+
+1054
+01:23:33,100 --> 01:23:34,100
+tam máte takovou věc.
+
+1055
+01:23:34,100 --> 01:23:35,100
+Cloudflare je s Vojtím V?
+
+1056
+01:23:35,100 --> 01:23:39,100
+S Vojtím V, je to jako že, no, to je jedno,
+
+1057
+01:23:39,100 --> 01:23:42,100
+prostě člověk, co se stará o krávy.
+
+1058
+01:23:42,100 --> 01:23:45,100
+Nevím, proč se tak jmenuje, ale je to tak.
+
+1059
+01:23:45,100 --> 01:23:48,100
+Prostě kovboj, co se stará o krávy.
+
+1060
+01:23:48,100 --> 01:23:57,100
+Tak, a ta ta ta ta ta, to není podstatný.
+
+1061
+01:23:57,100 --> 01:23:58,100
+To je vždyť.
+
+1062
+01:23:58,100 --> 01:24:00,100
+Teď vy, teď vy.
+
+1063
+01:24:00,100 --> 01:24:04,100
+Tak, hele, máme 14.28.6,
+
+1064
+01:24:04,100 --> 01:24:08,100
+takže bychom teď mohli ještě něco stíhnout.
+
+1065
+01:24:08,100 --> 01:24:12,100
+Spíš potom důležitý je, že vám teda pošlu ty podklady,
+
+1066
+01:24:12,100 --> 01:24:14,100
+abyste si to mohli nastavit vy.
+
+1067
+01:24:14,100 --> 01:24:16,100
+Bylo by fajn, kdo třeba ještě dneska úplně nebude končit,
+
+1068
+01:24:16,100 --> 01:24:18,100
+si to zkusit nastavit dneska.
+
+1069
+01:24:18,100 --> 01:24:20,100
+Zítra samozřejmě na to taky nějaký čas,
+
+1070
+01:24:20,100 --> 01:24:22,100
+ještě třeba ráno bude, že jo,
+
+1071
+01:24:22,100 --> 01:24:24,100
+celkem na ten jam je docela dost času,
+
+1072
+01:24:24,100 --> 01:24:27,100
+takže prostě, že jo, když nikdy nezačne tenetka v 10 už jako mlátit,
+
+1073
+01:24:27,100 --> 01:24:28,100
+tak,
+
+1074
+01:24:28,100 --> 01:24:31,100
+tak se asi nic jako extrémního nestane.
+
+1075
+01:24:31,100 --> 01:24:33,100
+Mě by teďka spíš zajímalo,
+
+1076
+01:24:33,100 --> 01:24:37,100
+jestli teda je něco, co bychom třeba chtěli vidět tady jako v praxi přímo,
+
+1077
+01:24:37,100 --> 01:24:40,100
+že bych tady jako ukázal, řekněme nějaké třeba ty půl hodince,
+
+1078
+01:24:40,100 --> 01:24:42,100
+co teďka ještě jak dvě máme.
+
+1079
+01:24:42,100 --> 01:24:46,100
+Kdybychom mohli setupovat ten plot,
+
+1080
+01:24:46,100 --> 01:24:48,100
+takový ten normní,
+
+1081
+01:24:48,100 --> 01:24:51,100
+a když budu teďka přicházet vlastně na tu orku,
+
+1082
+01:24:51,100 --> 01:24:54,100
+tak ten setup se tam dá přetáhnout,
+
+1083
+01:24:54,100 --> 01:24:56,100
+nebo ho musím dělat znovu, nebo?
+
+1084
+01:24:56,100 --> 01:24:57,100
+Jo, nějaký čas si jako přetáhne,
+
+1085
+01:24:57,100 --> 01:25:00,100
+v praxi, v praxi potom té orce,
+
+1086
+01:25:00,100 --> 01:25:01,100
+já to můžu ukázat,
+
+1087
+01:25:01,100 --> 01:25:04,100
+protože předpokládám, že to třeba budete chtět zkusit asi vás víc,
+
+1088
+01:25:04,100 --> 01:25:07,100
+jo, orku si stáhnete,
+
+1089
+01:25:07,100 --> 01:25:10,100
+normálně na webu,
+
+1090
+01:25:10,100 --> 01:25:13,100
+moje prostě orka.df asi, neco takovýho,
+
+1091
+01:25:13,100 --> 01:25:15,100
+jo, moje si takhle stáhnete,
+
+1092
+01:25:15,100 --> 01:25:19,100
+stáhnete si to, tady vám vždycky vyskočí to tlačítko pro tu platformu, kterou máte,
+
+1093
+01:25:19,100 --> 01:25:22,100
+a vlastně to, to vlastně svým způsobem bude,
+
+1094
+01:25:22,100 --> 01:25:26,100
+Ježiš, tady jsem to nějak posunul, hm, takže to škoda,
+
+1095
+01:25:26,100 --> 01:25:29,100
+ještě možná bude potom záznamu trochu posunutý,
+
+1096
+01:25:29,100 --> 01:25:32,100
+a,
+
+1097
+01:25:32,100 --> 01:25:34,100
+to mám,
+
+1098
+01:25:34,100 --> 01:25:38,100
+to vlastně nainstalujete, jo, to, to jak by,
+
+1099
+01:25:38,100 --> 01:25:40,100
+to je jak by v pohodě,
+
+1100
+01:25:40,100 --> 01:25:42,100
+ale bude to tady tak jako prázdný,
+
+1101
+01:25:42,100 --> 01:25:44,100
+a vlastně vy jak potom s orkou pracujete,
+
+1102
+01:25:44,100 --> 01:25:46,100
+když budete chtít něco dělat,
+
+1103
+01:25:46,100 --> 01:25:49,100
+tak, pro potřeby Game Jamu, tečka, jo,
+
+1104
+01:25:49,100 --> 01:25:52,100
+vy dostanete dva odkazy na,
+
+1105
+01:25:52,100 --> 01:25:54,100
+já vlastně mám ještě tu, tu Game Jamovou prezentaci,
+
+1106
+01:25:54,100 --> 01:25:55,100
+já tu ještě potom vám ukážu,
+
+1107
+01:25:55,100 --> 01:25:56,100
+kdechle tam taky čtejte,
+
+1108
+01:25:56,100 --> 01:25:57,100
+ty informace jsou taky,
+
+1109
+01:25:57,100 --> 01:25:59,100
+ale,
+
+1110
+01:25:59,100 --> 01:26:00,100
+a,
+
+1111
+01:26:00,100 --> 01:26:02,100
+vy vlastně, abyste pracovali na tom Game Jamu,
+
+1112
+01:26:02,100 --> 01:26:04,100
+potřebujete dva depozitáře,
+
+1113
+01:26:04,100 --> 01:26:05,100
+o to vám dám odkazy,
+
+1114
+01:26:05,100 --> 01:26:08,100
+ty vy si stáhnete, zase, buď to vám to udělá AIčko,
+
+1115
+01:26:08,100 --> 01:26:10,100
+anebo, co si ukážeme za chviličku,
+
+1116
+01:26:10,100 --> 01:26:11,100
+si stáhnete tady,
+
+1117
+01:26:11,100 --> 01:26:13,100
+aplika, co se jmenuje Fork,
+
+1118
+01:26:13,100 --> 01:26:15,100
+taky zdarma, jo, používejte to tady vlastně všichni
+
+1119
+01:26:15,100 --> 01:26:17,100
+na správu depozitářů,
+
+1120
+01:26:17,100 --> 01:26:19,100
+a normálně tady si dáte,
+
+1121
+01:26:19,100 --> 01:26:21,100
+kloun, semka dáte ten odkaz, který,
+
+1122
+01:26:21,100 --> 01:26:23,100
+který já vám dám,
+
+1123
+01:26:23,100 --> 01:26:26,100
+to stáhne vlastně do nějakého souboru u vás na počítači,
+
+1124
+01:26:26,100 --> 01:26:28,100
+ten obsah, jak ten engine, tak ty hry,
+
+1125
+01:26:28,100 --> 01:26:30,100
+a vy pak tady, si jenom kliknete,
+
+1126
+01:26:30,100 --> 01:26:32,100
+přidat projekt,
+
+1127
+01:26:32,100 --> 01:26:35,100
+složku, najdete si ten projekt, který máte,
+
+1128
+01:26:35,100 --> 01:26:38,100
+a tady to tak otevřete, takže vy potom to tady budete mít,
+
+1129
+01:26:38,100 --> 01:26:41,100
+jak to já mám tady dole, vám tady bude tak svítit Nox engines,
+
+1130
+01:26:41,100 --> 01:26:44,100
+s hlavičkou Noxáka, jo,
+
+1131
+01:26:44,100 --> 01:26:46,100
+a vy potom už v tomhle,
+
+1132
+01:26:46,100 --> 01:26:49,100
+vlastně vytváříte si ty jednotlivý Worktrees,
+
+1133
+01:26:49,100 --> 01:26:51,100
+no vy tam v každém jí máte vždycky ten main,
+
+1134
+01:26:51,100 --> 01:26:53,100
+plus jste schopni jí dát přes pluskos, jak by vytvořit,
+
+1135
+01:26:53,100 --> 01:26:56,100
+jak by tu další verzi toho repozitáře,
+
+1136
+01:26:56,100 --> 01:26:58,100
+pracovat na vícero věcech,
+
+1137
+01:26:58,100 --> 01:27:00,100
+případně,
+
+1138
+01:27:00,100 --> 01:27:03,100
+co dá, chce to dát worktrom přímo tam, když předáváš,
+
+1139
+01:27:03,100 --> 01:27:06,100
+no ano, tak taky to jde, no,
+
+1140
+01:27:06,100 --> 01:27:09,100
+a teď si vlastně tady,
+
+1141
+01:27:09,100 --> 01:27:11,100
+dám tu složku s tím Nox engines,
+
+1142
+01:27:11,100 --> 01:27:15,100
+ano, ano, jo, jo, jo, jo,
+
+1143
+01:27:15,100 --> 01:27:18,100
+jo, s tím, že když potom budete pracovat na té hře,
+
+1144
+01:27:18,100 --> 01:27:20,100
+tak si celotu říte Nox engine games,
+
+1145
+01:27:20,100 --> 01:27:21,100
+a jenom řeknete, hele,
+
+1146
+01:27:21,100 --> 01:27:23,100
+začínám prostě dělat novou hru,
+
+1147
+01:27:23,100 --> 01:27:24,100
+dělám tady tohle,
+
+1148
+01:27:24,100 --> 01:27:26,100
+a pak si můžete dělat celotěch víc worktribs,
+
+1149
+01:27:26,100 --> 01:27:28,100
+a, a, a, jako podobně, jo,
+
+1150
+01:27:28,100 --> 01:27:30,100
+s tím, že tady potom nahoře, kdyby si vybíráte,
+
+1151
+01:27:30,100 --> 01:27:31,100
+který ten agent,
+
+1152
+01:27:31,100 --> 01:27:33,100
+chcete používat, to budete používat cloud,
+
+1153
+01:27:33,100 --> 01:27:35,100
+přičem, že ho kliknete,
+
+1154
+01:27:35,100 --> 01:27:37,100
+a pokud už jste používali cloud desktop,
+
+1155
+01:27:37,100 --> 01:27:40,100
+tak by měl být snad přihlášený,
+
+1156
+01:27:40,100 --> 01:27:41,100
+pokud ne,
+
+1157
+01:27:41,100 --> 01:27:43,100
+tak ona se vás orgán na začátku bude ptát,
+
+1158
+01:27:43,100 --> 01:27:45,100
+abyste jí dali nějaký přihlašováky,
+
+1159
+01:27:45,100 --> 01:27:50,740
+Pokud by to náhodou nebylo, tak zase tady úplně jednoduše, bez základní komant je login.
+
+1160
+01:27:50,740 --> 01:27:54,280
+Jdete login, napišete lomítko login.
+
+1161
+01:27:54,280 --> 01:27:58,460
+A vyberete první možnost Cloud Account with Subscription.
+
+1162
+01:27:58,460 --> 01:28:03,800
+A to vlastně vám kdyby otevře v prohlížeči přihlášení do toho Cloud účtu.
+
+1163
+01:28:03,800 --> 01:28:09,000
+To odkliknete a jakmile to odkliknete, tak se vrátíte, tady potvrtíte entrem a jste tady ve přihlášení.
+
+1164
+01:28:09,000 --> 01:28:15,240
+To možná takový pár těch důležitých komandů, jak říkal DJ, tak určitě ten login.
+
+1165
+01:28:15,240 --> 01:28:21,340
+Může se stát, že vás to občas odhlásí a snižíte nějaká jejich feature na ochranu proti zneužívání účtu.
+
+1166
+01:28:21,340 --> 01:28:23,060
+Takže se prostě přihlásíte znovu.
+
+1167
+01:28:23,060 --> 01:28:26,060
+V poslední dobu, když to vy užavíte, tak to skáčí častěji, častěji, častěji.
+
+1168
+01:28:26,060 --> 01:28:27,860
+Takže dáte prostě login znovu.
+
+1169
+01:28:27,860 --> 01:28:30,860
+Co pod váš může být zajímavý komand je potom Compact.
+
+1170
+01:28:30,860 --> 01:28:33,200
+Compact.
+
+1171
+01:28:33,200 --> 01:28:38,980
+Compact dělá to, že pokud právě vlastně už třeba pracujete na něčím díl,
+
+1172
+01:28:38,980 --> 01:28:41,560
+v tom jednom chatu už máte někdy víc informací.
+
+1173
+01:28:41,560 --> 01:28:46,560
+A teďka, kdybych chcete pokračovat na tom, ale jak kdybych chcete trošku šetřit,
+
+1174
+01:28:46,560 --> 01:28:52,560
+tak můžete dát ten Compact a ono to vlastně vezme celou tu historii toho chatu a jako udělá z toho sumary.
+
+1175
+01:28:52,560 --> 01:28:54,560
+A dál to potom používá už jenom tu sumary.
+
+1176
+01:28:54,560 --> 01:28:56,560
+Jo, takže Compact se hodí.
+
+1177
+01:28:56,560 --> 01:29:00,560
+Plus pokud překročíte ten milion tokenů, tak ono ten Compact stejně udělá samo.
+
+1178
+01:29:00,560 --> 01:29:02,560
+Protože ono to prostě není fyzicky schopné mít víc.
+
+1179
+01:29:02,560 --> 01:29:10,560
+A když už jste třeba předtím spokojení s tou fází té hry, tak jde o Compact a udělá se to vlastně, kdyby...
+
+1180
+01:29:10,560 --> 01:29:12,560
+Můžeš, klidně.
+
+1181
+01:29:12,560 --> 01:29:14,560
+Může být, no. Co řek?
+
+1182
+01:29:14,560 --> 01:29:20,560
+... jak se aktualizujete vládko, tak tam může nějaká štýstka, že to začne hovit automaticky.
+
+1183
+01:29:20,560 --> 01:29:22,560
+To se potvrdzuje na to, že...
+
+1184
+01:29:22,560 --> 01:29:24,560
+Jo, jo. To je možné, že se vás to taky zeptá.
+
+1185
+01:29:24,560 --> 01:29:29,560
+Ono to teďka radši vždy dávali, že dali možnost, aby Opus měl jenom 400 000 tokenů.
+
+1186
+01:29:29,560 --> 01:29:31,560
+A já posobně jsem si to říkal, že to bylo vlastně...
+
+1187
+01:29:31,560 --> 01:29:35,560
+Já posobně jsem si to radši nechal na to milionu a prostě si to jako si spravu sám.
+
+1188
+01:29:35,560 --> 01:29:39,560
+Ale asi to jako není nějakej problém klidně mít na 400.
+
+1189
+01:29:39,560 --> 01:29:41,560
+Důvod, proč to udělali, je jednoduchý.
+
+1190
+01:29:41,560 --> 01:29:43,560
+Pro lidi by to mělo znamenat, že budou utracet méně zbytečně peněz.
+
+1191
+01:29:43,560 --> 01:29:46,560
+A pro ně to znamená, že budou potřebovat méně výpočetního výkonu.
+
+1192
+01:29:46,560 --> 01:29:50,560
+Takže, to by nebylo zase úplně nezjištné.
+
+1193
+01:29:50,560 --> 01:29:55,560
+Jinak, co se po tom může ještě hodit, tak je slovíčko Clear anebo New.
+
+1194
+01:29:55,560 --> 01:29:59,960
+To vlastně jak kdyby smaže zase naopak celý ten kontext toho jednoho chatu.
+
+1195
+01:30:00,000 --> 01:30:02,560
+Takže vlastně začínáte od znova, když po to, co chcete.
+
+1196
+01:30:03,520 --> 01:30:07,360
+Případně, když něco budete dělat a je to taková nevýhoda Orky, já doufám, že to časem fixnou,
+
+1197
+01:30:07,840 --> 01:30:13,560
+a vypnete to Orku, tak oni vám tady sice se drží ty worktrees, ale nedrží se vám tady ten konkrétní chat.
+
+1198
+01:30:14,380 --> 01:30:19,360
+Že on vám jak kdyby takhle, já jsem třeba ráno ještě na tom mainu dělal, tak jsem to měl vypnutý
+
+1199
+01:30:19,360 --> 01:30:23,880
+a vlastně mi to teďka takhle svítí v té základní, jako kdyby, já vezmu tady tenhle tady,
+
+1200
+01:30:23,880 --> 01:30:27,880
+že tady takhle mi zůstal ten chat, protože já jsem o tem měl takhle otevřený.
+
+1201
+01:30:27,880 --> 01:30:31,880
+Takhle když se vyvrátíte po vypnutém Orce, tak to bude prát takhle.
+
+1202
+01:30:32,880 --> 01:30:37,880
+Tak abyste nebyli zmatení a že to je nějaký rozbitý, stačí když kliknete nahoře plusko,
+
+1203
+01:30:37,880 --> 01:30:42,880
+zase si kliknete Cloud, no vám ho to pustí a teďka využijete command lomítko resume.
+
+1204
+01:30:44,880 --> 01:30:52,880
+Resume, kurva resume, to kliknete a tady teďka vidíte v tom daným repozitáři, jaký jste měli chaty.
+
+1205
+01:30:52,880 --> 01:30:53,880
+Jsou nějaká komandová repozitáři.
+
+1206
+01:30:53,880 --> 01:30:57,880
+Takže si k tomu dáváte si jistotu dělat tohle a vám to načíte zpátky ten starý chat.
+
+1207
+01:30:58,880 --> 01:31:00,880
+Řekněte mu, ať vám to nastaví a to má automaticky.
+
+1208
+01:31:00,880 --> 01:31:03,880
+Vy si věky říkáte, tak nic se taky neděje, ať vám to taky říkáte.
+
+1209
+01:31:03,880 --> 01:31:04,880
+Než to teda děje.
+
+1210
+01:31:04,880 --> 01:31:05,880
+Tak řekněte mu to.
+
+1211
+01:31:05,880 --> 01:31:06,880
+Tak já mu to řeknu ať mi to nastavíte.
+
+1212
+01:31:06,880 --> 01:31:11,880
+On vlastně dělá jiný co, ve shope, že Terminal, pustí tam příklad Cloud, když ho máte proměnit.
+
+1213
+01:31:11,880 --> 01:31:16,880
+A jenom možná, nevím jestli to je věc, nebo mluví tam někdo?
+
+1214
+01:31:16,880 --> 01:31:18,880
+Ne, mluv, mluv, mluv.
+
+1215
+01:31:19,880 --> 01:31:25,880
+Že, nevím jestli to bude jenom nějaký rollout, ale že oni mají nějakou novou feature jako boty.
+
+1216
+01:31:25,880 --> 01:31:29,880
+A to se hodí, když si dělá třeba navíc repozitáři zároveň.
+
+1217
+01:31:29,880 --> 01:31:33,880
+Já jsem to právě zkoušel třeba na NetJasu, kde jsem tenhle používal, ten oCenture.
+
+1218
+01:31:33,880 --> 01:31:40,880
+A udělal jsem si toho bota, dál jsem ten setup a on si postahoval ty, postahoval si ty repozitáře, nastavil si to.
+
+1219
+01:31:40,880 --> 01:31:44,880
+A všechny ty chaty, se kterýma pracuje, tak se jako hodí pod sebe.
+
+1220
+01:31:44,880 --> 01:31:50,880
+Že to je tam grupnutý a pak tam člověk nemá tady rozhazený na levou jak je NotSentG, NotSentGames a tak.
+
+1221
+01:31:50,880 --> 01:31:52,880
+Ale že všechno relevantní bude vlastně v jedné grupě.
+
+1222
+01:31:52,880 --> 01:31:54,880
+A budeš vidět co používat, co neužívat.
+
+1223
+01:31:54,880 --> 01:31:58,880
+A může mezi sebou líp komunikovat, nestarácí ty chaty a tak.
+
+1224
+01:31:58,880 --> 01:31:59,880
+Jaký orkestrátor.
+
+1225
+01:31:59,880 --> 01:32:00,880
+OK, OK.
+
+1226
+01:32:03,880 --> 01:32:08,880
+To vlastně napadá ti líp, že ještě nějaký command, který takhle by mohl být potřeba při té...
+
+1227
+01:32:08,880 --> 01:32:13,880
+Tak třeba by byl dobrý, když jste převážený k nějakýmu účtu a potřebujete jiného.
+
+1228
+01:32:13,880 --> 01:32:14,880
+Tak.
+
+1229
+01:32:14,880 --> 01:32:18,880
+Já mám třeba kredity, tak když napíšete status, tak vidíte nějaký jíma o tom účtu.
+
+1230
+01:32:18,880 --> 01:32:23,880
+Orka má tu výhodu, že vy k tomu aktuálnímu účtu vidíte ten status jakoby v dole úplně levo.
+
+1231
+01:32:23,880 --> 01:32:24,880
+Tady, tuto.
+
+1232
+01:32:24,880 --> 01:32:32,880
+Já mám teda ještě udělanou, nebo tady v nějakou příčovu, že vidím přehled všech našich účtů, kolik tam je uspídení limitů a tak.
+
+1233
+01:32:32,880 --> 01:32:34,880
+Ale asi nepotřebujete úplně...
+
+1234
+01:32:34,880 --> 01:32:38,880
+Co spíš možná by pro vás byl zajímavý příkaz ještě usage.
+
+1235
+01:32:38,880 --> 01:32:39,880
+Usage taky.
+
+1236
+01:32:39,880 --> 01:32:43,880
+Usage vám takhle vyskočí takový okno, kde vám právě řekne, jak jsme na tom s těma limitama.
+
+1237
+01:32:43,880 --> 01:32:45,880
+Ale máte to dole vlevo, takže...
+
+1238
+01:32:45,880 --> 01:32:46,880
+Je to tam dole vlevo.
+
+1239
+01:32:46,880 --> 01:32:47,880
+Je to dole vlevo, že?
+
+1240
+01:32:47,880 --> 01:32:55,880
+A právě se tady můžete i dohlídat, právě který máte ten účet otevřen. Když skočíte vlevo do statusu, tak tady vidíte, že na jakým jste jediný účtu.
+
+1241
+01:32:55,880 --> 01:32:57,880
+Dobře, no to nikde jinde nikdo neřekne, takže...
+
+1242
+01:32:57,880 --> 01:33:00,880
+A nebo ten status line, který ti to tam hodí, ale...
+
+1243
+01:33:00,880 --> 01:33:01,880
+Jo, jo.
+
+1244
+01:33:01,880 --> 01:33:02,880
+...ať užíváš.
+
+1245
+01:33:02,880 --> 01:33:03,880
+Jo.
+
+1246
+01:33:03,880 --> 01:33:07,880
+Takže, takže to je tady k tomu dle.
+
+1247
+01:33:07,880 --> 01:33:10,880
+Vyzkoušejte ten goal možná, ten je taky dobrý.
+
+1248
+01:33:10,880 --> 01:33:13,880
+Ano, ten goal, ten funguje jednoduše, jo. Pustíte si takhle...
+
+1249
+01:33:13,880 --> 01:33:20,880
+...pustíte si takhle goal, mezera a napíšete, co chcete, ten goal.
+
+1250
+01:33:20,880 --> 01:33:28,880
+Ještě jedna věc, co může být užitečná, protože pokud správně napíšete zadání, tak většinou ta práce toho agenta pak trvá docela dlouho.
+
+1251
+01:33:28,880 --> 01:33:29,880
+By the way.
+
+1252
+01:33:29,880 --> 01:33:32,880
+Přesně tak, jo. Ano, správně, by the way.
+
+1253
+01:33:32,880 --> 01:33:33,880
+Je komandou.
+
+1254
+01:33:33,880 --> 01:33:39,880
+Je komand, který taky funguje. Btv, mezera. Vy se ho můžete zeptat na nějakou otázku a on ti nepřeruší chod toho agenta hlavního.
+
+1255
+01:33:39,880 --> 01:33:47,880
+A se to ptáte třeba, zajedlo to být hotový? Nebo zadal jsem ti to, že to máš udělat růžový, třeba, whatever, jo.
+
+1256
+01:33:47,880 --> 01:33:54,880
+A on vám odpoví, vy si to odescapeujete a ten základní agent furt běží. Protože v základu, jo, protože v základu, pokud budete psát další zprávy,
+
+1257
+01:33:54,880 --> 01:33:59,880
+furt můžete psát další zprávy a oni se jak kdyby dávají do queue a ten agent si sám rozhoduje, kdy si je přečte.
+
+1258
+01:33:59,880 --> 01:34:03,880
+Většinou si je přečte před dalším zavoláním nějakého nástroje. Jenže ho tím...
+
+1259
+01:34:03,880 --> 01:34:06,880
+Pokud mi dáš Ctrl X, to je to ne?
+
+1260
+01:34:06,880 --> 01:34:07,880
+Ctrl Enter to je.
+
+1261
+01:34:07,880 --> 01:34:09,880
+Ty to máš Ctrl X.
+
+1262
+01:34:09,880 --> 01:34:12,880
+Pokud mi dáš Alt F4.
+
+1263
+01:34:12,880 --> 01:34:17,880
+Ano. No, nevím, jako, ale... No, počkej, myslíš, jako, že mu to pošleš dřív, tu zprávu?
+
+1264
+01:34:17,880 --> 01:34:19,880
+Jo, tak mi to napíšu a si to začneš, ne?
+
+1265
+01:34:19,880 --> 01:34:20,880
+Ano, jo, jo, jo.
+
+1266
+01:34:20,880 --> 01:34:21,880
+Takže máš Ctrl X, tak...
+
+1267
+01:34:21,880 --> 01:34:27,880
+Jo, a to tady... Já to tady můžu ukázat a tady někde něco udělám úplně na random, že třeba...
+
+1268
+01:34:27,880 --> 01:34:28,880
+Udělej mi GTA 6.
+
+1269
+01:34:28,880 --> 01:34:31,880
+Vy... Udělej mi rychlej...
+
+1270
+01:34:31,880 --> 01:34:32,880
+Make noise.
+
+1271
+01:34:32,880 --> 01:34:41,880
+Rychlej klon a kot zombies. Jo? A teďka... Teďka já mu řeknu BTV víš co to je, že jo?
+
+1272
+01:34:43,880 --> 01:34:50,880
+Jo, a ten agent furt tady by funguje, ale mezi tím vlastně mi odpovídá ještě na tady tuhle otázku. A on mi potom odpoví...
+
+1273
+01:34:50,880 --> 01:34:51,880
+Jsi to kionou, teď to?
+
+1274
+01:34:51,880 --> 01:34:54,880
+Tak já to... Ašek, on se teďka tam poziví, jo?
+
+1275
+01:34:54,880 --> 01:34:56,880
+To je i na tom desktopu nové dvojce.
+
+1276
+01:34:56,880 --> 01:35:01,880
+To je... ukážu další věc. Dělá něco, co nechci udělat. Jak ho zastavím? Dám Escape.
+
+1277
+01:35:01,880 --> 01:35:09,880
+Jo, tím se zastaví. On se vás zeptá... On to vezme jako, že jste ho přerušil a zeptá se vás, co má udělat jinak. Jo, takže...
+
+1278
+01:35:09,880 --> 01:35:16,880
+Můžeme napíšet tu by to nic. A nebo samozřejmě... Podobně právě, když posvídáte víc zpráv, že třeba...
+
+1279
+01:35:16,880 --> 01:35:21,880
+Píšu tuhle zprávu, tuhle zprávu. Tak vidíte, že tady tyhle zprávy padají do toho Q.
+
+1280
+01:35:21,880 --> 01:35:29,880
+Takže já jsem buď to Escapem schopnej, jak kdyby je Escape note a poslat je zvlášť. A nebo právě naopak.
+
+1281
+01:35:29,880 --> 01:35:35,880
+Jsem po tom Ctrl-Return. Ono vám to tady dole píše, co? Jo Q a mám tam, že je Ctrl plus Enter.
+
+1282
+01:35:35,880 --> 01:35:42,880
+A ono to ty zprávy jak kdyby force a pošle, to je hnedka. Jo? A zase to Enter je potom tady takhle.
+
+1283
+01:35:42,880 --> 01:35:44,880
+Na Windows je to Windows XS?
+
+1284
+01:35:44,880 --> 01:35:45,880
+Jo, ty máš kneka.
+
+1285
+01:35:45,880 --> 01:35:48,880
+Vat?! Nejméně dobrá zkratka.
+
+1286
+01:35:48,880 --> 01:35:50,880
+Já bych si proč nezpoužíval Windowsy.
+
+1287
+01:35:50,880 --> 01:35:52,880
+Já už jsem zbytlý.
+
+1288
+01:35:52,880 --> 01:35:58,880
+Dajeli jsme se o modelů, takže můžete si vybrat modely. Lomítko model.
+
+1289
+01:35:58,880 --> 01:36:07,880
+Pravda? To je důležitá věc. Lomítko model. Vám takhle vyskočí takovýhle okýnko, kde si vlastně vyberete, jaký chcete model, základu.
+
+1290
+01:36:07,880 --> 01:36:13,880
+Když to nebudete do toho hrabat, tak tam základu máte stejně opus 5.5. Vy si můžete vybrat i další, tak jak jsme si říkali.
+
+1291
+01:36:13,880 --> 01:36:15,880
+Haiku, Sonnet, Fable, opus.
+
+1292
+01:36:15,880 --> 01:36:30,880
+More Models budou asi starší verze. Tady jsou starší verze těch, co nejsou ještě deprikatenty. Plus když si vyberete model.
+
+1293
+01:36:30,880 --> 01:36:32,880
+Tu už se neptá automaticky na ten.
+
+1294
+01:36:32,880 --> 01:36:35,880
+Jestli chceš eFort, tak musíš zahrát extra.
+
+1295
+01:36:35,880 --> 01:36:36,880
+Jak extra?
+
+1296
+01:36:36,880 --> 01:36:39,880
+Lomítko eFort. Nebo co chceš.
+
+1297
+01:36:39,880 --> 01:36:42,880
+No já vím, že eFort jako lomítko, ale vždycky se to ptalo i při vyberu modelů, ne?
+
+1298
+01:36:42,880 --> 01:36:43,880
+Ne, ne, ne, ptá se to.
+
+1299
+01:36:43,880 --> 01:36:44,880
+Ok.
+
+1300
+01:36:44,880 --> 01:36:45,880
+Ne.
+
+1301
+01:36:45,880 --> 01:36:46,880
+Nebo jak si...
+
+1302
+01:36:46,880 --> 01:36:48,880
+Nebo jak si napíše, kam je to sem, nebo neptá se.
+
+1303
+01:36:48,880 --> 01:36:56,880
+Vy si vyberete vlastně model a plus ještě si můžete vybírat přes právě ten eFort. Si můžete vybírat, jak ten model má se snažit.
+
+1304
+01:36:56,880 --> 01:36:59,880
+Jaký je dneska útak, který jsi přidali?
+
+1305
+01:36:59,880 --> 01:37:02,880
+No, to, že ti to sežere všechny ty...
+
+1306
+01:37:02,880 --> 01:37:09,880
+No, takhle. On zas to to nikdy nežere, ale občas dává druhé ruce napřed.
+
+1307
+01:37:09,880 --> 01:37:14,880
+A zase, co to vlastně do píči znamená eFort?
+
+1308
+01:37:14,880 --> 01:37:15,880
+Jakože co to...
+
+1309
+01:37:15,880 --> 01:37:18,880
+Je to zase dobrý pochopit tu teorii, co to vlastně změní?
+
+1310
+01:37:18,880 --> 01:37:19,880
+Co to změní?
+
+1311
+01:37:19,880 --> 01:37:21,880
+Napadá vás, co změní eFort?
+
+1312
+01:37:21,880 --> 01:37:24,880
+Jak hodně křoupej...
+
+1313
+01:37:24,880 --> 01:37:26,880
+... informace, co si mu hledá.
+
+1314
+01:37:26,880 --> 01:37:28,880
+No, dobře. Ok.
+
+1315
+01:37:28,880 --> 01:37:31,880
+A co to znamená, že křoupej informace?
+
+1316
+01:37:31,880 --> 01:37:32,880
+Jak...
+
+1317
+01:37:32,880 --> 01:37:33,880
+Jazykový model křoupej informace.
+
+1318
+01:37:33,880 --> 01:37:35,880
+Ale ten se to přepíše k sobě, že?
+
+1319
+01:37:35,880 --> 01:37:36,880
+Pustí víc agentů, ne?
+
+1320
+01:37:36,880 --> 01:37:38,880
+No, ve své podstatě jsme si říkali, že jo.
+
+1321
+01:37:38,880 --> 01:37:41,880
+Ten thinking, to, co dělá z těch, je to to chytrý.
+
+1322
+01:37:41,880 --> 01:37:43,880
+Je to, že si furt píšou zprávy sami k sobě.
+
+1323
+01:37:43,880 --> 01:37:48,880
+A ve své podstatě, čím vyšší eFort, tím víc on si sám bude sobě psát.
+
+1324
+01:37:48,880 --> 01:37:52,880
+To znamená, že ty úkoly trvají dýl, on odpovídá pomalejš a žere víc tokenů.
+
+1325
+01:37:52,880 --> 01:37:55,880
+To, že žere víc tokenů, nemusí být vždycky pravda,
+
+1326
+01:37:55,880 --> 01:37:58,880
+protože samozřejmě, pokud on si to dobře promyslí sám,
+
+1327
+01:37:58,880 --> 01:38:01,880
+tak možná pak utratí méně tokenů reálným výkonem té práce.
+
+1328
+01:38:01,880 --> 01:38:03,880
+Proto, jak kdyby...
+
+1329
+01:38:03,880 --> 01:38:08,880
+Základ je, je to takový, jakože default, je opus 5.5 na medium eFort.
+
+1330
+01:38:08,880 --> 01:38:11,880
+To je prostě jakože dnešní basic.
+
+1331
+01:38:11,880 --> 01:38:16,880
+Ale jak kdyby jsou úkoly, kde se může vyplatit víc třeba na vyšší eFort,
+
+1332
+01:38:16,880 --> 01:38:18,880
+jsou úkoly, kdy se vyplatí na nižší eFort.
+
+1333
+01:38:18,880 --> 01:38:22,880
+Ale myslím, že to je zbytečně asi hluboko.
+
+1334
+01:38:22,880 --> 01:38:25,880
+Já jsem třeba taky zas tak moc, jako kdyby nehybu úplně.
+
+1335
+01:38:25,880 --> 01:38:28,880
+Ještě jednu věc vám poradím.
+
+1336
+01:38:28,880 --> 01:38:31,880
+Možná je právě dobrý nastavit, když začínáte,
+
+1337
+01:38:31,880 --> 01:38:36,880
+a nevíte respektive úplně přesně, co konkrétně chcete ladit,
+
+1338
+01:38:36,880 --> 01:38:38,880
+a děláte nějaký obecný návrh,
+
+1339
+01:38:38,880 --> 01:38:43,880
+tak je dobrý to nastavit například na tu hodnotu High.
+
+1340
+01:38:43,880 --> 01:38:45,880
+Tak to nastav teďka.
+
+1341
+01:38:45,880 --> 01:38:47,880
+Na High klasicky.
+
+1342
+01:38:47,880 --> 01:38:51,880
+A teďka vy napíšete, vy mu dáte prostě nějaký podklady
+
+1343
+01:38:51,880 --> 01:38:56,880
+a použijete Shift tabulátor na přepínání mezi režimama.
+
+1344
+01:38:56,880 --> 01:39:01,880
+Dole vidíte režim Auto Mode, pomalinku, Bypass Permission On.
+
+1345
+01:39:01,880 --> 01:39:06,880
+To je, že to prostě jede, přepíše vám to, co chce, úplně to na vás sem.
+
+1346
+01:39:06,880 --> 01:39:08,880
+Tady ten barevný text, tady dole vy to možná nevidíte.
+
+1347
+01:39:08,880 --> 01:39:11,880
+Ale on instaluje operační systém, který udělá všechno podle mě.
+
+1348
+01:39:11,880 --> 01:39:13,880
+Tak další režim je tam.
+
+1349
+01:39:13,880 --> 01:39:14,880
+Auto Mode.
+
+1350
+01:39:14,880 --> 01:39:17,880
+To, že to teda jak valí, ale ptá se vás to na nějaký operace,
+
+1351
+01:39:17,880 --> 01:39:20,880
+že může číst třeba nějaký adresáře nebo tady ty věci,
+
+1352
+01:39:20,880 --> 01:39:22,880
+takže to musíte potvrzovat.
+
+1353
+01:39:22,880 --> 01:39:24,880
+Pak je tam co?
+
+1354
+01:39:24,880 --> 01:39:25,880
+Manual.
+
+1355
+01:39:25,880 --> 01:39:27,880
+Manual. To je něco mezi ty.
+
+1356
+01:39:27,880 --> 01:39:30,880
+Nevím přesně, jaký je rozdíl, já je nepoužívám,
+
+1357
+01:39:30,880 --> 01:39:32,880
+ale musí se tam prostě zasalovat.
+
+1358
+01:39:32,880 --> 01:39:36,880
+Musíte být správní středci a mít tam puštěný ten Danger, samozřejmě, to je jasné.
+
+1359
+01:39:36,880 --> 01:39:39,880
+Ale ten poslední, co jsem chtěl, ještě jednou klikni.
+
+1360
+01:39:39,880 --> 01:39:40,880
+Plan Mode.
+
+1361
+01:39:40,880 --> 01:39:45,880
+Tak je Plan Mode, protože on nezačne dělat něco naslepo, že by vám vypsal,
+
+1362
+01:39:45,880 --> 01:39:47,880
+tak jsem to tady nějak udělal a to.
+
+1363
+01:39:47,880 --> 01:39:52,880
+On vám řekne, takhle by to mohlo vypadat, tady je návrh a o co vlastnilo.
+
+1364
+01:39:52,880 --> 01:39:56,880
+A v tu chvíli vy tam do toho máte šanci šárnou použít třeba ten boot record
+
+1365
+01:39:56,880 --> 01:40:00,880
+a nebo můžete to dát někomu dalšímu, jako kanclovi,
+
+1366
+01:40:00,880 --> 01:40:05,880
+a můžete si to jakoby skonzultovat klidně i jakože si to vykopírujete a paste-te,
+
+1367
+01:40:05,880 --> 01:40:06,880
+protože o tom je to.
+
+1368
+01:40:06,880 --> 01:40:10,880
+On vám dává, myslím, že v MDF file, v nějakých dalších filech,
+
+1369
+01:40:10,880 --> 01:40:13,880
+vlastně kompletní návrh architektury a toho, co chcete vytvořit.
+
+1370
+01:40:13,880 --> 01:40:17,880
+Takže možná tohle je taky nějaká cesta k tomu přístupu.
+
+1371
+01:40:17,880 --> 01:40:20,880
+Možná ano, nějaký způsob, jak to jakože optimalizovat dál,
+
+1372
+01:40:20,880 --> 01:40:24,880
+je přesně, jak říká DJ, pustit si ten Planning Mode
+
+1373
+01:40:24,880 --> 01:40:29,880
+a tady si teda potom by mohlo dávat smysl dát ten jakoby level jakoby výš,
+
+1374
+01:40:29,880 --> 01:40:32,880
+klidně na ten Ultra Mode, ale jak on tady sami píšou,
+
+1375
+01:40:32,880 --> 01:40:35,880
+počkejte, že pak ten náklad je zvlášť pětkrát tak vyšší,
+
+1376
+01:40:35,880 --> 01:40:37,880
+než kdybyste používali normál.
+
+1377
+01:40:37,880 --> 01:40:39,880
+Což ale samozřejmě, pokud to je operacové krátké,
+
+1378
+01:40:39,880 --> 01:40:42,880
+jakože se vytvoří nějaký plán, tak to může být v pohodě.
+
+1379
+01:40:42,880 --> 01:40:45,880
+Ale tohle už prostě je i o preferenci těch lidí,
+
+1380
+01:40:45,880 --> 01:40:48,880
+potom jsou nějaké benchmarky, kde se to třeba počítá,
+
+1381
+01:40:48,880 --> 01:40:52,880
+že lidi prostě pustili stejného agenta na stejný effort,
+
+1382
+01:40:52,880 --> 01:40:55,880
+na stejný task třeba stokrát.
+
+1383
+01:40:55,880 --> 01:40:59,880
+A zjistilo se, že třeba některé ty modely fungují líp,
+
+1384
+01:40:59,880 --> 01:41:02,880
+když jsou na trošku vyšším effortu a reálně utratí umíjí,
+
+1385
+01:41:02,880 --> 01:41:04,880
+protože prostě dělají efektivnější.
+
+1386
+01:41:04,880 --> 01:41:07,880
+Ale to je jakože, zda mě prostě už jako overoptimalizace.
+
+1387
+01:41:07,880 --> 01:41:11,880
+Opus 5.5 na medium je prostě jako default.
+
+1388
+01:41:11,880 --> 01:41:14,880
+S tím když budete fungovat, tak neprohloupíte.
+
+1389
+01:41:14,880 --> 01:41:18,880
+A ten plan mode teda půjšuje ty věci do projektu, nebo jen plánuje?
+
+1390
+01:41:18,880 --> 01:41:20,880
+Ne, plan mode jenom plánuje.
+
+1391
+01:41:20,880 --> 01:41:22,880
+Plan mode jenom plánuje, ty mu pak můžeš potvrdit,
+
+1392
+01:41:22,880 --> 01:41:24,880
+že se má přepnout někam jinam.
+
+1393
+01:41:24,880 --> 01:41:28,880
+Plus, pokud byste na počítači nenašli Bypass Permissions On,
+
+1394
+01:41:28,880 --> 01:41:30,880
+je to z toho důvodu, že třeba Cloud Desktop to vůbec nepoholuje.
+
+1395
+01:41:30,880 --> 01:41:32,880
+Tohle je jenom v Cloud codu.
+
+1396
+01:41:32,880 --> 01:41:36,880
+Cloud Desktop nemá Bypass All Production vůbec jako možnost.
+
+1397
+01:41:36,880 --> 01:41:39,880
+Protože je to zase brane jakože to je potenciálně nebezpečný.
+
+1398
+01:41:39,880 --> 01:41:45,880
+Jak říkal DJ, ono to potom je fakt schopné udělat bez kontroly cokoliv,
+
+1399
+01:41:45,880 --> 01:41:49,880
+krom věci, jakože na to vymaže Windows 32 třeba.
+
+1400
+01:41:49,880 --> 01:41:52,880
+Snad se zeptá, kde je Windows 32.
+
+1401
+01:41:52,880 --> 01:41:55,880
+Třeba mu řeknete, udělej, aby ten můj oprační systém nebyl tak zabugovaný.
+
+1402
+01:41:55,880 --> 01:41:58,880
+Tak možná dobere řešení, že smaže Windows.
+
+1403
+01:41:58,880 --> 01:42:00,880
+Ne, tam jsou pojistky, já na to jsem vás ptal.
+
+1404
+01:42:00,880 --> 01:42:04,880
+Má to i nějaký skilly a takové věci, aby povolovali tady tyhle věci,
+
+1405
+01:42:04,880 --> 01:42:07,880
+ale to by jsme se potřebovali úplně.
+
+1406
+01:42:07,880 --> 01:42:09,880
+Já si zeptám ještě.
+
+1407
+01:42:09,880 --> 01:42:14,880
+V Desktop Cloudu vidím, že tam je vele zanání je tam tuštička,
+
+1408
+01:42:14,880 --> 01:42:18,880
+kde může vlastně upravovat to zanání třeba displektu,
+
+1409
+01:42:18,880 --> 01:42:22,880
+nebo omlouvám tam Enter a dám Shift Enter, protože...
+
+1410
+01:42:22,880 --> 01:42:28,880
+No když něco napíšeš a nechtěl jsi to napsat, tak dáš dvakrát Escape.
+
+1411
+01:42:28,880 --> 01:42:29,880
+Jo.
+
+1412
+01:42:29,880 --> 01:42:30,880
+A třeba nechci si to napíštět.
+
+1413
+01:42:30,880 --> 01:42:33,880
+A když se týká představ, podívej mi klam, co to tká,
+
+1414
+01:42:33,880 --> 01:42:35,880
+tak můžeš se to týká představ?
+
+1415
+01:42:35,880 --> 01:42:37,880
+To zanání?
+
+1416
+01:42:37,880 --> 01:42:39,880
+Hmm... No...
+
+1417
+01:42:39,880 --> 01:42:42,880
+Jako že vrátí revertouce k tomu bodu, kdy si to vlastně...
+
+1418
+01:42:42,880 --> 01:42:44,880
+Můžeš, no. To je... počkat.
+
+1419
+01:42:46,880 --> 01:42:47,880
+Aha.
+
+1420
+01:42:47,880 --> 01:42:49,880
+Takhle, šipkou nahoru, jak v terminálu klasicky.
+
+1421
+01:42:49,880 --> 01:42:50,880
+OK.
+
+1422
+01:42:50,880 --> 01:42:52,880
+A když to týká zanáš a nešlo třeba i na cheatu?
+
+1423
+01:42:52,880 --> 01:42:54,880
+No počkej, ale to pošle se znovu.
+
+1424
+01:42:54,880 --> 01:42:57,880
+No pošle se znovu, no. Jako needitne se.
+
+1425
+01:42:57,880 --> 01:42:59,880
+To je prostě o tom, že...
+
+1426
+01:42:59,880 --> 01:43:01,880
+Jako že to nemáš jak editnout.
+
+1427
+01:43:01,880 --> 01:43:04,880
+Pokud si to editnou, tak to vlastně stejně znamená, že si vytvořil novej message.
+
+1428
+01:43:04,880 --> 01:43:08,880
+Víš, jako že ty bys akorát, ty bys jakoby pojizenoval ten kontext vlastně.
+
+1429
+01:43:08,880 --> 01:43:11,880
+To není ani asi správný, jako praktice to tak dělat.
+
+1430
+01:43:11,880 --> 01:43:12,880
+To nechceš prostě upravovat.
+
+1431
+01:43:12,880 --> 01:43:14,880
+Ty můžeš dodefinovávat,
+
+1432
+01:43:14,880 --> 01:43:17,880
+a když třeba pošleš omylem rozepsanou zprávu, tak můžeš zrušit a dopsat ji znovu.
+
+1433
+01:43:17,880 --> 01:43:20,880
+Ale v moment, jak už něco poslal a on už si to přečetl,
+
+1434
+01:43:20,880 --> 01:43:22,880
+tak je to načtený v tom kontextu.
+
+1435
+01:43:22,880 --> 01:43:25,880
+A změnou toho bys už jenom jako pojizenoval ten kontext.
+
+1436
+01:43:25,880 --> 01:43:29,880
+Takže v moment, kdy začal s omylem dělat kód zombies, ale chtěl si dělat GTHčku,
+
+1437
+01:43:29,880 --> 01:43:31,880
+tak si uděláš novej chat.
+
+1438
+01:43:31,880 --> 01:43:32,880
+To je to chátné.
+
+1439
+01:43:32,880 --> 01:43:35,880
+Jo, jo, jo.
+
+1440
+01:43:35,880 --> 01:43:39,880
+Jo, protože v praxi stejně, když to je třeba v chat GPT nebo v tom deskriptu,
+
+1441
+01:43:39,880 --> 01:43:42,880
+tak se stane tyto úpravy, že ono to stejně interně chodí do nového chatu prostě.
+
+1442
+01:43:47,880 --> 01:43:50,880
+A teda, neporučujete věc, proč to používá tu orku, jo?
+
+1443
+01:43:50,880 --> 01:43:51,880
+Jako za vás.
+
+1444
+01:43:51,880 --> 01:43:52,880
+Já si myslím, že by to bylo dobrý,
+
+1445
+01:43:52,880 --> 01:43:55,880
+ale když jste kam máte prostor si to zkusit, tak to zkusit určitě.
+
+1446
+01:43:57,880 --> 01:43:59,880
+Tak jo, určitě no.
+
+1447
+01:43:59,880 --> 01:44:01,880
+Myslím si, že je to takový fajn.
+
+1448
+01:44:01,880 --> 01:44:05,880
+A kdybyste náhodou v tom byli hodně ztraceni, tak ten cloud desktop se taky dá použít v pohodě.
+
+1449
+01:44:05,880 --> 01:44:09,880
+Určitě bych radši používal orku nebo desktop,
+
+1450
+01:44:09,880 --> 01:44:12,880
+versus to, že budete fungovat takhle v 30 oknech,
+
+1451
+01:44:12,880 --> 01:44:15,880
+protože tam vlastně nemáte žádnou výhodu se teď furt posouvat.
+
+1452
+01:44:15,880 --> 01:44:18,880
+A teď ta piče mi na telefon znamená, že bude já aspoň nějak natočený trošku.
+
+1453
+01:44:18,880 --> 01:44:21,880
+Že je jako furt lepší používat,
+
+1454
+01:44:21,880 --> 01:44:25,880
+orku a nebo desktop, než fakt ty jednotlivý okna,
+
+1455
+01:44:25,880 --> 01:44:27,880
+protože tam budete ztraceni.
+
+1456
+01:44:27,880 --> 01:44:29,880
+Nebo budete to mít prostě hrozně moc zbytečně.
+
+1457
+01:44:29,880 --> 01:44:31,880
+Tak to vyzkoušejte si to používat trošku efektivnější.
+
+1458
+01:44:33,880 --> 01:44:36,880
+Takže to napíšeš přímo asistentovi v tom Knox Engine?
+
+1459
+01:44:36,880 --> 01:44:38,880
+Můžeš.
+
+1460
+01:44:38,880 --> 01:44:41,880
+Když bys dělal nějaký tweaky, mě to otevřený, tak jako můžeš taky.
+
+1461
+01:44:41,880 --> 01:44:45,880
+Co ten asistent dělá v praxi, jak potom funguje, abyste to chápali,
+
+1462
+01:44:45,880 --> 01:44:49,880
+tak napíšeš to tomu asistentovi a Knox Engine jenom na pozadí pustí terminal
+
+1463
+01:44:49,880 --> 01:44:51,880
+a vlastně si jako povídá s tím adresem.
+
+1464
+01:44:51,880 --> 01:44:53,880
+A taky si to napíšeš a taky si to napíšeš a taky si to napíšeš a taky si to napíšeš.
+
+1465
+01:44:53,880 --> 01:44:54,880
+Aha.
+
+1466
+01:44:54,880 --> 01:44:57,880
+Takže Knox Engine používá klasicky váš přihlášený cloud kód.
+
+1467
+01:44:57,880 --> 01:44:59,880
+To nepoužívá nic jiného.
+
+1468
+01:44:59,880 --> 01:45:01,880
+Tak to máte vždycky, ne?
+
+1469
+01:45:01,880 --> 01:45:04,880
+No, ne vždycky, protože myslím, že ten engine je otevřený.
+
+1470
+01:45:04,880 --> 01:45:06,880
+To nevadí, že?
+
+1471
+01:45:06,880 --> 01:45:08,880
+Budou otevřené orku nebo engine, že?
+
+1472
+01:45:08,880 --> 01:45:10,880
+No, ale...
+
+1473
+01:45:10,880 --> 01:45:12,880
+No, jako...
+
+1474
+01:45:12,880 --> 01:45:16,880
+Spíš byste měli dělat v té orce ten engine mít jako bonus.
+
+1475
+01:45:16,880 --> 01:45:19,880
+Ten rozdíl oproti tomu, když pracujete v Unity.
+
+1476
+01:45:19,880 --> 01:45:20,880
+Ahoj.
+
+1477
+01:45:20,880 --> 01:45:25,880
+Takže taky jako grafik máte spíš to IDčko jako bonus.
+
+1478
+01:45:25,880 --> 01:45:27,880
+Tady je to prostě obráceně, no.
+
+1479
+01:45:27,880 --> 01:45:29,880
+Tom?
+
+1480
+01:45:29,880 --> 01:45:34,880
+Ten editor má hardtop, protože se i asistent cloud kóda odlejí.
+
+1481
+01:45:34,880 --> 01:45:36,880
+Je tam prostě nějaký switch.
+
+1482
+01:45:36,880 --> 01:45:40,880
+Původně to bylo přes Open Router úplně jako bokem.
+
+1483
+01:45:40,880 --> 01:45:41,880
+Tohle teda dělal...
+
+1484
+01:45:41,880 --> 01:45:45,880
+Show to ti teďka neřeknu, jestli tam je nějaká možnost si tam dát třeba kodex nebo co takovýho.
+
+1485
+01:45:45,880 --> 01:45:47,880
+Nevím jestli tady Show jde.
+
+1486
+01:45:47,880 --> 01:45:48,880
+No, tam asistentu tady má nějak na ten cloud.
+
+1487
+01:45:48,880 --> 01:45:49,880
+No, tam asistentu tady má nějak na ten cloud.
+
+1488
+01:45:49,880 --> 01:45:50,880
+No, tam asistentu tady má nějak na ten cloud.
+
+1489
+01:45:50,880 --> 01:45:51,880
+Všechno vám tohle na to ani nejít.
+
+1490
+01:45:51,880 --> 01:45:55,880
+To bylo prostě jako nejrychlejší a stejně jsme tady všichni nebo většina používali to.
+
+1491
+01:45:55,880 --> 01:46:04,880
+Ale ten asistent, to je jako je to naistou hef, ale stejně jako v praxi většinou těch věcí bude jednodušší dělat v té válce.
+
+1492
+01:46:04,880 --> 01:46:06,880
+Kde můžeš používat jakýkoliv ten model.
+
+1493
+01:46:06,880 --> 01:46:07,880
+Takže přesně, jo.
+
+1494
+01:46:07,880 --> 01:46:10,880
+Jako, že v moment, když chcete používat něco jinýho, tak vlastně použijete něco jiného.
+
+1495
+01:46:12,800 --> 01:46:13,800
+Jéééé.
+
+1496
+01:46:13,800 --> 01:46:22,800
+Když kdo si řekne, že to chce třeba všechno dělat v astre, tak si přihlašte kodex a je můžete je přes astru.
+
+1497
+01:46:22,800 --> 01:46:32,800
+Může být na ně stejný kontext, jako i kdyby byl třeba někde vetečenej ten editor a bylo tam něco zakliknutý,
+
+1498
+01:46:32,800 --> 01:46:37,800
+tak stejně si to může vytáhnout stejný informace jako ten asistent k tomu přímo v tom engine.
+
+1499
+01:46:37,800 --> 01:46:47,800
+Tam jde spíš o to, že vlastně v momenty, kdyby to bylo do budoucna, že to bude instalovatelná aplikace,
+
+1500
+01:46:47,800 --> 01:46:52,800
+tak pak by ten asistent byl jako fajn, že vlastně pracuje přímo v tom engine.
+
+1501
+01:46:52,800 --> 01:46:56,800
+I třeba pro člověka, který vlastně vůbec netuší, ale to teďka není potřeba.
+
+1502
+01:46:56,800 --> 01:47:04,800
+Vy samozřejmě po dnešku tušíte, protože jste tady teďka měli intenzivní workshop, takže vy jste pavariózda všichni.
+
+1503
+01:47:04,800 --> 01:47:07,800
+Jak potom vlastně funguje ten emulátor v TLC?
+
+1504
+01:47:07,800 --> 01:47:13,800
+Takže jestli si tam dokážu přetáhnout jako okno toho Nox engine, že třeba nezapofot ani ten editor,
+
+1505
+01:47:13,800 --> 01:47:17,800
+který už celý už v EOC, ale chci tam mít i tady to jako rozhání s tím,
+
+1506
+01:47:17,800 --> 01:47:22,800
+čto bude určitou v tom aktuálním stavu. To je důležité nebo je to jakože ne?
+
+1507
+01:47:22,800 --> 01:47:26,800
+Jakože si uděláš APKčko, které jste všechny odpuštěny v TLC?
+
+1508
+01:47:26,800 --> 01:47:32,800
+Nevím, jestli uděloženě APKčko, jakože asi si to můžu furt dokola hostovat na webu,
+
+1509
+01:47:32,800 --> 01:47:37,800
+po každý nějaký změně a vysílat si to do toho tajmu EOC možná, něco na tlího.
+
+1510
+01:47:37,800 --> 01:47:41,800
+No a jak to řešíme, že jako vlastně...
+
+1511
+01:47:41,800 --> 01:47:46,800
+No tak na nějaké jako iterování asi jednodušší mít ten editor,
+
+1512
+01:47:46,800 --> 01:47:49,800
+ale samozřejmě taky druhá varianta je přesně mít to někde zahostovaný,
+
+1513
+01:47:49,800 --> 01:47:52,800
+a vlastně si to furt pushovat na nějakou adresu jako ven, taky to jde.
+
+1514
+01:47:52,800 --> 01:47:56,800
+Jako v praxi, i když už já všechno co jsem dělal, jsem rovnou dělal s tím,
+
+1515
+01:47:56,800 --> 01:47:58,800
+že to někomu budu sdílet, tak jsem to dělal takhle.
+
+1516
+01:47:58,800 --> 01:48:04,800
+Takže jsem to měl prostě automaticky, se mi to pushuje někam a vždycky jenom prostě pošlu ten odkaz aktualizovaný.
+
+1517
+01:48:04,800 --> 01:48:09,800
+Ale když bude to nějakým iterováním na té hře, tak asi k ní na tom interview to je prostě přímo v tom editoru.
+
+1518
+01:48:09,800 --> 01:48:11,800
+Je to asi jako jednodušší než já ten build.
+
+1519
+01:48:11,800 --> 01:48:15,800
+I když ten build taky, on jako trvá tam, co tam mám si říct, třeba 9 sekund,
+
+1520
+01:48:15,800 --> 01:48:17,800
+takže on by to taky jako bylo relativně rychlejší.
+
+1521
+01:48:17,800 --> 01:48:21,800
+Furt to bylo rychlejší než nechat si recompilovat Unity vs Play modem, takže...
+
+1522
+01:48:21,800 --> 01:48:24,800
+Záleží na pravším systému.
+
+1523
+01:48:24,800 --> 01:48:26,800
+Ok.
+
+1524
+01:48:26,800 --> 01:48:29,800
+Takže tak tady k tomuhle, no.
+
+1525
+01:48:29,800 --> 01:48:33,800
+Jo a jinak teda prostě potom ta práce s tím samotným,
+
+1526
+01:48:33,800 --> 01:48:37,800
+jo, vy to si nastavíte, já vám dám nějaký ty PDFka,
+
+1527
+01:48:37,800 --> 01:48:41,800
+a vy potom prostě si takhle otevřete, jak říkám ty,
+
+1528
+01:48:41,800 --> 01:48:43,800
+ten je to jednotlivý repo,
+
+1529
+01:48:43,800 --> 01:48:46,800
+a tady už vlastně začnete, jo, prostě řeknete, hele,
+
+1530
+01:48:46,800 --> 01:48:50,800
+já jdu dělat tohle, jo, tak pojď se mnou udělat ten plán, jo,
+
+1531
+01:48:50,800 --> 01:48:54,800
+budeme potřebovat takovýhle asety, najdeš nějaký asety v té knihovně a podobně.
+
+1532
+01:48:54,800 --> 01:48:59,800
+Jo, takže opravdu jako komunikujte s tím agentem,
+
+1533
+01:48:59,800 --> 01:49:02,800
+a vlastně nechte si třeba i poradit, nechte ať vás třeba jako,
+
+1534
+01:49:02,800 --> 01:49:07,800
+vyslechne, jo, vytvořte ten plán, pak to udělejte,
+
+1535
+01:49:07,800 --> 01:49:10,800
+zařiďte si, abyste si to i vy třeba mohli nějak vyzkoušet,
+
+1536
+01:49:10,800 --> 01:49:13,800
+až vám to pustí v tom editoru, nebo až vám to pustí v emulátoru,
+
+1537
+01:49:13,800 --> 01:49:15,800
+nebo až vám to hodně někam na web, nebo až vám to bude jako lokální,
+
+1538
+01:49:15,800 --> 01:49:21,800
+prostě webbuild, whatever, zahrajte si, sepište si třeba poznámky, co k tomu máte,
+
+1539
+01:49:21,800 --> 01:49:27,800
+nebo fakt super je klidně, to je tak jako, že jediná výhoda, co má celá Cloud Disk,
+
+1540
+01:49:27,800 --> 01:49:31,800
+to, že můžete diktovat přímo do toho, jo, v případě tady tohohle,
+
+1541
+01:49:31,800 --> 01:49:35,800
+tady sice je nějaká ta future voice, a mně teda jakože nikdy úplně moc nefungovala,
+
+1542
+01:49:35,800 --> 01:49:43,800
+ale samozřejmě možnost je taky si telefon nahrát si, prostě když budete tam 20 minut rantovat,
+
+1543
+01:49:43,800 --> 01:49:48,800
+co na té hře špatného, tak lepší, než to furt psát, tak prostě si to řekněte do poznámky,
+
+1544
+01:49:48,800 --> 01:49:54,800
+a no mě na hubu máte možnost si to petranscribenout a tomu poskytnout jako ten váš podklad, no.
+
+1545
+01:49:54,800 --> 01:50:00,800
+Jak budete si platit na mobilu, remote konflikt, nebo nebo?
+
+1546
+01:50:00,800 --> 01:50:01,800
+Nebo, hej.
+
+1547
+01:50:01,800 --> 01:50:03,800
+Nebo, hej, no, taky možnost.
+
+1548
+01:50:03,800 --> 01:50:09,800
+Ta orka to, ta orka to myslím má v sobě taky v tomto té mobilní aplikaci,
+
+1549
+01:50:09,800 --> 01:50:12,800
+můžeš taky takhle nějak jako si myslím s něm povídat, no.
+
+1550
+01:50:12,800 --> 01:50:19,800
+Ale, ale jako jo, v podstatě, v podstatě ano, samozřejmě, další, další level je neurální interface,
+
+1551
+01:50:19,800 --> 01:50:27,800
+a prostě, no budeš sedět takhle a jo, změň tou barvičku na zelenou, prostě třeba, no něco takového.
+
+1552
+01:50:27,800 --> 01:50:29,800
+Jak velik volí, jak snad tě říci.
+
+1553
+01:50:29,800 --> 01:50:30,800
+Ano, jako, jako.
+
+1554
+01:50:30,800 --> 01:50:33,800
+To všichni říkali, čau, že takhle skončí potom jednou.
+
+1555
+01:50:33,800 --> 01:50:38,800
+Jak je to, prostě to bylo srubné, ale případně se odběr, já těším se na to.
+
+1556
+01:50:38,800 --> 01:50:42,800
+Zatom, když si to vypnul, ty půjdeš spať a zesna ti budeš.
+
+1557
+01:50:42,800 --> 01:50:47,800
+Je to tak, přesně, udal se ti generovat, zesna generovat hry, ano.
+
+1558
+01:50:47,800 --> 01:50:49,800
+A kdyby se ti dostal posíl z rekordu.
+
+1559
+01:50:49,800 --> 01:50:50,800
+Jo, ano.
+
+1560
+01:50:50,800 --> 01:50:55,800
+Ty vole, já jsem tam zase činy jen dělalý, koza ty jen skvělá.
+
+1561
+01:50:55,800 --> 01:51:03,800
+Přesně, přesně, bude nahrávání snů a pak se druhý den si to pustíš, ale budeš si to muset pustit takhle odstraněný, aby to nevydělal.
+
+1562
+01:51:03,800 --> 01:51:05,800
+Přesně.
+
+1563
+01:51:05,800 --> 01:51:10,800
+Žádný downtime, přesně, prostě.
+
+1564
+01:51:10,800 --> 01:51:13,800
+Budeš spát, budeš hrát.
+
+1565
+01:51:13,800 --> 01:51:15,800
+No, to jo.
+
+1566
+01:51:15,800 --> 01:51:18,800
+Ještě potom mozak musíš stíhat, nebo se odpočívat, nebo to bude dobře?
+
+1567
+01:51:18,800 --> 01:51:19,800
+No, ne, nepotřebuješ odpočívat.
+
+1568
+01:51:20,800 --> 01:51:26,800
+Tak to prostě AIčko vymyslí nějakej to energy drink, co budeš moct prostě pít místo spánku.
+
+1569
+01:51:26,800 --> 01:51:33,800
+AIčko vymyslí, jak změnit mozkovou kvalitaci, teda mozkovou kvalitaci to ne, ale mozkovou tu efektivitu.
+
+1570
+01:51:33,800 --> 01:51:34,800
+Jo.
+
+1571
+01:51:34,800 --> 01:51:35,800
+Jak ji používat.
+
+1572
+01:51:35,800 --> 01:51:40,800
+Jo, takže každopádně, takhle je to jako většina informací.
+
+1573
+01:51:40,800 --> 01:51:45,800
+Teďka, když tady nejsme všichni, tak já si nechám tu Game Jam prezentaci na zítra, na ten začátek.
+
+1574
+01:51:45,800 --> 01:51:48,800
+Jo, ještě si k tomu řeknem nějaké úplně finální detaily.
+
+1575
+01:51:48,800 --> 01:51:49,800
+Ať to máte.
+
+1576
+01:51:49,800 --> 01:51:52,800
+Ať to máte jako všichni stejný podklady.
+
+1577
+01:51:52,800 --> 01:51:59,400
+A co já teďka teda udělám, já to nějak předchystnil, já to ještě teď rychle projdu, pošlu bych a poslal bych vám ty PDF.
+

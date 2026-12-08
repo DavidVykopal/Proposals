@@ -1,4 +1,4 @@
-interface Env { ASSETS: Fetcher; SITE_PASSWORD?: string; KALK_PASSWORD?: string }
+interface Env { ASSETS: Fetcher; MEDIA: R2Bucket; SITE_PASSWORD?: string; KALK_PASSWORD?: string; UPLOAD_TOKEN?: string }
 
 const COOKIE = 'kr_s';
 const DAYS = 60;
@@ -10,11 +10,13 @@ export default {
     if (url.pathname === '/login' && req.method === 'POST') return login(req, env);
     if (url.pathname === '/kalkulacka/login' && req.method === 'POST') return login(req, env, 'kalk');
     if (url.pathname === '/logout') return redirect('/', [cookie('', 0)]);
+    if (url.pathname === '/_upload') return upload(req, env, url);
     if (url.pathname === '/assets/noxgames-logo.png' || url.pathname === '/favicon.ico') return env.ASSETS.fetch(req);
     // Kalkulačka: stačí heslo vedení (jedno heslo, porada 1. 12.); přihlášení do ní otevře i prezentace.
     if (url.pathname.startsWith('/kalkulacka')) {
       if (!(await valid(req, env, 'kalk'))) return loginPage(url, env, 'kalk');
     } else if (!(await valid(req, env))) return loginPage(url, env);
+    if (url.pathname.startsWith('/media/')) return media(req, env, decodeURIComponent(url.pathname.slice(7)));
     const res = await env.ASSETS.fetch(req);
     const out = new Response(res.body, res);
     out.headers.set('cache-control', 'private, no-cache');
@@ -95,4 +97,52 @@ button{margin-top:16px;width:100%;min-height:48px;font:800 17px Montserrat,sans-
 <label for="pw">Heslo</label><input id="pw" name="password" type="password" autocomplete="current-password" required autofocus>
 <input type="hidden" name="next" value="${next}"><button type="submit">Vstoupit</button>${err}${nopw}</form></body></html>`;
   return new Response(html, { status: 401, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+}
+
+// Large videos (workshop recordings) live in R2: served behind the same password, with byte ranges for Safari.
+async function media(req: Request, env: Env, key: string): Promise<Response> {
+  if (!/^[\w./-]+$/.test(key) || key.includes('..')) return new Response('Not found', { status: 404 });
+  const ranged = req.headers.has('range');
+  const obj = await env.MEDIA.get(key, ranged ? { range: req.headers } : undefined);
+  if (!obj) return new Response('Not found', { status: 404 });
+  const h = new Headers();
+  obj.writeHttpMetadata(h);
+  h.set('etag', obj.httpEtag);
+  h.set('accept-ranges', 'bytes');
+  h.set('cache-control', 'private, max-age=86400');
+  h.set('x-robots-tag', 'noindex');
+  let status = 200;
+  if (ranged && obj.range) {
+    const r = obj.range as { offset?: number; length?: number; suffix?: number };
+    const offset = r.suffix !== undefined ? Math.max(0, obj.size - r.suffix) : r.offset ?? 0;
+    const length = r.suffix !== undefined ? obj.size - offset : r.length ?? obj.size - offset;
+    h.set('content-range', `bytes ${offset}-${offset + length - 1}/${obj.size}`);
+    h.set('content-length', String(length));
+    status = 206;
+  } else h.set('content-length', String(obj.size));
+  return new Response(req.method === 'HEAD' ? null : obj.body, { status, headers: h });
+}
+
+// Multipart upload into R2 for files over the wrangler limit. Token = secret UPLOAD_TOKEN (npm run cf:upload-token).
+async function upload(req: Request, env: Env, url: URL): Promise<Response> {
+  if (!env.UPLOAD_TOKEN || !(await same(req.headers.get('x-upload-token') || '', env.UPLOAD_TOKEN))) return new Response('Forbidden', { status: 403 });
+  const key = url.searchParams.get('key') || '';
+  if (!/^[\w./-]+$/.test(key) || key.includes('..')) return new Response('Bad key', { status: 400 });
+  const action = url.searchParams.get('action');
+  if (action === 'create') {
+    const mp = await env.MEDIA.createMultipartUpload(key, { httpMetadata: { contentType: url.searchParams.get('type') || 'video/mp4' } });
+    return Response.json({ uploadId: mp.uploadId });
+  }
+  const uploadId = url.searchParams.get('uploadId') || '';
+  const mp = env.MEDIA.resumeMultipartUpload(key, uploadId);
+  if (action === 'part' && req.body) {
+    const part = await mp.uploadPart(Number(url.searchParams.get('part')), req.body);
+    return Response.json(part);
+  }
+  if (action === 'complete') {
+    const obj = await mp.complete((await req.json()) as R2UploadedPart[]);
+    return Response.json({ key: obj.key, size: obj.size });
+  }
+  if (action === 'abort') { await mp.abort(); return Response.json({ ok: true }); }
+  return new Response('Bad action', { status: 400 });
 }

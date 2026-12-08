@@ -1,0 +1,1577 @@
+[0:00:00] Vyhlasem latinskej překon, myslím, že je to nejlepší, než bylo u GTA 5.
+[0:00:04] Kamera, poslouchejte.
+[0:00:06] A myšlím, že je to nejlepší, než bylo u GTA 5.
+[0:00:08] A myšlím, že je to nejlepší, než bylo u GTA 5.
+[0:00:10] A myšlím, že je to nejlepší, než bylo u GTA 5.
+[0:00:12] A myšlím, že je to nejlepší, než bylo u GTA 5.
+[0:00:14] A myšlím, že je to nejlepší, než bylo u GTA 5.
+[0:00:16] A myšlím, že je to nejlepší, než bylo u GTA 5.
+[0:00:18] A myšlím, že je to nejlepší, než bylo u GTA 5.
+[0:00:20] roads dependence
+[0:00:22] roads dependence
+[0:00:24] roads dependence
+[0:00:26] roads dependence
+[0:00:28] roads dependence
+[0:00:30] roads dependence
+[0:00:32] the two
+[0:00:34] the two
+[0:00:36] The two
+[0:00:38] the two
+[0:00:40] the two
+[0:00:42] the two
+[0:00:44] the two
+[0:00:46] the two
+[0:00:48] Přesně tak.
+[0:00:54] Dobře, tak já zkontroluji, že mě bude slyšet i tady.
+[0:01:02] Asi hádám, že mě deslyší docela dobře, že jo?
+[0:01:04] Takže asi cajk.
+[0:01:06] Fajné, fajné, fajné.
+[0:01:08] DJ se na mě destratil, nevadí.
+[0:01:10] On mě něco psal.
+[0:01:12] Hej, mrdání prdelý zdar!
+[0:01:14] Přesně tak.
+[0:01:16] Se rychle podívám, co mě psal.
+[0:01:18] Opustíme se do toho.
+[0:01:20] Hej, mrdání prdelý zdar!
+[0:01:30] Pokračuju a pak dojdu.
+[0:01:32] Ok, tak pokračujeme.
+[0:01:36] Dám si vyklazenou količku a jdeme na to.
+[0:01:40] Takže, druhé pasáži.
+[0:01:42] Teďka to bude takový trochu slišnější.
+[0:01:44] To z tej doby je takový dlouhý, hodně jsem si to vysvětloval.
+[0:01:46] Teď to bude takový živější.
+[0:01:48] Protože, tak nás čekají vlastně tyhle dvě prezentace.
+[0:01:50] Přičemž vidíte, že ta druhá je velice rychla.
+[0:01:52] Tadle má sice hodně slajdu, ale ty slajdy pojdem docela rychle.
+[0:01:54] Takže, to bude v cajku.
+[0:01:56] Uděláme si tu prezentaci na ten Shared Backend
+[0:01:58] a na Nox Engine.
+[0:02:00] A pak ta druhá prezentace je vlastně, že se vrátíme ke všemu, co jsme tak nějak probírali.
+[0:02:02] A ukážeme si, jak fakticky ty věci fungujou, jak se dělají, jak se k tomu přistupuje.
+[0:02:04] Rejlet je taková, že toho zas tady moc nemám co ukázat, protože ve finále je to přesně, jak jsem si říkal.
+[0:02:14] Když si správně nastavíte ty nástroje, tak je to jenom o tom, že řeknete, a již, protože to má udělat, on to udělá.
+[0:02:18] Každopádně, co se týče Shared Backendu a Nox Engine, jdem se na to mrknout.
+[0:02:20] Bude to spíš takový preview, abyste zase chápali, co všechno to dovoluje, co všechno to bude dovolovat, jak se to bude využívat.
+[0:02:24] Aby když potom s tím budete pracovat, tak abyste zase mohli využívat ten knowledge toho, že to znáte.
+[0:02:36] Tak, že já ještě jednou zkontroluji naposled, že nahrávám. Nahrávám, kamera, to taky nahrávám, to jsem pouštěl.
+[0:02:43] Je to červený?
+[0:02:44] Je tam červený.
+[0:02:45] Ok, tak to asi nahrávám.
+[0:02:47] Když tak na streamu není kamera, tak si to prehledu.
+[0:02:51] A, dobře, dáme, ať víte, že to je červený.
+[0:02:53] A, dobře, dáme, ať víte, že to je červený.
+[0:02:54] A, dobře, dáme, ať víte, že to je červený.
+[0:02:56] To jsem úplně zapomněl.
+[0:02:58] Čekaj, když to mě vidíte, je to blíkat červeně.
+[0:03:01] Já to mám vypnutý, protože jsou...
+[0:03:02] Já to rekordujím, jestli chcete to pouštět.
+[0:03:04] Jo? A, dobře, tak jo, fajn.
+[0:03:06] Tak jo.
+[0:03:08] Tak jo, tak jo, tak jo.
+[0:03:10] Tak jdem na to.
+[0:03:12] Zkontrolováno, nahráváme.
+[0:03:14] Tak.
+[0:03:15] Povedeme tady ten shared game backend, protože ten je takovej, jakože, víc okrajovej.
+[0:03:19] To asi není pro vás tak extra podstatný, s tím nebudete úplně všichni pracovat.
+[0:03:22] Ale ať máte představu, že něco takovýho vzniká, stále to vzniká, jo?
+[0:03:27] A není to úplně hotový, ale nějaká základní myšlenka už je.
+[0:03:31] Takže řekneme, proč ty věci děláme.
+[0:03:33] Co shared backend všechno umí a proč to máme.
+[0:03:36] To stejný pro Nox engine.
+[0:03:38] No a pak tam mám zase nějaký věci, co to vlastně znamená pro ten náš game jam a podobně.
+[0:03:43] Tak.
+[0:03:45] My vycházíme z toho, že nás brzdějí dvě věci potenciálně.
+[0:03:49] Není to ideální.
+[0:03:51] Co se týče backendu, zase a pro lidi, co nejsou techničtí, co je backend?
+[0:03:56] Úplně základním.
+[0:03:58] Rozložení je něco frontend, něco backend.
+[0:04:01] V případě hry je frontend to, co vy vidíte na tom telefonu, klikáte, nějaký tlačítko, nějaká postavička něco dělá.
+[0:04:07] A na backendu je třeba zkontrolovaný, že takovou postavičku vy můžete vlastnit a že má nějakou třeba sílu například, no.
+[0:04:14] Tak je úplně jakože basic rozdělení.
+[0:04:18] My.
+[0:04:19] Historicky používáme raketu různých cizích nástrojů na právě tady ty jako webový věci, jako na analytiku.
+[0:04:28] Nějaký právě cloudový služby, jako jsou loginy do Google, leaderboardy a podobně.
+[0:04:34] Používáme třeba Firebase, některé ty game services.
+[0:04:37] V minulosti jsme používali i PlayFab a všechno možný.
+[0:04:40] Co je samozřejmě nejvýhodná téhle služba?
+[0:04:43] Nejvýhodná je taková, že jsou brutálně široký, jsou udělaný tak, aby je mohl používat každej.
+[0:04:48] A většinu třeba nejsou ani určený pro mobilní hry.
+[0:04:50] Třeba takový Firebase není určený pro mobilní hry, to je hlavně pro mobilní aplikace.
+[0:04:55] Hlavně pro prodejní aplikace.
+[0:04:57] No, protože, že jo, Google jde hlavně i Mark i eShopy a prostě takový pičoviny.
+[0:05:03] Samozřejmě jsou tam nějaký featurey i pro nás jako pro herní tvorbu, ale není to na to určený.
+[0:05:07] Jo, proto například třeba A-B testy nám vždycky na Firebase moc nefunguje, protože nejsou určený, aby řešili herní A-B testy.
+[0:05:13] Unity game services jsou samozřejmě lepší, protože to je od Unity, je to vyměšlený na hry, ale taky je to prostě široký a některé věci tam třeba v hodně nejsou a nebo se dělají složitě.
+[0:05:24] To pak samozřejmě způsobuje to, že naši hráči majou svoje účty napříč i s platformama, není k ním jak propojený, i když my to samozřejmě nějak částečně agregujeme třeba na téhle analytické vrstvě.
+[0:05:35] Ale znamená to, že potom musíme složitě implementovat všechny featurey napříč s různýma systémama.
+[0:05:41] Pak máme X provideru na stejnou věc a podobně.
+[0:05:45] Co se týče potom vývoje v Unity, to se samozřejmě posouvá. Ještě pár měsíců až třeba let zpátky to bylo úplně pain.
+[0:05:53] Pak začaly vycházet nějaké první MCPčka, i samotný Unity má v současnosti už CLI přístup, mají i nějaký ten svůj program Unity Muse.
+[0:06:01] Takže se to samozřejmě zlepšuje, ale není to furt úplně dokonalý. Unity prostě nebylo dělaný na to, aby fungovalo s AIčkama a bude asi nějakou dobu trvat, než bude úplně vytvořit.
+[0:06:11] Takže to samozřejmě nějak jako vlastně fungovat jako hodně dobře. Vy samozřejmě máte svoje zkušenosti, že se s tím krásně dá pracovat, ale uvidíte, že to jde i líp vlastně.
+[0:06:22] Nehledně na to, že prostě některé věci jsou tam tak nějak zvláštně zadrátované, některé věci třeba vůbec nejdou dělat a v reskinování je taky prostě pain, musí se to složit i těm těm branchkama, jinýma projektama a podobně.
+[0:06:35] Tak, teď já trošičku už zabrouzdám právě do toho vlastně, kde tady tohle se stalo.
+[0:06:41] Takže se potkává s nějakýma našima cílema na příští rok. Samozřejmě na Vánoce si to řeknem trošku víc do detailu, ale úplný základ je, že se bez nové tvorby neobejdeme.
+[0:06:51] To se týče nějakého našeho plánu, tak abychom byli schopni splnit nějaké naše závazky vůči vám, zaručit nějaký růst firmy, jaký byl byt firmy i dál, tak v současnosti budeme mířit zhruba na nějaký 60 až 70% růst firmní, což je relativně ještě furt konzervativní růst.
+[0:07:11] V moment, kdy budeme počítat nějaké už současné příjmy a nějaké třeba budoucí příjmy z toho, co máme, tak na ten růst prostě nestačí.
+[0:07:19] A to snadhle znamená, že budeme muset buď to nějak vylepšit naše současné tituly, to je řekněme myšlenka toho shared back-endu, že můžeme díky tomu jednoduše ještě dělat life-hopy, můžeme líp kontrolovat nákupy, můžeme líp optimalizovat nějaké nákupy, přidávat feature-y třeba nějakého sociálního aspektu do třeba sektoru, mechafortu a podobných her,
+[0:07:39] a tím zvyšovat jejich nějaké množství revenue a nějakou hodnotu. No a pak samozřejmě teda nás taky čeká to, že ideálně budeme muset přijít i s nějakýma novýma titulama. A když to budou reskiny toho, co máme, tak i úplně nový tituly.
+[0:07:52] No a tam samozřejmě přichází problém, když to budeme dělat tak, jak jsme to děláme doteďka, tak jich za ten rok zase tak moc nestíhneme.
+[0:08:00] Víte, že vlastně jsme udělali fakt jako super práci, celý tým se konou toho sem, jsme byli schopni vlastně za kvartál od úplně jako od třeba,
+[0:08:09] od myšlenky, že chceme udělat hru a vlastně nevíme jakou, po hotovou hru jsme vlastně udělali sektor, což jsme mysleli bylo jako super práce.
+[0:08:16] Každopádně, pokud bychom tohle měli dělat příští rok, tak i s nějakýma vylepšeníma, nebo pomocí AI, ten náš nějaký output bude omezený.
+[0:08:24] A bude omezený hlavně tou produkční sílou, co jsme schopni udělat, ne takovou kreativitou nebo možnostmi. Což do toho potom vstupuje ten nějaký Nox engine, který nám s tím může trošku pomoct.
+[0:08:37] Další efekt.
+[0:08:39] Další efekt je, že samozřejmě přes iCrossy budou moci udělat hry i ostatní lidi. Ten trh bude činně zaturovaný a pro nás vlastně musí být důležité si začít stavět nějakou, řekněme takovou, nějaký val nebo nějakou zeď, kterou se budeme bránit proti těm levným útokům menších studií, jednotlivců a podobně.
+[0:09:02] No a samozřejmě do toho vstupuje, co my můžeme dělat jinak, než dělají tady tyhle malinké týmy.
+[0:09:07] My samozřejmě nemáme výhodu toho, že bychom byli obrovský sníh.
+[0:09:10] Studiou jako je Voodoo, EA a podobné obrovské giganti, kteří prostě ostatní převálcou svými budžetami, nějakými spoluprácemi se značkami a podobně.
+[0:09:19] Takže my prostě na tuhle velikost nemáme. Každopádně výhodu, kterou máme je, že aspoň nějakou velikost máme.
+[0:09:26] Můžeme si dovolit relativně, když budeme mít ten produkt relativně neomezeně spendovat do nějaké propagace, už to je samostatně výhoda, kterou máme oproti třeba individuálním vývojářům.
+[0:09:38] Kdyby se někdo řekl, hele já prostě budu mít ten produkt.
+[0:09:40] Kdyby já měl Fortress sám, tak byl hezký, ale nemá třeba takový kontakty v Google, v Apple a podobně, nedostane prostě tak výhodný nabídky na ten marketing.
+[0:09:48] A v dnešní době prostě mobilní trh je z velké části marketing.
+[0:09:52] No a samozřejmě další věc je, díky tomu taková hra bude mít výrazně méně lidí a nemůže si dovolit potom dělat věci, jako jsou právě třeba nějaký, jako plnohodnotný PvPčko, plnohodnotný žebříčky, sociální featury, klony, jo.
+[0:10:08] Věci, kdy interakte to stále.
+[0:10:10] Což jsou věci, a i podle průzkumu jsou věci, které vytváří vlastně tu hodnotu, ale jsou možný jenom vlastně v nějakých established produktech.
+[0:10:19] Nehledě teda taky na to, že my utěžíme z velké škály našeho současného portfolia a když se podíváte, tak vlastně všichni velký herní vyvářet tak mají a to tak, že se snaží ty hráče propojit mezi těmi jednotlivými hrama.
+[0:10:33] Dělají to i třeba naši kolegové z Pixelu na Slovensku, dělají to Supersale, všichni.
+[0:10:39] A když už toho člověka jednou koupí, drže v tom portfoliu co nejdýl, samozřejmě vyždíme co nejvíc hodnoty.
+[0:10:48] A vlastně i to je nějaká myšlenka nějakého Nox ID, kdy vlastně člověk má jeden účet u nás, který mu funguje napříč těma hrama a nám to umožňuje líb na něho cílit, je samozřejmě jeden z efektů, který ten Shared Backend pro nás může taky přiníst.
+[0:11:06] Potom druhá věc, kterou nám Shared Backend přidává.
+[0:11:09] Je jedno nějaký centralizovaný místo, kde tyhle věci už jsou nachystané.
+[0:11:14] Protože zase, když bychom si přišli na to, že si tady na Game Jamu budete dělat všechny svoje nějaké hry, a toto není ani taky jako extra podstatné z toho pohledu Game Jamu,
+[0:11:23] protože na Game Jamu pravděpodobně nebudete nikdo z váš nutně potřebovat tady ten Shared Backend.
+[0:11:29] To je spíš věc už pro jako produkční hru, protože Nox Engine vám takovej jako kdyby backend-like poskytne sám o sobě.
+[0:11:37] Takže jste schopni nějaké online featurey dělat i bez tohohle.
+[0:11:41] Tak každopádně zase, když už potom budeme dělat věci, jako že máme teďka Mechaford hry, máme nějaké naše staré hry, budou nějaké nové hry,
+[0:11:48] tak vlastně ten Shared Backend je opravdu to, co má v názvu. Je to sdílený hrdní backend.
+[0:11:52] A takové ty věci, jako jsou ukládání her, účty, nákupy, žebříčky, to jsou věci, které můžou být z velké části sdílené.
+[0:11:59] A my samozřejmě potom ušetříme nákladné na jejich vývoj, nákladné na jejich údržbu.
+[0:12:06] A tím, že je to náš vlastní software, tak vlastně ušetříme i za provoz, protože samozřejmě my platíme fakt čistě jenom ten hardware-ovej provoz.
+[0:12:17] A samozřejmě taky, když potřebujeme se to nějak upravit, aby to fungovalo pro nás, tak si to prostě uděláme tak, aby to fungovalo pro nás.
+[0:12:24] Jo, a to opak, že samozřejmě každá nějaká další hra má třeba ještě svůj nějakej, jak kdyby sekundární backend,
+[0:12:29] například v případě multiplayeru v Hexapolisu, to pak funguje tak, že velká část feature, který mají nějakou online stopu, běží přes ten shared backend,
+[0:12:38] a pak vlastně ta samotná hra má nějaký ještě svůj malinký servřík na handlování třeba té hranní logiky,
+[0:12:43] protože to samozřejmě potom už, že jo, je trošku něco jinýho mít multiplayer v Mecha Fortressu, něco jiného mít multiplayer v Mecha Fortressu a trochu něco jiného v jiné hře.
+[0:12:53] Jo. A a a... tohle by bylo potřeba.
+[0:12:59] A to samozřejmě teda taky na to, že ten shared backend řeší i nějaký boční věci, jakožto třeba, že to je místo, přes který nám běží celý ten CPI test flow, jo,
+[0:13:09] vlastně na to poskytujeme místo, kde máme zahostovaný všechny ty naše naše weby, nějaký analytiky k tomu toho počítání nákladu na akvizice a podobný, podobný shrandy.
+[0:13:19] Jo, takže vlastně si to můžete trošku tu analogii vzít, že shared backend je cokoliv, co Nox potřebuje, ale je to online,
+[0:13:27] a Nox Engine je cokoliv, co Nox potřebuje, ale je to online.
+[0:13:29] Uvázím počítači.
+[0:13:30] Má MCP?
+[0:13:31] Ano, samozřejmě. Samozřejmě má shared backend MCPčko, prakticky všechno jste schopni dělat přes agent a na něm.
+[0:13:40] Tak, jenom taky rychlý info, má samozřejmě v současnosti, se nedokážu říct, že to jsou určitě desítky feature od věcí, jako inboxy, friendové, analytiky,
+[0:13:52] podobný další shrandy, všechny, každý jednotlivý funkce shared backendu jsou moduly, které jsou vypnutelný, rolloutovatelný,
+[0:13:59] A-B testovatelný napříč těma hrama, s tím, že mají graceful fail, takže se to stane, tak se tomu hráči vlastně ta hra nerozbije,
+[0:14:07] a nám to umožňuje potom si takhle vykonfigurovat tu hru z jednoho místa a vlastně ji takhle jakože upgradejít o nějaký společný feature,
+[0:14:14] které se nemusí vyvíjet pro každou hru, zvlášť. Samozřejmě se vždycky zvlášť musí vyvinout ten konektor mezi tou hrou a tím systémem,
+[0:14:21] ale to je v dnešní době AI, to je jako kratší práce.
+[0:14:25] A...
+[0:14:27] Co se týče A-B testů, tak vlastně, že jo, je to nějaký i další krok, co se týče A-B testů,
+[0:14:32] protože to je systém, který je postavený na to, aby právě byl optimalizovaný pro testování mobilních her,
+[0:14:38] takže to je další věc, kterou tady máme, a nejenom čistě A-B testovat, třeba do budoucna i nějakých lifehubů,
+[0:14:43] věci, kterými jsme tady dělali třeba manuálně, počítali si, který lifehub je nejlepší, v Hexapolisu, co nejvíc vydělává, co lidi mají zájem,
+[0:14:51] tady to je vlastně nějaký poloutomatický systém, který je schopný ty data sbírat a vyhodnocovat.
+[0:14:56] OXID už jsme si říkali, ráčkneme ho a jindou přijde, my si ho zaháčkujeme a držíme si ho potom napříč těma našema hrama,
+[0:15:04] což mu samozřejmě zvyšuje příjem z toho jednoho daného člověka, nějakou návratnost.
+[0:15:10] Jsme schopni ho třeba získat například od něj e-mail nebo něco?
+[0:15:15] Jo, jo, jo, přesně.
+[0:15:16] A byste mu poslali třeba e-mail, že máme novou hojovou nebo něco podobného?
+[0:15:20] Praxitou to potom vypadá, že vlastně každý člověk, když přijde do toho hry, tak se mu vytvoří jako kdyby anonymní účet
+[0:15:26] a když potom má zájem o nějakou extra odměnu, kterou mu nabídneme, za to, že si ten účet připojí naplno,
+[0:15:31] právě jméno, telefonní číslo, další údaje, tak to jsou přesně potom už takový ty praktiky těch velkých korporací,
+[0:15:37] že samozřejmě tyhle údaje jsou pro nás cený, protože jsou to věci, které byli jsme buď to jinak nebyli schopni legálně získat,
+[0:15:42] nebo byly extrémně drahý. Takhle my ty informace o tom člověku máme, jsme schopni si ho spojit třeba s tím, jak hraje nějakou jinou naši hru,
+[0:15:49] jsme schopni mu třeba dávat nějaké cross-nabídky, jsme schopni mu upozornit na novou hru, upozorňovat ho na updaty a podobné věci.
+[0:15:56] Je to praxe, kterou určitě udělají prakticky všichni velcí publisheri a zase to, že my jsme technologicky schopni tohle udělat,
+[0:16:04] nám vlastně umožňuje se vlastně posouvat blíž k té úrovni toho velkého hráče.
+[0:16:09] Už jste přišel třeba na to e-cross-promo?
+[0:16:11] Jo, určitě.
+[0:16:13] Ono se to nezdá, ale sice všichni říkali, že e-mail marketing je tak, že to už je kojmetriál, ale reálně to spoustu firm vydělává brutální firmě,
+[0:16:20] protože e-mail máš vlastně napořád.
+[0:16:22] Přímo i ten shared backend má v sobě vyložený cross-promo systém, protože teďka jsme ho často dělali třeba přes Firebase, složitě přes Remote Config,
+[0:16:31] nefungovalo to, teďka máme vyložený separátně postavený cross-promo systém.
+[0:16:35] Super.
+[0:16:37] Samozřejmě zase.
+[0:16:39] A také výstupního rozdílení progresů, taky věc, kterou řešila právě teďka přes Unity Games Services, máme možnost do budoucna přejít na vlastní systém,
+[0:16:45] který zase dělá věci jednodušší, replikování nějakých problémů.
+[0:16:48] Je to prostě celý postavený tak, aby to opravdu to, co my potřebujeme, ne to, co si někdo nějaký produkták v Unity řekl, že hranní studia potřebují.
+[0:16:55] Když tak potom tu prezentaci budete procházet, dělal jsem to tak jako chytře, protože vím, že tady prostě je něco rozdíl, když budu něco vysvětlovat Rudovi a Mirkovi.
+[0:17:05] Mirka spíš třeba zajímá, jak je to vlastně postavený, jak to funguje, jak to je vytvořený.
+[0:17:09] Rudu třeba spíš zajímá takový ten sedlácký, co to teda pro mě vlastně znamená.
+[0:17:13] Já tady dneska Rudu používám jako takovou panenku.
+[0:17:17] Tak když to potom budete procházet, tak vždycky tam dole máte tady vlevo pod kapotou, to je jakože pro technický lidi.
+[0:17:23] A vpravo, co z toho máš, a to je zase pro lidi, jakože, kteří tomu třeba nemusí úplně jako rozumět.
+[0:17:28] Jo, já to trochu jako říkám svýma slovama, ale vlastně říkám to, co tam je napsaný.
+[0:17:32] Jo, takže pro lidi, co by to zajímalo pak z té technické stránky, buď to si vztáhněte Shared Backend a podívejte se do kódu, nebo si projděte tady takový rychlý nějaký tady výstupy.
+[0:17:42] Jo, velká část z toho je právě i kdyby celý náš vlastně nový analytický engine, který bude pomáhat agregovat data nejenom z té hry, ale právě už přímo automaticky.
+[0:17:51] Ze Singularu, z ostatních nějakých našich providerů, přímo prostě odevšel odkud tyto tam máme a mít jedno centrální místo, kde se tady tohle všechno spojuje a pracuje.
+[0:18:01] Ať už pro AB testy, ať už pro ostatní věci vůbecně, abychom prostě mohli dělat víc jakože rozhodnutí podle dat.
+[0:18:11] A samozřejmě taky to, že ty data jsou centralizovaný tedy a my víme, kdo ten konkrétní hráč je, tak to pak samozřejmě umožňuje vysokou úroveň personalizace toho produktu pro toho člověka.
+[0:18:20] A personalizace znamená vyšší zisk.
+[0:18:25] Oveřování nákupů, taky věc, kterou jsme v minulosti nedělali možnost v nějakých třeba i prostě v nějakých dalších bran.
+[0:18:35] My to máme, ale vždycky je to udělaný ad hoc pro konkrétní produkt.
+[0:18:38] Jo, není to nějak v jednom sdíleném prostoru.
+[0:18:40] ShelfBack.com taky nabízí.
+[0:18:42] Podpora právě pro nějaký reachout těch lidí.
+[0:18:47] Takže samozřejmě když mají ty účty s náma, jsme schopni je jako kdyby reachoutovat i mimo tu hru.
+[0:18:54] Každopádně i když budou přímo v té hře, tak konečně budeme mít unifikovaný systém na push notifikace, unifikovaný systém na inboxy, unifikovaný systém na denní odměny za příchody, promocódy, reklamy případně na naše vlastní hry.
+[0:19:07] Tak jedna z věcí, o kterých jsme se vlastně bavili.
+[0:19:10] Právě všichni velkí publisheri v současnosti vlastní nějaký malej ad network, aby si byli schopni cross promovat vlastní hry v reklamách.
+[0:19:18] My tohle taky chceme.
+[0:19:20] A v praxi to pak funguje tak, že pokud my vlastně nabízíme hráči možnost se dívat na reklamy, tak my jsme schopni prediktovat nebo i vidět, kolik nám ta reklama vlastně vydělává.
+[0:19:28] A pokud ten výdělech z té reklamy je tak nízký, že se nám nevyplatí a je třeba nižší, než vyplatíme za reklamu normálně, tak budeme schopni v té reklamě zobrazit vlastně reklamu na naší vlastní hru.
+[0:19:38] Taky jak kdyby cross promo, ale v rámci nějakého placeného placementu vlastně.
+[0:19:42] Takže tohle všechno tohle taky nabízí.
+[0:19:46] A hned je taky na to, tím, že celý Shared Game backend je automatizovaný, ovládatelný agentama, tak samozřejmě pak si dokážete představit, že například správu lifehopů, optimalizaci lifehopů,
+[0:19:56] nebo správu nějakých push notifikací a inboxu hráčům můžou stravovat autonomní agenti, kteří dostanou nějaké jasné zadání, podle čeho mají pracovat a pracovat tak potom můžou.
+[0:20:08] Takže potom nebudeme muset ryčí vymyšlet, kdy mám posílat push notifikace, nebudeme muset dělat furt nějaké promocody, všechno se to potom může v rámci nějakých pravidelná mám nastavené dělat vlastně samo.
+[0:20:18] Komunita, to je velká část, o které vlastně se bavíme, že je to přesně to, co to, že jsme takový řekněme mid-sized studio umožňuje, protože už máme tu možnost tam nahnat ty lidi a jsme schopni s nimi nějak pracovat dál.
+[0:20:33] A samozřejmě pokud těm hráčům umožníme hrát s přátelama, tvořit si nějaký přáteli, mít nějaký komunikace s těmi lidmi, mít ty žebříčky, mít klany, mít i třeba nějaký komunitní hub, což je řekněme-li nějaký prostor mimo tu hru jako to je.
+[0:20:48] A takovou, kde můžou interagovat s těmi lidmi, ať už je to Discord, nebo je to přímo platforma, která je tady jak kdyby vytvořená, kde vlastně ten člověk vyjde vložit na webu a tam si může dělat, získávat nějaké věci do té hry.
+[0:20:58] Tohle všechno se taky Shared Game Backend poskytuje pro nás.
+[0:21:03] PvP na společném základu, to je spíš ta myšlenka, že když se budete bavit a budete třeba přemýšlet nad tím, že budete dělat nějakou hru v tom Game Jamu, tak se případně nebojte i možností reálního PvPčka, i případně real time PvPčka.
+[0:21:18] Samozřejmě turn-based je vždycky takový jednodušší, ale máme to uvěřený, funguje to.
+[0:21:24] Samozřejmě ta nejlepší prakce je, když se o tom bavíme o nějakém vývoji produktu, je to takový to, co nás naučilo už v Voodoo.
+[0:21:31] Pokud uděláte PvP hru, nebo hru, která se tváří jako PvP, rozhodně by v úvodní části té hry neměla být PvP.
+[0:21:39] Ve smyslu, uděláte hru, představte si třeba LOL, kdybyste dělali na telefon, tak ideálně třeba nejde o prvních pět zápasů, byste měli hrát jen proti botům.
+[0:21:50] Postupně silnějším botům, ale proti botům.
+[0:21:53] To neje třeba úplně příznáně, může se to tvářit jako jsou to lidi, ale neměli by to být lidi. Proč?
+[0:21:58] Protože nemáte šanci, že narazíte nějakého griffra, někoho, kdo je hodně jinde skillem, nějakého smurfa, to je prostě špatně.
+[0:22:05] Takže, možnost PvPčka, dělejte, mějte to jako možnost a počítejte s tím, že vlastně případně do budoucna se to potom dá takhle krásně postavit tady na našem nějakém společním základu.
+[0:22:16] Jedna z velkých částí je potom taky zase spojená s tou komunitou a to je obsah vytvořený hráčema.
+[0:22:21] Jo, pokud budeme mít hry, které to nějak jako podporují ve smyslu Hexapolis, můžete mít nějaké mapy, můžete mít kampaně, v Mecha Fortressu můžete mít custom udělané challenge a podobně,
+[0:22:32] tak zase vlastně Shared Back End poskytuje ten nějaký východzí bod, v který se dá vytvářet UGC, jako User Generated Content.
+[0:22:40] V současnosti už na experimentálních větvích vlastně je verze pro Hexapolis, kde si člověk může vytvářet vlastně jak kdyby mapy, taky jak kdyby scénáře, co potom můžete v Hexu hrát.
+[0:22:50] A dokonce máme i experimentální verzi pro Mecha Fortress, kde si člověk s takým jednoduchým editorům vlastně něčím, co trochu stojí na tom, co se vlastně dělá kubík, si vlastně na webovce nadefinuje jak kdyby zápas a pak si ho vlastně může odehrát.
+[0:23:03] Samozřejmě ta možnost po tom využití je, že třeba máme nějaký denní zápasy, nějaký matche týdne a ti lidi se můžou předhánět tom, jak dobře zahrají nějaký konkrétní...
+[0:23:13] Říkej, že ty máš jako předřejmě jen definovaný level, jak se bude chovat.
+[0:23:16] Jo.
+[0:23:17] A tohle se potom je opět?
+[0:23:20] Jo, normálně se to definujete na webu. Máte webovou appku, kde si nadefinujete ty zápasy, u HEXu ty mapy, jo, a pak to vlastně v té hře hrajete.
+[0:23:28] A tu jak kdyby translation layer, to jak kdyby jak to funguje, kde to je uložený, to řeší ten shared gamepacking vlastně.
+[0:23:35] Pak jsme se bavili o tom, že to je něco, co už v současnosti běží, jsou to CPI testy, kdy my vlastně i teďka nově díky právě Nox engine, předtím díky AIčkům, v současnosti díky Nox engine vlastně vytváříme...
+[0:23:46] ...vlouké množství nějakých reskinů, nebo nějakých nových tématik, stylů, twistů, který jsme schopni potom vlastně pomocí AI vytvořených, ne vygenerovaných, ale vytvořených kreativ...
+[0:23:58] ...otestovat na reálných lidech v rámci kampaní, zjistit jak to je drahý a vlastně si řadit jednotlivý tématiky a říkat si, co se nám vlastně vyplatí dělat více.
+[0:24:07] A zase to celý, ten celý backend, kde ty stránky jsou zahostované, kdo to trackuje, kdo vyhodnocuje, to všechno běží na shared gamebackendu, už v současnosti tedy.
+[0:24:16] ...a...
+[0:24:20] ...potřeba...
+[0:24:22] ...co se týče nějakého plánu, tak hrubý plán je vlastně nějakou, že jo...
+[0:24:26] ...nějaká velká část je hotová, v současnosti vlastně Milan pracuje na dopracování nějakých jakože dalších ještě věcí a ověření, že ty věci všechny jsou funkční, tak jak mají fungovat...
+[0:24:36] ...s tím, že vlastně na začátku příštího roku bychom měli být schopni právě využít ty základy, co nám to nabízí, k nějakému jakože hromadnému...
+[0:24:46] ...zlepšení, ano, těch současných produktů.
+[0:24:49] Tak, to je teda shared gamebackend, má někdo nějaké otázky, nech skočím na ten Nox Engine?
+[0:24:56] ...na co?
+[0:24:59] ...to berte jako hodně, jakože...
+[0:25:03] ...hodně...
+[0:25:05] ...obecně.
+[0:25:07] ...tohle je in progress, takže to nemusíme teďka vlastně v rámci gamebackenu...
+[0:25:10] ...Nox Engine podporuje, když to budeme.
+[0:25:12] ...jo, jo, jo, právě Nox Engine v základu má takový jak kdyby...
+[0:25:16] ...takový jako jednoduchý věci, které vám umožňují udělat tady ty věci, jako jsou leaderboardy a PvPčko, i vlastně bez toho shared gamebackendu.
+[0:25:24] ...to bys jen vždycky po prezentaci, jako slyší celý měník.
+[0:25:27] ...jo, takže to jste schopni udělat, případně pokud byste v těch hře, měli prostě jednoduchý leaderboardy, není asi úplně vhodné hnedka jako natvrdo tlačit nějaký shared gamebackend,
+[0:25:38] jsou nějaký jednoduchý způsoby, jak to udělat, nějakým řekněme prototypovým nastavením, ten shared gamebackend je spíš ta myšlenka, že to je už trošku takový víc heavy řešení pro to produkční nastavení.
+[0:25:49] ...jo, pro to prototypování to nutně není potřeba, ale ano, Nox Engine v základu je už postavený tak, aby fungoval ať už s těma našima starýma technologiema, tak i samozřejmě tým, že je všechno přes ty naše.
+[0:27:35] který je deterministický a pro PvP hry ideálně stavěný.
+[0:27:39] Jakože ještě hraješ k čemu?
+[0:27:44] Jakože ještě hraješ k čemu?
+[0:27:53] Ve finále si myslím, že by byl problém si nechat pustit dvě verze,
+[0:27:57] jak by instance té hry u sebe na počítači hrála,
+[0:28:00] jak kdyby sám proti sobě PvP, když bys chtěl.
+[0:28:03] Mám to nějakého AI bota?
+[0:28:07] Takže si pustím dvakrát proti sobě,
+[0:28:10] když mi z toho bude hrát, potom si to nechám.
+[0:28:33] A to se zase základní hra sama řeší.
+[0:28:35] Běžte to tak, že ten Shared Game Backend nabízí základ pro ten multiplayer,
+[0:28:40] ale každá hra v tom multiplayeru dělá něco jiného.
+[0:28:44] To už si potom řeší ta vaše hra na základě nějakých předchystaných věcí,
+[0:28:47] co jí poskytne ten Backend.
+[0:28:49] Ještě posledního, ještě na ten ston.
+[0:28:52] Můžu tam trénovat AI, pro těch, které mu hrají?
+[0:28:55] Záleží, co si vedeš pod slovem trénovat.
+[0:28:58] Trénovat, jak bude zkušeně trénat?
+[0:29:01] Třeba easy hard?
+[0:29:02] No, tak to spíš jde potom o to, že například to AI jde takhle využít i k balancu té hry jako takové,
+[0:29:09] protože samozřejmě hrajete PvP hru, která by měla být nějak vybalancovaná,
+[0:29:14] ale ty dvě strany nejsou úplně symetrický,
+[0:29:16] jakože mají třeba jiný jednotky, ta mapa není úplně zrcadlová,
+[0:29:20] tak to umožňuje právě tomu třeba ten zápas, je to tam potom později napsaný,
+[0:29:24] pustit třeba 10 000x a vidět, jaký je win rate, pokud to hrají stejné AI,
+[0:29:28] a úplně stejně pak si můžeš udělat, že moje nějaké AI,
+[0:29:31] ve finále ty AI, co ovládají tohle, jsou logické stromy ve většině případů,
+[0:29:35] protože je v velké množství nějakých ifů a nějakých state machine,
+[0:29:39] což vlastně ty s tím vlastně výkuješ,
+[0:29:42] ale ta výhoda je, že ty si teda necháš třeba AI napsat nějaký ten algoritmus pro to tvoje AI,
+[0:29:47] jako MPC, a pak vlastně necháš tu simulaci běžet tolikrát,
+[0:29:50] aby si si myslel, jestli teda opravdu je třeba dvakrát silnější, než ta druhá.
+[0:29:54] A udělat si tady takhle, to, to, to, to, to, to, to, to.
+[0:29:58] Co mě dá?
+[0:30:00] Warcamp má aplikativní server?
+[0:30:16] Šel by Warcamp hrát 2v2?
+[0:31:00] No tak oni spolu komunikují skrz tu platformu.
+[0:31:05] Pohodí.
+[0:31:10] To je někdo z kouzla práci, že?
+[0:31:11] Ne!
+[0:31:13] Ok, tak jo, skočíme teda dál.
+[0:31:16] Tak, co se týče NoxEngine.
+[0:31:21] Jak to vzniklo vlastně?
+[0:31:22] Pojď vtipně, jsme měli s Čoudem spolu jedna jedničku.
+[0:31:25] Bavili jsme se prostě o tom, jak Čoudová práce se redukovala na to, že
+[0:31:30] promptuje AI a pak kontroluje jeho práci.
+[0:31:33] A že to je vlastně vtipný, ale že to je vlastně cool a tak.
+[0:31:36] No a pak jsme se vlastně bavili o tom, že třeba není nějaký engine, který by třeba fungoval líp s tím AI, než to Unity.
+[0:31:42] Třeba prostě nevím, Godot nebo něco takovýho.
+[0:31:46] No a z toho pak vlastně vznikla myšlenka, že tyjo, hele prostě, jakože, když máme prostě hub, máme spoustu věcí, co jsme si udělali,
+[0:31:55] je opravdu v dnešní době takový problém, abych si udělal vlastní engine.
+[0:31:58] A postavit si od základu tak, aby byl jak kdyby vytvořený pro dobu AI a vlastně pro to, že bude z velké části ovládanej AI
+[0:32:07] a vlastně bude fungovat v jiným nějakým jako myšlenkovým směru.
+[0:32:11] Za využití třeba nějakých jakože velice efektivních, ale náročných technologií, jako je třeba to, že ten celý engine a vlastně částečně i třeba ty hry
+[0:32:21] můžou být psaný v Rustu, což není úplně jako jazyk, kterým byste chtěli normálně fungovat.
+[0:32:27] Tak se tak nějak vzniklo.
+[0:32:28] Tak ověřilo, že je, že to možný je.
+[0:32:31] Neříkám, že to nahradí všechno, ale minimálně to má dobře na to naběhnutý.
+[0:32:39] Jsou samozřejmě věci, které je potřeba ověřit.
+[0:32:41] Ten engine není ještě úplně kompletní a hlavně důležitá věc není ověřený, jak se říká, jako v...
+[0:32:49] Life.
+[0:32:50] Life vlastně.
+[0:32:51] Jo, každopádně ve své podstatě už jenom průvod toho, že jsme vlastně udělali nějaký remakey současných her.
+[0:32:57] Takže...
+[0:32:58] Remakey konkurenčních her.
+[0:33:00] Je jeden prův.
+[0:33:01] To, že máme zaimplementovaný takový ty věci, jako jsou nějaký reklamy, nákupy, analytiky, zase za použití našich systémů a za použití cizích systémů, je jedna věc.
+[0:33:11] A samozřejmě v současnosti, a je to krok, který se bude dít dnes odpoledne, potažno zítra, je pak samozřejmě dostej nasazení v praxi.
+[0:33:19] Na telefonech spoustě lidí, na reálných sítích prostě jako Play a podobně.
+[0:33:25] Ověření, že to funguje.
+[0:33:27] Takže z nějaké myšlenky tady dvou lidí vlastně vzniklo něco během jakože fakt krátkého dobu.
+[0:33:34] Já nevím, když jsme to s Chowdem měli.
+[0:33:36] Tady v té prezentaci je napsané, že to prvé bylo 2.11.
+[0:33:39] Což mi přijde zvláštně, ale možná.
+[0:33:41] Nevím, jestli si Chowd pamatuje, jestli tam je, protože možná u Zubaře.
+[0:33:44] Ale...
+[0:33:46] Určitě to, myslím, že tak ten zubový měsíc.
+[0:33:48] To jsme jako úplně tu původní myšlenku měli.
+[0:33:51] Mezitím, myslím, že tady někde je...
+[0:33:53] No ten potom dál.
+[0:33:55] Mezitím fakt vzniklo jakože...
+[0:33:57] Raketa her. Vlastně tady 8 nějakých her.
+[0:34:00] Přes desítky nějakých reskinů.
+[0:34:03] A vlastně...
+[0:34:05] Už jste nějaký věci z toho viděli. Tady vidíte ukázky.
+[0:34:07] Vlastně Hexu.
+[0:34:09] Ukázku z toho Sektor defenzu.
+[0:34:11] To je nějakého Warcampu.
+[0:34:13] Potom dál tam ukázka jako další.
+[0:34:15] Že by byla už toho raketa reskinů.
+[0:34:17] Že byla toho raketa reskinů, ano.
+[0:34:19] Už to mu dostal přístup Bírka, takže se množství obsahu ještě zvýšilo násobně.
+[0:34:23] A...
+[0:34:25] Jinak teda co se týče potom uvnitř.
+[0:34:27] Zase.
+[0:34:29] Jsou tady nějaký trošku popis pro...
+[0:34:31] Techničtější lidi. Kdo chce fakt jako porozumět.
+[0:34:34] Stáhněte si ten engine.
+[0:34:36] Nechte si AIčkem vysvětlit nějaký části.
+[0:34:38] Projděte si to prostě víc do detailu.
+[0:34:40] Každopádně úplně v základu je, že ten engine celý se snaží fungovat víc na nějaké datové vrstvě.
+[0:34:44] Pro jiné technické lidi, tak jsme tady nějaké 2 roky zpátky se snažili rozchodit...
+[0:34:49] ...Doc a ECS na Unity.
+[0:34:52] Tak to vlastně funguje na...
+[0:34:54] Stejným myšlenkovým principu.
+[0:34:56] Akorát prostě trošku jinak.
+[0:34:58] A...
+[0:35:00] Celý to vlastně funguje na principu nějakých příkazů.
+[0:35:03] Což je super pro vlastně MCPčka, který ty příkazy se musí takhle volat.
+[0:35:07] Máme deterministickou simulaci té hry.
+[0:35:11] Takže máme nějaký jasný pevný tyk, který se děje.
+[0:35:14] To je super pro ty PVPčkové věci.
+[0:35:16] Je to super pro i fyzikální věci.
+[0:35:18] A pro nějakou jako replikovatelnost toho stavu.
+[0:35:22] Celý by...
+[0:35:23] Celý by...
+[0:35:24] Celý to vlastně funguje tak, že ten stav a ta hra je vlastně jenom jako správně zabalený množství dat.
+[0:35:30] A tři plně nějaký reskiny a podobně jsou vlastně...
+[0:35:34] Jsou vlastně jako kdyby jenom další data.
+[0:35:36] Který jako upravují ten stav té hry.
+[0:35:39] To ECS jako takový vzáklad prostě znamená, že je to prostě jako...
+[0:35:46] Jednoduše popsané, že jsme prostě schopni dělat jako...
+[0:35:49] Věci v trošku jiným měřítku.
+[0:35:52] Ve smyslu prostě v Unity to vždycky.
+[0:35:53] Takhle tlačilo, že hele, bum, máte tady 50 tisíc jednotek a všechny fungují.
+[0:35:57] Nezávislé na sobě.
+[0:35:58] Tak prostě takhle.
+[0:35:59] Jo, asi jednodušejiště techničtější rozhodnutí je trošku takový dal.
+[0:36:03] Co se týče nějaké grafiky, tak vlastně využíváme normálně...
+[0:36:09] Vlastně renderer, který běží jenom na Rustu.
+[0:36:12] Ale je to vlastně jenom jak klasicky knihovna.
+[0:36:14] Maintinovaná jako open source.
+[0:36:16] A vlastně jsme schopni podporovat prakticky všechny grafický enginy.
+[0:36:21] Ať už je to prostě Metal, Vulkan, Daytree.
+[0:36:22] WebGPU.
+[0:36:24] Hry na web se vlastně balí jako WebAssembly.
+[0:36:27] Takže jsme vlastně schopni z jednoho nějakého source codu potom mít zabalený relativně jako co nejvíc optimalizovaný v formě nějakých platformových částí.
+[0:36:38] Plus samozřejmě velká část toho engine je postavená na základě source codu našeho Noxe.
+[0:36:43] Nějakých dalších skriptů, který jsme třeba používali.
+[0:36:46] A i ten samotný engine je dal rozšiřitelný i takovou formou plug-inu.
+[0:36:51] Jako plug-inu.
+[0:36:52] A taky nějaký extension, který si tam můžete dodělávat vlastně.
+[0:36:57] Zjednodušeně to je.
+[0:36:59] Jeden kód funguje na webu, Androidu, počítači.
+[0:37:02] Jste schopni jedním promptem vytvořit hru rovnou i distribuovat.
+[0:37:06] Všechno vám tam funguje.
+[0:37:08] A z pohledu toho, že vás prostě promptujete, tak vy nemusíte prostě řešit přesně tady to, jaký to má používat rendering engine.
+[0:37:16] Na čem to má postavený.
+[0:37:17] Jakým to má být jazyků.
+[0:37:18] Jak má být strukturovaná ta hra.
+[0:37:20] To všechno vám poskytuje ten engine.
+[0:37:22] Jako?
+[0:37:23] Kdyby to bylo na PKčku, může to někdo zase zekontrolovat, nebo jsou tam nějaký takový dvě věci?
+[0:37:28] Nějaká základní ochrana tam je, ale ještě to není úplně, že to dodělám.
+[0:37:32] Mám spíš otázky.
+[0:37:33] Má to hlavně něco takového?
+[0:37:35] Jo, tak určitě.
+[0:37:38] No taky že...
+[0:37:39] Pomohli to výkonu, nebo tak něco?
+[0:37:40] No tak samozřejmě, tohle vždycky nějak omezuje ten výkon.
+[0:37:43] To jo.
+[0:37:44] No ale nehledně, samozřejmě na to, že nějakou obfuskaci tam můžeme mít, ale taky není dokonal.
+[0:37:51] To vždycky má nějaký zábrany.
+[0:37:54] Protože pokud ten telefon má být schopný rozpoznat, co ta hra má být, tak to samozřejmě vždycky jde nějak zengineernout zpátky to, co to bylo.
+[0:38:01] Takže každá obfuskace jenom zpomaluje to, jak se k tomu ten nějaký útočník dostane.
+[0:38:05] Asi by bylo dobré, prostě, jestli je ta hranice správná.
+[0:38:09] Když to přeženeš, tak vlastně ono stejně neskatí to.
+[0:38:12] Jak jste viděli SRA, tak každý ti to dneska dokáže prostě nějakým způsobem otevřít.
+[0:38:17] A asi myslím, že vlastně to, že on má tu appu, tak to nic neznamená.
+[0:38:22] Ještě dneska už prostě, jo.
+[0:38:24] To bylo koukníčko.
+[0:38:26] No, vlastně, to je tak.
+[0:38:28] Já jsem zeptal, jak se věděli, že nedělá nejvlastně, teda?
+[0:38:31] Jo.
+[0:38:32] OK.
+[0:38:33] Jo.
+[0:38:35] To je takový trošku soupis, soupis nějaký jako rozdíl mezi jinými.
+[0:38:41] Ty ještě nevím, jak to je.
+[0:38:42] Já jsem nevím, jak to je s tím enginem, ale ten je asi za mě nějak extra důležitý.
+[0:38:45] Tady ten základní nějaký paradigma toho, že teda vlastně cokoliv, co se vlastně jak kdyby děje v tom enginu, je prostě nějaký příkaz.
+[0:38:54] Takže ty úplně stejně, jak vy to můžete dělat, tak to může vlastně dělat ten agent, jo.
+[0:38:58] Takže ten editor, který k tomu je, protože k tomu je i klasický prostě editor, tak vlastně kdyby není potřeba používat.
+[0:39:05] Protože vlastně cokoliv, co vy potřebujete přes ten editor udělat, tak ten agent jde schopný udělat bez toho editoru, jo.
+[0:39:10] Takže zase tím se trošku vytváří nějaká trošku, nějaký jiný přístup k tomu, jo, že v Unity jste schopni klidně důpracovat do Unity.
+[0:39:16] No tak otevřu Unity editor a jdu něco dělat, doklikám to po něm.
+[0:39:19] Tady jste vlastně schopni od nuly po hotovou distribuovanou hru to udělat bez toho, abyste ten engin nikoliv otevřeli.
+[0:39:25] Nebo ten editor nikoliv otevřeli. Takže ten engin může běžet nějakým na pozadí.
+[0:39:28] Ale úplně stejně, si naopak můžete ten editor otevřít a dělat nějaký jako finishing touches přímo v tom editoru, ale taky za pomocí AI.
+[0:39:37] Například toho, že si vyberete nějaký konkrétní element, to jste tam viděli, jak jsem tady pouštěl to videjko od toho čouda, tak dodával pozory na to, co je reálně v tom videu.
+[0:39:46] Tak tam byla vlastně ukázka toho, že vy si vyberete vyloženě element vašeho UI, řekněte, že to je potřeba nějak upravit, nebo že tam je potřeba přidat.
+[0:39:52] A vlastně je integrovaný asistent i přímo do toho enginu jako takovýho.
+[0:39:56] A...
+[0:40:02] Tak. Jo, zase ta výhoda, proč, protože ta výhoda tím, že my tam máme vlastně expoznutý to MCBčko, tak vlastně jak kdyby to AIčko nemusí ty hry testovat, nemusí si ověřovat tu svoji práci nějakýma screenshotama, automatizacema kliků a podobně, což jsou věci, které trvají čas, zabírá to něco.
+[0:40:21] On je vlastně schopný si to celé vlastně vytvořit, ty test cases a vlastně testovat si ty test cases.
+[0:40:25] A vlastně testovat si to jako celý vlastně automaticky. Jo?
+[0:40:29] Takže zase to prostě snižujeme plnoštví kroků, snižujeme náročnost na ty kredity a i na nějaký prosto prostě prochybu.
+[0:40:36] Tam těch 2200 tokenů na to, to je na to testování?
+[0:40:43] No to je...
+[0:40:44] Na ty MCP?
+[0:40:45] No tak to je jakože, že jo...
+[0:40:48] Jako kdyby...
+[0:40:51] Jak to popsat?
+[0:40:53] Zase, to stejné jak se skillama, když máte jak kdyby nějaký MCPčko, tak to MCPčko je prakticky jenom jakože jinak zabalený jako skill.
+[0:41:04] Takže v moment, kdy máte obrovský MCPčko, který má spoustu věcí, tak on to zase žere ten context window.
+[0:41:10] Jo? Zase to prostě nějaká další informace, který ten AIčko musí načíst.
+[0:41:13] Tady ta výhoda je, že ten vlastně jako... ten server je jako velice kompaktní a nežere právě ty...
+[0:41:21] ... ten context window.
+[0:41:23] Což je právě jeden z těch důvodů, který vlastně by třeba do budoucna umožňoval ty hry buď to vyvíjet, nebo úplně celý dělat i na nějakých třeba slabších AIčkách.
+[0:41:33] Jo? Protože třeba ty open source AIčka dost často právě trpěj hlavně na to, že jste... že mají prostě nižší contextový okno.
+[0:41:41] A nebo dokonce na AIčkách, který jsou lokální. Protože, že jo, na takovýhle laptopů, jak mám já, tak sice rozjedete nějaký model, ale většinou budete capnutý na třeba 32 až 64 tisíc tokenů.
+[0:41:51] Což je docela málo, pokud by vám mělo 100 tisíc stov vzít 26 kg, jo? Protože proto je i tady ta kompaktnost toho celého systému jako výhoda.
+[0:42:00] Tak, tady vidíte ten editor, ten je samozřejmě, on teda už je trošku vypadá zase taky trošičku jinak, ale vypadá takhle jako, že v základu, když se to dělalo, tak byl cíl to udělat aspoň trošku nějak připodobnit Unity.
+[0:42:11] Ale samozřejmě jako nevnímal bych to tak, že je to prostě jako druhý Unity. Ten způsob, jak se s tím pracuje je prostě jiný. Jo? Je to prostě jiná myšlenka.
+[0:42:20] Ale je to tak udělaný, že jsou ty věci aspoň pojmenovaný tak zhruba stejně, jak by byly pojmenovaný v Unity, aby to pro nás bylo aspoň trošku nějaký jako přirozený, jo?
+[0:42:29] Že jsou nějaký hierarchie, jsou nějaký inspektory a podobně, no nějaký playmode a tak. Ale vlastně není to úplně ani pokus být 1 k 1. My nechceme být 1 k 1.
+[0:42:40] No ten cíl je jako být lepší, jo? Ne, prostě 1 k 1. Ale taky věci jako nějaký prefaby, profilery a takovýhle srandy tam jako jsou.
+[0:42:50] Tak, tady je právě ukázka.
+[0:42:54] Takže když se dávka třeba vyhodne, tak se tam pouští nějaký profile nebo tak?
+[0:42:59] No, jsi schopný si to napíchnout, jo.
+[0:43:02] Vyžádáš si to?
+[0:43:03] Mhm.
+[0:43:05] Tady je pak právě ukázka toho, co se vlastně dělalo, když se vlastně vyvíjel nějakej ten Warcamp, jo?
+[0:43:12] Že vlastně teda dělal se nějakej test vlastně teda toho balancu, takže se pustilo 200 vlastně zápasů.
+[0:43:19] Ta výhoda, že ty zápasy běží vlastně zase bez té grafické vrstvy, jo?
+[0:43:24] Protože se všechno, že jo, děje deterministickým vlastně už jak kdyby, v tomto svým způsobem přednevíme podle toho seedu, jaký bude výsledek, jo?
+[0:43:31] Takže on se vlastně uděje.
+[0:43:33] A jsme schopní potom vlastně si teda napočítat, že jo, že levá strana do 112 na 98, že tam samozřejmě nějaká úroveň náhody, jo?
+[0:43:44] Což je asi jako v pohodě, jo? Víme třeba jak dlouho ty zápasy trvaj.
+[0:43:47] Jo?
+[0:43:48] Takže si můžete představit, že kdyby tohle bylo na úrovni třeba prostě nejmechafortresu, jo?
+[0:43:52] Který není v současnosti deterministický, jo?
+[0:43:54] Ta náhoda tam hraje nějakou větší roli.
+[0:43:56] Tak vlastně byste přesně byli schopní takhle si to pustit a spočítat na základě nějakých třeba prostě parametrů, kolik trvají zápasy, jo?
+[0:44:04] A nemuseli byste to fakticky jako simulovat, fakticky nechat běžet, aby vlastně tam zakomponovali tu náhodu.
+[0:44:10] Ale vlastně byste to byli schopni jako výrazně rychlejiž jako takhle proletět.
+[0:44:18] Já jsem taky nebyl deterministický, když by se mu to krásně hodilo, aby byl.
+[0:44:22] No a právě týpeček se ptal, že to jako máte dělaný, on je vlastně Slovak, jo?
+[0:44:26] Takže přesně vlastně říkal, že to by bylo asi fajn, kdybyste to měli deterministický.
+[0:44:31] Já říkal, no fajn by to bylo, ale nemáme, jo?
+[0:44:33] Takže samozřejmě pro nějaké balancování, zkoušení nějakých nových myšlenek je to prostě super, že jste schopni si to takhle jak kdyby zautomatizovat.
+[0:44:45] Nějaké jako, že hotswapy, jo?
+[0:44:47] Jste schopni vlastně i za chodu, jedna věc, kterou si sižmenete oproti Unity, furt se to nemusí složitě rekompilovat.
+[0:44:54] Ty rekompilace, když se dějou, tak jsou velice krátký.
+[0:44:57] Jste schopni si ty věci upravovat i třeba za chodu a jak kdyby je to prostě taky jako víc přívětivý, než prostě když pracujete s Unity.
+[0:45:07] A zas výhoda, ten agent je schopný tohle dělat taky.
+[0:45:09] Takže můžete tedy říct, hele, teďka prostě jdeš polišovat nějakou část hry, hraj to furt dookola, opravuj to, dokud to vlastně nebude podle nějaké mé představy, třeba.
+[0:45:17] Jak už jsem říkal, nějaké jako reskiny jsou vlastně jenom jako složky s nějakýma informacema o tom, jaký mají být nějaký jiný asety použitý, nějaký jiný barvy, nějaký mechaniky a podobně.
+[0:45:33] A vlastně můžou žít společně.
+[0:45:37] Je to takový trošku...
+[0:45:39] Ne úplně, ale to je trošku podobně, jak fungovala pro lidi, co jsou ve firmě D.I.L.E. Game Factory, co ještě v mergerech.
+[0:45:46] Taková myšlenka, že máte in place replacement těch asetů.
+[0:45:52] Prostě trošku jinak, než fungují teďka reskiny, protože teďka každá hra má vlastní branžku a nejsou kompatibilní, musí se mezi nimi mergeovat.
+[0:46:00] Teďka to vlastně běží všechno z jednoho místa.
+[0:46:02] Ta myšlenka zůstává s těmi reskiny.
+[0:46:05] Yes.
+[0:46:07] Ehm...
+[0:46:09] Pak tady jsme znovu ten gauntlet zopakovanej, který v praxi...
+[0:46:13] Který v praxi vlastně teda znamená, že vy máte nějakého buildera, nějakého kritika, nějaký verdict a tu opravu.
+[0:46:19] Jo, a to je vlastně to kolečko, to jsme si říkali. Něco někdo postaví, někomu to skritizuje, udělá se ten verdict, jestli to teda OK, nebo není to OK, musí se to opravit.
+[0:46:27] A...
+[0:46:28] Takhle to prostě jede do kolečka. Jo.
+[0:46:31] To jsme si vlastně vždycky říkali.
+[0:46:33] Tady máte nějaký ty remakey, remakey těch her.
+[0:46:37] Ehm...
+[0:46:38] Kdybychom to prodávali, tak bychom to samozřejmě prodávali na statických obrázcích, protože ty vidíte, tyhle jsou skoro úplně stejný.
+[0:46:43] Samozřejmě když už se to potom hejbe, to úplně identický třeba není.
+[0:46:47] Jo.
+[0:46:48] Ale je to samozřejmě všechno otázku nějakého poliše.
+[0:46:51] Do tady tohohle stavu, to vlastně oboje by bylo dostané prakticky na 2-3 prompty například.
+[0:46:57] Jo, samozřejmě tam je napisane nějaký 127 kód toho gauntleta.
+[0:47:01] Ale...
+[0:47:02] Co se týče čistě času vývojáře, který to dělal, tak to bylo ideálně vlastně napsání třech zpráv.
+[0:47:08] Jo.
+[0:47:09] Takže samozřejmě potom, ano, dopolíšovat, že efekty jsou trošku jinak.
+[0:47:12] Jo, že tady to se chová trošku jinak.
+[0:47:14] Už by byl nějaký další krok, ale do takovéhoto hrubého stavu se dostanete jako velice rychle.
+[0:47:21] A máte nějaká potom ukázka nějakých reskinů.
+[0:47:25] Jo, ten vlastně jsme poprvé zkoušeli, jak by vypadal HEX 2D Asitama.
+[0:47:29] Tak vypadal by dobře.
+[0:47:32] Jo.
+[0:47:33] Plus samozřejmě zase, v moment, kdy vy máte to, že nějaký úsek práce pro vás dělá to AIčko,
+[0:47:38] tak zase se dostáváte do toho stavu, že vy můžete myšlenkově se přepnout do toho, že vy poskytujete nápad, nástroje, podklady a očekáváte výstup.
+[0:47:50] Takže třeba, když děláte reskin, tady tohle byl třeba reskin pro vlastně jak kdyby Mecha Fortress do zombi tématiky,
+[0:47:56] tak jsem to nedělal v tom stylu, že hele, no tak dobrý, tak já si to dělám.
+[0:48:01] Tak já si teďka udělám nějaké koncepty, pak si udělám nějaké jako postavičky, pak si udělám background.
+[0:48:08] Ne, já jsem popsal, jaký z toho má být feel, jaký z toho má být reference, k čemu se to má přiblížit
+[0:48:13] a vlastně jsem nechal ten jeden pás to AIčko vlastně udělat.
+[0:48:16] A už jsem pak případně jenom dohlaďoval ty věci, které teda vlastně jak kdyby nefungovaly nebo byly jinak vůči tomu, co já jsem vlastně popsal.
+[0:48:23] Jo.
+[0:48:24] Takže ten postup byl, že samozřejmě AIčko teda OK, zpracoval nějaký vstup, nachystalo si ten koncept, nachystalo si nějaký takový concept arty,
+[0:48:32] zkontroloval je vůči té originální grafice a když je potřeba, tak si prostě udělal ty 3Dčka, udělal si animace, buď to si je vytáhla z původních projektů, nebo si je udělal znovu,
+[0:48:42] dal to do té hry, kritik to zkontroloval vůči tomu, jak to má vypadat, jestli to fakt tak vypadá a vlastně takhle to vytvořilo tu hru.
+[0:48:49] A potom, jelikož to samozřejmě ví informaci, když já mu řeknu, hele já potřebuju balíček pro CPIčka, co jsou vlastně ty naše testy na náklady na akvizici,
+[0:48:57] tak vlastně ví, že potřebuje, potřebuje jak kdyby takovou ikonku, potřebuje takovýhle screeny, mělo by tam být tahle část hra a tahle věci a tohle všechno to vlastně automaticky udělal do toho stavu,
+[0:49:07] že já řeknu, hele já potřebuji tohle a dám potřebný kontext a za nějaký čas mi prostě vyskočí odkaz se všemi hotovými podkladami pro ten CPI test.
+[0:49:18] Tak, tady potom nějakým prostě jako další informací k tomu determinismu, to důležité pro vás je prostě to, že když se stanou stejné akce a bude stejný vstup, tak bude stejný výsledek, vždycky.
+[0:49:31] To prostě v případě unit name, pravda.
+[0:50:07] A v Plustar tak jste schopni simulovat velké množství běžících her vedle sebe i na relativně jakrbitlivém hardware.
+[0:50:15] Kdybyste měli teď pustit vedle sebe 100 Unity editorů, tak na to asi potřebujete ještě výrazně silnější počítač, že Devstar.
+[0:50:23] Takže takhle by vám to mělo všechno běžet i u vás na počítači.
+[0:50:29] Už zbytečně moc dohloubky. Jasně, to jsme si říkali, lidi můžou hrát prostě proti sobě.
+[0:50:37] Tady jsme viděli prostě jak nějakej test, 502 tahů, nebyla tam jediná odchylka.
+[0:50:41] Úplně stejně pak toho hráče je schopný nahradit i AIčko.
+[0:50:48] A díky tomu vlastně někdo postavený, tak jsme si schopni mít PvPčko ve hře prakticky úplně jako zdarma.
+[0:50:53] Díky té architektoři, jak je to postavená.
+[0:50:56] Kde to bylo?
+[0:50:58] Kde to bylo?
+[0:50:59] Kde to bylo? Běží. Běží to vlastně všude.
+[0:51:01] Už není ani pravda to, že je Android ověřený jenom na emulátoru, že to běží lutej na reálním zařízení.
+[0:51:07] Takže vlastně jsme opravdu multiplatformní.
+[0:51:10] Kůlý věc je, že třeba naše buildy na Androidu jsou třeba 6 MB.
+[0:51:14] Což je jako fajn, že jo? Když si vezmete, když vybuildíte čistý Unity projekt, tak je to 35.
+[0:51:19] Čistý Unity projekt, jo?
+[0:51:21] Takže to jde i s assetama, se vším, jsme na 6 MB.
+[0:51:24] Takže samozřejmě v moment, kdy to bude reálný produkční produkt, tak to taky budou asi pár desítek MB.
+[0:51:30] Víte, vždycky nejvíc na tom jsou prostě 2D asety, to je prostě největší bolest, jo?
+[0:51:34] Ale nějaký prostě overhead velký tam není.
+[0:51:37] Jsme schopni jít na web, jsme schopni na webu vlastně běžíme jako WebAssembly hrát, což je taky velice výkonný.
+[0:51:42] Grafika, pokud to podporuje, tak WebGPU, což ve finále v určitých verzích dovoluje i DLSS a taky pičoviny, jo?
+[0:51:49] Co se týče toho Androidu, iOSu, tak to je jasný.
+[0:51:53] Máme i nativní buildy do Macu, protože, že jo, když na tom chci pracovat já, tak si to chci, aby mi to běžlo hezky u počítači, že?
+[0:52:00] A vlastně máme i prostě ukázky, my jsme to vlastně včera tam měli v té prezentaci, obrovské množství jednotek a prostě to krásně běží.
+[0:52:08] Kdo si pak to bude chtít třeba vyzkoušet, to Tanksurvar, proč je v tom předělaný, tak taky.
+[0:52:13] Zajímavý, myslím, že je to i napsaný na jako prostě starým Androidovým telefonu, tam prostě jako raketa jednotek a ten telefon prostě krásně běží, jo?
+[0:52:20] Tady desítky ECS jednotek, vysoký prostě FPS, jo, zase je to prostě způsobený nějakýma optimalizacema v tom způsobu, jak je to jako rendrovaný,
+[0:52:32] jak je právě ta celá datová vrstva řešená v tom ECS a podobně, jo?
+[0:52:37] Teď vidíte, že jsme drželi Remake Survivora na 10 let starým OnePlusu, to je telefon, co mám a čou, ten to zdělal on, normálně na 160 FPS.
+[0:52:46] A to byly jako 2D spryty nebo už?
+[0:52:49] I to 3Dčko.
+[0:52:50] I to LEGO takhle vyžil.
+[0:52:52] A ještě jedna otázka, když tam můžeme mít tolik jednotek, tak my tam můžeme mít třeba podobné množství, třeba když máš ExaPolis, tak tam můžeš mít faktiku třeba v dálkou mapu?
+[0:53:04] Jo, jasně, není to...
+[0:53:06] V Hexu jsme na...
+[0:53:07] Jo, jo, jo, chápu, jo, jo.
+[0:53:08] ...věřím, že...
+[0:53:09] I guess, já si myslím, že to není úplně extra problém.
+[0:53:11] ...to bude ještě bake'nuty a tak dále, tady to vypadá, že máš jednotky, to znamená, že jsou to interaktivní objekty, které si tady musí dát...
+[0:53:17] Není to ověřený, ale z podstaty toho, jak je to prostě celý optimalizovaný, bych neviděl asi problému. Ale samozřejmě, to je prostě věc, která se potřeba vyzkoušet, že?
+[0:53:25] Jo, zas prostě by se tam asi muselo hrát s nějakýma level of detail, prostě optimalizacíma, které měl včera ten Šout, že jo?
+[0:53:30] Že prostě, když máte screen prostě z vesmíru, chci dívat na obrovskou armádu, prostě 100 000 jednotek, tak vy nepotřebujete mít naloudovaný high level detailový modely.
+[0:53:40] Takže máte naloudovaný malinký čtvereček a jediný, co potřebujete, aby to drželo ten determinismus, takže vám to počítá každou tu jednotku zvlášť a tu grafiku, která je ta náročná část, to vlastně počítat nemusíte, že jo?
+[0:53:50] No a když pak nazoomujete, tak to počítá zas už prostě možná nějakou menší část té hry a podobně.
+[0:53:56] Co jste řekl? Ono to počítá každou jednotku zvlášť? Nebo to dělá nějaké skupinky, no tak třeba, nevím, mám orka, takže tohle znamená 500 jednotek orka, které se chová stejně?
+[0:54:06] A nebo to počítá to každou, toho orka zvlášť? Nebo skupinově?
+[0:54:12] To mě kdo chtěl promluvit, nevím jestli, nevím jestli proto chtěl něco říct, čo, protože jsem tam slyšel někoho se odmutovat.
+[0:54:19] Jo, já si možná jenom chtěl říct, že tam v té ukázce jsem ukazoval, tak to bylo jako každej separátní, každý měl nějaké své chování, ale tady tady chlost je právě díky tomu ECS, že tam v Unity bys měl jednotku,
+[0:54:31] jako prostě objekt, který si všechno řídí sám, ale to ECS je prostě hromada dat, jako který se prostě prochází jedno za druhým a není to tak, že by se, jako v praxi to funguje tak, že každá jednotka dělá vlastní rozhodnutí,
+[0:54:43] ale prostě na pozadí dělají tak, aby to bylo efektivní, takže každá má své rozhodnutí, ale zabere to mnohem méně jako paměti a...
+[0:54:53] Ve finále, každá se chová jako individuální jednotka, ale je to udělaný prostě díky tomu, jak je to celý orchestrovaný datově, že jak kdyby ten počítač to nemusí počít, tady jak kdyby každá jednotka měla vlastní rozhodování, ale z pohledu gameplay má.
+[0:55:06] Ok.
+[0:55:07] Tam se počítají nějaký vektory a tak.
+[0:55:09] Jo, to je super shit, zkomplikovaný.
+[0:55:11] To je speciální.
+[0:55:12] Super shit, zkomplikovaná matematika píčoviny, jo, jako... Tak no.
+[0:55:17] Pro nás je důležitý ten efekt, který to má a zas prostě to bylo unlocknutý tím, že tak na to nemusíme být jako nějakýho typka, co to celý svůj život studuje a prostě to jako funguje, no.
+[0:55:27] Rudá?
+[0:55:28] Jsem jistý, že nějakým z těch, že bych měl nějakou hru, kde potřebuji co je těžší, AIčka, jako by ten PC měl.
+[0:55:37] Jasný.
+[0:55:38] Tak když jako řeknu OK, tak potřebuji, že by tady nějak...
+[0:55:42] Jako ideální, ale klasická je to ústav od her, že? Tam, jestli AIčka musí být nějakou inteligenci, tak jako když řeknu potřebuji, aby AIčko byl kompetentní na tady 100, tak mi to vyhodí nějakej jako výstup a teďka jak to jako pozná i tím dohledem, jestli to uchtará opovídající,
+[0:55:56] tak já si budu to testovat rušně a zjistím, jakomu ji reagovat, jako jak nějakou...
+[0:56:01] To není pravda.
+[0:56:02] Nebo když to upevně zatočíte třeba Pathfinding, že jo? Samoposobně úplně široký AIčů.
+[0:56:06] No však to je, ale...
+[0:56:07] Jestli to umí jako to AIčko...
+[0:56:09] Zase bavíme o tom, že ať už řekněme rozhodovací strom nějakýho, nějakýho guarda v nějaké hře, kterej teda je prostě, že by měl reagovat na, a teďka ponem, ve smyslu lás do vás, že to reaguje na stín, reaguje na zvuk, kterej je reálně Path, jako, jakože Path traceovanej, reaguje prostě na všechno, co ty chceš, tak je ve finále jenom nějaký algoritmus, kde ty tady všechny tyhle věci kontroluješ, vlastně ve finále, jo?
+[0:56:35] To stejný...
+[0:56:36] Protože je to AIčko?
+[0:56:37] To je, jakoby, ten plot, napíše to AIčko tomu...
+[0:56:39] Jojojojo...
+[0:56:40] Plus, plus samozřejmě to stejný je nějakej, nějakej, jakože Pathfinding, zase jdeš nějakým stylem, nevím, A-star, nebo něco takovýho, se to optimalizeš pro tu tvou konkrétní hru.
+[0:56:50] Výhoda tady tohle je, ty to můžeš vytvořit, tu, tu logiku, a pak ji můžeš v nějakých testcasech, kde ty si vlastně budeš dál generovat nějakým kódem, ověřovat, a mít třeba jistotu, že ty uděláš tu logiku, zjistíš, kdy to funguje, máš třeba test na něj, třeba 100 místností, nebo nějakej 100 scénářů, který ta hra odehraje za tebe, a ověřeš, že si ta tvoje logika furt funguje.
+[0:57:11] Protože ty si pak třeba řekl, no, ale já bych vlastně třeba chtěl, aby třeba předtím měl tu logiku, že zvuk fungoval jenom jako distance based, jo, že prostě pokud mě došlapal 10 metrů od tebe, tak jsem ho slyšel.
+[0:57:24] Ale ta hra ti na tom funguje. A ty se za rok rozhodneš, že to chceš předělat na jako ray traceovaný zvuk, což jako v některých hry v dnešní době dělají, že fakt počítají odrazy zvuku, ale v ten moment by se ti ta logika rozbila, protože by tě třeba detekovaly i v moment, kdy jsi čekal, že by tě neměli detekovat.
+[0:57:40] Podle toho, co ty si rozhodneš jako kritik. A tohle ta hra je schopná to pro tebe jako konstantně furt testovat. Díky tomu, že je to schopný simulovat.
+[0:57:47] Takže to je ten efekt, který má vliv v nějaký designový rozhodnutí, technologický rozhodnutí, takže si to můžete takhle prostě testovat.
+[0:57:59] Tak jako automatizovaný test.
+[0:58:06] Jo, tady potom nějaký seznam. Ve své podstatě, Showdown tam potom ještě spoustu nějakých věcí dělal. Pro podstaty vývoje mobilní hry by to snad jako mělo mít úplně všechno, co potřebujete.
+[0:58:16] Samozřejmě chybí tam věci jako nesmyslný věci jako nejáme potroporu pro DLSS a tady takovýhle nesmysly.
+[0:58:23] Jo, ale proto když chcete dělat nějakou hru, tak prostě nějaký prostě particle systémy, prefaby a tady takovýhle věci, to prostě všechno má.
+[0:58:37] Samozřejmě se vzájemně může stát je, možná budete dělat nějakou niche hru, nebo máte třeba nějaký trošku větší domenový knowledge typu, že prostě Peko je zvyklý třeba.
+[0:58:46] Můžete dělat třeba nějakou drobnou věc v úpravě u spritů v Unity a chtěli by to dělat tady a nepůjde to, to je jako reálná věc, co se může stát.
+[0:58:54] Jeden z efektů toho Game Jamu bude, že vy vlastně budete všichni beta testeři toho engineu.
+[0:58:59] Řeknete nám, jestli vám vlastně něco chybělo.
+[0:59:01] Pokud vám to bude chybět, tak buď to vám toto AI dodělá na té vaší brančce a budete v pohodě a my pak vlastně už jenom s Chowdem projdeme ty vaše změny, které vy jste dělali.
+[0:59:11] A když se vám toto vzpomíná, tak tady prostě Pekovi chybělo třeba tady tahle feature v tom engineu.
+[0:59:15] Tady Kubíkovi chybělo tahle věc, nebo Kubík se tady na čem zasekl.
+[0:59:18] Proto budeme vlastně i s vámi nějak komunikovat.
+[0:59:21] A jeden z těch efektů toho Game Jamu je prostě i takové ostré nasazení, že tady prostě 15 lidí na tom také bude snažit se něco vytvořit.
+[0:59:29] A třeba tím prostě uvažujete trošku jinak, než jako my jako stvořitelé toho a zjistíme ty nějaké limity například.
+[0:59:36] Takže určitě se nebojte, když budete něco dělat a nebude to fungovat, nebo to nebude tak, jak jste si představovali.
+[0:59:41] Rozhodně dejte vědět. Jo, výhoda je, ten engine má v sobě přímo zapečený feedback systém, takže jste schopni to feedbackovat nám přímo.
+[0:59:51] A tady potom ukázka, co vlastně nějak vzniklo za ten nějaký necelý měsíc, i samozřejmě toho vývoje jako takovýho.
+[0:59:58] Takže máme Workcamp, což je takový účel.
+[1:00:00] Tady takový kdyby od vůdu inspirovaný, oni tomu říkají Tribal Clash, prostě máte...
+[1:00:05] Tribal Rush.
+[1:00:06] Tribal Rush.
+[1:00:07] Máte prostě dvě strany, vybíráte nějaké schopnosti, stavíte si takový městečko a kdo toho druhého převálcuje, tak vyhrál.
+[1:00:14] Takovej 3D Age of War, nějaký komplexnější moderní Age of War.
+[1:00:20] Pak máme Hexapolis, který je předělaný z našeho source code klasického unitářského projektu.
+[1:00:25] To stejný Sector Defense. Máme Sector Defense potom vlastně v nějakých dalších vizuálech.
+[1:00:30] To stejné máme udělaný.
+[1:00:31] Mergee máme předělaný do toho nového systému.
+[1:00:33] I Merge Master máme předělaný do toho systému.
+[1:00:35] Plus už máme i vlastně kdyby novou generaci ještě trošku jinak fungujících mergerů.
+[1:00:40] Chouz potom vlastně dělal i ten Tank Survivor, kde vlastně tady vidíte ukázku i Tank Survivora udělanýho v 3Dčku pomocí LEGO kostiček.
+[1:00:48] A já jsem potom ještě dělal takovou ukázku, takového King Shot gameplaye, který jde taky potom dělat.
+[1:00:55] Jo.
+[1:00:56] Pro vás toto znamená je možná nějaký prův toho, že opravdu ty hry na tom udělat jdou.
+[1:01:00] A pro vás samozřejmě pokud jste třeba chtěli už dělat, nevím, trošku tweeknout Sector Defense nebo udělat něco podobného jak Hex, tak jste možná můžli vycházet už z toho, co je hotový.
+[1:01:10] Že nemusíte dělat to od začátku.
+[1:01:12] Ještě fun fact, jak tam jsou ty tematiky.
+[1:01:15] Jsme dělali nějaký CPI testy a nejlevný na akvizice vyšel ten Doodle Defense.
+[1:01:21] Ten kreslený karton.
+[1:01:23] Je to tak.
+[1:01:26] A jak udrubě nejlevnější byl ten Lego.
+[1:01:28] Je to tak, je to tak.
+[1:01:30] Jak moc rychluje z práci, to asi...
+[1:01:34] ...nextra potřeba.
+[1:01:36] Rok 2026 byl experiment.
+[1:01:40] Teď vlastně ještě do konce roku, když vy budete vlastně pracovat na tom k jamu,
+[1:01:44] tak já vlastně ještě budu právě dodělávat tady ty finální testy toho, abychom si objeřili, že to je viable cesta, že nás nic nepojebe v realitě, v nějakým reálním nasazení.
+[1:01:53] Ať je to potom právě připravený pro nějaký test.
+[1:01:55] Ať je to potom právě připravený pro nějaký test.
+[1:01:56] Takže je to tak, že já mám nějakou tu myšlenku, že samozřejmě pokud se nám v tom bude vyvíjet dobře, uvidíme, že ta efektivita v tom stoupá, že držíme tu nějakou kvalitativní křivku,
+[1:02:04] a že jsme schopni případně jít s tou kvalitou těch her ještě dál, díky tomu, že na to máme víc času,
+[1:02:08] tak samozřejmě asi vidíte, že by bylo jako velice výhodný v tom prostě ty hry dělat.
+[1:02:15] Když to samozřejmě bude... když ta teorie se ověří a bude fungovat i v praxi.
+[1:02:19] Tak.
+[1:02:23] Co se týče nějakého startu.
+[1:02:26] Já potom hodím, nebo už jsem házel, ale určitě hodím PDF, kde jsou vlastně všechny údaje.
+[1:02:32] Vy to PDF vezmete, mrnete ho svýmu AI, vaší preference, a to by mělo udělat prakticky, co všechno potřebujete.
+[1:02:39] Jednoduchá věc ale je, stáhnete si prostě to repo toho engine, pak máme ještě jedno repo, kde jsou přiděleny ty hry.
+[1:02:48] V praxi vy potom na tom game jamu vlastně budete pracovat tak, že budete mít vlastní repořitář,
+[1:02:53] nebo vlastně pozvat vlastní brančku na Nox Engineu.
+[1:02:55] Tak.
+[1:02:56] A takhle budete vlastně fungovat.
+[1:03:00] Jo.
+[1:03:01] S tím, že vlastně, abyste si mezi sebou nedělali bordel, ale abyste mezi sebou případně mohli ty věci přejímat.
+[1:03:06] Jo.
+[1:03:08] A jinak k tomu návodu potom je jako, že všechno v ostatní.
+[1:03:11] Vůbec se nebojte tady toho, že budete muset pamatovat nějaký příkazy, že se editor pustí, tečka, run, sh.
+[1:03:17] Řeknete AIčku, pust mi ten editor, no vám pustí.
+[1:03:20] Jo.
+[1:03:21] Takhle.
+[1:03:23] A, a, a.
+[1:03:25] Povídej.
+[1:03:26] To je jenom takhle, můj poznatek s tím, jak jsem s tím pracoval, tak vlastně jo, snažili jsme to udělat, aby se v tom editoru dalo všechno dělat.
+[1:03:33] Ale jako v praxi, pak když jsem předělával nějaký hry, nebo třeba něco tweakoval, zkoušel, tak vlastně mě ten editor byl více měnat, abych jako rychle viděl tu hru.
+[1:03:42] Ale ty věci v tom editoru jsem jako skoro nevyužíval, protože ten agent to dělá všechno jako rychlejce.
+[1:03:47] Hm.
+[1:03:48] A líp, než já, když bych tam vytvíkával.
+[1:03:50] Takže jako ta možnost tam je, ale v praxi si myslím, že většina lidí to fakt stejně používat nebude.
+[1:03:55] Jo, běžte to spíš jako, že to je framework už předchystaných věcí, framework rozhodnutí a těch správných postupů, které využíváte k dosažení nějaké vaše cíle.
+[1:04:05] Ne, že nutně to máte jako nový Unity, jo.
+[1:04:08] Prostě v momenty, kdy to budete se snažit použít jako Unity, tak to za mě bude furt lepší a efektivnější, ale ne tak moc, jak by mohlo být.
+[1:04:17] Tak.
+[1:04:20] Jediným co, na co by ten editor mohl být fajn, je třeba nějaký fajn tweakování UI a podobně.
+[1:04:25] To tam je potom jako fajn, že si už můžete s tím příložně počítat, s tím výložně komunikovat s kontextem toho, co vy vlastně vidíte v tom editoru.
+[1:04:33] Co to jako fajn.
+[1:04:34] To, to vám s tím určitě to ajíčko taky jako pomůže.
+[1:04:39] Co se týče potom vlastně, co se týče potom toho, když budete vlastně připravovat ten build.
+[1:04:45] A já jsem vlastně potom dal možnost v rámci toho jamu odevzdát tu hudbu.
+[1:04:47] Prakticky v jakémkoliv formatu budete chtít.
+[1:04:52] Ať už apkčko nebo webbuild.
+[1:04:54] V základu ta apka počítala s tím, že to budou webbuildy.
+[1:04:57] Jo, abyste si to mohli jednoduše třeba i vy všichni zahrát přímo na té stránce toho jamu.
+[1:05:03] Jo, jako embednutou apku.
+[1:05:05] Ale ještě tam dáte jako apkčky, tak si to prostě vyzkoušíme.
+[1:05:07] Zase, když budeme řešit, že potřebujete tu věc udělat tak, jak to uděláte.
+[1:05:13] No ale prostě to napišete tomu ajíčku, ať vám nachystá build.
+[1:05:16] Tak.
+[1:05:17] A ideálně ho nahraje na ten už web.
+[1:05:19] Jo, protože k tomu máme přístup.
+[1:05:21] Kdo z nějakých důvodů to bude si chtít vypsát sám, tak tady máte i napsaný command, který tím docílíte taky.
+[1:05:26] Jo, ale jakože, nevím proč byste to dělali.
+[1:05:29] Já jsem ten command co ani nikdy nepsal já ručně tady tohle, jo.
+[1:05:31] Takže to můžete.
+[1:05:33] Jinak tady potom je ten vodkraz na ten web.
+[1:05:35] Já to taky pošlu zase jako separátní ještě dokument, který vám popíše, jak se tam přihlásíte.
+[1:05:41] Kde si vezmete ten token, který dáte tomu ajíčku, aby on s tím mohl interagovat.
+[1:05:44] A takhle budete fungovat vlastně.
+[1:05:46] V praxi to funguje tak, že vy se na ten web dostanete.
+[1:05:51] Já se teďka nepamatuji jak.
+[1:05:53] Ale nějak to funguje.
+[1:05:57] Já už jsem tam přihlášený, no.
+[1:05:59] A prostě potom takhle tady vidíte.
+[1:06:01] A tam vlastně založíte účet.
+[1:06:03] Ano, vy si vypílíte účet.
+[1:06:05] A normálně se tam potom jako zapojíte.
+[1:06:07] Jo.
+[1:06:09] Takže.
+[1:06:11] Tak tomuhle.
+[1:06:13] Ten kód Jamu mě kde?
+[1:06:15] Kód Jamu dostanete s tím přístupem.
+[1:06:17] To je právě jediná taková ochrana, aby na tom nelezli cizí lidi.
+[1:06:20] Kdyby se náhodou tam nějak někdo dostal.
+[1:06:22] Ta webovka samozřejmě není indexovaná, takže jediný způsob jak se tam dostat je, že by někdo uhodl adresu tohle.
+[1:06:29] Taky robot kryt.
+[1:06:31] Tak samozřejmě, jo.
+[1:06:32] To právě může stát samozřejmě.
+[1:06:34] Ale proto tam je ten kód, který vlastně vy dostanete, abyste se tam dostali.
+[1:06:38] Co se týče potom, ten Nox Engine má i svoji jako kdyby webovou verzi.
+[1:06:46] Nebo ne webovou verzi.
+[1:06:47] Tak kdyby svoj web.
+[1:06:54] Jo.
+[1:06:55] Kam vy se tak vlastně dostanete.
+[1:06:56] To je noxengine.noxgames.ai.com
+[1:07:00] Tady jsou nějaké takové jako cloudový funkce.
+[1:07:03] Semka se dostanete úplně jednoduše.
+[1:07:06] Chce to po vás, abyste jim dali jako.
+[1:07:08] Mně teda, jo.
+[1:07:10] Abyste mně dali váš jako firmní e-mail.
+[1:07:13] Takže e-mail, co vám končí na zavinářnoxgames.com.
+[1:07:16] A já vám na ten e-mail pošlu potvrzovací kód a tím se přihlásíte.
+[1:07:19] Takže vlastně tím je zařízený, že jsem dostal jenom lidí, co mají přístup na noxácký e-mail.
+[1:07:23] A vlastně tady potom vlastně vidíte všechny buildy.
+[1:07:26] Herky, které jsou vybuilděné.
+[1:07:28] Pomocí cloudbuildu, protože máme setupnutý, že nemusíte nutně buildit u sebe.
+[1:07:32] Ale vlastně tak, jak se teďka buildí přes Team City, tak je vlastně podobná služba rozjetána Devstaru a buildí se to tam.
+[1:07:37] Je tady pak ta knihovna vlastně všech těch asetů, který máme.
+[1:07:41] Je jich tady snad něco přes 396 tisíc.
+[1:07:44] Takže asi najdete, co potřebujete doufám většinou.
+[1:07:47] Minimálně pro nějaký prototyp.
+[1:07:49] Plus samozřejmě v tomhle umí hledat to AIčko.
+[1:07:52] Záložku editory neřešte.
+[1:07:55] My máme jakože do budoucna nachystaný, že si ten editor budete moc nainstalovat.
+[1:07:58] Nebudete muset řešit právě tady nějaký source kody a píčoviny.
+[1:08:02] Pak je tady záložka na ty feedbacky.
+[1:08:04] A je tady potom i záložka do budoucna.
+[1:08:08] Vlastně tam je nachystaná i taková Firebase distribuce.
+[1:08:10] Přímo v rámci toho systému.
+[1:08:12] Aby vlastně se pušovalo přímo k nám na telefon.
+[1:08:14] Nemuseli jsme tady řešit nějaký produkt od Firebase kvůli takové píčovině.
+[1:08:18] Tady je nějaký návod.
+[1:08:24] Tak, jak jsem říkal.
+[1:08:26] Na ten gem nutně nepotřebujete ten backend.
+[1:08:28] Ten gem v sobě je nějakou základní náhradou, jak kdyby má.
+[1:08:32] A plus, já vám vlastně ještě budu ukazovat, jak jste případně schopni si třeba i nějakou malinkou věc,
+[1:08:38] co i kdybyste chtěli tu hru si zahostovat na web, jak můžete udělat.
+[1:08:46] Tipy na gem.
+[1:08:50] Ideálně, když budete něco dělat a bude to nějak blíž skoně čemu, co už vlastně hotový,
+[1:08:54] tak to použijte trošku jako...
+[1:08:56] Tak to použijte trošku jako...
+[1:08:58] Tak to použijte trošku jako...
+[1:09:00] Takový výchozí vod.
+[1:09:02] Využivejte ty nástroje jako prostě to simulování.
+[1:09:04] To, že vlastně jste schopni to definovat, všechno pomocí nějakých dat.
+[1:09:07] Všechno se bavte s tím AIčkem.
+[1:09:09] On ví, měl by mít pomocí těch skillů naučený ty správný věci, který by to jako mělo dělat.
+[1:09:17] Vlastně vy jste ani...
+[1:09:19] Když mu to řeknete vědomě, hele, použijí na to prostě Gauntlet Loop, tak on to udělá.
+[1:09:23] Ale i když mu to neřekne, tak je velká šance, díky tomu, co je to vlastně všechno v tom engineu zadokumentovaný,
+[1:09:28] že to udělá i vlastně jako sám. Už jenom z té podstaty, že pracuje tady s tím nástrojem.
+[1:09:35] Tak.
+[1:09:37] Umíte česky, ne?
+[1:09:39] Umíte česky.
+[1:09:41] Říkám, stojí to na...
+[1:09:43] Celý to stojí na základu jako jazykovýho modelu.
+[1:09:46] Jakýhokoliv ty si vybereš, požívá ten, co ty máš.
+[1:09:49] Takže když mu budeš psat korejsky, tak bude mít i korejsky.
+[1:09:53] Takže fun fact, já bych to tady jenom říkal, ale jeden ze způsobů optimalizace usg tokenu je umět čínsky.
+[1:09:59] Jo, protože stejné množství textů v angličtině vs. číňštině je zhruba poloviční.
+[1:10:04] Takže jsou i skilly, které překládají vaše prompty do číňštiny a dávají potom jakože do...
+[1:10:11] Není tam trošku to?
+[1:10:13] Co?
+[1:10:14] Jakože ten překlad nemusí být úplně...
+[1:10:17] No, tak samozřejmě, jo, ano. To asi nebude úplně perfecto,
+[1:10:20] ale jako je prostě realita taková,
+[1:10:22] že číňani mají...
+[1:10:23] Defaultně, oni mají takový...
+[1:10:25] Když jste někdy hráli Age of Empires, tak oni mají prostě národní buff, že prostě mají levnější AIčka.
+[1:10:30] Protože mluví číňsky.
+[1:10:31] Takže je jako štipný, štipný point.
+[1:10:34] Hlavně mají kýpný space se všema majitelma AI, které nejámejí AI.
+[1:10:39] Ano. To je druhej buff.
+[1:10:42] Tak, a poslední věc, která...
+[1:10:44] Kdo se dneska já podíváme, já mám nějakou ještě tady něco ohoďku.
+[1:10:50] Je teda tady...
+[1:10:52] Ekta...
+[1:10:53] Uděláme.
+[1:10:58] Já to nejdřív projdu a pak postupně si ty věci zadáme,
+[1:11:01] protože nevím jestli teda to AIčko stíne všechno doďat,
+[1:11:03] ale ať prostě vidíte, jsme si slyšeli, co všechno tady je.
+[1:11:06] Tady třeba taková krásná ukázka, když se vlastně dělali tady ty...
+[1:11:10] Mergery.
+[1:11:12] Mergery vlastně z LEGA.
+[1:11:15] Tak to nebyla zrovna ukázka jako dobrýho promptu,
+[1:11:18] ale vidíte, že díky tomu engine to vlastně stejně fungovalo.
+[1:11:22] A já jsem vlastně...
+[1:11:24] Jediný co jsem řekl, hele máme jako merger hry,
+[1:11:27] já bych chtěl mít LEGů,
+[1:11:29] chtěl bych, aby to byly individuální kostičky,
+[1:11:32] aby se to nějak hezky animovalo,
+[1:11:34] a jediný co jsem překládal jako referenci byly dvě fotky LEGO krabic od Jirky.
+[1:11:39] Takže reference pro tenhle projekt byla fotka krabice.
+[1:11:43] A reálně ano, to jedno autíčko, ten autobus, to tam je fakt jako...
+[1:11:48] Jak kdyby to bylo z té fotky.
+[1:11:50] Jo.
+[1:11:51] A vlastně se tím, že to používalo ten engine,
+[1:11:53] tím, že to používalo v základu tu Gauntletovou loopu,
+[1:11:57] tak se to vlastně jako dopracovalo k nějakému stavu,
+[1:11:59] který vlastně za mě byl napoprvé vlastně schvalitelný.
+[1:12:03] No.
+[1:12:05] Eee...
+[1:12:07] Tady je potom taková jako ukázka,
+[1:12:09] já nejsem úplně nějaký extra fanoušek tady jako sdílení přímo promptů.
+[1:12:13] Mně to přijde, že to potom jako hrozně limituje nějakou kreativitu,
+[1:12:18] ale spíš, když se na to potom podíváte,
+[1:12:20] tak vlastně jsou tady ty všechny věci,
+[1:12:22] který by ten prompt vlastně, kdyby měl mít,
+[1:12:25] pokud chcete pracovat jako s tím Gauntletem.
+[1:12:27] Jo.
+[1:12:28] Zase prostě dáváte mu, co je cíl,
+[1:12:30] co je pro vás nějaká ta laťka takový,
+[1:12:32] takže to je vlastně teda už dobrý.
+[1:12:34] Jo.
+[1:12:35] Jaký dáváte reference, co to má dělat.
+[1:12:37] Jo.
+[1:12:38] A že tam jsou třeba nějaký stropy a podobně.
+[1:12:40] Jo.
+[1:12:43] Pak jsme se...
+[1:12:45] Ještě tam tady. Jo.
+[1:12:47] Eee...
+[1:12:49] Pak jsme se vlastně bavili o tom konceptu toho blockoutu,
+[1:12:52] kdy to vlastně včera zmínil Čout,
+[1:12:55] že to je jeden ze způsobů, jak vlastně iterovat na nějaké videosceně,
+[1:12:58] bez toho, abyste museli platit za 30 milionů tokenů CDNC.
+[1:13:03] A ta základní myšlenka je, že vy vlastně,
+[1:13:05] pomocí toho, že AIčko je schopný pomocí MCPčka ovládat Blender,
+[1:13:09] tak vy vlastně řeknete, hele, já budu dělat scénu prostě čehokoliv,
+[1:13:15] udělej mi to prostě jako v blockoutu,
+[1:13:17] což je prostě jako nějaký prostě kript,
+[1:13:19] kvádry, takové úplně základní primitivní tvary,
+[1:13:21] náanimuj mi to, jo, nějakým konkrétním jako scénářem.
+[1:13:25] On to nějak udělá a třeba řeknete,
+[1:13:27] hele, ale já jsem chtěl, aby to bylo úhel z levýho pohledu,
+[1:13:31] aby tady ta část byla větší,
+[1:13:34] aby ta kamera pak třeba nějak proletěla mezi těma objektama a podobně.
+[1:13:37] Ono to upraví tu animaci a vlastně iterověte nad jako věcí,
+[1:13:42] která je iterovatelná na úrovni toho, že je jako jasně definovaná.
+[1:13:46] A až když jste potom spokojení s tím, jak to funguje,
+[1:13:49] tak to, co vám z toho vyleze, použijte jako referenci pro ten AI model
+[1:13:53] a jenom řeknete, hele, tohle udělej,
+[1:13:56] ale vlastně, že jo, ten velký hnědej blob nebude prostě,
+[1:14:00] vole, hnědej blob, ale bude to třeba tank, nebo něco takovýho.
+[1:14:04] A můžeš mít celý ten...
+[1:14:06] To video.
+[1:14:07] ...to video.
+[1:14:08] Ne, to je to video.
+[1:14:09] ...to video.
+[1:14:10] Jo, takže vlastně ty můžeš vyjadrýt kreativní rozhodnutí,
+[1:14:13] jak široký úhel to má být jako záběr,
+[1:14:16] kde to zoomovat, jak má být nějaký timing, jo.
+[1:14:19] A právě proto jsem říkal, že to fakt to teďka jako hodně vybouchlo
+[1:14:23] i s tím MAGI 2 modelem,
+[1:14:25] ale já si myslím, že to funguje s jakýmkoliv modelem,
+[1:14:28] který je schopnej jakožto video generovat si model
+[1:14:31] a funguje to i na fotky, teda, bai dve, jo.
+[1:14:33] Samozřejmě stejný koncept jde použít i na statický kreativ,
+[1:14:35] když si to postavíte z nějakých prostě, v blendru, z nějakých čtverečků,
+[1:14:39] nebo z nějakých assetů, co třeba třeba najdete na internetu, jo.
+[1:14:42] Třeba prostě najdete něco, naskládáte to v blendru nějak na hrubo,
+[1:14:46] vyfotíte fotku a tu fotku použijete jako referenci, tak to taky funguje, jo.
+[1:14:50] Takže vlastně pokud máte model, který je schopnej přijímat video,
+[1:14:53] anebo fotky jako screeny, tak jste schopni si to nachystat
+[1:14:57] a dát mu to jako referenci vlastně, jo.
+[1:14:59] Takže pokud byste, protože některý jako videomodely neumějou vloženě přijímat video jako referenci,
+[1:15:04] ta, anebo třeba potřebujete first a last frame,
+[1:15:07] no tak first a last frame si nejdřív uděláte blockoutem,
+[1:15:10] reálnou fotku, až pak uděláte to video, jo.
+[1:15:13] A zase potom zkontrolujete, případně jako iterujete dál, jo.
+[1:15:19] A, a, a.
+[1:15:22] Se pokud můžeme ještě tak mrknout.
+[1:15:26] Tady potom jako ukázka do toho, že, že jo, vám to může pomoct nějak jako editovat i ty,
+[1:15:32] i ty videa, jo, když to potom vlastně dáte do toho remotionu,
+[1:15:36] tak ono to vlastně, že jo, nějakou část si to vygeneruje,
+[1:15:39] nějakou část si to nahraje, jo.
+[1:15:40] A z toho prakticky tak funguje prostě ruda, jo.
+[1:15:42] A vygeneruje, něco si nahraje, přesto dá nějaký texty a podobně.
+[1:15:46] A z toho pak dělá jakože nějakou, nějakou kreativu, že jo.
+[1:15:49] A tady potom vlastně nějaká jako ukázka.
+[1:15:53] Tahle teda se zrovna jako extra nepovedla.
+[1:15:55] To si uděláme asi líp to.
+[1:15:57] Abyste jako pochopili tu, tu myšlenku, jo.
+[1:16:01] Že vlastně, hm, tady to zrovna jako nevypadá zase tak jako dobře.
+[1:16:06] Ale, abyste pochopili tu myšlenku, jak má vypadat ten blockout,
+[1:16:09] a jak potom vypadá nějaká ta realita.
+[1:16:12] Ukradl vidíte, že teďka to zaznamená úplně jako až tak moc neodpovídá,
+[1:16:14] krom to, že tam je nějaká bariéra a takhle, jo.
+[1:16:17] Ale, ale to samozřejmě, zase, jako, ono to nebude nikdy asi jakože úplně jednak u jedné,
+[1:16:24] ale na druhou stranu by to množství, jak byste museli naprompovat,
+[1:16:28] aby to aspoň dosáhlo nějakého takového výsledku,
+[1:16:30] bylo pravděpodobně taky jakože asi víc než na, na jednou, jo.
+[1:16:34] A to není všechno, takže.
+[1:16:36] No, jasně.
+[1:16:38] A...
+[1:16:40] Počkej, já se nevím, jestli se něco skipnu.
+[1:16:43] Já si myslím, že jsem tady dával, jestli to je to video, co jsem na sebe tady díval.
+[1:16:58] To je to asi ono, to je až na koncu, myslím tady, no.
+[1:18:06] Takže budeme se trochu představit problému a dostat věcí do základního videa.
+[1:18:12] Takže plot není perfektní a CDANCE se budou stát velmi blíž ke základním videům.
+[1:18:36] To už je potom asi na odzkoušení.
+[1:18:42] Pak tady právě nějaká ukázka, která nevyžaduje žádné generování obsahu přes Higgs Field,
+[1:18:52] ale naopak právě skrz to, že my jsme schopni v Nox Engine nasimulovat některé ty věci,
+[1:18:58] nechat je přehrát automaticky, nechat je to nahrát, nechat z toho vytvořit videa,
+[1:19:02] tak z některého konkrétního reskriptu,
+[1:19:06] z nějakých pár námětů na scénáře, si ajíčko dodělalo scénáře,
+[1:19:10] nachystalo šablony, natočilo podklady, dodělalo grafický efekt jako nějaký texty,
+[1:19:16] přechody a podobně a vlastně vytvořilo seznam prostě kreativ podle nějakých pravidel.
+[1:19:22] A vlastně v tomhle zase jediné, co k tomu potřebujete,
+[1:19:26] a vlastně byste k tomu ani nutně nepotřebovali jak kdyby Nox Engine,
+[1:19:30] je mít to Remotion, mít prostě Cloud Code.
+[1:19:32] Zase, Remotion, jak ho získáte?
+[1:19:34] No, řekněte Cloud, ať vám to stává.
+[1:19:36] A dáte nějaký ten iniciální kreativní podklad, že potřebujete 10 kreativ,
+[1:19:42] potřebujete nějaký zábavný, nějaký podle něčeho,
+[1:19:44] případně dáte i referenci, jak třeba vypadá nějaká současná dobrá kreativa,
+[1:19:48] a ono by vám to mělo nachystat zase nějaký podklady.
+[1:19:52] Tady by se úplně stejně, ta myšlenka šla použít i s tím blockoutem,
+[1:19:56] nechat vlastně ajíčko udělat ty scény jako nápady na kreativy v rámci toho blockoutu,
+[1:20:02] a pak jenom ty, co se vám přijde, že jo, tohle to vypadá jako dobrá kreativa,
+[1:20:04] tak až to vlastně nechat třeba přegenerovat.
+[1:20:08] To je, si myslím, myšlenka, která by v podstatě měla takhle fungovat.
+[1:20:14] Kdybyste říkali, hele, já chci prostě video, kde půjde člověk, zakopne,
+[1:20:17] teď ho zašlápne brouk prostě, a teď ho sestřelí prostě nějaký sniper,
+[1:20:22] tak zase vy si to můžete zadefinovat tomu cloudu, on má udělat ten scénář,
+[1:20:26] vytvoří vám v tom blendru tu blockout scénu, aby si to pak většinou,
+[1:20:30] to je zase potom ještě další celá věc, jak kdyby generujete v nějakých,
+[1:20:33] jakože nízké kvalitě, abyste viděli, jestli vám funguje vlastně to, co máte,
+[1:20:37] pak to přegenerováváte, nebo třeba upscarilete do nějaké vyššího rozlišení a podobně.
+[1:20:41] Jo.
+[1:20:43] Takže, tak tomuhle.
+[1:20:49] Co se teda potom týče nějakého, nějaké práce s Cloudflare,
+[1:20:55] tak Cloudflare je, je fajn, že je takový jako hodně AI friendly,
+[1:20:59] všechno se s tím dá dělat jako velice jednoduše,
+[1:21:02] jsou dva způsoby, zase, ani to není úplně navázané třeba jenom čistě na ten game jam,
+[1:21:10] to vy vlastně si v nějaké způsobů nebudete potřebovat,
+[1:21:12] ale spíš i třeba prostě na, když byste si dělali nějaké nástroje tady na práci do budoucna, jo,
+[1:21:20] nebo byste třeba někomu chtěli sdílet nějakou, nějakou práci,
+[1:21:23] udělat si třeba, no, maximálně, co mě napadá, že by bylo fajn, kdybyste chtěli,
+[1:21:27] uděláte nějakou hru, chtěli byste ji udělat jako nějakou prezentační webovku,
+[1:21:30] tak byste to takhle mohli udělat, jako Nox máme normálně účet na Cloudflare,
+[1:21:36] no, abyste tam měli mít přístup na Passboltu,
+[1:21:39] a vy jste schopni buď to si vlastně vytvořit jak kdyby API token,
+[1:21:43] který dáte tomu AIčku, on potom vlastně ty věci jako deploy,
+[1:21:47] nastavení těch serverů vlastně řeší on,
+[1:21:51] anebo jste schopni si stáhnout na počítač,
+[1:21:54] nebo AIčka vám stáhne, jmenuje se to Wrangler,
+[1:21:57] je to takový jak kdyby nástroj do terminálu,
+[1:21:59] který vlastně umí nějakých pár jak kdyby akcí provádět,
+[1:22:03] třeba právě deployment nových stránek,
+[1:22:06] a vlastně vy se tam jenom lognete přístupem do Cloudflare,
+[1:22:09] a pak řeknete, hele, já tady mám prostě nějakou jak kdyby webovku,
+[1:22:14] co tady mám lokálně, a chtěl bych jí mít prostě na tom Cloudflare,
+[1:22:18] a v praxi vám to potom vlastně dá takhle nějakou adresu,
+[1:22:22] jo, vidíte, že vlastně tady tohle je taky jak kdyby zaheslem daný prostě na webu,
+[1:22:28] a normálně,
+[1:22:29] vidíte nějaká adresa, vidíte tady to workers.dev,
+[1:22:32] a vlastně z toho vlastně potom jedete, jo,
+[1:22:36] máte doma i klasicky online dostupnou adresu.
+[1:22:40] Jo, a zase, nemusíte ve své podstatě chápat,
+[1:22:45] kdyby tu podstatu, jak to funguje, a kde to funguje, jak to poběží,
+[1:22:50] tady tohle za vás řeší, řeší to AIčko, řeší to potom za vás to nějaké rozhodnutí,
+[1:22:54] přes jaký typ databázy se co dělá,
+[1:22:58] jestli na to stačí,
+[1:22:59] jak řeší stránka, nebo spíš worker,
+[1:23:01] jak řeší nějaký online věci,
+[1:23:04] tohle všechno vlastně řeší, řeší za vás ten Cloudflare.
+[1:23:08] Jo, ale vlastně v současnosti na tom stojí spousta věcí, co děláme,
+[1:23:13] a fakt je to tam uvěřený ze spousty věcí, že je to fakt jako funkční,
+[1:23:18] stabilní způsob, jak se dají dělat jako online věci.
+[1:23:22] Jo, takže zase, když by vás to potom zajímalo třeba blíž,
+[1:23:25] zase, doptejte se AIčka, určitě vám bude schopný zodpovědět,
+[1:23:28] je to fakt jako že za mě asi nejjednodušší způsob,
+[1:23:30] jak v dnešní době něco jako hostovat někde,
+[1:23:33] tam máte takovou věc.
+[1:23:34] Cloudflare je s Vojtím V?
+[1:23:35] S Vojtím V, je to jako že, no, to je jedno,
+[1:23:39] prostě člověk, co se stará o krávy.
+[1:23:42] Nevím, proč se tak jmenuje, ale je to tak.
+[1:23:45] Prostě kovboj, co se stará o krávy.
+[1:23:48] Tak, a ta ta ta ta ta, to není podstatný.
+[1:23:57] To je vždyť.
+[1:23:58] Teď vy, teď vy.
+[1:24:00] Tak, hele, máme 14.28.6,
+[1:24:04] takže bychom teď mohli ještě něco stíhnout.
+[1:24:08] Spíš potom důležitý je, že vám teda pošlu ty podklady,
+[1:24:12] abyste si to mohli nastavit vy.
+[1:24:14] Bylo by fajn, kdo třeba ještě dneska úplně nebude končit,
+[1:24:16] si to zkusit nastavit dneska.
+[1:24:18] Zítra samozřejmě na to taky nějaký čas,
+[1:24:20] ještě třeba ráno bude, že jo,
+[1:24:22] celkem na ten jam je docela dost času,
+[1:24:24] takže prostě, že jo, když nikdy nezačne tenetka v 10 už jako mlátit,
+[1:24:27] tak,
+[1:24:28] tak se asi nic jako extrémního nestane.
+[1:24:31] Mě by teďka spíš zajímalo,
+[1:24:33] jestli teda je něco, co bychom třeba chtěli vidět tady jako v praxi přímo,
+[1:24:37] že bych tady jako ukázal, řekněme nějaké třeba ty půl hodince,
+[1:24:40] co teďka ještě jak dvě máme.
+[1:24:42] Kdybychom mohli setupovat ten plot,
+[1:24:46] takový ten normní,
+[1:24:48] a když budu teďka přicházet vlastně na tu orku,
+[1:24:51] tak ten setup se tam dá přetáhnout,
+[1:24:54] nebo ho musím dělat znovu, nebo?
+[1:24:56] Jo, nějaký čas si jako přetáhne,
+[1:24:57] v praxi, v praxi potom té orce,
+[1:25:00] já to můžu ukázat,
+[1:25:01] protože předpokládám, že to třeba budete chtět zkusit asi vás víc,
+[1:25:04] jo, orku si stáhnete,
+[1:25:07] normálně na webu,
+[1:25:10] moje prostě orka.df asi, neco takovýho,
+[1:25:13] jo, moje si takhle stáhnete,
+[1:25:15] stáhnete si to, tady vám vždycky vyskočí to tlačítko pro tu platformu, kterou máte,
+[1:25:19] a vlastně to, to vlastně svým způsobem bude,
+[1:25:22] Ježiš, tady jsem to nějak posunul, hm, takže to škoda,
+[1:25:26] ještě možná bude potom záznamu trochu posunutý,
+[1:25:29] a,
+[1:25:32] to mám,
+[1:25:34] to vlastně nainstalujete, jo, to, to jak by,
+[1:25:38] to je jak by v pohodě,
+[1:25:40] ale bude to tady tak jako prázdný,
+[1:25:42] a vlastně vy jak potom s orkou pracujete,
+[1:25:44] když budete chtít něco dělat,
+[1:25:46] tak, pro potřeby Game Jamu, tečka, jo,
+[1:25:49] vy dostanete dva odkazy na,
+[1:25:52] já vlastně mám ještě tu, tu Game Jamovou prezentaci,
+[1:25:54] já tu ještě potom vám ukážu,
+[1:25:55] kdechle tam taky čtejte,
+[1:25:56] ty informace jsou taky,
+[1:25:57] ale,
+[1:25:59] a,
+[1:26:00] vy vlastně, abyste pracovali na tom Game Jamu,
+[1:26:02] potřebujete dva depozitáře,
+[1:26:04] o to vám dám odkazy,
+[1:26:05] ty vy si stáhnete, zase, buď to vám to udělá AIčko,
+[1:26:08] anebo, co si ukážeme za chviličku,
+[1:26:10] si stáhnete tady,
+[1:26:11] aplika, co se jmenuje Fork,
+[1:26:13] taky zdarma, jo, používejte to tady vlastně všichni
+[1:26:15] na správu depozitářů,
+[1:26:17] a normálně tady si dáte,
+[1:26:19] kloun, semka dáte ten odkaz, který,
+[1:26:21] který já vám dám,
+[1:26:23] to stáhne vlastně do nějakého souboru u vás na počítači,
+[1:26:26] ten obsah, jak ten engine, tak ty hry,
+[1:26:28] a vy pak tady, si jenom kliknete,
+[1:26:30] přidat projekt,
+[1:26:32] složku, najdete si ten projekt, který máte,
+[1:26:35] a tady to tak otevřete, takže vy potom to tady budete mít,
+[1:26:38] jak to já mám tady dole, vám tady bude tak svítit Nox engines,
+[1:26:41] s hlavičkou Noxáka, jo,
+[1:26:44] a vy potom už v tomhle,
+[1:26:46] vlastně vytváříte si ty jednotlivý Worktrees,
+[1:26:49] no vy tam v každém jí máte vždycky ten main,
+[1:26:51] plus jste schopni jí dát přes pluskos, jak by vytvořit,
+[1:26:53] jak by tu další verzi toho repozitáře,
+[1:26:56] pracovat na vícero věcech,
+[1:26:58] případně,
+[1:27:00] co dá, chce to dát worktrom přímo tam, když předáváš,
+[1:27:03] no ano, tak taky to jde, no,
+[1:27:06] a teď si vlastně tady,
+[1:27:09] dám tu složku s tím Nox engines,
+[1:27:11] ano, ano, jo, jo, jo, jo,
+[1:27:15] jo, s tím, že když potom budete pracovat na té hře,
+[1:27:18] tak si celotu říte Nox engine games,
+[1:27:20] a jenom řeknete, hele,
+[1:27:21] začínám prostě dělat novou hru,
+[1:27:23] dělám tady tohle,
+[1:27:24] a pak si můžete dělat celotěch víc worktribs,
+[1:27:26] a, a, a, jako podobně, jo,
+[1:27:28] s tím, že tady potom nahoře, kdyby si vybíráte,
+[1:27:30] který ten agent,
+[1:27:31] chcete používat, to budete používat cloud,
+[1:27:33] přičem, že ho kliknete,
+[1:27:35] a pokud už jste používali cloud desktop,
+[1:27:37] tak by měl být snad přihlášený,
+[1:27:40] pokud ne,
+[1:27:41] tak ona se vás orgán na začátku bude ptát,
+[1:27:43] abyste jí dali nějaký přihlašováky,
+[1:27:45] Pokud by to náhodou nebylo, tak zase tady úplně jednoduše, bez základní komant je login.
+[1:27:50] Jdete login, napišete lomítko login.
+[1:27:54] A vyberete první možnost Cloud Account with Subscription.
+[1:27:58] A to vlastně vám kdyby otevře v prohlížeči přihlášení do toho Cloud účtu.
+[1:28:03] To odkliknete a jakmile to odkliknete, tak se vrátíte, tady potvrtíte entrem a jste tady ve přihlášení.
+[1:28:09] To možná takový pár těch důležitých komandů, jak říkal DJ, tak určitě ten login.
+[1:28:15] Může se stát, že vás to občas odhlásí a snižíte nějaká jejich feature na ochranu proti zneužívání účtu.
+[1:28:21] Takže se prostě přihlásíte znovu.
+[1:28:23] V poslední dobu, když to vy užavíte, tak to skáčí častěji, častěji, častěji.
+[1:28:26] Takže dáte prostě login znovu.
+[1:28:27] Co pod váš může být zajímavý komand je potom Compact.
+[1:28:30] Compact.
+[1:28:33] Compact dělá to, že pokud právě vlastně už třeba pracujete na něčím díl,
+[1:28:38] v tom jednom chatu už máte někdy víc informací.
+[1:28:41] A teďka, kdybych chcete pokračovat na tom, ale jak kdybych chcete trošku šetřit,
+[1:28:46] tak můžete dát ten Compact a ono to vlastně vezme celou tu historii toho chatu a jako udělá z toho sumary.
+[1:28:52] A dál to potom používá už jenom tu sumary.
+[1:28:54] Jo, takže Compact se hodí.
+[1:28:56] Plus pokud překročíte ten milion tokenů, tak ono ten Compact stejně udělá samo.
+[1:29:00] Protože ono to prostě není fyzicky schopné mít víc.
+[1:29:02] A když už jste třeba předtím spokojení s tou fází té hry, tak jde o Compact a udělá se to vlastně, kdyby...
+[1:29:10] Můžeš, klidně.
+[1:29:12] Může být, no. Co řek?
+[1:29:14] ... jak se aktualizujete vládko, tak tam může nějaká štýstka, že to začne hovit automaticky.
+[1:29:20] To se potvrdzuje na to, že...
+[1:29:22] Jo, jo. To je možné, že se vás to taky zeptá.
+[1:29:24] Ono to teďka radši vždy dávali, že dali možnost, aby Opus měl jenom 400 000 tokenů.
+[1:29:29] A já posobně jsem si to říkal, že to bylo vlastně...
+[1:29:31] Já posobně jsem si to radši nechal na to milionu a prostě si to jako si spravu sám.
+[1:29:35] Ale asi to jako není nějakej problém klidně mít na 400.
+[1:29:39] Důvod, proč to udělali, je jednoduchý.
+[1:29:41] Pro lidi by to mělo znamenat, že budou utracet méně zbytečně peněz.
+[1:29:43] A pro ně to znamená, že budou potřebovat méně výpočetního výkonu.
+[1:29:46] Takže, to by nebylo zase úplně nezjištné.
+[1:29:50] Jinak, co se po tom může ještě hodit, tak je slovíčko Clear anebo New.
+[1:29:55] To vlastně jak kdyby smaže zase naopak celý ten kontext toho jednoho chatu.
+[1:30:00] Takže vlastně začínáte od znova, když po to, co chcete.
+[1:30:03] Případně, když něco budete dělat a je to taková nevýhoda Orky, já doufám, že to časem fixnou,
+[1:30:07] a vypnete to Orku, tak oni vám tady sice se drží ty worktrees, ale nedrží se vám tady ten konkrétní chat.
+[1:30:14] Že on vám jak kdyby takhle, já jsem třeba ráno ještě na tom mainu dělal, tak jsem to měl vypnutý
+[1:30:19] a vlastně mi to teďka takhle svítí v té základní, jako kdyby, já vezmu tady tenhle tady,
+[1:30:23] že tady takhle mi zůstal ten chat, protože já jsem o tem měl takhle otevřený.
+[1:30:27] Takhle když se vyvrátíte po vypnutém Orce, tak to bude prát takhle.
+[1:30:32] Tak abyste nebyli zmatení a že to je nějaký rozbitý, stačí když kliknete nahoře plusko,
+[1:30:37] zase si kliknete Cloud, no vám ho to pustí a teďka využijete command lomítko resume.
+[1:30:44] Resume, kurva resume, to kliknete a tady teďka vidíte v tom daným repozitáři, jaký jste měli chaty.
+[1:30:52] Jsou nějaká komandová repozitáři.
+[1:30:53] Takže si k tomu dáváte si jistotu dělat tohle a vám to načíte zpátky ten starý chat.
+[1:30:58] Řekněte mu, ať vám to nastaví a to má automaticky.
+[1:31:00] Vy si věky říkáte, tak nic se taky neděje, ať vám to taky říkáte.
+[1:31:03] Než to teda děje.
+[1:31:04] Tak řekněte mu to.
+[1:31:05] Tak já mu to řeknu ať mi to nastavíte.
+[1:31:06] On vlastně dělá jiný co, ve shope, že Terminal, pustí tam příklad Cloud, když ho máte proměnit.
+[1:31:11] A jenom možná, nevím jestli to je věc, nebo mluví tam někdo?
+[1:31:16] Ne, mluv, mluv, mluv.
+[1:31:19] Že, nevím jestli to bude jenom nějaký rollout, ale že oni mají nějakou novou feature jako boty.
+[1:31:25] A to se hodí, když si dělá třeba navíc repozitáři zároveň.
+[1:31:29] Já jsem to právě zkoušel třeba na NetJasu, kde jsem tenhle používal, ten oCenture.
+[1:31:33] A udělal jsem si toho bota, dál jsem ten setup a on si postahoval ty, postahoval si ty repozitáře, nastavil si to.
+[1:31:40] A všechny ty chaty, se kterýma pracuje, tak se jako hodí pod sebe.
+[1:31:44] Že to je tam grupnutý a pak tam člověk nemá tady rozhazený na levou jak je NotSentG, NotSentGames a tak.
+[1:31:50] Ale že všechno relevantní bude vlastně v jedné grupě.
+[1:31:52] A budeš vidět co používat, co neužívat.
+[1:31:54] A může mezi sebou líp komunikovat, nestarácí ty chaty a tak.
+[1:31:58] Jaký orkestrátor.
+[1:31:59] OK, OK.
+[1:32:03] To vlastně napadá ti líp, že ještě nějaký command, který takhle by mohl být potřeba při té...
+[1:32:08] Tak třeba by byl dobrý, když jste převážený k nějakýmu účtu a potřebujete jiného.
+[1:32:13] Tak.
+[1:32:14] Já mám třeba kredity, tak když napíšete status, tak vidíte nějaký jíma o tom účtu.
+[1:32:18] Orka má tu výhodu, že vy k tomu aktuálnímu účtu vidíte ten status jakoby v dole úplně levo.
+[1:32:23] Tady, tuto.
+[1:32:24] Já mám teda ještě udělanou, nebo tady v nějakou příčovu, že vidím přehled všech našich účtů, kolik tam je uspídení limitů a tak.
+[1:32:32] Ale asi nepotřebujete úplně...
+[1:32:34] Co spíš možná by pro vás byl zajímavý příkaz ještě usage.
+[1:32:38] Usage taky.
+[1:32:39] Usage vám takhle vyskočí takový okno, kde vám právě řekne, jak jsme na tom s těma limitama.
+[1:32:43] Ale máte to dole vlevo, takže...
+[1:32:45] Je to tam dole vlevo.
+[1:32:46] Je to dole vlevo, že?
+[1:32:47] A právě se tady můžete i dohlídat, právě který máte ten účet otevřen. Když skočíte vlevo do statusu, tak tady vidíte, že na jakým jste jediný účtu.
+[1:32:55] Dobře, no to nikde jinde nikdo neřekne, takže...
+[1:32:57] A nebo ten status line, který ti to tam hodí, ale...
+[1:33:00] Jo, jo.
+[1:33:01] ...ať užíváš.
+[1:33:02] Jo.
+[1:33:03] Takže, takže to je tady k tomu dle.
+[1:33:07] Vyzkoušejte ten goal možná, ten je taky dobrý.
+[1:33:10] Ano, ten goal, ten funguje jednoduše, jo. Pustíte si takhle...
+[1:33:13] ...pustíte si takhle goal, mezera a napíšete, co chcete, ten goal.
+[1:33:20] Ještě jedna věc, co může být užitečná, protože pokud správně napíšete zadání, tak většinou ta práce toho agenta pak trvá docela dlouho.
+[1:33:28] By the way.
+[1:33:29] Přesně tak, jo. Ano, správně, by the way.
+[1:33:32] Je komandou.
+[1:33:33] Je komand, který taky funguje. Btv, mezera. Vy se ho můžete zeptat na nějakou otázku a on ti nepřeruší chod toho agenta hlavního.
+[1:33:39] A se to ptáte třeba, zajedlo to být hotový? Nebo zadal jsem ti to, že to máš udělat růžový, třeba, whatever, jo.
+[1:33:47] A on vám odpoví, vy si to odescapeujete a ten základní agent furt běží. Protože v základu, jo, protože v základu, pokud budete psát další zprávy,
+[1:33:54] furt můžete psát další zprávy a oni se jak kdyby dávají do queue a ten agent si sám rozhoduje, kdy si je přečte.
+[1:33:59] Většinou si je přečte před dalším zavoláním nějakého nástroje. Jenže ho tím...
+[1:34:03] Pokud mi dáš Ctrl X, to je to ne?
+[1:34:06] Ctrl Enter to je.
+[1:34:07] Ty to máš Ctrl X.
+[1:34:09] Pokud mi dáš Alt F4.
+[1:34:12] Ano. No, nevím, jako, ale... No, počkej, myslíš, jako, že mu to pošleš dřív, tu zprávu?
+[1:34:17] Jo, tak mi to napíšu a si to začneš, ne?
+[1:34:19] Ano, jo, jo, jo.
+[1:34:20] Takže máš Ctrl X, tak...
+[1:34:21] Jo, a to tady... Já to tady můžu ukázat a tady někde něco udělám úplně na random, že třeba...
+[1:34:27] Udělej mi GTA 6.
+[1:34:28] Vy... Udělej mi rychlej...
+[1:34:31] Make noise.
+[1:34:32] Rychlej klon a kot zombies. Jo? A teďka... Teďka já mu řeknu BTV víš co to je, že jo?
+[1:34:43] Jo, a ten agent furt tady by funguje, ale mezi tím vlastně mi odpovídá ještě na tady tuhle otázku. A on mi potom odpoví...
+[1:34:50] Jsi to kionou, teď to?
+[1:34:51] Tak já to... Ašek, on se teďka tam poziví, jo?
+[1:34:54] To je i na tom desktopu nové dvojce.
+[1:34:56] To je... ukážu další věc. Dělá něco, co nechci udělat. Jak ho zastavím? Dám Escape.
+[1:35:01] Jo, tím se zastaví. On se vás zeptá... On to vezme jako, že jste ho přerušil a zeptá se vás, co má udělat jinak. Jo, takže...
+[1:35:09] Můžeme napíšet tu by to nic. A nebo samozřejmě... Podobně právě, když posvídáte víc zpráv, že třeba...
+[1:35:16] Píšu tuhle zprávu, tuhle zprávu. Tak vidíte, že tady tyhle zprávy padají do toho Q.
+[1:35:21] Takže já jsem buď to Escapem schopnej, jak kdyby je Escape note a poslat je zvlášť. A nebo právě naopak.
+[1:35:29] Jsem po tom Ctrl-Return. Ono vám to tady dole píše, co? Jo Q a mám tam, že je Ctrl plus Enter.
+[1:35:35] A ono to ty zprávy jak kdyby force a pošle, to je hnedka. Jo? A zase to Enter je potom tady takhle.
+[1:35:42] Na Windows je to Windows XS?
+[1:35:44] Jo, ty máš kneka.
+[1:35:45] Vat?! Nejméně dobrá zkratka.
+[1:35:48] Já bych si proč nezpoužíval Windowsy.
+[1:35:50] Já už jsem zbytlý.
+[1:35:52] Dajeli jsme se o modelů, takže můžete si vybrat modely. Lomítko model.
+[1:35:58] Pravda? To je důležitá věc. Lomítko model. Vám takhle vyskočí takovýhle okýnko, kde si vlastně vyberete, jaký chcete model, základu.
+[1:36:07] Když to nebudete do toho hrabat, tak tam základu máte stejně opus 5.5. Vy si můžete vybrat i další, tak jak jsme si říkali.
+[1:36:13] Haiku, Sonnet, Fable, opus.
+[1:36:15] More Models budou asi starší verze. Tady jsou starší verze těch, co nejsou ještě deprikatenty. Plus když si vyberete model.
+[1:36:30] Tu už se neptá automaticky na ten.
+[1:36:32] Jestli chceš eFort, tak musíš zahrát extra.
+[1:36:35] Jak extra?
+[1:36:36] Lomítko eFort. Nebo co chceš.
+[1:36:39] No já vím, že eFort jako lomítko, ale vždycky se to ptalo i při vyberu modelů, ne?
+[1:36:42] Ne, ne, ne, ptá se to.
+[1:36:43] Ok.
+[1:36:44] Ne.
+[1:36:45] Nebo jak si...
+[1:36:46] Nebo jak si napíše, kam je to sem, nebo neptá se.
+[1:36:48] Vy si vyberete vlastně model a plus ještě si můžete vybírat přes právě ten eFort. Si můžete vybírat, jak ten model má se snažit.
+[1:36:56] Jaký je dneska útak, který jsi přidali?
+[1:36:59] No, to, že ti to sežere všechny ty...
+[1:37:02] No, takhle. On zas to to nikdy nežere, ale občas dává druhé ruce napřed.
+[1:37:09] A zase, co to vlastně do píči znamená eFort?
+[1:37:14] Jakože co to...
+[1:37:15] Je to zase dobrý pochopit tu teorii, co to vlastně změní?
+[1:37:18] Co to změní?
+[1:37:19] Napadá vás, co změní eFort?
+[1:37:21] Jak hodně křoupej...
+[1:37:24] ... informace, co si mu hledá.
+[1:37:26] No, dobře. Ok.
+[1:37:28] A co to znamená, že křoupej informace?
+[1:37:31] Jak...
+[1:37:32] Jazykový model křoupej informace.
+[1:37:33] Ale ten se to přepíše k sobě, že?
+[1:37:35] Pustí víc agentů, ne?
+[1:37:36] No, ve své podstatě jsme si říkali, že jo.
+[1:37:38] Ten thinking, to, co dělá z těch, je to to chytrý.
+[1:37:41] Je to, že si furt píšou zprávy sami k sobě.
+[1:37:43] A ve své podstatě, čím vyšší eFort, tím víc on si sám bude sobě psát.
+[1:37:48] To znamená, že ty úkoly trvají dýl, on odpovídá pomalejš a žere víc tokenů.
+[1:37:52] To, že žere víc tokenů, nemusí být vždycky pravda,
+[1:37:55] protože samozřejmě, pokud on si to dobře promyslí sám,
+[1:37:58] tak možná pak utratí méně tokenů reálným výkonem té práce.
+[1:38:01] Proto, jak kdyby...
+[1:38:03] Základ je, je to takový, jakože default, je opus 5.5 na medium eFort.
+[1:38:08] To je prostě jakože dnešní basic.
+[1:38:11] Ale jak kdyby jsou úkoly, kde se může vyplatit víc třeba na vyšší eFort,
+[1:38:16] jsou úkoly, kdy se vyplatí na nižší eFort.
+[1:38:18] Ale myslím, že to je zbytečně asi hluboko.
+[1:38:22] Já jsem třeba taky zas tak moc, jako kdyby nehybu úplně.
+[1:38:25] Ještě jednu věc vám poradím.
+[1:38:28] Možná je právě dobrý nastavit, když začínáte,
+[1:38:31] a nevíte respektive úplně přesně, co konkrétně chcete ladit,
+[1:38:36] a děláte nějaký obecný návrh,
+[1:38:38] tak je dobrý to nastavit například na tu hodnotu High.
+[1:38:43] Tak to nastav teďka.
+[1:38:45] Na High klasicky.
+[1:38:47] A teďka vy napíšete, vy mu dáte prostě nějaký podklady
+[1:38:51] a použijete Shift tabulátor na přepínání mezi režimama.
+[1:38:56] Dole vidíte režim Auto Mode, pomalinku, Bypass Permission On.
+[1:39:01] To je, že to prostě jede, přepíše vám to, co chce, úplně to na vás sem.
+[1:39:06] Tady ten barevný text, tady dole vy to možná nevidíte.
+[1:39:08] Ale on instaluje operační systém, který udělá všechno podle mě.
+[1:39:11] Tak další režim je tam.
+[1:39:13] Auto Mode.
+[1:39:14] To, že to teda jak valí, ale ptá se vás to na nějaký operace,
+[1:39:17] že může číst třeba nějaký adresáře nebo tady ty věci,
+[1:39:20] takže to musíte potvrzovat.
+[1:39:22] Pak je tam co?
+[1:39:24] Manual.
+[1:39:25] Manual. To je něco mezi ty.
+[1:39:27] Nevím přesně, jaký je rozdíl, já je nepoužívám,
+[1:39:30] ale musí se tam prostě zasalovat.
+[1:39:32] Musíte být správní středci a mít tam puštěný ten Danger, samozřejmě, to je jasné.
+[1:39:36] Ale ten poslední, co jsem chtěl, ještě jednou klikni.
+[1:39:39] Plan Mode.
+[1:39:40] Tak je Plan Mode, protože on nezačne dělat něco naslepo, že by vám vypsal,
+[1:39:45] tak jsem to tady nějak udělal a to.
+[1:39:47] On vám řekne, takhle by to mohlo vypadat, tady je návrh a o co vlastnilo.
+[1:39:52] A v tu chvíli vy tam do toho máte šanci šárnou použít třeba ten boot record
+[1:39:56] a nebo můžete to dát někomu dalšímu, jako kanclovi,
+[1:40:00] a můžete si to jakoby skonzultovat klidně i jakože si to vykopírujete a paste-te,
+[1:40:05] protože o tom je to.
+[1:40:06] On vám dává, myslím, že v MDF file, v nějakých dalších filech,
+[1:40:10] vlastně kompletní návrh architektury a toho, co chcete vytvořit.
+[1:40:13] Takže možná tohle je taky nějaká cesta k tomu přístupu.
+[1:40:17] Možná ano, nějaký způsob, jak to jakože optimalizovat dál,
+[1:40:20] je přesně, jak říká DJ, pustit si ten Planning Mode
+[1:40:24] a tady si teda potom by mohlo dávat smysl dát ten jakoby level jakoby výš,
+[1:40:29] klidně na ten Ultra Mode, ale jak on tady sami píšou,
+[1:40:32] počkejte, že pak ten náklad je zvlášť pětkrát tak vyšší,
+[1:40:35] než kdybyste používali normál.
+[1:40:37] Což ale samozřejmě, pokud to je operacové krátké,
+[1:40:39] jakože se vytvoří nějaký plán, tak to může být v pohodě.
+[1:40:42] Ale tohle už prostě je i o preferenci těch lidí,
+[1:40:45] potom jsou nějaké benchmarky, kde se to třeba počítá,
+[1:40:48] že lidi prostě pustili stejného agenta na stejný effort,
+[1:40:52] na stejný task třeba stokrát.
+[1:40:55] A zjistilo se, že třeba některé ty modely fungují líp,
+[1:40:59] když jsou na trošku vyšším effortu a reálně utratí umíjí,
+[1:41:02] protože prostě dělají efektivnější.
+[1:41:04] Ale to je jakože, zda mě prostě už jako overoptimalizace.
+[1:41:07] Opus 5.5 na medium je prostě jako default.
+[1:41:11] S tím když budete fungovat, tak neprohloupíte.
+[1:41:14] A ten plan mode teda půjšuje ty věci do projektu, nebo jen plánuje?
+[1:41:18] Ne, plan mode jenom plánuje.
+[1:41:20] Plan mode jenom plánuje, ty mu pak můžeš potvrdit,
+[1:41:22] že se má přepnout někam jinam.
+[1:41:24] Plus, pokud byste na počítači nenašli Bypass Permissions On,
+[1:41:28] je to z toho důvodu, že třeba Cloud Desktop to vůbec nepoholuje.
+[1:41:30] Tohle je jenom v Cloud codu.
+[1:41:32] Cloud Desktop nemá Bypass All Production vůbec jako možnost.
+[1:41:36] Protože je to zase brane jakože to je potenciálně nebezpečný.
+[1:41:39] Jak říkal DJ, ono to potom je fakt schopné udělat bez kontroly cokoliv,
+[1:41:45] krom věci, jakože na to vymaže Windows 32 třeba.
+[1:41:49] Snad se zeptá, kde je Windows 32.
+[1:41:52] Třeba mu řeknete, udělej, aby ten můj oprační systém nebyl tak zabugovaný.
+[1:41:55] Tak možná dobere řešení, že smaže Windows.
+[1:41:58] Ne, tam jsou pojistky, já na to jsem vás ptal.
+[1:42:00] Má to i nějaký skilly a takové věci, aby povolovali tady tyhle věci,
+[1:42:04] ale to by jsme se potřebovali úplně.
+[1:42:07] Já si zeptám ještě.
+[1:42:09] V Desktop Cloudu vidím, že tam je vele zanání je tam tuštička,
+[1:42:14] kde může vlastně upravovat to zanání třeba displektu,
+[1:42:18] nebo omlouvám tam Enter a dám Shift Enter, protože...
+[1:42:22] No když něco napíšeš a nechtěl jsi to napsat, tak dáš dvakrát Escape.
+[1:42:28] Jo.
+[1:42:29] A třeba nechci si to napíštět.
+[1:42:30] A když se týká představ, podívej mi klam, co to tká,
+[1:42:33] tak můžeš se to týká představ?
+[1:42:35] To zanání?
+[1:42:37] Hmm... No...
+[1:42:39] Jako že vrátí revertouce k tomu bodu, kdy si to vlastně...
+[1:42:42] Můžeš, no. To je... počkat.
+[1:42:46] Aha.
+[1:42:47] Takhle, šipkou nahoru, jak v terminálu klasicky.
+[1:42:49] OK.
+[1:42:50] A když to týká zanáš a nešlo třeba i na cheatu?
+[1:42:52] No počkej, ale to pošle se znovu.
+[1:42:54] No pošle se znovu, no. Jako needitne se.
+[1:42:57] To je prostě o tom, že...
+[1:42:59] Jako že to nemáš jak editnout.
+[1:43:01] Pokud si to editnou, tak to vlastně stejně znamená, že si vytvořil novej message.
+[1:43:04] Víš, jako že ty bys akorát, ty bys jakoby pojizenoval ten kontext vlastně.
+[1:43:08] To není ani asi správný, jako praktice to tak dělat.
+[1:43:11] To nechceš prostě upravovat.
+[1:43:12] Ty můžeš dodefinovávat,
+[1:43:14] a když třeba pošleš omylem rozepsanou zprávu, tak můžeš zrušit a dopsat ji znovu.
+[1:43:17] Ale v moment, jak už něco poslal a on už si to přečetl,
+[1:43:20] tak je to načtený v tom kontextu.
+[1:43:22] A změnou toho bys už jenom jako pojizenoval ten kontext.
+[1:43:25] Takže v moment, kdy začal s omylem dělat kód zombies, ale chtěl si dělat GTHčku,
+[1:43:29] tak si uděláš novej chat.
+[1:43:31] To je to chátné.
+[1:43:32] Jo, jo, jo.
+[1:43:35] Jo, protože v praxi stejně, když to je třeba v chat GPT nebo v tom deskriptu,
+[1:43:39] tak se stane tyto úpravy, že ono to stejně interně chodí do nového chatu prostě.
+[1:43:47] A teda, neporučujete věc, proč to používá tu orku, jo?
+[1:43:50] Jako za vás.
+[1:43:51] Já si myslím, že by to bylo dobrý,
+[1:43:52] ale když jste kam máte prostor si to zkusit, tak to zkusit určitě.
+[1:43:57] Tak jo, určitě no.
+[1:43:59] Myslím si, že je to takový fajn.
+[1:44:01] A kdybyste náhodou v tom byli hodně ztraceni, tak ten cloud desktop se taky dá použít v pohodě.
+[1:44:05] Určitě bych radši používal orku nebo desktop,
+[1:44:09] versus to, že budete fungovat takhle v 30 oknech,
+[1:44:12] protože tam vlastně nemáte žádnou výhodu se teď furt posouvat.
+[1:44:15] A teď ta piče mi na telefon znamená, že bude já aspoň nějak natočený trošku.
+[1:44:18] Že je jako furt lepší používat,
+[1:44:21] orku a nebo desktop, než fakt ty jednotlivý okna,
+[1:44:25] protože tam budete ztraceni.
+[1:44:27] Nebo budete to mít prostě hrozně moc zbytečně.
+[1:44:29] Tak to vyzkoušejte si to používat trošku efektivnější.
+[1:44:33] Takže to napíšeš přímo asistentovi v tom Knox Engine?
+[1:44:36] Můžeš.
+[1:44:38] Když bys dělal nějaký tweaky, mě to otevřený, tak jako můžeš taky.
+[1:44:41] Co ten asistent dělá v praxi, jak potom funguje, abyste to chápali,
+[1:44:45] tak napíšeš to tomu asistentovi a Knox Engine jenom na pozadí pustí terminal
+[1:44:49] a vlastně si jako povídá s tím adresem.
+[1:44:51] A taky si to napíšeš a taky si to napíšeš a taky si to napíšeš a taky si to napíšeš.
+[1:44:53] Aha.
+[1:44:54] Takže Knox Engine používá klasicky váš přihlášený cloud kód.
+[1:44:57] To nepoužívá nic jiného.
+[1:44:59] Tak to máte vždycky, ne?
+[1:45:01] No, ne vždycky, protože myslím, že ten engine je otevřený.
+[1:45:04] To nevadí, že?
+[1:45:06] Budou otevřené orku nebo engine, že?
+[1:45:08] No, ale...
+[1:45:10] No, jako...
+[1:45:12] Spíš byste měli dělat v té orce ten engine mít jako bonus.
+[1:45:16] Ten rozdíl oproti tomu, když pracujete v Unity.
+[1:45:19] Ahoj.
+[1:45:20] Takže taky jako grafik máte spíš to IDčko jako bonus.
+[1:45:25] Tady je to prostě obráceně, no.
+[1:45:27] Tom?
+[1:45:29] Ten editor má hardtop, protože se i asistent cloud kóda odlejí.
+[1:45:34] Je tam prostě nějaký switch.
+[1:45:36] Původně to bylo přes Open Router úplně jako bokem.
+[1:45:40] Tohle teda dělal...
+[1:45:41] Show to ti teďka neřeknu, jestli tam je nějaká možnost si tam dát třeba kodex nebo co takovýho.
+[1:45:45] Nevím jestli tady Show jde.
+[1:45:47] No, tam asistentu tady má nějak na ten cloud.
+[1:45:48] No, tam asistentu tady má nějak na ten cloud.
+[1:45:49] No, tam asistentu tady má nějak na ten cloud.
+[1:45:50] Všechno vám tohle na to ani nejít.
+[1:45:51] To bylo prostě jako nejrychlejší a stejně jsme tady všichni nebo většina používali to.
+[1:45:55] Ale ten asistent, to je jako je to naistou hef, ale stejně jako v praxi většinou těch věcí bude jednodušší dělat v té válce.
+[1:46:04] Kde můžeš používat jakýkoliv ten model.
+[1:46:06] Takže přesně, jo.
+[1:46:07] Jako, že v moment, když chcete používat něco jinýho, tak vlastně použijete něco jiného.
+[1:46:12] Jéééé.
+[1:46:13] Když kdo si řekne, že to chce třeba všechno dělat v astre, tak si přihlašte kodex a je můžete je přes astru.
+[1:46:22] Může být na ně stejný kontext, jako i kdyby byl třeba někde vetečenej ten editor a bylo tam něco zakliknutý,
+[1:46:32] tak stejně si to může vytáhnout stejný informace jako ten asistent k tomu přímo v tom engine.
+[1:46:37] Tam jde spíš o to, že vlastně v momenty, kdyby to bylo do budoucna, že to bude instalovatelná aplikace,
+[1:46:47] tak pak by ten asistent byl jako fajn, že vlastně pracuje přímo v tom engine.
+[1:46:52] I třeba pro člověka, který vlastně vůbec netuší, ale to teďka není potřeba.
+[1:46:56] Vy samozřejmě po dnešku tušíte, protože jste tady teďka měli intenzivní workshop, takže vy jste pavariózda všichni.
+[1:47:04] Jak potom vlastně funguje ten emulátor v TLC?
+[1:47:07] Takže jestli si tam dokážu přetáhnout jako okno toho Nox engine, že třeba nezapofot ani ten editor,
+[1:47:13] který už celý už v EOC, ale chci tam mít i tady to jako rozhání s tím,
+[1:47:17] čto bude určitou v tom aktuálním stavu. To je důležité nebo je to jakože ne?
+[1:47:22] Jakože si uděláš APKčko, které jste všechny odpuštěny v TLC?
+[1:47:26] Nevím, jestli uděloženě APKčko, jakože asi si to můžu furt dokola hostovat na webu,
+[1:47:32] po každý nějaký změně a vysílat si to do toho tajmu EOC možná, něco na tlího.
+[1:47:37] No a jak to řešíme, že jako vlastně...
+[1:47:41] No tak na nějaké jako iterování asi jednodušší mít ten editor,
+[1:47:46] ale samozřejmě taky druhá varianta je přesně mít to někde zahostovaný,
+[1:47:49] a vlastně si to furt pushovat na nějakou adresu jako ven, taky to jde.
+[1:47:52] Jako v praxi, i když už já všechno co jsem dělal, jsem rovnou dělal s tím,
+[1:47:56] že to někomu budu sdílet, tak jsem to dělal takhle.
+[1:47:58] Takže jsem to měl prostě automaticky, se mi to pushuje někam a vždycky jenom prostě pošlu ten odkaz aktualizovaný.
+[1:48:04] Ale když bude to nějakým iterováním na té hře, tak asi k ní na tom interview to je prostě přímo v tom editoru.
+[1:48:09] Je to asi jako jednodušší než já ten build.
+[1:48:11] I když ten build taky, on jako trvá tam, co tam mám si říct, třeba 9 sekund,
+[1:48:15] takže on by to taky jako bylo relativně rychlejší.
+[1:48:17] Furt to bylo rychlejší než nechat si recompilovat Unity vs Play modem, takže...
+[1:48:21] Záleží na pravším systému.
+[1:48:24] Ok.
+[1:48:26] Takže tak tady k tomuhle, no.
+[1:48:29] Jo a jinak teda prostě potom ta práce s tím samotným,
+[1:48:33] jo, vy to si nastavíte, já vám dám nějaký ty PDFka,
+[1:48:37] a vy potom prostě si takhle otevřete, jak říkám ty,
+[1:48:41] ten je to jednotlivý repo,
+[1:48:43] a tady už vlastně začnete, jo, prostě řeknete, hele,
+[1:48:46] já jdu dělat tohle, jo, tak pojď se mnou udělat ten plán, jo,
+[1:48:50] budeme potřebovat takovýhle asety, najdeš nějaký asety v té knihovně a podobně.
+[1:48:54] Jo, takže opravdu jako komunikujte s tím agentem,
+[1:48:59] a vlastně nechte si třeba i poradit, nechte ať vás třeba jako,
+[1:49:02] vyslechne, jo, vytvořte ten plán, pak to udělejte,
+[1:49:07] zařiďte si, abyste si to i vy třeba mohli nějak vyzkoušet,
+[1:49:10] až vám to pustí v tom editoru, nebo až vám to pustí v emulátoru,
+[1:49:13] nebo až vám to hodně někam na web, nebo až vám to bude jako lokální,
+[1:49:15] prostě webbuild, whatever, zahrajte si, sepište si třeba poznámky, co k tomu máte,
+[1:49:21] nebo fakt super je klidně, to je tak jako, že jediná výhoda, co má celá Cloud Disk,
+[1:49:27] to, že můžete diktovat přímo do toho, jo, v případě tady tohohle,
+[1:49:31] tady sice je nějaká ta future voice, a mně teda jakože nikdy úplně moc nefungovala,
+[1:49:35] ale samozřejmě možnost je taky si telefon nahrát si, prostě když budete tam 20 minut rantovat,
+[1:49:43] co na té hře špatného, tak lepší, než to furt psát, tak prostě si to řekněte do poznámky,
+[1:49:48] a no mě na hubu máte možnost si to petranscribenout a tomu poskytnout jako ten váš podklad, no.
+[1:49:54] Jak budete si platit na mobilu, remote konflikt, nebo nebo?
+[1:50:00] Nebo, hej.
+[1:50:01] Nebo, hej, no, taky možnost.
+[1:50:03] Ta orka to, ta orka to myslím má v sobě taky v tomto té mobilní aplikaci,
+[1:50:09] můžeš taky takhle nějak jako si myslím s něm povídat, no.
+[1:50:12] Ale, ale jako jo, v podstatě, v podstatě ano, samozřejmě, další, další level je neurální interface,
+[1:50:19] a prostě, no budeš sedět takhle a jo, změň tou barvičku na zelenou, prostě třeba, no něco takového.
+[1:50:27] Jak velik volí, jak snad tě říci.
+[1:50:29] Ano, jako, jako.
+[1:50:30] To všichni říkali, čau, že takhle skončí potom jednou.
+[1:50:33] Jak je to, prostě to bylo srubné, ale případně se odběr, já těším se na to.
+[1:50:38] Zatom, když si to vypnul, ty půjdeš spať a zesna ti budeš.
+[1:50:42] Je to tak, přesně, udal se ti generovat, zesna generovat hry, ano.
+[1:50:47] A kdyby se ti dostal posíl z rekordu.
+[1:50:49] Jo, ano.
+[1:50:50] Ty vole, já jsem tam zase činy jen dělalý, koza ty jen skvělá.
+[1:50:55] Přesně, přesně, bude nahrávání snů a pak se druhý den si to pustíš, ale budeš si to muset pustit takhle odstraněný, aby to nevydělal.
+[1:51:03] Přesně.
+[1:51:05] Žádný downtime, přesně, prostě.
+[1:51:10] Budeš spát, budeš hrát.
+[1:51:13] No, to jo.
+[1:51:15] Ještě potom mozak musíš stíhat, nebo se odpočívat, nebo to bude dobře?
+[1:51:18] No, ne, nepotřebuješ odpočívat.
+[1:51:20] Tak to prostě AIčko vymyslí nějakej to energy drink, co budeš moct prostě pít místo spánku.
+[1:51:26] AIčko vymyslí, jak změnit mozkovou kvalitaci, teda mozkovou kvalitaci to ne, ale mozkovou tu efektivitu.
+[1:51:33] Jo.
+[1:51:34] Jak ji používat.
+[1:51:35] Jo, takže každopádně, takhle je to jako většina informací.
+[1:51:40] Teďka, když tady nejsme všichni, tak já si nechám tu Game Jam prezentaci na zítra, na ten začátek.
+[1:51:45] Jo, ještě si k tomu řeknem nějaké úplně finální detaily.
+[1:51:48] Ať to máte.
+[1:51:49] Ať to máte jako všichni stejný podklady.
+[1:51:52] A co já teďka teda udělám, já to nějak předchystnil, já to ještě teď rychle projdu, pošlu bych a poslal bych vám ty PDF.

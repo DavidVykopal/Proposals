@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Den přednášek 8. 12. · záznam · NOXGAMES</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; --navy: #001a33; --deep: #000f1f; --cyan: #00d2ff; --amber: #ffbd4a; --ink: #f2f8ff; --muted: #a3c4e4; --faint: #7f9fc0; --line: rgba(0, 210, 255, 0.16); --ease: cubic-bezier(0.16, 1, 0.3, 1); }
+* { box-sizing: border-box; }
+html { background: var(--deep); scroll-behavior: smooth; }
+body { margin: 0; min-height: 100vh; color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+  background: radial-gradient(1000px 640px at 88% -10%, rgba(0, 123, 255, 0.26), transparent 70%), linear-gradient(180deg, #002244 0, var(--navy) 560px, var(--deep) 1200px) no-repeat var(--deep); }
+::selection { background: var(--cyan); color: var(--navy); }
+a { color: var(--cyan); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 6px; }
+main { max-width: 1080px; margin: 0 auto; padding: 48px 16px 96px; }
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 56px; }
+.logo { height: 30px; width: auto; display: block; }
+.back { color: var(--muted); text-decoration: none; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
+.back:hover { color: var(--ink); }
+.kick { font: 800 13px Montserrat, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); margin: 0 0 12px; }
+h1 { font: 900 clamp(42px, 8vw, 96px)/0.92 Montserrat, sans-serif; letter-spacing: -0.04em; margin: 0 0 20px; }
+h1 span { color: var(--cyan); }
+h2 { font: 800 clamp(26px, 3.4vw, 38px)/1.1 Montserrat, sans-serif; letter-spacing: -0.02em; margin: 0 0 8px; }
+h3 { font: 800 20px/1.25 Montserrat, sans-serif; margin: 0 0 4px; }
+.lead { font-size: clamp(17px, 1.8vw, 20px); color: var(--muted); max-width: 52ch; margin: 0 0 40px; }
+section { margin-top: 88px; }
+.sub { color: var(--muted); margin: 0 0 24px; max-width: 62ch; }
+video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; border-radius: 14px; border: 1px solid var(--line); }
+.hero video { box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8); }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; font-size: 14px; color: var(--faint); }
+.rec { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 28px; }
+.rec + .rec { margin-top: 64px; }
+.chap { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); max-height: 560px; overflow: auto; }
+.chap li { border-bottom: 1px solid var(--line); }
+.chap button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 74px 1fr; gap: 12px; width: 100%; min-height: 44px; padding: 11px 6px; cursor: pointer; border-radius: 6px; transition: background 0.2s; }
+.chap button:hover { background: rgba(0, 210, 255, 0.07); }
+.chap button:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.chap time { font: 700 14px Inter, sans-serif; color: var(--cyan); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.chap b { display: block; font: 700 15.5px/1.35 Inter, sans-serif; color: var(--ink); }
+.chap span { display: block; font-size: 14px; line-height: 1.45; color: var(--muted); margin-top: 2px; }
+.chap li.on time, .chap li.on b { color: var(--amber); }
+.dl { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; font-size: 14px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+.dl:hover { color: var(--ink); }
+.take { list-style: none; counter-reset: t; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+.take li { counter-increment: t; display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 18px 0; border-top: 1px solid var(--line); }
+.take li::before { content: counter(t, decimal-leading-zero); font: 900 20px Montserrat, sans-serif; color: var(--cyan); }
+.take b { color: #fff; font-weight: 600; }
+.take p { margin: 0; color: var(--muted); }
+.qa { margin-top: 28px; border-top: 1px solid var(--line); }
+.qa div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 32px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.qa dt { font-weight: 600; color: #fff; }
+.qa dd { margin: 0; color: var(--muted); }
+.links { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.links a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: padding 0.35s var(--ease); }
+.links a:hover { padding-left: 10px; }
+.links a:hover b { color: var(--cyan); }
+.links b { font: 800 19px Montserrat, sans-serif; transition: color 0.2s; }
+.links span { display: block; color: var(--muted); font-size: 15px; margin-top: 2px; }
+.links em { font-style: normal; font-size: 13px; color: var(--faint); white-space: nowrap; }
+.foot { margin-top: 88px; font-size: 14px; color: var(--faint); }
+@media (max-width: 860px) {
+  .rec { grid-template-columns: 1fr; }
+  .chap { max-height: none; }
+  .take { grid-template-columns: 1fr; }
+  .qa div { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .links a { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><img class="logo" src="/assets/noxgames-logo.png" alt="NOXGAMES"><a class="back" href="/">← Všechny prezentace</a></div>
+
+  <p class="kick">Den přednášek · út 8. 12. 2026</p>
+  <h1>Záznam a&nbsp;<span>shrnutí</span></h1>
+  <p class="lead">Kdo nebyl, nebo se chce vrátit: pětiminutový sestřih, obě přednášky celé s&nbsp;kapitolami, co si odnést a&nbsp;na co se ptal sál.</p>
+
+  <div class="hero">
+    <video id="v-reel" controls playsinline preload="metadata" poster="poster-highlights.jpg" src="/media/workshop/2026-12-08/highlights.mp4"></video>
+    <div class="meta"><span>Highlights · 4:50</span><span>9 momentů ze State of AI, SGB + NoxEngine a&nbsp;ukázek</span></div>
+  </div>
+
+  <section id="zaznam">
+    <h2>Celý záznam</h2>
+    <p class="sub">Klikni na kapitolu a&nbsp;video skočí na začátek tématu. Slajdy na televizi jsou na záznamu menší, decky si otevři vedle, odkazy jsou dole.</p>
+
+    <div class="rec">
+      <div>
+        <h3>Dopoledne: State of AI</h3>
+        <p class="sub" style="margin-bottom:14px">2 h 12 min · David</p>
+        <video id="v-am" controls playsinline preload="metadata" poster="poster-dopoledne.jpg" src="/media/workshop/2026-12-08/dopoledne.mp4"></video>
+        <a class="dl" href="/state-of-ai/">Deck State of AI →</a>
+      </div>
+      <ol class="chap" data-video="v-am" aria-label="Kapitoly dopoledne">
+        <li><button data-t="41"><time>0:00:41</time><div><b>Program dne</b><span>Co nás dnes čeká a tahák na stůl.</span></div></button></li>
+        <li><button data-t="254"><time>0:04:14</time><div><b>Kdo používá AI denně</b><span>Anketa v sále.</span></div></button></li>
+        <li><button data-t="445"><time>0:07:25</time><div><b>Slovníček pojmů</b><span>Agent, skill, subagent, MCP, CLAUDE.md, kontext, API klíč.</span></div></button></li>
+        <li><button data-t="810"><time>0:13:30</time><div><b>Novinky: modely a trh</b><span>Opus 5.5, Fable 5.2, Mythos, Gemini 4, MAGI-2, AI Act.</span></div></button></li>
+        <li><button data-t="1224"><time>0:20:24</time><div><b>Otevřené modely, kvantum a RSA</b><span>Lokální modely na Macu, abliterace, proč RSA prolomené není.</span></div></button></li>
+        <li><button data-t="1584"><time>0:26:24</time><div><b>Čísla roku a herní obor</b><span>JetBrains, Steam, GDC průzkum, reakce komunity.</span></div></button></li>
+        <li><button data-t="2238"><time>0:37:18</time><div><b>Systém, ne model. Náš AI stack</b><span>Claude Code, OpenRouter, Replicate, Higgsfield, Powermove, Remotion.</span></div></button></li>
+        <li><button data-t="2604"><time>0:43:24</time><div><b>Jak AI zadávat práci</b><span>Stačí vědět, že nástroje existují. Kvalitní vstup, kvalitní výstup.</span></div></button></li>
+        <li><button data-t="3370"><time>0:56:10</time><div><b>Skilly z&nbsp;vlastní historie</b><span>Měsíční revize konverzací, Local Toolkit, bezpečnost.</span></div></button></li>
+        <li><button data-t="3675"><time>1:01:15</time><div><b>Orca, CLI a&nbsp;Desktop</b><span>Worktrees, automatizace, ovládání z&nbsp;telefonu, úklid disku.</span></div></button></li>
+        <li><button data-t="4817"><time>1:20:17</time><div><b>Interní nástroje přes MCP</b><span>NoxHub a&nbsp;AMA přes MCP, feedback agent, tři cesty tvorby obsahu.</span></div></button></li>
+        <li><button data-t="6035"><time>1:40:35</time><div><b>Dobré zadání, kontext a&nbsp;skilly</b><span>Cíl, kontext, omezení, výstup, kontrola. Pozor na cizí skilly.</span></div></button></li>
+        <li><button data-t="6694"><time>1:51:34</time><div><b>Gauntlet loop</b><span>Agent a&nbsp;nezávislý kritik, /goal, Human reinforced Gauntlet.</span></div></button></li>
+        <li><button data-t="7224"><time>2:00:24</time><div><b>Šest návyků a&nbsp;workflow jamu</b><span>Od nápadu po odevzdání přes MCP.</span></div></button></li>
+        <li><button data-t="7703"><time>2:08:23</time><div><b>Dotazy</b><span>Artefakty vs. lokální vývoj, účty a&nbsp;assety na jam.</span></div></button></li>
+      </ol>
+    </div>
+
+    <div class="rec">
+      <div>
+        <h3>Odpoledne: SGB, NoxEngine a&nbsp;ukázky</h3>
+        <p class="sub" style="margin-bottom:14px">1 h 52 min · David, Čoud, DJ</p>
+        <video id="v-pm" controls playsinline preload="metadata" poster="poster-odpoledne.jpg" src="/media/workshop/2026-12-08/odpoledne.mp4"></video>
+        <a class="dl" href="/sgb-noxengine/">Deck SGB + NoxEngine →</a> &nbsp; <a class="dl" href="/ukazky/">Deck Jak to děláme →</a>
+      </div>
+      <ol class="chap" data-video="v-pm" aria-label="Kapitoly odpoledne">
+        <li><button data-t="0"><time>0:00:00</time><div><b>Úvod</b><span>Program odpoledne.</span></div></button></li>
+        <li><button data-t="171"><time>0:02:51</time><div><b>SGB: proč ho stavíme</b><span>Cizí služby nejsou dělané pro hry, bez nové tvorby to nepůjde.</span></div></button></li>
+        <li><button data-t="645"><time>0:10:45</time><div><b>SGB: co umí</b><span>Nox ID, cross-promo, analytika, vlastní ad network, PvP, UGC, CPI.</span></div></button></li>
+        <li><button data-t="1468"><time>0:24:28</time><div><b>Otázky k&nbsp;SGB a&nbsp;PvP</b><span>SGB vs. NoxEngine, jak testovat PvP, boti na balanc.</span></div></button></li>
+        <li><button data-t="1852"><time>0:30:52</time><div><b>NoxEngine: vznik a&nbsp;architektura</b><span>Rust, ECS, příkazy, determinismus.</span></div></button></li>
+        <li><button data-t="2294"><time>0:38:14</time><div><b>NoxEngine pro agenty</b><span>Kompaktní MCP, profiler, 200 simulovaných zápasů.</span></div></button></li>
+        <li><button data-t="2696"><time>0:44:56</time><div><b>Reskiny, Gauntlet, remaky</b><span>Reskin je složka, CPI balíček se vygeneruje sám.</span></div></button></li>
+        <li><button data-t="2937"><time>0:48:57</time><div><b>Determinismus a&nbsp;výkon</b><span>6 MB build, 160 FPS na starém telefonu, otázky k&nbsp;ECS.</span></div></button></li>
+        <li><button data-t="3465"><time>0:57:45</time><div><b>Jam jako beta test enginu</b><span>15 lidí, zabudovaný feedback.</span></div></button></li>
+        <li><button data-t="3570"><time>0:59:30</time><div><b>8 her za necelý měsíc</b><span>A&nbsp;který styl měl nejlevnější CPI.</span></div></button></li>
+        <li><button data-t="3718"><time>1:01:58</time><div><b>Jak začít na jamu</b><span>Dvě repa, vlastní branch, odevzdání, 396 tisíc assetů.</span></div></button></li>
+        <li><button data-t="4221"><time>1:10:21</time><div><b>Jak to děláme</b><span>LEGO z&nbsp;fotky krabice, blockout a&nbsp;MAGI-2, Remotion.</span></div></button></li>
+        <li><button data-t="4822"><time>1:20:22</time><div><b>Cloudflare</b><span>Weby a&nbsp;nástroje na workers.dev.</span></div></button></li>
+        <li><button data-t="5016"><time>1:23:36</time><div><b>Setup: Orca, repa, worktrees</b><span>Příkazy /compact, /resume, /btw, živé zadání.</span></div></button></li>
+        <li><button data-t="5731"><time>1:35:31</time><div><b>Modely, effort a&nbsp;režimy</b><span>Opus 5.5 na medium, plan mode, asistent v&nbsp;editoru.</span></div></button></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="odnest">
+    <h2>Co si odnést</h2>
+    <ol class="take">
+      <li><p><b>Systém je důležitější než model.</b> Stavíme nástroje a&nbsp;pipeline, kde jde model vyměnit. Až vyjde silnější, jen převezme stejné nástroje.</p></li>
+      <li><p><b>Nástroje nemusíš umět ručně.</b> Stačí vědět, že existují a&nbsp;kdy je chceš. Bez instrukce agent improvizuje, třeba stříhá ffmpegem místo Powermove.</p></li>
+      <li><p><b>Dobré zadání má pět částí:</b> cíl, kontext, omezení, výstup a&nbsp;kontrola. Plán nech zkritizovat jiným AI, než se začne psát kód.</p></li>
+      <li><p><b>Skilly z&nbsp;vlastní práce.</b> Jednou měsíčně nech AI projít tvoje konverzace a&nbsp;navrhnout skilly. Cizí skilly naslepo nestahuj, i&nbsp;populární může obsahovat škodlivý kód.</p></li>
+      <li><p><b>Orca jako doporučené prostředí.</b> Worktree na jedno kliknutí, víc agentů najednou a&nbsp;ovládání z&nbsp;telefonu. Claude Code CLI i&nbsp;Desktop fungují taky.</p></li>
+      <li><p><b>Gauntlet loop:</b> kdo práci udělal, ji nehodnotí. Nezávislý kritik porovná výsledek s&nbsp;referencí. Remake Hexapolisu prošel 26 koly, v&nbsp;Human reinforced verzi soudí expert z&nbsp;oboru.</p></li>
+      <li><p><b>Obor se dělí.</b> 90&nbsp;% vývojářů používá AI aspoň týdně, polovina nových her na Steamu přiznává AI, ale 55&nbsp;% lidí z&nbsp;oboru si myslí, že škodí.</p></li>
+      <li><p><b>SharedGameBackend</b> je jeden modulární backend pro všechny hry: Nox ID, cross-promo, analytika, PvP, UGC a&nbsp;CPI. Moduly jde vypnout a&nbsp;A/B testovat, do her míří začátkem 2027.</p></li>
+      <li><p><b>NoxEngine:</b> Rust, ECS, deterministická simulace. 8 her za necelý měsíc, Android build 6&nbsp;MB místo 35&nbsp;MB v&nbsp;Unity, 160 FPS na deset let starém telefonu.</p></li>
+      <li><p><b>Determinismus = simulace zdarma.</b> 200 zápasů bez grafiky ukáže balanc, PvP je díky tomu skoro zadarmo a&nbsp;herní logiku hlídají automatické testy.</p></li>
+      <li><p><b>Blockout místo drahého videa.</b> Scénu z&nbsp;kvádrů postaví agent v&nbsp;Blenderu, ladí se levně a&nbsp;pak slouží jako reference pro MAGI-2 nebo Seedance.</p></li>
+      <li><p><b>Na jam:</b> dvě repa, vlastní branch, odevzdání web buildu nebo APK na webu jamu nebo přes MCP. Jam je zároveň beta test enginu, chybějící věci hlas Čoudovi.</p></li>
+    </ol>
+  </section>
+
+  <section id="dotazy">
+    <h2>Na co se ptal sál</h2>
+    <dl class="qa">
+      <div><dt>Jaký je rozdíl mezi Fable a&nbsp;Opusem?</dt><dd>Fable je silnější hlavně u extrémních úloh. Na denní práci i&nbsp;NoxEngine stačí Opus 5.5 na medium effort a&nbsp;je rychlejší.</dd></div>
+      <div><dt>Je RSA prolomené?</dt><dd>Ne. Zprávy jsou FUD, takový výpočet dnes nezvládne žádný počítač, ani kvantový.</dd></div>
+      <div><dt>Může se agent zacyklit?</dt><dd>Vždycky skončí, i&nbsp;neúspěchem. Claude Code i&nbsp;Desktop mají limit.</dd></div>
+      <div><dt>Umí agent zpracovat video z&nbsp;YouTube?</dt><dd>Ano: ffmpegem si vytáhne snímky po sekundě a&nbsp;ty si přečte.</dd></div>
+      <div><dt>Co s&nbsp;plným kontextem?</dt><dd>Worktrees, poznámky a&nbsp;to-do v&nbsp;MD souborech, /compact a&nbsp;klidně nový chat. Odeslanou zprávu neupravuj, kontext by se otrávil.</dd></div>
+      <div><dt>Musí program pro MCP běžet?</dt><dd>DaVinci musí běžet, Unity být v&nbsp;popředí. NoxEngine funguje i&nbsp;na pozadí.</dd></div>
+      <div><dt>Umí NoxEngine žebříčky a&nbsp;PvP bez SGB?</dt><dd>Ano, má jednoduché vlastní řešení na prototypy. SGB je pro produkci.</dd></div>
+      <div><dt>Jak si vyzkoušet PvP?</dt><dd>Pustit si dvě instance hry na počítači, nebo hrát proti botovi.</dd></div>
+      <div><dt>Jak rychle iterovat?</dt><dd>V&nbsp;editoru. Web build trvá kolem 9 sekund, takže jde i&nbsp;hostovaná verze.</dd></div>
+      <div><dt>Umí to česky?</dt><dd>Ano, jakýkoliv jazyk. V&nbsp;čínštině vyjde stejný text zhruba na polovinu tokenů.</dd></div>
+    </dl>
+  </section>
+
+  <section id="podklady">
+    <h2>Podklady</h2>
+    <ul class="links">
+      <li><a href="/state-of-ai/"><div><b>State of AI</b><span>news okno, modely, Gauntlet, jak zadávat</span></div><em>deck</em></a></li>
+      <li><a href="/sgb-noxengine/"><div><b>SharedBackend a&nbsp;NoxEngine</b><span>proč vznikají, co umí, 8 her za měsíc</span></div><em>deck</em></a></li>
+      <li><a href="/ukazky/"><div><b>Jak to děláme</b><span>Gauntlet, blockout a&nbsp;MAGI-2, Remotion, Cloudflare</span></div><em>deck</em></a></li>
+      <li><a href="/gamejam/"><div><b>GameJam 2026</b><span>pravidla, témata, git a&nbsp;worktrees, hlasování</span></div><em>deck</em></a></li>
+      <li><a href="NoxEngine_GameJam_Setup.pdf"><div><b>NoxEngine: setup a&nbsp;příprava na jam</b><span>instalace, repa, vlastní branch, MCP, odevzdání</span></div><em>PDF, 6 stran</em></a></li>
+      <li><a href="https://nox-gamejam.studio-0b0.workers.dev/assets/tahak-ai-agenti.pdf"><div><b>Tahák: práce s&nbsp;AI agenty</b><span>best practices na dvě strany A4</span></div><em>PDF</em></a></li>
+      <li><a href="https://nox-gamejam.studio-0b0.workers.dev"><div><b>Web GameJamu</b><span>účty, týmy, odevzdání, MCP, hlasování</span></div><em>web</em></a></li>
+    </ul>
+  </section>
+
+  <p class="foot">Záznam je jen pro NOXGAMES, nesdílet ven. Obraz z&nbsp;kamery, zvuk z&nbsp;mikrofonu u&nbsp;Macu. Shrnutí vzniklo z&nbsp;přepisu přes Whisper.</p>
+</main>
+<script>
+document.querySelectorAll('.chap').forEach(function (list) {
+  var v = document.getElementById(list.dataset.video);
+  var items = Array.prototype.slice.call(list.querySelectorAll('li'));
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    v.currentTime = Number(b.dataset.t);
+    v.play().catch(function () {});
+    v.scrollIntoView({ block: 'center' });
+  });
+  v.addEventListener('timeupdate', function () {
+    var t = v.currentTime, cur = null;
+    items.forEach(function (li) { if (Number(li.querySelector('button').dataset.t) <= t) cur = li; });
+    items.forEach(function (li) { li.classList.toggle('on', li === cur); });
+  });
+});
+</script>
+</body>
+</html>

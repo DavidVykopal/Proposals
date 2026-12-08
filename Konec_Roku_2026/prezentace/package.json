@@ -6,7 +6,8 @@
     "cf:preview": "wrangler dev",
     "cf:deploy": "wrangler deploy",
     "cf:password": "wrangler secret put SITE_PASSWORD",
-    "cf:password:kalk": "wrangler secret put KALK_PASSWORD"
+    "cf:password:kalk": "wrangler secret put KALK_PASSWORD",
+    "cf:upload-token": "wrangler secret put UPLOAD_TOKEN"
   },
   "devDependencies": {
     "wrangler": "^4.157.0"

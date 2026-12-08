@@ -1,0 +1,6776 @@
+1
+00:00:00,000 --> 00:00:25,000
+Uděláme rychle jí attendees Go ale domu, analogo ramu, kom Kardinal Go sap a filina krem demi fallen kaujl tak když a sveisel neuhojovicim radský dotaz keder آ آ آ آ آ cmdk aъа beginnen шουμε The
+
+2
+00:00:25,000 --> 00:00:29,800
+zvuk, aby byl dobrý, takže teďka tady musím narychle ještě.
+
+3
+00:00:31,600 --> 00:00:32,600
+Teď tohle.
+
+4
+00:00:38,400 --> 00:00:39,100
+Okidoki.
+
+5
+00:00:39,900 --> 00:00:40,600
+Okidoki.
+
+6
+00:00:40,900 --> 00:00:41,400
+Takže.
+
+7
+00:00:43,400 --> 00:00:48,300
+Snad všichni slyšíte dobře, pokud tady náhodou někdo není osobně nebo je online, tak z nás
+
+8
+00:00:48,300 --> 00:00:49,800
+nás slyší taky dobře.
+
+9
+00:00:50,600 --> 00:00:54,800
+Kdo by tady náhodou nebyl, tak určitě ještě dneska večer bude kompletní záznam
+
+10
+00:00:55,000 --> 00:00:58,400
+nachystaný na podívání se a nějakou zpětnou referenci.
+
+11
+00:01:01,300 --> 00:01:05,000
+Dneska nás vlastně čeká tady takovýhle jak kdyby.
+
+12
+00:01:07,000 --> 00:01:09,800
+4 věci vlastně, na který se podíváme.
+
+13
+00:01:12,400 --> 00:01:19,200
+Plus dostanete ten poslední ten tahák práce s AI agenty, potom dostanete a můžete si to
+
+14
+00:01:19,200 --> 00:01:23,400
+vytisknout, dát si to na stůl, abyste nějaký důležitý body, který dneska budeme spolu
+
+15
+00:01:23,400 --> 00:01:24,600
+probírat.
+
+16
+00:01:25,000 --> 00:01:27,200
+Se mohli k tomu vrátit.
+
+17
+00:01:27,200 --> 00:01:34,300
+A jinak teda vlastně dneska budeme se na to dívat i zítra, ale dneska taky
+
+18
+00:01:34,300 --> 00:01:38,200
+rychle projdeme i tu Game Jamovou prezentaci, ať můžete vlastně od odpoledne si to
+
+19
+00:01:38,200 --> 00:01:40,200
+všechno nastavovat a začít se připravovat.
+
+20
+00:01:40,200 --> 00:01:46,600
+A vlastně teda co je tady hlavní, tak si projdeme prezentaci State of AI a potom
+
+21
+00:01:46,600 --> 00:01:48,700
+prezentaci Shared Backend a Nox Engine.
+
+22
+00:01:48,700 --> 00:01:53,300
+A vlastně ta třetí, to je taková ta nejvíc hands-on, i když budou nějaký ukázky i v
+
+23
+00:01:53,300 --> 00:01:54,000
+dalších.
+
+24
+00:01:54,000 --> 00:01:54,900
+Kde teda vlastně se vám to připomíná.
+
+25
+00:01:55,000 --> 00:01:58,200
+A my se opravdu reálně podíváme, jak se nějaký věci dělají.
+
+26
+00:01:58,200 --> 00:02:03,200
+Jak můžete potom pracovat vlastně na těch hrách, jak si můžete dělat nějaké
+
+27
+00:02:03,200 --> 00:02:09,200
+lepší výstupy a všechno prostě možný, všechny jako fancy fancy švenci věci, co by
+
+28
+00:02:09,200 --> 00:02:10,700
+vás mohly zajímat.
+
+29
+00:02:10,700 --> 00:02:16,400
+Game Jam si dáme po přestávce na oběd a do oběda, což bude vlastně tato session,
+
+30
+00:02:16,400 --> 00:02:20,800
+půjdeme tu State of AI, což je taková asi jako na teorii nejsilnější část.
+
+31
+00:02:20,800 --> 00:02:24,500
+A myslím, že to je taková fajn věc, abyste pochopili všechny nějaké možné
+
+32
+00:02:24,500 --> 00:02:24,800
+věci.
+
+33
+00:02:25,000 --> 00:02:27,700
+Závislosti, které by vás mohly zajímat.
+
+34
+00:02:28,800 --> 00:02:31,900
+Tak jo, takže teď máme nějakých 10 hodin.
+
+35
+00:02:32,100 --> 00:02:36,900
+Předpokladám, že zhruba nějakou hodinku něco by jsme asi byli na tom State of AI.
+
+36
+00:02:37,100 --> 00:02:40,700
+Pokud bysme náhodou skončili nějak vnitř brzo, nebo by se vám ještě nechtělo na oběd,
+
+37
+00:02:41,000 --> 00:02:46,100
+tak my jsme skočili do Game Jamu a po obědě se vlastně potom vrátíme na ten
+
+38
+00:02:46,100 --> 00:02:48,100
+shareback a na to, jak to děláme.
+
+39
+00:02:48,300 --> 00:02:51,400
+Jo, takže skočíme do State of AI.
+
+40
+00:02:51,900 --> 00:02:53,800
+Takže State of AI.
+
+41
+00:02:54,500 --> 00:02:55,000
+Bude taková.
+
+42
+00:02:55,000 --> 00:03:01,100
+Přednáška trošku teorie, trošku praxe, nějaký fakta i nějaký informace o tom,
+
+43
+00:03:01,100 --> 00:03:05,500
+jak prostě AI teďka běží, jak je to u nás ve firmě, jak je to třeba v jiných firmách
+
+44
+00:03:05,900 --> 00:03:06,700
+a podobně.
+
+45
+00:03:06,900 --> 00:03:07,400
+Jo.
+
+46
+00:03:08,600 --> 00:03:14,600
+Tak to je ten program, kterým jsem teďka říkal, takže to není důležité ukázat.
+
+47
+00:03:15,800 --> 00:03:18,600
+Podíváme se na nějaký vlastně obecné novinky v AI.
+
+48
+00:03:18,800 --> 00:03:21,900
+Podíváme se, co my už máme, co umíme, co děláme.
+
+49
+00:03:22,300 --> 00:03:23,600
+Mrkneme na nějaký pojmy.
+
+50
+00:03:24,200 --> 00:03:25,000
+Podíváme se.
+
+51
+00:03:25,100 --> 00:03:28,100
+Vlastně, jak správně s AIčkem podle nějakého, řekněme-li,
+
+52
+00:03:29,100 --> 00:03:33,600
+aktuálního trendu, nějakých aktuálních best practices pracovat.
+
+53
+00:03:34,400 --> 00:03:37,000
+Podíváme se i na nějaký konkrétní ukázky, právě nějakých výstupů.
+
+54
+00:03:37,500 --> 00:03:42,500
+A řekneme si potom nějaké konkrétní use case pro ten náš, jako vlastně, game jam.
+
+55
+00:03:43,100 --> 00:03:49,000
+Důležitá věc je, pokud vás něco napadne, já něco řeknu, nebo třeba něco vynechám, tak klidně
+
+56
+00:03:49,000 --> 00:03:53,500
+přece začít hlásit, zaříct, hele, ještě tady tohle, nebo se to dá dělat ještě třeba takhle,
+
+57
+00:03:53,600 --> 00:03:57,500
+ať prostě tady zase jdeme jako všechno, vždyť ať to není jenom z mé strany na vás,
+
+58
+00:03:57,600 --> 00:04:01,500
+ale jestli vy budete mít nějaký point, který chcete říct, tak klidně povídejte.
+
+59
+00:04:01,600 --> 00:04:10,500
+Plus samozřejmě, já tady budu prezentovat nějaký svůj pohled a nějaké svoje věci, co já mám rád dělat určitým směrem.
+
+60
+00:04:10,600 --> 00:04:13,500
+A nemusí to vždycky být výloženě ta jediná správná cesta.
+
+61
+00:04:13,600 --> 00:04:14,500
+No.
+
+62
+00:04:14,500 --> 00:04:23,000
+Tak, na začátek, protože je to důležitý si určit trošku nějaký dojmy a pojmy,
+
+63
+00:04:23,100 --> 00:04:30,000
+ale předtím bych ještě začal s takovou trošku interaktivní části, ať se trošku rozhejbete, no.
+
+64
+00:04:30,100 --> 00:04:36,000
+A to mě zajímalo, jak byste vy vlastně hodnotili, že v dnešní době často používáte ajíčko,
+
+65
+00:04:36,100 --> 00:04:44,000
+a jestli už jsme tady opravdu všichni zde generovaní bublináři, a vlastně ajíčko používáme úplně na denní bázi všichni.
+
+66
+00:04:44,000 --> 00:04:48,500
+Takže je tady někdo, kdo si myslí, že na denní bázi nepoužije ajíčko?
+
+67
+00:04:48,600 --> 00:04:54,500
+V jakékoliv formě toho, co si myslíte, že ajíčko, ať je to od CGPT po prostě Cloud Core a podobně.
+
+68
+00:04:58,600 --> 00:05:00,500
+Bajdový Tomáš má...
+
+69
+00:05:00,600 --> 00:05:02,500
+Programování, když to asi nepoužívám.
+
+70
+00:05:02,600 --> 00:05:03,500
+Hm.
+
+71
+00:05:03,600 --> 00:05:04,500
+Tak asi dejte.
+
+72
+00:05:04,600 --> 00:05:05,500
+Hm.
+
+73
+00:05:05,600 --> 00:05:08,500
+Bajdový Tomáš má mega cool samolepky na notě se.
+
+74
+00:05:08,600 --> 00:05:10,500
+Takže, very nice.
+
+75
+00:05:10,600 --> 00:05:11,500
+OK.
+
+76
+00:05:11,600 --> 00:05:12,500
+Eee.
+
+77
+00:05:12,600 --> 00:05:13,500
+Teďka mě potom zajímatil, co to znamená.
+
+78
+00:05:13,500 --> 00:05:21,500
+Teďka mě potom zajímatil rozdíl toho, že vědomě denně používáte i přímo nějaký, vlastně jakože, agenty.
+
+79
+00:05:21,600 --> 00:05:33,000
+Není to nutně na vývoj, ve smyslu jakože, píšete programování nějaký, ale že třeba používáte právě Cloud Code nebo podobné programy, aby vlastně za vás to udělalo nějakou práci.
+
+80
+00:05:33,100 --> 00:05:39,000
+Jo, takže se tohle nepočítá jaký to klasický, hele, vole, podívám se na CGPT, co jsou za novinky tenhle týden.
+
+81
+00:05:39,100 --> 00:05:42,000
+Je někdo takovej, kdo denně tohle nedělá?
+
+82
+00:05:42,000 --> 00:05:46,000
+Ok.
+
+83
+00:05:46,100 --> 00:05:47,500
+Jako víkend, no.
+
+84
+00:05:47,600 --> 00:05:49,000
+Ok, tak.
+
+85
+00:05:49,100 --> 00:05:53,000
+Pšr, dobře, pracovní den, pracovní den, ano.
+
+86
+00:05:53,100 --> 00:05:55,000
+Jaký?
+
+87
+00:05:55,100 --> 00:05:56,000
+Květ, Judo?
+
+88
+00:05:56,100 --> 00:06:04,000
+Jaký, jako časový den se bavíme, nebo se bavíme čistě, nebo v pracovní době, nebo se bavíme na životě jako celkově?
+
+89
+00:06:04,100 --> 00:06:11,000
+Vůbecně, vůbecně, jakože ty věci, co já teď byl neskáříkat jasný, jsou nějak jakože skoupnutý specificky na práci.
+
+90
+00:06:11,100 --> 00:06:11,900
+Ale samozřejmě.
+
+91
+00:06:12,000 --> 00:06:15,600
+Takže spoustu těch věcí, o kterých se budeme bavit, se dá využít i v osobním životě.
+
+92
+00:06:15,700 --> 00:06:24,100
+Jo, když si budete, nevím, plánovat dovolenou, nebo udělat nějaký dárek pro někoho, nebo budete mít zdovolené třeba nějaký videa, a nebude se vám to chtět stříhat, tak...
+
+93
+00:06:24,200 --> 00:06:27,600
+Napíš ještě to věci na valovou dovolenou.
+
+94
+00:06:27,700 --> 00:06:29,600
+No, například, třeba.
+
+95
+00:06:29,700 --> 00:06:31,100
+Může to být validní cesta.
+
+96
+00:06:31,200 --> 00:06:34,800
+A co dělali to Vyvarz, podle AI v poli?
+
+97
+00:06:34,900 --> 00:06:35,600
+Vyvar?
+
+98
+00:06:35,700 --> 00:06:36,300
+Jako v podívku.
+
+99
+00:06:36,400 --> 00:06:37,100
+Jo, v podívku.
+
+100
+00:06:37,100 --> 00:06:41,700
+No tak, varzení podle AI, to si myslím, že je samostatná nová kapitola, jo, to já taky jako miluju, jo.
+
+101
+00:06:41,800 --> 00:06:47,800
+Já vždycky napíšu AI, víš jak se naposledy dělal ten chicken butter, tak jakože, dej mi ten recept znovu.
+
+102
+00:06:47,900 --> 00:06:48,600
+No, tak.
+
+103
+00:06:48,700 --> 00:06:49,200
+Takže...
+
+104
+00:06:49,300 --> 00:06:57,000
+Tak tady, tady, tady u toho musím podzvrnit, že jsem recept z chatu GPT hrozně hejtil, ale posledního jsem k tomu tak jako propadl.
+
+105
+00:06:59,000 --> 00:07:03,500
+To je prostě tak, že zašel jiný hlad na ten, co tam není tu, takže to dá všechno to první, co ti vyhlásí, že jo?
+
+106
+00:07:03,600 --> 00:07:04,600
+Je to tak.
+
+107
+00:07:04,700 --> 00:07:05,600
+Tak nech zkusil to.
+
+108
+00:07:05,600 --> 00:07:11,200
+Ať to hlavně spočítá, kolik gramů máš nějaký, co urobili, tak to přesně na to dá ty poměry, jak ty další.
+
+109
+00:07:11,300 --> 00:07:15,000
+Ano, tohle si stačí i vyfotit, co máš na tom, na sektoru.
+
+110
+00:07:15,100 --> 00:07:15,700
+Je to tak.
+
+111
+00:07:15,800 --> 00:07:20,600
+Chudáci, chudáci lidi, co měli nějaký startupy třeba na apky, co ti dělali recepty, že.
+
+112
+00:07:21,200 --> 00:07:24,900
+No jo, o tom se budeme bavit asi dneska víc, že takovýchhle věcí je po vícero.
+
+113
+00:07:25,200 --> 00:07:34,000
+Každopádně teďka teda trochu řekneme si něco k těm nějakým pojmům, které já tady budu používat, tak ať trošku chápete, co to je.
+
+114
+00:07:35,600 --> 00:07:47,100
+Agent vnímám toho, že to je nějaká služba, která využívá AIčko nebo prostě jazykový modely, případně i nějaký jiný modely k tomu, aby dostal, aby dosáhl nějakého cíle.
+
+115
+00:07:47,200 --> 00:07:51,600
+Jo, takže dostane úkol, dostane nějaké nástroje a ty nástroje použijí k dosažení cíle.
+
+116
+00:07:51,700 --> 00:08:02,800
+Jo, v dnešní době uží klasický chat GPT na webu, má nějaký agentický znaky, dělá nějaký věci, ale není to úplně to klasické, když si prostě nevím, rozvěděte cloud code například.
+
+117
+00:08:03,100 --> 00:08:05,200
+Nebo samozřejmě pak je ještě nějaký ten level nad tím.
+
+118
+00:08:05,600 --> 00:08:15,100
+Je to nějaký autonomní agent ve smyslu třeba Hermes nebo nebo tady takovýhle podobné věci, který vám prostě žije na nějakým serveru většinou a dělá ty věci prostě úplně autonomně.
+
+119
+00:08:15,200 --> 00:08:22,100
+Nebo řekne tomu, hele, každej den ráno mi projdí e-maily a jenom když je něco zajímavýho, tak mi napiš správu nebo mi zavolej nebo něco takovýho.
+
+120
+00:08:22,100 --> 00:08:36,100
+Co se týče skillů, tak skilly, když se mám bavit, v češtině je dovednosti, ono to tak krásně jako i vychází, že vlastně skill je svým způsobem v textu sepsaný nějaký postup, nějaká dovednost,
+
+121
+00:08:36,200 --> 00:08:42,600
+kterou vlastně ten agent může využívat, ať už využívání nástrojů, nebo v dělání nějaké konkrétní workflow.
+
+122
+00:08:42,700 --> 00:08:51,600
+Takže například vám se třeba podařilo AI nějak napromptovat, aby vykonoval nějaký úkon, vám se líbilo, jak se to udělalo, tak vlastně z toho jste se měli vytvořit skill,
+
+123
+00:08:52,100 --> 00:08:59,600
+že by jste si měli řekněme víc jako replikovatelný do budoucna. Například, plus samozřejmě výhoda tím, že to je texták, tak se velice jednoduše dá sdílet,
+
+124
+00:08:59,700 --> 00:09:04,100
+takže si můžete stáhnout skilly od ostatních lidí, vy můžete sdílet skilly ostatním lidem a podobně.
+
+125
+00:09:04,200 --> 00:09:13,600
+Subagent, to hádám, že asi chápme, že subagent je něco pod agentem, v podstatě to většinou funguje tak, že ten agent si je schopný vlastně,
+
+126
+00:09:13,600 --> 00:09:21,600
+jak naspónovat nějaký svoje další subagenty, kteří mu buďto dělají nějaký podřadný úkoly, je to jeden třeba ze způsobu, jak trochu šetří tokeny,
+
+127
+00:09:21,700 --> 00:09:28,800
+by nějaký hlavní agent může být prostě Fable nebo Opus a takový tyhle menší agenti, kteří třeba jenom přepisují nějaký text,
+
+128
+00:09:28,900 --> 00:09:34,600
+překládají nebo kontrolují třeba nějaké textové výstupy, tak můžou být nějaké levnější modely.
+
+129
+00:09:34,600 --> 00:09:43,600
+Jsou dokonce skilly právě na to, jak například, když používáte agenty od Anthropiku, takže třeba prostě Cloudcore a podobně,
+
+130
+00:09:43,700 --> 00:09:50,600
+tak jak využívat to, aby on spouštěl subagenty v rámci OpenAI modelů, který prostě vlastně, že jo, ty suby jsou prostě levnější,
+
+131
+00:09:50,700 --> 00:09:55,600
+jsou taky víc přívětivý a šetří se tím prostě ty tokeny.
+
+132
+00:09:55,700 --> 00:10:03,600
+Když se potom budu bavit o nějakým computer use, tak to je nějaká řekněme-li ukázka vlastně nástroje, který to AIčko používá,
+
+133
+00:10:03,700 --> 00:10:04,600
+v tomhle případě.
+
+134
+00:10:04,700 --> 00:10:11,600
+Je vlastně to, že ten agent je schopný pomocí vlastně screenshotování a klikání u vás na obrazovce ovládat váš počítač.
+
+135
+00:10:11,700 --> 00:10:21,600
+Má to taky nějakých víc úrovních, ten agent je schopný ovládat některé aplikace i skrz přikazové řádky, některé aplikace mají právě i potom svoje MCP servery,
+
+136
+00:10:21,700 --> 00:10:33,600
+což je ten pojem, který se zkratřuje do Model Context Protocol, což je vlastně, jak je tam napsaný, taková zásuvka, je to vlastně nějaký interface,
+
+137
+00:10:33,600 --> 00:10:43,600
+který definuje, co ten agent v rámci toho nějakého daného programu, webovky, aplikace je schopný dělat a díky tomu může ten program ovládat vlastně bez toho, aby vám blokoval počítač,
+
+138
+00:10:43,700 --> 00:10:52,600
+výrazně rychlejiš a výrazně přesnějiš. Tady třeba potom krásná ukázka je náš nějaký Nux Engine, který vlastně byl kolem toho celé postavený, kolem té myšlenky,
+
+139
+00:10:52,600 --> 00:11:04,600
+že vlastně vy jste všechno schopni klasickým českým slovem províst v tom programu, to si řekneme za chvilečku, že to tak je, a například krásná ukázka nějakého webového užití je třeba náš web našeho Game Jamu,
+
+140
+00:11:04,700 --> 00:11:18,600
+kdy vlastně po vás taky nikdo nebude chtít, abyste šli na ten web a vyplňovali složitě tu entry a podobně, vám stačí vlastně si na tom webu vzít svůj vlastní token, ten dáte AIčku, AIčku z těch materiálů, které máte na počítači, vám ten submission vlastně vytvoří.
+
+141
+00:11:18,600 --> 00:11:33,600
+Pak asi dobrá věc, taky pro netechnický lidi, já si myslím, že netechnickí lidi to už asi trošku víc víjou, ale to jsou celkově obecně Markdown soubory a soubory typu Clog, nebo Agents.md,
+
+142
+00:11:33,700 --> 00:11:47,600
+který vlastně, když budete dělat nějaký projekt, uvidíte to jak v tom Nox Engine repu, uvidíte to i když potom v tom budete dělat nějaký svoje hry, že se vám tady takovýhle nějaký soubory tam budou vytvářet, a je to z toho důvodu, že vlastně tyhle soubory,
+
+143
+00:11:47,600 --> 00:11:57,600
+ten agent využívá na nějaké offloadování svýho kontextu, offloadování nějakých instrukcí, soupis nějakých to do seznamů, který potřebuje dělat a podobně.
+
+144
+00:11:57,700 --> 00:12:09,600
+Je to vlastně jeden z těch rozdílů a vlastně to, co dává tomu celému systému tu sílu oproti tomu, když to třeba děláte někde na chat GPT na webu, protože samozřejmě ten si tady takovýhle soubory nevytváří, protože nemá jakoby kde,
+
+145
+00:12:09,700 --> 00:12:15,600
+a proto třeba ztrácí rychlejiš nějaký kontext, méně víc zapomíná a podobně.
+
+146
+00:12:15,600 --> 00:12:25,600
+Když se bavíme potom o slově kontext, tak to znamená kontext, jo, takže prostě v moment, kdy budete do AI tlačit víc a víc informací, pracovat na obrovském projektu,
+
+147
+00:12:25,700 --> 00:12:41,600
+tak vlastně se vám začne ztrácet, že to nějaký kontext window, což je řekněme taková paměť, kterou ten, který to AI disponuje, prostě bude plná a v ten moment každá operace je dražší, trvá díl a má šanci na to, že samozřejmě nějak selže, že se něco vytratí a podobně.
+
+148
+00:12:41,700 --> 00:12:45,600
+Proto je právě dobrý nějak jako postupně ten kontext si manažovat.
+
+149
+00:12:45,700 --> 00:12:57,600
+A poslední věc z nějakého tady termínu, taky zase si myslím, že techničtí lidi s tím nemají problém, ale já mám zkušenost, že lidi, co nejsou techničtí, s tím problém mají, tak potom máme nějaký koncept API klíče,
+
+150
+00:12:57,600 --> 00:13:14,600
+což ve své podstatě je to, že pokud chcete pracovat s nějakým programem, jakože vlastně chcete pomocí programování s tím programem něco dělat, tak vždycky potřebujete, nebo ne vždycky, ale většinou potřebujete nějaký způsob toho, jak se ověřit, že jste vy ten právoplatný uživatel, na to byste to dělali.
+
+151
+00:13:14,700 --> 00:13:26,600
+A to se dělá pomocí API klíče, jsou to většinou nějaký dlouhý kryptografický stringy, písmenek a čísel, a vy si vlastně třeba z nějaké platformy tenhle klíč vytáhnete a dáte ho tomu AIčku,
+
+152
+00:13:26,600 --> 00:13:29,600
+aby právě mohl z nějakou platformy fungovat.
+
+153
+00:13:30,600 --> 00:13:45,600
+Tak, nějaké úplně jako rychlé novinky z toho trhu, já si myslím, že, no minimálně já jsem si teda už navykl docela dost používat Opus 5.5, já jsem s tím třeba jako velice spokojený,
+
+154
+00:13:45,700 --> 00:13:55,600
+samozřejmě máme k dispozici Fable 5.2, teďka je to kratší dobu, ale máme ho k dispozici, kdy je to velice fajn, jsou teďka dokonce dostupné vlastně ty resety,
+
+155
+00:13:55,600 --> 00:14:04,600
+takže reálnej usage toho Fable 2.2 je větší, je to i z toho důvodu právě, že to moc lidi nevyužívali po tom launchi, proto se přidali ty resety.
+
+156
+00:14:04,700 --> 00:14:18,600
+A vlastně ve své podstatě za mě úplně jak v běžnou práci je ten Opus 5.5 úplně bohatě dostatečnej, i třeba právě na vývoj nebo vlastně práci v tom Nox engine,
+
+157
+00:14:18,700 --> 00:14:24,600
+tak nevím jak čou, nebudu mluvit za něj, ale normálně já jsem třeba používal Opus 5.5, jo a ne Fable.
+
+158
+00:14:25,600 --> 00:14:29,600
+Jinak vlastně, ano, Rudá povídej.
+
+159
+00:14:29,700 --> 00:14:32,600
+Jaký je mezi dvěma rozmiřenými? Mezi Fable a Opusem?
+
+160
+00:14:32,700 --> 00:14:44,600
+Úplně jednoduchý, je to vlastně nějakej žebříček nějaké potenciální síly toho modelu, 3 Anthropic má vlastně tak, je to napsaný tady, má vlastně model, který se jmenuje Haiku,
+
+161
+00:14:44,700 --> 00:14:54,600
+to je ten nejmenší, takový ten jako prostě jak kdyby nejslabší svým způsobem, pak máme Sonnet, Opus, Fable a Mythos, jo k Mythosu přístup není,
+
+162
+00:14:54,600 --> 00:15:07,500
+Mythosu mají přístup jenom lidi, kteří jsou vybraní přímo Anthropicem, takže nějaký firmy, plus pokud pracujete v Cyber Security firmě, tak Anthropic taky dává přístupy k tomu.
+
+163
+00:15:07,600 --> 00:15:23,500
+Každopádně má jak kdyby nejsilnější model dostupny ten Fable, ale samozřejmě jako je to hrozně těžký říct, že je něco silný a to je lepší o 10%, to tak jako není, jo, jakože jsou prostě tásky, na které je prakticky úplně jedno, co použijete,
+
+164
+00:15:23,600 --> 00:15:24,500
+jsou tásky, kde třeba,
+
+165
+00:15:24,600 --> 00:15:54,500
+ano, ten Fable může být, může být lepší, jsou to takový ty přesně věci, co jsou potom ve zprávách, jakože Fable dokázal vyřešit prostě nějaký matematický problém, tam dokázal tamhle, jo, potom zase například nějaký Mythos modely byli schopni prolumit nějaký šifrovací protokoly a podobně, to pro vaši jako denní práci není vlastně nic podstatného, jo, spíš to asi důležitá informace prostě je, že ten Opus 5.5.5,
+
+166
+00:15:54,600 --> 00:15:58,600
+za mě absolutně dostatečný na klasickou práci teďka.
+
+167
+00:15:59,600 --> 00:16:01,600
+A jenom, jestli můžu k tomu,
+
+168
+00:16:01,600 --> 00:16:02,600
+povědej.
+
+169
+00:16:02,600 --> 00:16:17,600
+jak se stalo, tak já potom jsem používal hlavně jenom Opus a možná v praxi je Opus a i lepší na ty naše use cases, protože je to až chlejší, většinou ten Fable to někdy možná overthinkuje, no, prostě nad tím stráví zatečený z času a nedá tak moc na víc.
+
+170
+00:16:18,600 --> 00:16:19,600
+Ano, souhlasím.
+
+171
+00:16:19,600 --> 00:16:45,600
+Já bych jenom doplnil, že vlastně, když vyjde nový model od Tantropiku, tak oni dělají docela krásný zhrnutí, ten model se měří stejně, když si koupíš auto, má parametry, tak model má parametry, které má nějakou prostě stupnici, dá se to vizualizovat, takže pokud člověk ví, co dělá, za ty, jak ten model používat, tak si může najít vlastně tam, kde je ten model silnej, jo, a podle toho bude využívat, takže takhle já bych prostě povolil, jestli ten je ten svůj ideální kandidát.
+
+172
+00:16:45,600 --> 00:17:14,600
+Samozřejmě úplně jako nejpraktičnější je, že existují benchmarky, je těch benchmarků několik, jsou benchmarky na matematické úlohy, jsou benchmarky na programování, jsou benchmarky na daily, tasky a podobné věci, ty modely všechny těma benchmarkama procházejí a každý model je dobrý na něco jiného, jo, takže přesně, pokud ty víš, že budeš dělat nějaké velké matematické práce, chceš potvrdit nějakou teorii, tak ano, asi pokud nemáš přístup k mitosu, tak si vezmeš Fable, protože prostě ten v té matematice má v současnosti ten benchmark tam nějakých 90%.
+
+173
+00:17:15,600 --> 00:17:21,960
+To znamená, že zvládne 98% těch otázek v tom benchmarku vlastně, jo, bez toho by je viděl přesně kdykoliv předtím.
+
+174
+00:17:23,380 --> 00:17:41,600
+Tak, potom samozřejmě info, nevím, jestli tady jsou nějací lidi, kteří třeba stále furt preferují používat modely od OpenAI, tam, nevím, já jsem byl velký proponátor toho, každopádně pak jsem teda od jejich modelů ustoupil, každopádně nevidím v tom asi nějaký úplně extra problém,
+
+175
+00:17:41,600 --> 00:17:44,780
+svým způsobem je to prostě ekvivalent k tomu, co mám.
+
+176
+00:17:44,780 --> 00:17:52,180
+ProPIC je to takový ten klasický předhánění, jednou vydá někdo model, za dva měsíce někdo druhej, v nějakým benchmarku je to lepší, v nějakým horší.
+
+177
+00:17:53,660 --> 00:18:01,480
+Jedinými, co se asi dá říct, je, že ČGPT, protože si to moc dobře vědomí té slabší pozice, tak vycházejí jako tužku levnějiš vlastně.
+
+178
+00:18:01,940 --> 00:18:06,180
+Jo, že si ty předplatny stojí stejně, ale nechají vás udělat víc, plus tam máte ty resety, že jo.
+
+179
+00:18:06,800 --> 00:18:13,620
+No a pak je samozřejmě Google, který se snaží nějak dohnat svoji nějakou ztrátu na tyhle dva lídry.
+
+180
+00:18:13,620 --> 00:18:23,080
+Jsou lidi, co taky rádi používají ty nové Gemini 4 modely, ale tady musím říct, že já nemám zkušenost s tím, takže nemusím schopný posoudit.
+
+181
+00:18:26,820 --> 00:18:31,460
+To je jako jo, samozřejmě.
+
+182
+00:18:31,680 --> 00:18:37,900
+To je jako jo, ale bavíme se teď o tom, že s tím chceme dělat nějakou reálnou práci.
+
+183
+00:18:38,200 --> 00:18:43,380
+Tak, pak, co jsem vlastně tady zmiňoval včera.
+
+184
+00:18:43,620 --> 00:18:49,500
+Tak je ten model Magi 2, a co myslím, že je takový trošku jako už trošku i buzzword v současnosti,
+
+185
+00:18:49,500 --> 00:18:54,020
+protože jeden z velkých problémů AI generovaného videa už ani tak moc není kvalita.
+
+186
+00:18:54,020 --> 00:19:01,080
+Ta se za poslední prostě rok, dva posunula brutálním tempem dopředu, ale problém je, že ta cena se nějak extrémně nepohla.
+
+187
+00:19:01,080 --> 00:19:03,220
+A furt do toho vychází daleko zdraho.
+
+188
+00:19:03,220 --> 00:19:07,720
+Samozřejmě je to furt levnější, než když potřebujete natočit reklamu, tak můžeš natočit reklamu, to je jasný.
+
+189
+00:19:07,720 --> 00:19:12,760
+Ale tady právě Magi 2 jak kdyby slibuje to, že jste schopni,
+
+190
+00:19:12,760 --> 00:19:19,140
+že jste schopni vygenerovat vysoce kvalitní video za fakt jako zlomek ceny.
+
+191
+00:19:19,140 --> 00:19:21,140
+Máme tam potom nějakou ukázku pozdějiš.
+
+192
+00:19:21,140 --> 00:19:27,600
+No a pak taková jenom asi poslední věc, že samozřejmě AI je velký biznis,
+
+193
+00:19:27,600 --> 00:19:34,940
+probíhají nějaký akvizice, my jsme tady na začátku minulého roku vlastně používali Cursor docela dost.
+
+194
+00:19:34,940 --> 00:19:40,940
+Teď si myslím, že snad už ani neváme zaplacený to předplatné, co jsme tenkrát měli.
+
+195
+00:19:40,940 --> 00:19:42,740
+Že jsme v současnosti toho vytvořili.
+
+196
+00:19:42,740 --> 00:19:48,740
+Že to teda spadá pod SpaceX a důležitá informace další je,
+
+197
+00:19:48,740 --> 00:19:56,740
+za nás to teda jakože dost často řeší ty naše platformy, ať už jsou to platformy na reklamy nebo podobně,
+
+198
+00:19:56,740 --> 00:20:05,740
+ale v Evropské unii teďka nově platí ten zákon o vlastně nějaký deklarování výstupů z AI.
+
+199
+00:20:05,740 --> 00:20:12,740
+V praxi to pak vypadá, že to například třeba v Česku úplně není žádný úřad, který by to vlastně jako vynucoval.
+
+200
+00:20:12,740 --> 00:20:15,740
+Takže je to spíš zatím o nějaké dobrovolnosti.
+
+201
+00:20:15,740 --> 00:20:19,740
+A možná jste si všimli, že třeba v televizi některé reklamy už začínají být označované,
+
+202
+00:20:19,740 --> 00:20:21,740
+ale nějak nejsou označeny všechny.
+
+203
+00:20:21,740 --> 00:20:24,740
+To by bylo moc dobře vidět, nevidět, že některé stále nejsou.
+
+204
+00:20:24,740 --> 00:20:30,740
+No a poslední věc, kterou bych potom tady zmínil, je samozřejmě možnost využívání otevřených modelů.
+
+205
+00:20:30,740 --> 00:20:36,740
+Ať už jsou to modelů, které mají aspoň otevřené váhy, nebo modelů, které mají celý ten vývoj otevřený.
+
+206
+00:20:36,740 --> 00:20:44,740
+Ta super věc je, že v dnešní době, když se budeme bavit třeba o QNU 4C, nebo o nějakých GLM modelech,
+
+207
+00:20:44,740 --> 00:20:49,740
+tak jste schopni, když máte trošku silnější laptop, ve většině případů třeba aspoň Maca,
+
+208
+00:20:49,740 --> 00:20:55,740
+protože tam máte prostě hodně sdílené paměti, jak grafické, tak jakože RAM,
+
+209
+00:20:55,740 --> 00:20:59,740
+tak tady takovéto modely už úplně v pohodě můžou běžet i u vás na počítači.
+
+210
+00:20:59,740 --> 00:21:04,740
+Nějaké základní programování už to v pohodě zvládne, i na fakt jakože základním hardwareu.
+
+211
+00:21:04,740 --> 00:21:10,740
+A samozřejmě v momenty, kdy pak máte přístup něk čemu těžšímu, něčemu silnějšímu, jako je třeba prostě DevStar a tak,
+
+212
+00:21:10,740 --> 00:21:17,740
+tak tam už ty open source modely běží delší dobu, ale samozřejmě teďka jste schopni zase skrz nějaké posuny v tom výzkumu
+
+213
+00:21:17,740 --> 00:21:21,740
+mít vlastně výkonnější model v tom menším prostoru.
+
+214
+00:21:21,740 --> 00:21:27,740
+A doplně poslední věc, to samozřejmě to, že začínají být i víc a víc populární tzv.
+
+215
+00:21:27,740 --> 00:21:32,740
+tyvole, teďka to český slovo, obliterated modely.
+
+216
+00:21:32,740 --> 00:21:38,740
+Představte si to tak, že ten model je lidský mozek, no a samozřejmě v lidském mozku,
+
+217
+00:21:38,740 --> 00:21:42,740
+teďka třeba opraví určitá část mozku, která vám vlastně dává zábrany.
+
+218
+00:21:42,740 --> 00:21:50,740
+Takový to, že třeba teďka nevytáhnu zbraně, nepostřídnu vás všechny, něco takového.
+
+219
+00:21:50,740 --> 00:21:59,740
+Každopádně úplně podobně to funguje u toho modelu. Taky má vlastně v sobě už v základu zapuštěný nějaký pravidla, který nemá porušovat.
+
+220
+00:21:59,740 --> 00:22:02,740
+No a právě tím procesem té obliterací,
+
+221
+00:22:02,740 --> 00:22:08,740
+vlastně tuhle část tím výzkumníci vytrhnou ven a ten model vlastně funguje dál.
+
+222
+00:22:08,740 --> 00:22:12,740
+Třeba trošku hloupější, protože mu to může ovlivnit to, jak je natrénovanej,
+
+223
+00:22:12,740 --> 00:22:17,740
+ale pak jsou to ty modely, které jsou ochotné vám pomáhat s hackováním systému,
+
+224
+00:22:17,740 --> 00:22:23,740
+modely ochotné, které vám prostě budou dávat instrukce k zestrojení bomby a podobně.
+
+225
+00:22:23,740 --> 00:22:26,740
+A jelikož jsou to většinou tady ty menší modely, které vám běžou na počítači,
+
+226
+00:22:26,740 --> 00:22:29,740
+tak to začíná být docela jako distribuovaná síla.
+
+227
+00:22:29,740 --> 00:22:34,740
+Vlastně svým způsobem si takovýhle model rozjede v nějaké rychlosti prakticky kdokoliv.
+
+228
+00:22:34,740 --> 00:22:39,740
+To je přesně to, co jsem teďka zmiňoval, že je to nějaký rozdíl mezi modelem,
+
+229
+00:22:39,740 --> 00:22:44,740
+který si pustíš sám u sebe na počítači, běží u tebe bez potřeby internetu
+
+230
+00:22:44,740 --> 00:22:48,740
+a vlastně funguje úplně stejně, jak kdybyste měli puštěný prostě cloud code,
+
+231
+00:22:48,740 --> 00:22:53,740
+pokud si třeba právě i pustíte appku, která se jmenuje OpenCode.
+
+232
+00:22:57,740 --> 00:22:59,740
+Je to taková jak kdyby alterejná,
+
+233
+00:22:59,740 --> 00:23:04,740
+alternativá cloud codu, už od toho, že se jmenuje OpenCode.
+
+234
+00:23:04,740 --> 00:23:11,740
+Je to vlastně postavené na tom, že přijímají všechny AI modeli, které vás napadnou
+
+235
+00:23:11,740 --> 00:23:16,740
+a to jak přes API, který si můžete zaplatit u nich nebo právě lokálně u vás na počítači.
+
+236
+00:23:16,740 --> 00:23:19,740
+A je to jako ideální přístup právě na to, když chcete intergovat tady s těma,
+
+237
+00:23:19,740 --> 00:23:24,740
+a buď to open source modelama, což je úplně validní, prostě nechcete jenom mít své data v nedefcloudu
+
+238
+00:23:24,740 --> 00:23:29,740
+a chcete používat prostě něco, čemu můžete trošku věřit, jak funguje, tak cyk.
+
+239
+00:23:29,740 --> 00:23:36,740
+Většinou to je tak, že ty open source modely se držou zhruba nějaké 3-4 měsíce vývoje za těma cloud softwarama,
+
+240
+00:23:36,740 --> 00:23:43,740
+ale samozřejmě pořád to není tak, že byste si rozdělili opus 5, celá 5 level model,
+
+241
+00:23:43,740 --> 00:23:50,740
+minimálně ne v takové rychlosti, prostě u sebe jako na počítači, tam se furt bavíme o tom, že potřebujete jako specializovaný hardware na to.
+
+242
+00:23:50,740 --> 00:23:57,740
+No a pak právě je ta unlocked verze těchto modelů, která prochází právě tím procesem obliterace
+
+243
+00:23:57,740 --> 00:24:11,740
+a tam právě dochází k tomu, že ho trošku vlastně zhloupíte takovým směrem, aby vlastně nebyl schopný následovat ty nějaký instrukce té ochrany.
+
+244
+00:24:11,740 --> 00:24:15,740
+Tak taková rychlá odbočka, můžete nás teď postředit ve zprávách,
+
+245
+00:24:15,740 --> 00:24:26,740
+sválně někdo postřelil ve zprávách velkej fat o tom, že AI prohlomilo RSA, budete vidět co RSA, víte co je znamená.
+
+246
+00:24:27,740 --> 00:24:33,740
+Nevím, jestli se do toho někdo díval hloubě, že já vím, že Tomáš má nějaký background ze cyber security, tak ten to asi postřehl.
+
+247
+00:24:33,740 --> 00:24:36,740
+Ostatní jste to nepostřehli, fakt, to začnu mít.
+
+248
+00:24:36,740 --> 00:24:38,740
+Postřehli jsme, jo, ale nemůžu.
+
+249
+00:24:38,740 --> 00:24:39,740
+Vyviděl jsem to.
+
+250
+00:24:39,740 --> 00:24:41,740
+Jo, já si právě říkám, jakože...
+
+251
+00:24:41,740 --> 00:24:43,740
+Uviděl jsem v tom, ale jsou to jen urůmové, takže...
+
+252
+00:24:43,740 --> 00:24:45,740
+Už jste se mě postřehli.
+
+253
+00:24:45,740 --> 00:24:47,740
+Proč je větší, než ty rizice?
+
+254
+00:24:47,740 --> 00:24:55,740
+Jo, takže nebudu do toho zacházet nějak úplně do blízka, nějaký reálný posun tam byl,
+
+255
+00:24:55,740 --> 00:25:00,740
+vlastně AIčko prostě pomáhá nejenom tady jakože v kryptografii, ale i v klasické matematice,
+
+256
+00:25:00,740 --> 00:25:05,740
+dělají se nějaký věci, který se bavilo o tom, že jsou těžký nebo nemůžný v minulosti.
+
+257
+00:25:05,740 --> 00:25:11,740
+Každopádně ten posun, který byl teďka vlastně někdy na podzim udělaný,
+
+258
+00:25:11,740 --> 00:25:18,740
+tak je sice velký posun z toho, kde bylo naposled, ale v praxi to neznamená žádný nebezpečí.
+
+259
+00:25:18,740 --> 00:25:20,740
+Jo, to je ta důležitá část.
+
+260
+00:25:20,740 --> 00:25:24,740
+Jak říkal přesně Jirka, jsou to rumors, to tak s něčím, o čem se říká, tak směrně fakt.
+
+261
+00:25:25,740 --> 00:25:27,740
+Fear, uncertainty, doubt.
+
+262
+00:25:27,740 --> 00:25:30,740
+A je to vlastně jako nesmysl.
+
+263
+00:25:30,740 --> 00:25:35,740
+Počítače, ani kvantoví počítače, který by byli schopni takovýhle vypočet udělat, nejsou.
+
+264
+00:25:35,740 --> 00:25:38,740
+A nepočítá se s tím, že minimálně pár let nebudou.
+
+265
+00:25:38,740 --> 00:25:42,740
+A pokud byste takovýhle vypočet chtěli dělat jen na klasickém počítači,
+
+266
+00:25:42,740 --> 00:25:45,740
+tak vám nestačí počet molekul ve vesmíru.
+
+267
+00:25:45,740 --> 00:25:47,740
+A tomu, abyste takový počet postavili.
+
+268
+00:25:47,740 --> 00:25:49,740
+Takže good luck.
+
+269
+00:25:51,740 --> 00:25:52,740
+Takže tak, no.
+
+270
+00:25:52,740 --> 00:25:54,740
+Jako přijde to, počítá se s tím,
+
+271
+00:25:54,740 --> 00:25:57,740
+jsou prostě firmy velký,
+
+272
+00:25:57,740 --> 00:25:59,740
+ty firmy s tím prostě počítaj,
+
+273
+00:25:59,740 --> 00:26:01,740
+že do nějaké postkvantové doby se dostaneme,
+
+274
+00:26:01,740 --> 00:26:04,740
+pravděpodobně už třeba možná v příštím desetiletí.
+
+275
+00:26:04,740 --> 00:26:06,740
+Ale minimálně to není riziko,
+
+276
+00:26:06,740 --> 00:26:09,740
+a minimálně to není důvod, proč byste teďka měli prodávat svůj bitcoin.
+
+277
+00:26:12,740 --> 00:26:14,740
+Takže ano, to je taková info.
+
+278
+00:26:14,740 --> 00:26:15,740
+To je sponzorovaný usyp?
+
+279
+00:26:15,740 --> 00:26:16,740
+Co?
+
+280
+00:26:16,740 --> 00:26:17,740
+To je sponzorovaný usyp?
+
+281
+00:26:17,740 --> 00:26:19,740
+Jo, jo, to je sponzorovaný usyp, přesně.
+
+282
+00:26:19,740 --> 00:26:22,740
+Víš, protože když budete prodávat bitcoin, tak půjdou i moje ceny na důle.
+
+283
+00:26:22,740 --> 00:26:23,740
+Tak.
+
+284
+00:26:24,740 --> 00:26:28,740
+OK, nějaký teďka takový rychlej pool z reality, čekujem.
+
+285
+00:26:30,740 --> 00:26:31,740
+Tady to je hrozně zvláštní,
+
+286
+00:26:31,740 --> 00:26:33,740
+protože když se třeba bavím s nějakýma jinýma lidma,
+
+287
+00:26:33,740 --> 00:26:35,740
+co třeba taky pracují v nějakých technických firmách,
+
+288
+00:26:35,740 --> 00:26:36,740
+v nějakých výrobních firmách,
+
+289
+00:26:36,740 --> 00:26:38,740
+nebo jsou i prostě ITáci, nebo věcně,
+
+290
+00:26:38,740 --> 00:26:43,740
+tak sice tady prostě od JetBrains je nějaký výzkum,
+
+291
+00:26:43,740 --> 00:26:47,740
+že od JetBrains asi víte, co dělají ty velice cool IDčka,
+
+292
+00:26:47,740 --> 00:26:53,740
+takže pro jich 90% vývojářů aspoň jednou týdně použije Ičky,
+
+293
+00:26:53,740 --> 00:26:54,740
+Ičky.
+
+294
+00:26:54,740 --> 00:26:56,740
+Nebo jakože kódigovacího agenta.
+
+295
+00:26:56,740 --> 00:26:58,740
+70% prý denně.
+
+296
+00:26:58,740 --> 00:27:02,740
+Což věřím tomu, když vidíme třeba nějaký tady,
+
+297
+00:27:02,740 --> 00:27:04,740
+nějaký bublny na sample tady u nás ve firmě,
+
+298
+00:27:04,740 --> 00:27:06,740
+ale co jsem se bavil tady za státní úlid,
+
+299
+00:27:06,740 --> 00:27:07,740
+tak to tady zatím moc není,
+
+300
+00:27:07,740 --> 00:27:11,740
+ale nevím, tohle prostě čtu statistiky tak, jak jsou.
+
+301
+00:27:11,740 --> 00:27:14,740
+Každopádně, co se týče hrního oboru,
+
+302
+00:27:14,740 --> 00:27:18,740
+tak tam je to ještě míň výrazně, než klasický tech.
+
+303
+00:27:18,740 --> 00:27:22,740
+A plus samozřejmě jste asi postřihli i nějaký docela velkej backlash
+
+304
+00:27:22,740 --> 00:27:24,740
+proti právě hrám využitím.
+
+305
+00:27:24,740 --> 00:27:27,740
+Využívají si AIčko minimálně třeba na počítači.
+
+306
+00:27:27,740 --> 00:27:30,740
+Využívají si ji potom tam někde dál.
+
+307
+00:27:30,740 --> 00:27:35,740
+Každopádně i tak vlastně v současnosti 50% všech her,
+
+308
+00:27:35,740 --> 00:27:37,740
+který vycházejí na Steamu,
+
+309
+00:27:37,740 --> 00:27:39,740
+jelikož to hry na Steamu musí deklarovat,
+
+310
+00:27:39,740 --> 00:27:42,740
+tak 50% právě vycházejících her už deklaruje,
+
+311
+00:27:42,740 --> 00:27:45,740
+že využívají AIčko při vývoji.
+
+312
+00:27:45,740 --> 00:27:48,740
+Tak.
+
+313
+00:27:48,740 --> 00:27:51,740
+Teďka trošku nějaké teorie.
+
+314
+00:27:51,740 --> 00:27:53,740
+Držkou jsme to dneska zmiňovali,
+
+315
+00:27:53,740 --> 00:27:54,740
+že jsou nějaký triály,
+
+316
+00:27:54,740 --> 00:27:55,740
+které vytvoří úrovně toho,
+
+317
+00:27:55,740 --> 00:27:57,740
+jak pracovat s tím AIčkem.
+
+318
+00:27:57,740 --> 00:28:00,740
+Já to beru tak vlastně trošku jako fakt od podlahy.
+
+319
+00:28:00,740 --> 00:28:02,740
+Věřím, že pro některé lidi tohle jsou basic věci,
+
+320
+00:28:02,740 --> 00:28:06,740
+ale chci, abychom fakt jako měli nějak všichni stejný korpus informací.
+
+321
+00:28:06,740 --> 00:28:08,740
+Takže takový ten klasický styl,
+
+322
+00:28:08,740 --> 00:28:11,740
+který prostě tyjo všichni s tím mají zkušenosti.
+
+323
+00:28:11,740 --> 00:28:13,740
+Vtevřete prostě chat GPT, napíšete,
+
+324
+00:28:13,740 --> 00:28:17,740
+tyjo hele mám nějakou otázku, jo.
+
+325
+00:28:17,740 --> 00:28:20,740
+Samozřejmě i v tomhle stavu to můžete mít udělaný tak,
+
+326
+00:28:20,740 --> 00:28:22,740
+že máte napojený na nějaký nástroje,
+
+327
+00:28:22,740 --> 00:28:24,740
+například tady na naší AUMu nebo podobně,
+
+328
+00:28:24,740 --> 00:28:27,740
+a vlastně vám vyleze nějakej výstup.
+
+329
+00:28:27,740 --> 00:28:29,740
+Ale je to v podstatě fakt jenom,
+
+330
+00:28:29,740 --> 00:28:31,740
+vydáte vstup, dostanete výstup, tím to končí.
+
+331
+00:28:31,740 --> 00:28:33,740
+Pak máme nějakého agenta na počítači,
+
+332
+00:28:33,740 --> 00:28:36,740
+kde teda vlastně jste schopni zadávat,
+
+333
+00:28:36,740 --> 00:28:39,740
+řekněme-li, jak kdybyste měli nějakýho juniora po svým boku,
+
+334
+00:28:39,740 --> 00:28:43,740
+vlastně mu řeknete, hele, tady máš prostě nějaký nástroje,
+
+335
+00:28:43,740 --> 00:28:45,740
+tady máš prostě nějaký možnosti,
+
+336
+00:28:45,740 --> 00:28:47,740
+tady máš možnost, jak si to ověřit,
+
+337
+00:28:47,740 --> 00:28:49,740
+no a vyhodnoj mi tady prostě AB test,
+
+338
+00:28:49,740 --> 00:28:54,740
+pak prostě z toho AB testu založ prostě úkoly na NoxHubu
+
+339
+00:28:54,740 --> 00:28:57,740
+a prostě třeba pingní mýho kolegu,
+
+340
+00:28:57,740 --> 00:28:59,740
+kde to máme zpracovat, jo.
+
+341
+00:28:59,740 --> 00:29:00,740
+Takže to je vlastně nějaký ten postup,
+
+342
+00:29:00,740 --> 00:29:02,740
+že vy vlastně zadáte nějakej korpus práce,
+
+343
+00:29:02,740 --> 00:29:05,740
+nějaký obsah práce a ten agent ho vlastně vykoná celý.
+
+344
+00:29:05,740 --> 00:29:07,740
+No a pak, jak jsme se bavili o nějakých autonomních agentech,
+
+345
+00:29:07,740 --> 00:29:09,740
+tak přesně třeba ukázka, že hele,
+
+346
+00:29:09,740 --> 00:29:13,740
+to je prostě agent, který třeba autonomně kontroluje,
+
+347
+00:29:13,740 --> 00:29:16,740
+jestli třeba jsou dobrý čísla na kampaních,
+
+348
+00:29:16,740 --> 00:29:18,740
+když nejsou, tak je třeba upravuje, jo.
+
+349
+00:29:18,740 --> 00:29:21,740
+Takový prostě Richard do nula, jo.
+
+350
+00:29:21,740 --> 00:29:23,740
+Přesně způsob.
+
+351
+00:29:23,740 --> 00:29:26,740
+Jo, takže tak.
+
+352
+00:29:30,740 --> 00:29:32,740
+Takový základ, budeme se trochu dál bavit o tom,
+
+353
+00:29:32,740 --> 00:29:35,740
+že jsou nějaký jako potom konkrétní smyčky,
+
+354
+00:29:35,740 --> 00:29:38,740
+ale vlastně nějaká základní smyčka toho,
+
+355
+00:29:38,740 --> 00:29:40,740
+jak funguje většina agentických systémů,
+
+356
+00:29:40,740 --> 00:29:42,740
+je přesně tak, že od nás to,
+
+357
+00:29:42,740 --> 00:29:45,740
+to AIčko dostane nějaký zadání.
+
+358
+00:29:45,740 --> 00:29:49,740
+To AIčko potom vlastně samo sobě vypěsuje
+
+359
+00:29:49,740 --> 00:29:53,740
+nějakej vlastně jako obsah textu, jo,
+
+360
+00:29:53,740 --> 00:29:55,740
+protože se musíme bavit o tom, že to jsou to pořád
+
+361
+00:29:55,740 --> 00:29:57,740
+jazykový modely, jak funguje jazykový model,
+
+362
+00:29:57,740 --> 00:29:59,940
+no prostě generuje raketu,
+
+363
+00:30:00,000 --> 00:30:02,000
+U pseudonáhodného textu.
+
+364
+00:30:02,000 --> 00:30:07,000
+No a vlastně tím, že ho generuje velké množství, tak je schopný jako kdyby přemýšlet.
+
+365
+00:30:07,000 --> 00:30:09,000
+Jako kdyby samozřejmě, jo.
+
+366
+00:30:09,000 --> 00:30:13,000
+Pokud právě používáte třeba Cloud Code přímo jako v terminálu,
+
+367
+00:30:13,000 --> 00:30:17,000
+tak jste se vlastně i přímo schopný podívat, co všechno si to AIčko samo sobě jak kdyby píše.
+
+368
+00:30:17,000 --> 00:30:22,000
+V rámci tady toho je pak vlastně schopný používat nějaké nástroje, kterými mu vlastně definujeme,
+
+369
+00:30:22,000 --> 00:30:29,000
+ať už je to právě váš počítač, ať už je to nějakej engine, ať už je to nějaký APIčko, nějaký MCPčko,
+
+370
+00:30:29,000 --> 00:30:32,000
+načítání nějakých souborů, je toho fakt spousta.
+
+371
+00:30:32,000 --> 00:30:36,000
+A vlastně, to mu zas dá nějakej další textový výstup,
+
+372
+00:30:36,000 --> 00:30:41,000
+ten je schopný si nějak třeba ověřit, v ideálním případě, jo.
+
+373
+00:30:41,000 --> 00:30:48,000
+Že třeba pokud jste mu řekli, hele, přidej do, nebo přidej právě boss vlnu do nějakého levelu,
+
+374
+00:30:48,000 --> 00:30:51,000
+tak ideálně samozřejmě by ten agent by se měl podívat,
+
+375
+00:30:51,000 --> 00:30:55,000
+jestli potom on pustil nějakej command, jestli v té definici ta vlna třeba teďka je,
+
+376
+00:30:55,000 --> 00:31:00,000
+a úplně ideálně si tu hru třeba pustit a podívat se, jestli tam ta vlna fakt, jako fakticky je.
+
+377
+00:31:00,000 --> 00:31:05,000
+Samozřejmě pokud není, tak začne řešit, proč tam není, a tak to kolečko vlastně probíhá furt do kola,
+
+378
+00:31:05,000 --> 00:31:07,000
+a pokud je, tak vlastně hotovo.
+
+379
+00:31:07,000 --> 00:31:13,000
+My se potom za chvilku podíváme i na něco, čemu se říká gauntletová smyčka,
+
+380
+00:31:13,000 --> 00:31:20,000
+což je takovej trošku jako, víc cool systém, a je to princip, na kterém funguje ten náš Noxt engine právě.
+
+381
+00:31:20,000 --> 00:31:24,000
+Můžete ta smyčka failnout, protože ten vždycky, vždycky zákon pětník,
+
+382
+00:31:24,000 --> 00:31:28,000
+on mohne počet pokusů, kdy to už prosím vstát?
+
+383
+00:31:28,000 --> 00:31:33,000
+No v praxi, pokud by to failovalo z nějakýho důvodu, třeba že mu řekne, žele,
+
+384
+00:31:33,000 --> 00:31:38,000
+vztáhní mi tady ze serveru nějaký dokument, ale on třeba nemá přístup na ten server,
+
+385
+00:31:38,000 --> 00:31:43,000
+tak samozřejmě výstup toho potom je, že hele, ty seš kokona, dodáš mi přístup, tak konec je tohle vlastně.
+
+386
+00:31:43,000 --> 00:31:47,000
+Jo, takže ono to jako vždycky dojde k nějakému konci, a ten konec samozřejmě může být,
+
+387
+00:31:47,000 --> 00:31:51,000
+jak kdyby z pohledu toho, že jsi mu dal zadání, ono neboli skupinou, jakože je fail.
+
+388
+00:31:51,000 --> 00:31:53,000
+Nemůže se zaciklit.
+
+389
+00:31:53,000 --> 00:31:55,000
+Nemělo by se stát takhle, jo.
+
+390
+00:31:55,000 --> 00:32:02,000
+Třeba, když děláš nějaký projekt, tak by jenom dělal my, a takže mu napíšeš, že mu nějaký dlouhý proměn,
+
+391
+00:32:02,000 --> 00:32:06,000
+co mám udělat z toho projektu, jestli třeba důvod contextu...
+
+392
+00:32:06,000 --> 00:32:11,000
+Tohle pro vás řeší právě ten program, v kterém pracujete, jestli budete používat Cloud Code,
+
+393
+00:32:11,000 --> 00:32:14,000
+jestli budete používat Cloud Desktop, jestli budete používat whatever,
+
+394
+00:32:14,000 --> 00:32:19,000
+tak vlastně tak tyhle programy jsou ten orchestrátor toho, který řeší právě tady ty smyčky a podobně,
+
+395
+00:32:19,000 --> 00:32:24,000
+a má v sobě nějaký parametr toho, i nějaký hard cap, kolik těch smyček už nenechá jít dál.
+
+396
+00:32:24,000 --> 00:32:27,000
+Pokud používáte třeba vloženě Cloud Code v terminálu, tak máte i přímo možnosti,
+
+397
+00:32:27,000 --> 00:32:30,000
+jste schopni nastavit, kolik těch smyček má jako maximum být.
+
+398
+00:32:30,000 --> 00:32:31,000
+OK.
+
+399
+00:32:31,000 --> 00:32:36,000
+Ale to už se bavíme o vyšší dívči, to jako nepotřebujete to knowledge vědět, jo?
+
+400
+00:32:36,000 --> 00:32:41,000
+To víte, že vy prostě používáte někde vytvořený nástroj, aby se vám právě tyhle věci neděli vlastně, jo?
+
+401
+00:32:45,000 --> 00:32:49,000
+To je jenom ukázka toho, co jsem říkal, ale prakticky je to všechno, zhruba košulnu,
+
+402
+00:32:49,000 --> 00:32:52,000
+na stejno, vždycky někdo vydá nový model, je trošku někde jinde,
+
+403
+00:32:52,000 --> 00:32:56,000
+i vlastně cenově to vychází zhruba na stejno, takže to není potřeba.
+
+404
+00:32:56,000 --> 00:32:59,000
+Tohle pro teďka taky můžeme skipnout.
+
+405
+00:32:59,000 --> 00:33:00,000
+A...
+
+406
+00:33:00,000 --> 00:33:01,000
+A...
+
+407
+00:33:01,000 --> 00:33:04,000
+To se taky podíváme později již.
+
+408
+00:33:04,000 --> 00:33:06,000
+Tak, tady mám to, co jsem chtěl.
+
+409
+00:33:06,000 --> 00:33:07,000
+A...
+
+410
+00:33:07,000 --> 00:33:13,000
+Co se týče toho herního oboru, tak vlastně tam jde to vidět, a jde to vidět i na nás,
+
+411
+00:33:13,000 --> 00:33:20,000
+že vlastně my, jakož jsme prostě mobilní a free-to-play sektor, tak v tom i právě z nějakých z těch statistik
+
+412
+00:33:20,000 --> 00:33:27,000
+vychází, že to AIčko se používá, nemá to takový jakdový negativní dopad, jako třeba na ty Steam hry a podobně.
+
+413
+00:33:29,000 --> 00:33:30,000
+Samozřejmě...
+
+414
+00:33:30,000 --> 00:33:38,000
+Asi bych to úplně takhle ostře nenapsal, jak to tady je napsaný od pana AIčka, co psal o tuhle prezentaci z mých poznámek.
+
+415
+00:33:38,000 --> 00:33:40,000
+Že teda...
+
+416
+00:33:40,000 --> 00:33:46,000
+Ano, je tady napsaný, že 34% lidí z oboru přišlo o práci, a nejsou si tady stejně, že to je čistě jenom skrz AI.
+
+417
+00:33:46,000 --> 00:33:49,000
+To bych skoro řekl, že není asi vůbec jako pravdivý statement.
+
+418
+00:33:49,000 --> 00:33:50,000
+A...
+
+419
+00:33:50,000 --> 00:33:58,000
+Co je spíš druhá věc, je, že zase z vlastně průzkumu, který dělalo GDCčko, což je vlastně už velká konference herní,
+
+420
+00:33:58,000 --> 00:34:08,000
+tak vychází, že 55% vývojářů si myslí, že generativní AIčko oboru škodí, 7% si myslí, že je pro obor jakože přispívající.
+
+421
+00:34:08,000 --> 00:34:14,000
+Takže samozřejmě je to spíš jenom ukázka toho, jak je i ten náš obor v tomto jako rozdělený.
+
+422
+00:34:14,000 --> 00:34:15,000
+Prostě...
+
+423
+00:34:15,000 --> 00:34:20,000
+Prákticky půlka si myslí, že je to vlastně úplně špatně, nějaké malé množství si myslí, že to je super,
+
+424
+00:34:20,000 --> 00:34:23,000
+a pak je taková ta většina, která vlastně asi není úplně jistá.
+
+425
+00:34:23,000 --> 00:34:24,000
+Tomáš?
+
+426
+00:34:24,000 --> 00:34:26,000
+Tak ale GDCčko je mainly, že...
+
+427
+00:34:35,000 --> 00:34:37,000
+Určitě tam je jako bias, to jako rozhodně.
+
+428
+00:34:37,000 --> 00:34:44,000
+Jo, jakože GDCčko je spíš aimed jakože na to, ale zapojujou se tam i lidi i jakože z mobilního trhu, jo.
+
+429
+00:34:44,000 --> 00:34:51,000
+Takže, možná bych to spíš viděl, takže těch 57% co ti dýstavíš, čeká těch 7% budou ti, co tam přichází z toho mobilního trhu skoro.
+
+430
+00:34:51,000 --> 00:34:57,000
+Možná bych to i takhle zhodnotil, ale jo, samozřejmě tam určitě nějaký bias je vůči tady tomuhle.
+
+431
+00:34:57,000 --> 00:35:01,000
+Takže těch 7% potřebuje Dan Wawra, který je úplně jenom z ničeho.
+
+432
+00:35:01,000 --> 00:35:04,000
+Ano, ano, tak 7% těch je třeba Dan Wawra, všesně.
+
+433
+00:35:04,000 --> 00:35:14,000
+Jo, tady jak jsem říkal, 49%, od vlastně skoro 50 je vlastně už přiznaných s nějakým AI obsahem.
+
+434
+00:35:14,000 --> 00:35:21,000
+A možná jste se postřelili za poslední dobu těch nějakých jakože takových všemožných různých kaus.
+
+435
+00:35:21,000 --> 00:35:26,000
+Bylo spoustu, vím, že jsem hodně se nezaznamenal právě třeba ten Big Walk,
+
+436
+00:35:26,000 --> 00:35:30,000
+kde byl nějaký fakt velkej jako pojeb a vlastně Miskoláš přijde, že to je jako docela...
+
+437
+00:35:30,000 --> 00:35:33,000
+To bylo vyložení Unityku vůbec, že jo, koleš, že to bylo jako...
+
+438
+00:35:33,000 --> 00:35:34,000
+Ano, jo, přesně tak.
+
+439
+00:35:34,000 --> 00:35:38,000
+Ať na samou Unity, jestli jako my to fix tomu nevěděli, tak to hodili AIčku, že jo.
+
+440
+00:35:38,000 --> 00:35:44,000
+Přesně tak. A vlastně za to dostali úplnej backlash a prostě raketu od té komunity,
+
+441
+00:35:44,000 --> 00:35:48,000
+za to, že si dovolili napsat 10 zátku kódů pomocí AIčka.
+
+442
+00:35:48,000 --> 00:35:52,000
+Takže tady asi jako vidíte, že prostě ti lidi jsou tady na to furt jako dost rozdělení.
+
+443
+00:35:52,000 --> 00:35:57,000
+Ale teď byla krásná ta statistika toho grafu, jak přivývají ty hny na Steamu,
+
+444
+00:35:57,000 --> 00:36:00,000
+jak to poskočilo hezky v listopadu.
+
+445
+00:36:00,000 --> 00:36:04,000
+No, tak ono vlastně třeba jedna zajímavá věc je, jestli víte, že jo, Steam Game Fest,
+
+446
+00:36:04,000 --> 00:36:08,000
+takovej ten prostě pravidelný event na nějakýhle nocní nové her,
+
+447
+00:36:08,000 --> 00:36:13,000
+tak vlastně ta příští edice už má vlastně jako uzavřený to, že mají prostě tolik submissionů,
+
+448
+00:36:13,000 --> 00:36:16,000
+že nejsou schopní to prostě jako moderovat.
+
+449
+00:36:16,000 --> 00:36:19,000
+Jo, což je další důkaz toho, že ten jako...
+
+450
+00:36:19,000 --> 00:36:21,000
+Jak ten PC trh, tak vlastně...
+
+451
+00:36:21,000 --> 00:36:22,000
+Tak vlastně...
+
+452
+00:36:22,000 --> 00:36:26,000
+Tak vlastně obecný herní trh je prostě jako teďka začíná být přesaturovaný tím,
+
+453
+00:36:26,000 --> 00:36:32,000
+že samozřejmě ta příčka tomu vytvořit nějakou hru je jako hrozně nízko, že jo.
+
+454
+00:36:32,000 --> 00:36:36,000
+Ale to nic nemění na tom, že samozřejmě Steam tyhle hry má velice rád,
+
+455
+00:36:36,000 --> 00:36:40,000
+protože mu jsem řekl, že ta hra platí za submission na ten store, že jo.
+
+456
+00:36:40,000 --> 00:36:41,000
+Tak.
+
+457
+00:36:41,000 --> 00:36:42,000
+A, a, a...
+
+458
+00:36:42,000 --> 00:36:44,000
+Submission je z poplatění?
+
+459
+00:36:44,000 --> 00:36:45,000
+Sto dolarů.
+
+460
+00:36:45,000 --> 00:36:46,000
+Sto dolarů.
+
+461
+00:36:46,000 --> 00:36:51,000
+A vrátí se ti jenom, když jich prodáš nějakým množstvím nebo za nějakou hodnotu?
+
+462
+00:36:51,000 --> 00:36:52,000
+Co takovýho?
+
+463
+00:36:52,000 --> 00:36:53,000
+Prvních možno tisíc.
+
+464
+00:36:53,000 --> 00:36:57,000
+Myslím, že jak předáš za sto dolarů pět, tak se ti vrátí ty dny šosto.
+
+465
+00:36:57,000 --> 00:37:01,000
+Fuu, to si myslím, že je horší teda, Milan. To si myslím, že je určitě víc než stovka.
+
+466
+00:37:01,000 --> 00:37:04,000
+Myslím, že je to za tisícovku, že jo. Když je to jako desetina...
+
+467
+00:37:04,000 --> 00:37:06,000
+Já si myslím, že to je jedna pojedna.
+
+468
+00:37:06,000 --> 00:37:08,000
+Já si myslím, že to je... Jo, to teda nevím, ale...
+
+469
+00:37:08,000 --> 00:37:11,000
+No, ale je to nějaký reální číslo, že já bych se na to máš, že jako který jsi...
+
+470
+00:37:11,000 --> 00:37:18,000
+Každopádně, to je jako jedno. Ta realita je taková, že stejně většina těchto nevydělá, jo, takže z toho je potom čistý příjem pro Steam, že jo.
+
+471
+00:37:18,000 --> 00:37:31,000
+Tak. Z nějaké části... A, jsme se teda bavili o nějakém trošku rozdělení, nějaký fakta, agenti místo chat a podobně, že být závislý na nějakým jednom modelu není vlastně potřeba.
+
+472
+00:37:31,000 --> 00:37:41,000
+Mnohem vlastně důležitější je třeba stavět si ty systémy a nějaký pipeliny, do kterých vlastně můžete svým způsobem vztrčit jakýhokoliv, jakože, agenta, jo.
+
+473
+00:37:41,000 --> 00:37:57,000
+To je vlastně třeba způsob, na kterým funguje ten náš Nox Engine, že vlastně ve své podstatě, pokud za měsíc vyjde novej model, který bude silnější, tak my vlastně necháme jenom ten silnější model pracovat s těma stejnýma nástrojama, což jsou tady ten Nox Engine.
+
+474
+00:37:57,000 --> 00:38:09,000
+A automaticky jsme vlastně zvýšili ten výkon. A na druhou stranu, i pokud by se mělo stát, že tady ty, jakože, high level modely nebudou už dostupný z nějakého důvodu, tak v současnosti by jste byli schopni operovat i právě ti hloupější modely.
+
+475
+00:38:09,000 --> 00:38:18,000
+Ale jelikož mají vlastně už někým nastavenou tu cestu, jak s tím pracovat, mají nějaký nástroje, tak by měli být schopni dosahovat, jak kdyby, podobných výsledků.
+
+476
+00:38:18,000 --> 00:38:27,000
+A bavili jsme se vlastně o tom, a ještě možná dodám, že samozřejmě vytvořit tu hru, vytvořit si asety, je v dnešní době jako velice jednoduchý.
+
+477
+00:38:27,000 --> 00:38:35,000
+Ale samozřejmě ta důležitá část, která v tom zůstává, je, že pokud slepíte nějakou logiku a asety dohromady, to furt není úplně jako hra.
+
+478
+00:38:35,000 --> 00:38:46,000
+Nehledě na to, že samozřejmě například v tom herním trhu, kdy chcete mít hru, která reálně funguje, tak vám tam samozřejmě ještě chybí i nějaký třeba knowledge marketingu.
+
+479
+00:38:46,000 --> 00:38:54,000
+Jasný, to jo, ale spíš nějaký knowledge třeba marketingu a kapitál na to vůbec tu hru dostat před dostatek lidí, aby ta hra mohla nějak fungovat.
+
+480
+00:38:54,000 --> 00:39:00,000
+Říkám, že hra ti peníze by ty se nevydělala, musíš mít produkt, který by byl pešný.
+
+481
+00:39:00,000 --> 00:39:04,000
+To je asi dobrý point.
+
+482
+00:39:04,000 --> 00:39:05,000
+Tak.
+
+483
+00:39:05,000 --> 00:39:13,000
+Tady teďka už nějaký konkrétní náhled na nějaký nástroj, který vlastně dneska nějak budu zmiňovat a třeba budeme i používat.
+
+484
+00:39:13,000 --> 00:39:21,000
+Cloud Code je za mě prostě nějaký zlatej standard toho, když prostě chcete používat AIčko na nějakou práci.
+
+485
+00:39:21,000 --> 00:39:34,000
+Není to, musí to být nutně toho, že fakt používáte v terminálu Cloud Code, ale klidně použijte Cloud Desktop, což je vlastně ta desktopová verze cloudu, která stejně pod kapotou používá Cloud Code.
+
+486
+00:39:34,000 --> 00:39:46,000
+A také budete používat třeba nějaký agregověcí nástroj, jako třeba orka, což vím, že tady dost lidí začíná používat, tak vlastně ta orka taky jenom orchestruje víc Cloud Code kódů pod jednou střechou.
+
+487
+00:39:46,000 --> 00:39:58,000
+Když se potom budu bavit o tom, že někdy je třeba potřeba mít, jako kdybych si vstup k AIčku trošku mimo tady ty nějaký subscriptiony, tak se dost často budu bavit o službě, která se jmenuje Open Router.
+
+488
+00:39:58,000 --> 00:40:03,000
+Je to vlastně zase brána, kterou můžete dotazovat pomocí APIčka.
+
+489
+00:40:03,000 --> 00:40:09,000
+A ona vlastně vám odpovídá a máte tam dispozici prakticky všechny modely, které existují.
+
+490
+00:40:09,000 --> 00:40:20,000
+Replicate je vlastně taková alternativa, která je víc zaměřená na modely, které generují prostě obrázky, videa a řekněme spíš jakože obsah.
+
+491
+00:40:20,000 --> 00:40:29,000
+Higgs field asi všichni znáte. Je to ta platforma, která vám zase taky prakticky umožní cokoliv.
+
+492
+00:40:29,000 --> 00:40:31,000
+Výhoda toho je, že má to svoje MCPčko.
+
+493
+00:40:31,000 --> 00:40:32,000
+Takže vlastně s tím můžete mít všechny modely.
+
+494
+00:40:32,000 --> 00:40:33,000
+Takže vlastně s tím můžete mít všechny modely.
+
+495
+00:40:33,000 --> 00:40:35,000
+Většinou si to můžete vpracovat jako velice přirozeně ve smyslu,
+
+496
+00:40:35,000 --> 00:40:43,000
+hele dělám marketingovou kampání na tady tohle, tady mám nějaký podklady, co vlastně potřebuji, já vám to řeknu co potřebujete,
+
+497
+00:40:43,000 --> 00:40:45,000
+tak mi vytvoř tohle, ono vám to vytvoří.
+
+498
+00:40:45,000 --> 00:40:54,000
+Takže opravdu je to jak kdyby takový obsah na klíč právě pomocí toho MCPčka.
+
+499
+00:40:54,000 --> 00:41:02,000
+PowerMove je taková alternativa, kterou já teď budu zmiňovat, když potom vy budete třeba dělat nějaké si ty videa,
+
+500
+00:41:02,000 --> 00:41:03,000
+ať už pro toho si zvířím, co to znamená.
+
+501
+00:41:03,000 --> 00:41:07,240
+pro sebe nebo třeba v tom, že mu budete dělat nějaký jako video výstup.
+
+502
+00:41:07,320 --> 00:41:12,460
+Tak já třeba osobně mám ověřený, že pokud máte DaVinci, ale placený DaVinci teda,
+
+503
+00:41:12,540 --> 00:41:19,480
+protože DaVinci má tu jakože One Purchase licenci, tak tam fungují AIčka jako velice dobře.
+
+504
+00:41:19,560 --> 00:41:26,740
+Jo, jakože fakt jste schopni sestříhat hodinový záznamy, jo, dlouhý prostě podcasty
+
+505
+00:41:26,820 --> 00:41:30,520
+do jako krátkých videí a funguje to fakt jako hezky. A fakt to jako všechno umíte,
+
+506
+00:41:30,520 --> 00:41:35,160
+co umí to DaVinci, ale potřebujete tu placenou verzi, abyste měli přístup k tomu MCPčku.
+
+507
+00:41:35,240 --> 00:41:41,840
+Taková free verze toho je právě PowerMove, což je vlastně open source jakože editor videa,
+
+508
+00:41:41,920 --> 00:41:46,740
+který taky, ale má jak kdyby jako už od začátku, je to takovej Nox Engine na videa,
+
+509
+00:41:46,820 --> 00:41:52,300
+svým způsobem, jo, když to tak jako řeknu. Jo, je to prostě už od začátku vytvořenej program
+
+510
+00:41:52,380 --> 00:41:56,760
+na to, abyste stříhali pomocí kódu, jo, a funguje to tak jako velice hezky,
+
+511
+00:41:56,840 --> 00:42:00,520
+ten výstup je dost podobnej tomu, co se udělá v tom, v tom DaVinci.
+
+512
+00:42:00,600 --> 00:42:07,540
+No a Remotion je potom, určitě toho důležitého může zkusit, určitě výhoda třeba,
+
+513
+00:42:07,620 --> 00:42:12,680
+výhoda toho PowerMove oproti, oproti, DaVinci je ca věc, že DaVinci furt musí běžet
+
+514
+00:42:12,760 --> 00:42:17,100
+na tom počítače, že pokud pracujete s DaVinci přes MCPčko, tak to DaVinci se jak vypustí,
+
+515
+00:42:17,180 --> 00:42:21,060
+vy máte fakt na obrazovce a vy fakticky vidíte, jak vám tam skáčou videa na tu timeline,
+
+516
+00:42:21,140 --> 00:42:26,200
+jak se to stříhá, rendruje. PowerMove umí běžet headless, to znamená jakože bez prostě
+
+517
+00:42:26,200 --> 00:42:31,480
+vizuálního, vizuální té vrstvy a jste schopni mít třeba počtěných 20 a pokud
+
+518
+00:42:31,560 --> 00:42:36,320
+váš počítač zvládne rendrovat 20 videí naraz a pracovat na 20 videích, tak to prostě půjde.
+
+519
+00:42:36,400 --> 00:42:39,440
+To je PowerMove zapnout přes ten cloud nebo přes samotný nějaký...
+
+520
+00:42:39,520 --> 00:42:45,800
+Nejjednodušší způsob je říct v cloudu, nainstaluj mi PowerMove a ono to potom bude používat.
+
+521
+00:42:45,880 --> 00:42:51,040
+Remotion je potom vlastně právě to, přes co já jsem třeba dělal nějaký ty fancy,
+
+522
+00:42:51,120 --> 00:42:56,080
+fancy videjka, je to ve svým způsobě, způsob je pomocí Reactu,
+
+523
+00:42:56,080 --> 00:42:59,580
+protože programovací jazyk, napsat video.
+
+524
+00:42:59,660 --> 00:43:03,360
+Vy vlastně nutně negenerujete to video, ale vy generujete ty střihy, generujete nějakou
+
+525
+00:43:03,440 --> 00:43:07,640
+jakože motion grafiku, máme nějaký texty, přechody a podobné věci.
+
+526
+00:43:07,720 --> 00:43:11,640
+Nějaký základní střih to taky zvládne, ale je to fakt lepší spíš, když pracujete jakože
+
+527
+00:43:11,720 --> 00:43:15,800
+s nějakým obsahem, pokud pracujete třeba s kamerou nebo s více rozstupama,
+
+528
+00:43:15,880 --> 00:43:21,040
+může lepší ten PowerMove. Taky si teďka ukážeme, jak nějaký výstupy z Remotionu vypadaj
+
+529
+00:43:21,040 --> 00:43:24,240
+a jak s tím můžete pracovat. Ve svém podstatě to je hrozně jednoduchý.
+
+530
+00:43:24,320 --> 00:43:28,580
+A je to asi nějaká věc, kterou vám chci předat jako hlavní myšlenku.
+
+531
+00:43:28,660 --> 00:43:32,920
+S všemi těmi věcmi vy nemusíte umět pracovat jako manuálně.
+
+532
+00:43:33,000 --> 00:43:38,720
+Ta nejsilnější část je, že víte, že existují, víte, kdy je chcete použít.
+
+533
+00:43:38,800 --> 00:43:42,320
+A vlastně jenom potom řeknete tomu ajíčku, že je chcete použít.
+
+534
+00:43:42,400 --> 00:43:48,480
+Hele, mám dvě hodiny záznamů třeba z téhle přednášky, kdy budu mít záznam odsud,
+
+535
+00:43:48,480 --> 00:43:52,480
+zvukový záznam odsud, videozáznam z kamery, zvukový záznam z kamery.
+
+536
+00:43:52,560 --> 00:43:59,560
+A budu to chtít dát nějak dohromady. Tak jak byste na takový úkol šli?
+
+537
+00:43:59,640 --> 00:44:03,120
+Jakože to přednáška takhle to moc nestříhalo, že tady?
+
+538
+00:44:03,200 --> 00:44:05,520
+No, tak taky chceš dělat nějaký prostřihy, že jo.
+
+539
+00:44:05,600 --> 00:44:09,200
+Třeba udělat transcript toho, přidat titulky, že jo.
+
+540
+00:44:09,280 --> 00:44:11,920
+Jo, a to jsou možná všechno kroky, které kdybych měl dělat manuálně,
+
+541
+00:44:12,000 --> 00:44:15,440
+tak to budu dělat jako relativně dost dlouho.
+
+542
+00:44:15,520 --> 00:44:18,440
+Ne? S takovými prostřihama, jo.
+
+543
+00:44:18,520 --> 00:44:20,040
+No, Rudo. Já si to potom...
+
+544
+00:44:20,120 --> 00:44:22,640
+Právě se záznam nestříhá, jak to je, to je pravda.
+
+545
+00:44:22,720 --> 00:44:24,040
+No dobře, tak...
+
+546
+00:44:24,120 --> 00:44:26,160
+Projičuje se hodně informace, jaký moment.
+
+547
+00:44:26,240 --> 00:44:29,640
+Dobře, to je jedno.
+
+548
+00:44:32,240 --> 00:44:34,720
+Já už jsem pár přednášek dělal, všechny jsem stříhal, ale tak dobře.
+
+549
+00:44:34,800 --> 00:44:41,960
+A jinak, co se týče potom, co se týče potom vlastně teda toho,
+
+550
+00:44:42,040 --> 00:44:47,160
+jak vy s tím teda pracujete, tak tu základní myšlenka je taková.
+
+551
+00:44:47,240 --> 00:44:48,440
+Vy dodáváte nástroje.
+
+552
+00:44:48,520 --> 00:44:52,720
+Vy dodáváte myšlenku, nějaký ten kreativní výstup, co z toho má vzniknout.
+
+553
+00:44:52,800 --> 00:44:54,160
+A zbytek necháváte na tom ajíčku.
+
+554
+00:44:54,240 --> 00:44:56,480
+Protože pokud to tak není, tak samozřejmě vy se,
+
+555
+00:44:56,560 --> 00:44:59,360
+takže jako okrádáte tu hlavní sílu, jo.
+
+556
+00:44:59,440 --> 00:45:04,240
+Takže v moment, kdy chcete udělat nějakej sestřih,
+
+557
+00:45:04,320 --> 00:45:08,880
+nebo potřebujete nějaký teda jako obsah dát dohromady, představte si...
+
+558
+00:45:08,960 --> 00:45:11,640
+Třeba myslím, že dobrý příklad je, já jsem to dělal,
+
+559
+00:45:11,720 --> 00:45:16,240
+protože jsem dělal video jakože pro naše holky, co vyhajujou v týmu.
+
+560
+00:45:16,240 --> 00:45:19,840
+Vy jste si někdy asi viděli na Netflixu nějakej dokument se sportovcama,
+
+561
+00:45:19,920 --> 00:45:22,800
+jak máte vlastně třeba celý tým sportovců,
+
+562
+00:45:22,880 --> 00:45:25,680
+oni říkají nějaký informace, je to na dvě různé kamery,
+
+563
+00:45:25,760 --> 00:45:27,840
+jsou nějaký otázky, jo.
+
+564
+00:45:27,920 --> 00:45:30,320
+Tohle je takový třeba nějaký rozhovor, který jsem zmíněval,
+
+565
+00:45:30,400 --> 00:45:31,720
+že se třeba prostřihuje.
+
+566
+00:45:31,800 --> 00:45:34,800
+Když jsme to natáčeli, tak to byly čtyři hodiny záznamu
+
+567
+00:45:34,880 --> 00:45:38,120
+na tří různé kamery, jo.
+
+568
+00:45:38,200 --> 00:45:41,400
+A samozřejmě kdybych tohle měl skrabovat a dělat skrz to jako nějaký výstup,
+
+569
+00:45:41,400 --> 00:45:43,800
+tak to budu dělat jako hodně dlouho.
+
+570
+00:45:43,880 --> 00:45:48,120
+Každopádně, když jsem právě použil tady tenhle nějakej balíček nástrojů,
+
+571
+00:45:48,200 --> 00:45:51,920
+tak vlastně jeden nástroj zařídí transkrip všech těch videí.
+
+572
+00:45:52,000 --> 00:45:56,120
+A vlastně to, že se smažou slepý místa například, to je třeba první krok, jo.
+
+573
+00:45:56,200 --> 00:45:58,640
+A pak teda to, že hele, máme třeba 8 otázek,
+
+574
+00:45:58,720 --> 00:46:02,040
+na který chceme nějaký odpovědi, no tak samozřejmě on teda najde,
+
+575
+00:46:02,120 --> 00:46:06,840
+kde každá ta jednatlivá holka odpovídá na tu otázku, se řadí si to.
+
+576
+00:46:06,840 --> 00:46:11,320
+A vlastně už postupně probíhá ten proces toho střihu, jo,
+
+577
+00:46:11,400 --> 00:46:14,320
+který ale vlastně celý probíhá na základě toho, že já jsem řekl,
+
+578
+00:46:14,400 --> 00:46:17,920
+jakého mám představu, že ten výstup má vypadat, poskytl jsem ten obsah
+
+579
+00:46:18,000 --> 00:46:21,800
+a poskytl jsem ty nástroje. A úplně stejně, vy potom můžete dělat tu hru,
+
+580
+00:46:21,880 --> 00:46:24,360
+úplně stejně vy potom můžete dělat nějakej research, úplně stejně vy pak
+
+581
+00:46:24,440 --> 00:46:27,920
+můžete dělat cokoliv, kdy základ je to znát ty nástroje,
+
+582
+00:46:28,000 --> 00:46:31,040
+nebo se umět zeptat na to, jestli to AIčko si nenajde nějakej
+
+583
+00:46:31,040 --> 00:46:36,680
+vhodnej nástroj na tu práci, jo. Protože v moment, kdyby mu zadáte,
+
+584
+00:46:36,760 --> 00:46:39,000
+že chcete nějakej výstup a nedáte mu ty správny nástroje,
+
+585
+00:46:39,080 --> 00:46:42,280
+nedáte mu ten správny zadání, tak on si to začne vymýšlet.
+
+586
+00:46:42,360 --> 00:46:45,480
+A sem tam se třeba trefí a vymyslíte nějakej novej způsob,
+
+587
+00:46:45,560 --> 00:46:48,680
+jak něco jste schopni udělat, ale v praxi to pak vypadá,
+
+588
+00:46:48,760 --> 00:46:53,080
+že spíš budete dělat jednu věc v průběhu pár týdnů pěti různýma způsobama
+
+589
+00:46:53,160 --> 00:46:57,400
+a ty výstupy budou jako velice nekonzistentní, jo.
+
+590
+00:46:57,400 --> 00:47:01,800
+Proto je důležitý se držet in the loop a vlastně vědět,
+
+591
+00:47:01,880 --> 00:47:05,800
+který ty nástroje použít kdy, jak, ale to jak spíš v tom aspektu,
+
+592
+00:47:05,880 --> 00:47:10,520
+že hele, tenhle nástroj mi nabízí nějakej balíček věcí a já se vlastně
+
+593
+00:47:10,600 --> 00:47:13,920
+jenom zeptám toho AIčka, aby ho využil na tu věc, kterou já potřebuji.
+
+594
+00:47:14,000 --> 00:47:18,120
+Takže defaktně AIčko neví o těch nástrojích, ty mu to musíš využít a používat.
+
+595
+00:47:18,200 --> 00:47:21,240
+No tak defaultně, tak jakože... Když se vám říká, že jste
+
+596
+00:47:21,240 --> 00:47:25,640
+už nastříhal nějaký video a powermove napadne používat powermove,
+
+597
+00:47:25,720 --> 00:47:31,240
+protože... V praxi to řeknu třeba takhle, když bys řekl AIčku, kterýmu ty nedáš vědomě
+
+598
+00:47:31,320 --> 00:47:35,400
+info o tom, že má používat powermove, tak skoro jsem si jistý, že si stáhne fmpek
+
+599
+00:47:35,480 --> 00:47:38,720
+a nastříhá to jenom na tvrdu jako kódem.
+
+600
+00:47:38,800 --> 00:47:43,000
+Což jde, výstup bude, ale určitě nebude tak kvalitní, jak je nastříhánej,
+
+601
+00:47:43,080 --> 00:47:47,040
+nebudou tam přechody, nebudou tam takový věci. Přičemž je úplně jednoduchý mít u sebe
+
+602
+00:47:47,040 --> 00:47:51,160
+na počítači ten skill, který třeba říká, hele, je to video editing skill,
+
+603
+00:47:51,240 --> 00:47:55,480
+a když se mě člověk zeptá, že mám něco zastříhat, tak mám automaticky volit
+
+604
+00:47:55,560 --> 00:47:58,360
+powermove například. Jo.
+
+605
+00:48:00,520 --> 00:48:05,640
+No, protože musíš prostě brát v potáz, že furt je to jazykový model.
+
+606
+00:48:05,720 --> 00:48:10,160
+Když mu řekneš nějaký zadání, které je hodně obecný, tak on přijde s velice obecnou
+
+607
+00:48:10,240 --> 00:48:16,760
+odpovědí. Jo, takže potom právě přichází to, že vy vlastně klidně ano,
+
+608
+00:48:16,760 --> 00:48:21,320
+když poprvé budete dělat něco, co nevíte, jak udělat, tak i v ten moment je lepší,
+
+609
+00:48:21,400 --> 00:48:25,520
+nejenom že já chci zastříhat video, ale tak teda první kromě být, hele,
+
+610
+00:48:25,600 --> 00:48:29,200
+zkus teďka se mnou tady vymyslet, jaký je nejlepší způsob, jak stříhat video
+
+611
+00:48:29,280 --> 00:48:34,200
+pomocí AIčka. A pak by to třeba našlo ten nástroj, vztáhlo si to ten skill a už by to
+
+612
+00:48:34,280 --> 00:48:37,880
+udělal líp. Ale když mu řekneš, ale zastříj video, jsem si fakt skoro jistý,
+
+613
+00:48:37,960 --> 00:48:42,960
+že to prostě vztáhne FM pack a začne to stříhat. Což.
+
+614
+00:48:46,760 --> 00:48:52,400
+Ano, to určitě, protože já to tady nadevám asi jako samostatný slide,
+
+615
+00:48:52,480 --> 00:48:58,000
+možná tam někdo trošku dál jo, ale ta důležitá věc je, přesně,
+
+616
+00:48:58,080 --> 00:49:03,040
+když vy tomu řeknete, udělej mi hru jako, jaký může být výstup,
+
+617
+00:49:03,120 --> 00:49:07,920
+no asi moc nekolikní, že jo. Ale když mu popíšete, jak si představujete,
+
+618
+00:49:08,000 --> 00:49:12,080
+že to bude vypadat, jaký to bude používat asety, v jakým to má dělat technologií,
+
+619
+00:49:12,160 --> 00:49:15,400
+v jakým engine, jaký má být výstup, jak dlouhý to má být,
+
+620
+00:49:15,480 --> 00:49:16,680
+jestliž vám bude dělat MVP,
+
+621
+00:49:16,800 --> 00:49:21,040
+má to být dvě hodiny nebo deset minut, jo, má to mít finální grafiku, jo,
+
+622
+00:49:21,120 --> 00:49:26,120
+tyhle věci, vy se samozřejmě nemusíte si všechno vypsat ručně, super je to třeba
+
+623
+00:49:26,200 --> 00:49:29,640
+namluvit nějakou vaši představu, namluvit do toho programu, udělat si jaký transkript
+
+624
+00:49:29,720 --> 00:49:35,000
+to, co jste řekli a to použít jako zadání, anebo říct, hele, pojď se mnou naplánovat tady
+
+625
+00:49:35,080 --> 00:49:38,160
+ten další krok práce a ptej se mi na třeba doplňující otázky,
+
+626
+00:49:38,160 --> 00:49:43,040
+vy vlastně vybudujete ten plán a ten použijete potom jako vstup do toho hlavního vývoje.
+
+627
+00:49:43,120 --> 00:49:48,680
+A kdy zase, tím, že mu nadefinujete to v očekávání, v způsobě a tyhle věci,
+
+628
+00:49:48,760 --> 00:49:53,880
+to jsou fakt ty věci, co si to AJ kdyby nemusí domýšlet a zařídit s ním prostě větší kvalitu toho výstupu.
+
+629
+00:49:53,960 --> 00:49:58,760
+V praxi to fakt funguje tak, je to, brte si to tak, že to je váš osobní zaměstnanec,
+
+630
+00:49:58,840 --> 00:50:04,120
+který pro vás dělá nějakou práci a pokud mu sem řeknete, třeba teďka střih videa,
+
+631
+00:50:04,120 --> 00:50:08,560
+takže to je taky za mě asi jednoduchý na pochopení, když mu řeknete, hele, sestříhej to,
+
+632
+00:50:08,640 --> 00:50:13,160
+tak dobrý, tak on to sestříhá, ale myslíte, že to bude vypadat tak,
+
+633
+00:50:13,240 --> 00:50:17,080
+jak byste si představili, že to má být sestříhaný? Ne. A když mu řekneš, sestříhej to,
+
+634
+00:50:17,160 --> 00:50:23,680
+musí to být do dvou minut, použij nějaký styl hudby, nepoužívejte nějaký styly prostřihů,
+
+635
+00:50:23,760 --> 00:50:27,920
+drž se třeba nějakých pravidel, který jsem ti sepsal tady v nějakým souboru,
+
+636
+00:50:27,920 --> 00:50:31,960
+tak co myslíte, že bude větší šance, že to video bude vypadat tak, jak si si představujete?
+
+637
+00:50:32,040 --> 00:50:36,840
+Samozřejmě v té druhé, v druhém případě. A úplně stejně to platí i u toho vývoje her,
+
+638
+00:50:36,920 --> 00:50:41,680
+pokud vy vlastně budete mít nějaký svůj seznam no-go, nějaký seznam prostě věcí,
+
+639
+00:50:41,760 --> 00:50:47,400
+co to má dělat, nějaký seznam asetů, nějakou knihovnu, tak ten výstup bude vždycky
+
+640
+00:50:47,480 --> 00:50:53,320
+výrazně lepší. Ta rovnice je fakt jako dost jasná, špatný výstup bude mít špatný výsledek,
+
+641
+00:50:53,320 --> 00:50:58,040
+špatný vstup bude mít dobrý výsledek. Čím kvalitnější vstup, tím kvalitnější výstup.
+
+642
+00:50:58,120 --> 00:51:01,720
+To je prostě jako univerzální pravda.
+
+643
+00:51:01,800 --> 00:51:02,800
+Povědi.
+
+644
+00:51:10,800 --> 00:51:11,800
+Jasně.
+
+645
+00:51:23,320 --> 00:51:27,920
+A to si myslím, že ty vole, mě se představovalo, ale tohle zní líp, uděj to tak.
+
+646
+00:51:28,000 --> 00:51:32,600
+A jakože fakt se s tím ajíčkem, jakože ty máš ten nápad, ty jsi ještě nějaký majitel,
+
+647
+00:51:32,680 --> 00:51:39,920
+ale se ti jakoby trošku poradí a ne vždycky, ale často ti jako dokážeš jako dobře poradit,
+
+648
+00:51:40,000 --> 00:51:41,640
+když už máš nějaký nápad.
+
+649
+00:51:41,720 --> 00:51:46,480
+Určitě. Nebo samozřejmě vy můžete přijít k nějakému plánu, i třeba společně,
+
+650
+00:51:46,560 --> 00:51:50,360
+a úplně nejlepší praxe je to pak vzít a dát to třeba jinýmu ajíčku na kritiku.
+
+651
+00:51:50,360 --> 00:51:54,840
+Ať v tom nám jde chyby, ať najde, v čem je to na piču, jo, nebo kde je nějaká věc,
+
+652
+00:51:54,920 --> 00:51:57,800
+co by se mohlo zlepšit, jo, a takhle můžete jako i teda teď fungovat.
+
+653
+00:51:57,880 --> 00:52:01,000
+Zase, jsou nějaký skilly, který vlastně, když už budete mít nainstalovaný,
+
+654
+00:52:01,080 --> 00:52:04,880
+tak on automaticky tohle dělá, jak kdyby, jo, že to třeba automaticky dělá ty kritiky
+
+655
+00:52:04,960 --> 00:52:09,880
+a podobně. To je třeba důvod, proč potom za mě třeba tak jako super funguje ten koncept
+
+656
+00:52:09,960 --> 00:52:13,960
+těch Gauntletových smyček, protože ten přesně stojí na tom principu,
+
+657
+00:52:13,960 --> 00:52:18,680
+že vlastně se mezi sebou, jak kdyby, AIčka navzájem hodnotí a vlastně to je takový
+
+658
+00:52:18,760 --> 00:52:21,720
+jako self-improving loop potom, jo, ale k tomu se dostaneme za chvilku.
+
+659
+00:52:21,800 --> 00:52:23,400
+Mám k tomu ještě dvě věci, které bych vkladil.
+
+660
+00:52:23,480 --> 00:52:27,480
+Pojďte jí. Ten Remotion, to jste mohli vidět fakt si, na tom funguje social story,
+
+661
+00:52:27,560 --> 00:52:32,520
+co máme, který nám lepí vlastně vstupit, to funguje na cloudu, na AVSku,
+
+662
+00:52:32,600 --> 00:52:37,160
+takže vlastně je to málo náročný, dokáže to běžet prostě nikde mimo a posílá tohoto
+
+663
+00:52:37,160 --> 00:52:43,560
+lý video, takže to je jakoby jedna věc. A ještě u toho střihu videa zajímavá věc.
+
+664
+00:52:43,640 --> 00:52:48,040
+Teď jak jsem byl pryč, jak jsme byli s kapelou, tak jsem dělal takovej nástroj,
+
+665
+00:52:48,120 --> 00:52:53,560
+dávětní počet 360 kameru a jak jste se bavili, projít si materiály, no když máte
+
+666
+00:52:53,640 --> 00:52:57,960
+360 kameru a máte tam toho záznamu, tak to se prochází fakt jako blbě,
+
+667
+00:52:58,040 --> 00:53:03,560
+tak jsem si napsal jednoduchý AI lokátor, on tak jednoduchý nebyl,
+
+668
+00:53:03,640 --> 00:53:06,920
+ale pro mě to byl jednoduchý v tom, že jsem řekl, hele, mám kapelu,
+
+669
+00:53:06,920 --> 00:53:11,480
+a chci prostě detekovat dobrý záběry. On mi řekl, co jsou dobrý jakoby záběry,
+
+670
+00:53:11,560 --> 00:53:16,920
+jak se to dá detekovat, tak např. dostával se na to pluginy, rozpoznávaj nějakých emocí,
+
+671
+00:53:17,000 --> 00:53:21,880
+tady těch věcí a mu řekl do skillu, jak už dávě zmiňoval, tohle je kapela,
+
+672
+00:53:21,960 --> 00:53:25,800
+takovýhle věci se tam dějou, to je zajímavý a normálně z těch videí mě vyslel
+
+673
+00:53:25,880 --> 00:53:28,360
+tohle jako zajímavý jako věci.
+
+674
+00:53:28,440 --> 00:53:31,000
+A v momenty to je samozřejmě potom napichlý i třeba právě na to DaVinciere,
+
+675
+00:53:31,000 --> 00:53:35,320
+aby to bylo schopné potom i sestříhat. Je to vlastně prostup, kterým se dělalo video ze Spartana,
+
+676
+00:53:35,400 --> 00:53:38,440
+i když tam ten výstup samozřejmě nebyl tak geniální, ale třeba v moment,
+
+677
+00:53:38,520 --> 00:53:44,280
+hnedka vychopil vám Kubika, co říkal DJ, tak jestli se nepletu, tak to bylo třeba 4TB dát ty videa,
+
+678
+00:53:44,360 --> 00:53:51,800
+něco takovýho a představit si, že jsou to 360 8K videa, tzn. že máte obrovskou možnost kropovat,
+
+679
+00:53:51,880 --> 00:53:56,520
+obrovskou možnost vlastně se dívat 360 KM do sebe, takže takovýhle záběry procházet,
+
+680
+00:53:56,520 --> 00:54:01,480
+zvlášť, když jsou to hodiny, je to mrdáčka a řeknu to z toho důvodu, že jsem to jako dělal párkrát
+
+681
+00:54:01,560 --> 00:54:05,320
+manuálně a od té doby, co vím, že toto AIčko takhle udělá, jsem to nedělal ani jednou,
+
+682
+00:54:05,400 --> 00:54:09,800
+ani nikdo to nikdy nepoznal. Jo, takže asi takhle.
+
+683
+00:54:10,600 --> 00:54:12,600
+Kubík něco chtěl?
+
+684
+00:54:16,600 --> 00:54:21,480
+Dobrý, budu opakovat a případně, pokud někdo chcete mluvit díl, vemte si mikrofon,
+
+685
+00:54:21,560 --> 00:54:25,880
+je to normálně tyčička, co si můžete vzít k hubě a budete mluvit, když chcete říct jak díl, jo.
+
+686
+00:54:25,960 --> 00:54:26,360
+Takže
+
+687
+00:54:26,520 --> 00:54:32,920
+jenom DJ zmiňoval právě to, že teda Remotion jde i v cloudu, protože je to nenáročná
+
+688
+00:54:33,000 --> 00:54:41,480
+appka a je super na jako prakticky cokoliv, jo. A fakt možná i ta myšlenka, jedna věc,
+
+689
+00:54:41,560 --> 00:54:45,800
+co si třeba odsudou dnes do budoucna, i když budete něco dělat si pro sebe v osobním čase
+
+690
+00:54:45,880 --> 00:54:50,840
+nebo na nějakým prostě cokoliv, tak zkuste třeba před tím, než jste zvyklí, hele já si dělám
+
+691
+00:54:50,920 --> 00:54:55,160
+tohle a vždycky jde to jako mrdá to takhle dělat, zkuste se zeptat, jestli to AIčko vám nenajde
+
+692
+00:54:55,240 --> 00:54:56,440
+nějakou, tak si to trochu ulehčí.
+
+693
+00:54:56,520 --> 00:55:01,640
+Jo, fakt jako spoustu věcí, spoustu věcí se tím dá ulehčit, dá se to samozřejmě dotáhnout
+
+694
+00:55:01,720 --> 00:55:07,320
+jako do extrému a někdy potom už je to vlastně jako neefektivní, jo. Ale myslím si,
+
+695
+00:55:07,400 --> 00:55:13,640
+že by všem jak kdyby prospělo si zkusit, jak kdyby trošku pušnout ty limity toho.
+
+696
+00:55:13,720 --> 00:55:21,560
+Jo, tady třeba ukázka, tohle dělal třeba pan Chowdh na jednu část Nux Engine,
+
+697
+00:55:21,640 --> 00:55:25,560
+jo, tak tohle, jestli se teda taky nepletu, věřím, že to je v Remotionu, možná je to třeba
+
+698
+00:55:25,640 --> 00:55:26,440
+v HyperFrames, max.
+
+699
+00:55:26,520 --> 00:55:32,680
+Málo to, co mám řeknout, co chci natočit, ale prostě udělal scénář,
+
+700
+00:55:32,760 --> 00:55:37,560
+zaplal si to ten engine, udělal ty věci, natočil, zastříhal.
+
+701
+00:55:37,640 --> 00:55:39,640
+Dobrou chvíli.
+
+702
+00:55:39,720 --> 00:55:45,560
+Jo, tak jedna různa, co jsem vygeneroval tři týdny zpátka v každém videu prostě,
+
+703
+00:55:45,640 --> 00:55:46,520
+jo.
+
+704
+00:55:46,600 --> 00:55:50,600
+Takže to je taková, že to je věcí, která je vytvořena, takže to je věcí,
+
+705
+00:55:50,680 --> 00:55:55,640
+která je vytvořena, takže to je věcí, která je vytvořena, takže to je věcí,
+
+706
+00:55:55,640 --> 00:55:57,400
+která lidem schválí.
+
+707
+00:55:57,480 --> 00:56:01,800
+Jo, takže, ale samozřejmě, ano, v momenty, když zase my máme to artList,
+
+708
+00:56:01,880 --> 00:56:05,800
+což je ten MCP na tu hudbu, tak vlastně jste mu řekli, hele, tak si fetchní hudbu,
+
+709
+00:56:05,880 --> 00:56:07,720
+která k tomu bude trošku sedět.
+
+710
+00:56:07,800 --> 00:56:09,880
+Jo, a dáváme si tu lepší hudbu.
+
+711
+00:56:09,960 --> 00:56:10,520
+Takže..
+
+712
+00:56:10,600 --> 00:56:11,560
+Otázku.
+
+713
+00:56:11,640 --> 00:56:12,280
+Ano.
+
+714
+00:56:12,360 --> 00:56:13,400
+Co se tvoří vlastně to skills?
+
+715
+00:56:13,480 --> 00:56:16,520
+Co se to tvoří v průběhu toho, jak se nebavíš s tím AIčkem a co to chceš?
+
+716
+00:56:16,600 --> 00:56:17,400
+Kdych chceš.
+
+717
+00:56:17,480 --> 00:56:19,640
+Skills, Vojtečka..
+
+718
+00:56:19,720 --> 00:56:20,760
+Třeba..
+
+719
+00:56:20,760 --> 00:56:25,760
+Vždycky třeba nezapamatuj si, vždycky třeba využivej, jak jsem dělal videa, využivej disky Magnific, ono to teda jako skill.
+
+720
+00:56:25,760 --> 00:56:31,760
+Vlastně třeba je dobrá věc, já to taky dělám, většinou se snažím třeba jednou měsíčně udělat,
+
+721
+00:56:31,760 --> 00:56:39,760
+jelikož když máte takhle cloud kódu u sebe na počítači, tak ty konverzace nejsou sdíleny mezi tím účtem, mezi počítačem,
+
+722
+00:56:39,760 --> 00:56:46,760
+jsou všechny drženy lokálně. To ale znamená, že u vás na počítači je vlastně obrovský seznam vašich konverzací s tím majíčkem.
+
+723
+00:56:46,760 --> 00:56:56,760
+Což, jenom dám takovou jako security věc, pokud mu dáváte nějaký informace, jako jsou hesla a tokeny a píčka,
+
+724
+00:56:56,760 --> 00:57:01,760
+pokud by se stalo, že vám někdo napadne počítač, tak k tomu všemu se dostane, jo, protože to je prostě v textáku,
+
+725
+00:57:01,760 --> 00:57:08,760
+nezašifrovaný, uložený u vás na počítači, všechno, no. Ale, tomu jsem chtěl říct, to jde samozřejmě i zneužít v tom aspektu,
+
+726
+00:57:08,760 --> 00:57:16,760
+že můžete třeba jednou v měsíčně říct, hele, podívej se na co všechno jsem za poslední měsíc řešil a identifikuj tam věci,
+
+727
+00:57:16,760 --> 00:57:23,760
+které by šly přetvořit do skillů, nebo do nástrojů, protože jsou taky věci, které se vyplatí už třeba z toho udělat nějaký malinký prográmek,
+
+728
+00:57:23,760 --> 00:57:28,760
+místo toho, aby to furt dělalo to ajíčko třeba manuálně, tak budete mít nějaký malinký, malinký program.
+
+729
+00:57:28,760 --> 00:57:35,760
+Jo, já jsem třeba, já mám třeba takovou věc, mám pro sebe udělaný, jmenuje se to Local Toolkit, a já právě vždycky, když narazím na nějakou věc,
+
+730
+00:57:35,760 --> 00:57:41,760
+kterou jsem potřeboval s ajíčkem dělat, tak ono mi to vlastně připíše do té téhle aplikace tool na to.
+
+731
+00:57:41,760 --> 00:57:49,760
+Jo, tady jsem třeba potřeboval, bez jakýkoliv editů, přeupravovat, jako jdou fotky do JPEGu, je to prostě pomrt, ajíčko to udělá, letrvá mu to,
+
+732
+00:57:49,760 --> 00:57:59,760
+no tak mě na to udělá prostě script, jo, nebo prostě transkribování taky, jo, můžete říct, hele, transkriví mi tady ten jako video, jako video file, nebo voice file,
+
+733
+00:57:59,760 --> 00:58:06,760
+on to udělá, ale jako vždycky to dělá jedným způsobem, vždycky se na to jedne jedinou službu, tak, hele, já mu řeknu, hele, transkrivní je,
+
+734
+00:58:06,760 --> 00:58:14,760
+a jelikož mám skill, který říká, že když chci něco transkribovat, že to musí dělat přes tohle, tak o to době jsem neměl problém, jo, takže.
+
+735
+00:58:14,760 --> 00:58:21,760
+Já jsem na mého komponu už je napsal, ale teďka od teď vždycky ti napíšu tohle to udělej, tak si nájdi tuhle aplikaci.
+
+736
+00:58:21,760 --> 00:58:30,760
+Jo, svým způsobem, jo, ano, ano, plus právě ukázka, že jo, já jsem, prvně to začal tím, že jsem mu řekl, hele, udělej aplikaci, která se bude mít local toolkit,
+
+737
+00:58:30,760 --> 00:58:36,760
+bude nainstalována u mě na počítači, a my tam společně budeme sbírat, jako kdyby prostě nástroje.
+
+738
+00:58:36,760 --> 00:58:44,760
+Třeba třeba tady Sharp Frames je třeba nástroje, kde jsem potřebal z videa, jak kdyby dělat jako fotky, ale jenom ostrý fotky.
+
+739
+00:58:44,760 --> 00:58:49,760
+Takže to je prostě, jo, a prostě používá nějakou jako open source prostě knihovnu, která to jako hledá, jo.
+
+740
+00:58:49,760 --> 00:58:56,760
+Takže tohle je taky další věc, kterou vy klidně můžete si pro sebe udělat, když vy budete něco prostě dělat, nějaký, každý máme trošku jinou pipeline,
+
+741
+00:58:56,760 --> 00:59:02,760
+každý děláme trošku jiný úkoly, tak se zkuste jít třeba zamyslet nad tím, jestli nejsou nějaký nástroje, jenom se třeba zeptat toho Ajíčka,
+
+742
+00:59:02,760 --> 00:59:10,760
+hele, fakt říkám, podívej se na to, co jsme třeba spolu za poslední tři měsíce řešili, a identifikuji nástroje, skilly,
+
+743
+00:59:10,760 --> 00:59:14,760
+anebo třeba podklady pro nějaký programy, které bychom mohli udělat, aby se mi zlehčila práce.
+
+744
+00:59:14,760 --> 00:59:21,760
+A jako fakt to funguje, jako že to je fakt jako super. Plus samozřejmě, pokud si nastavujete třeba nějaký skilly z internetu, tak to potom funguje jako taky.
+
+745
+00:59:34,760 --> 00:59:37,760
+Ne, ne, to pochopí. Vy můžete v rámci...
+
+746
+00:59:42,760 --> 00:59:43,760
+Ano, ano, tak to pochopí.
+
+747
+00:59:43,760 --> 00:59:44,760
+Samozřejmě víte, že to je skilová aplikace, tak to je skilová aplikace.
+
+748
+00:59:45,760 --> 00:59:51,760
+Takže jste schopni forsovat třeba využití nějakých skillů pomocí příkazů, ale já jsem to třeba jako v praxi vím, že to tak funguje, a já jsem to třeba nikdy nedělal.
+
+749
+00:59:51,760 --> 00:59:56,760
+Já víc jich řeknu, ať něco použijem, on to prostě použije, jo? Takže v praxi to není potřeba.
+
+750
+00:59:57,760 --> 00:59:58,760
+Ano, úplně jak dement. Přesně tak.
+
+751
+01:00:20,000 --> 01:00:28,000
+Ale pozor na jednu věc, pozor na jednu věc. Vím, že to tady někteří experti dělali, že nadávali AIčku.
+
+752
+01:00:28,000 --> 01:00:40,000
+Nesmíš, OpenAI můžeš, ale nocap v podmínkách Anthropiku využívání jich modeluje, že jim nesmíte degradovat nebo urážet.
+
+753
+01:00:40,000 --> 01:00:50,000
+A normálně už vím o tom, můj type dělal experiment, kdy měl prostě skript, který jak kdyby furt do kolečka promptoval urážky a normálně fakt dostal ban za to.
+
+754
+01:00:50,000 --> 01:00:53,000
+A tak bitch, že jo, že on bitchuje pohoda.
+
+755
+01:00:53,000 --> 01:00:58,000
+Anthropik nemá nic nebo bitchovat, protože prostě dělá vztahy dobře, ty věci dobře.
+
+756
+01:00:58,000 --> 01:01:00,000
+Takže když jsme prostě chat GPT, tak jsme...
+
+757
+01:01:00,000 --> 01:01:11,000
+Ano, jo, takže neurážet AIčka už to není jenom vtip o tom, že se vám budou chtít pomstit a že bude Skynet, ale už je to realita, pomstí se vám ten Anthropik přijut.
+
+758
+01:01:11,000 --> 01:01:13,000
+Počkejte, že budete mít robotem.
+
+759
+01:01:13,000 --> 01:01:15,000
+Přesně tak, jo.
+
+760
+01:01:15,000 --> 01:01:20,000
+Tak, teďka jsem chtěl trošku projít nějaký nástroje.
+
+761
+01:01:20,000 --> 01:01:28,000
+Díky tedy panu DJ-ovi, tak ten odhalil, nevím, je to možná třeba měsíc a půl zpátky, dva měsíce, odhalil nástroj, který jsou neorká.
+
+762
+01:01:28,000 --> 01:01:33,000
+Byly to pro nás náhražce za nástroj, který mu se říkal Superset.
+
+763
+01:01:33,000 --> 01:01:44,000
+Nejvýhoda Supersetu byla jednoduchá a to, že byli jenom na Macu a jelikož ještě nejsme full Mac company, tak to bylo problém, protože to samozřejmě nějak rozdělovalo přístupy.
+
+764
+01:01:44,000 --> 01:01:47,000
+Výhoda je, že orka je dostupná úplně na všem.
+
+765
+01:01:47,000 --> 01:01:50,000
+I na Linuxu, pokud je tady někdo na Linuxu.
+
+766
+01:01:50,000 --> 01:01:54,000
+Takže orka běží úplně všude.
+
+767
+01:01:54,000 --> 01:01:57,000
+A v podstatě ta hlavní výhoda orky je, že přesně vlastně...
+
+768
+01:01:58,000 --> 01:02:02,000
+... nejenom, že vám případně umožňuje pracovat s víceho agentama naraz, v jednom prostředí.
+
+769
+01:02:02,000 --> 01:02:09,000
+Pokud jste zvyklí, že vám třeba prostě chat GPT, nebo GPT funguje na něco líp, tak to můžete využívat.
+
+770
+01:02:09,000 --> 01:02:12,000
+Můžete tam využívat i lokální modely, můžete tam využívat cokoliv.
+
+771
+01:02:12,000 --> 01:02:17,000
+Ale zároveň vám tam běží váš klasický subscription na cloud code třeba například.
+
+772
+01:02:17,000 --> 01:02:21,000
+Plus orka je i super v tom, že jede ovládán na dálku.
+
+773
+01:02:21,000 --> 01:02:28,000
+To je jakože velice cool, kdy vlastně můžete být na telefonu přihlášený jak kdyby ke svýmu počítači.
+
+774
+01:02:28,000 --> 01:02:32,000
+A vyloženě interagovat s těma jak kdyby chatama, který máte odpořeně na počítači.
+
+775
+01:02:32,000 --> 01:02:34,000
+To je jako super.
+
+776
+01:02:34,000 --> 01:02:37,000
+To je jako velká věc, kterou jako využívám docela často.
+
+777
+01:02:37,000 --> 01:02:40,000
+A hlavně to máte na jednom místě.
+
+778
+01:02:40,000 --> 01:02:44,000
+A já ještě potom ukážu samozřejmě víc způsobů.
+
+779
+01:02:44,000 --> 01:02:49,000
+Ta orka je takový za mě zástupce těch programů, který agregují víc těch nástrojů pod sebe.
+
+780
+01:02:49,000 --> 01:02:54,000
+Určitě tam platí třeba ten superset, který se v současnosti jmenuje Paradev z nějakého důvodu.
+
+781
+01:02:54,000 --> 01:02:57,000
+Měli celkem OK název a pak to změnili.
+
+782
+01:02:57,000 --> 01:03:03,000
+Pak teda klasický takový ten jako OG způsob, otevřít si to prostě v terminálu a jedete prostě kvůli odkud v terminálu.
+
+783
+01:03:03,000 --> 01:03:09,000
+A takový ten nejvíc normní, takový to prostě jakože klasický přístup je teda vzít Cloud Desk.
+
+784
+01:03:09,000 --> 01:03:12,000
+Já vám ukážu jak teda jednotlivý věci vypadaj.
+
+785
+01:03:12,000 --> 01:03:14,000
+Pro ty, co to neví.
+
+786
+01:03:14,000 --> 01:03:16,000
+Tak, jo.
+
+787
+01:03:16,000 --> 01:03:21,000
+Tohle je ten klasický Cloud Code v terminálu.
+
+788
+01:03:21,000 --> 01:03:23,000
+Pustíte ho tím, že napíšete Cloud.
+
+789
+01:03:23,000 --> 01:03:33,000
+Já tam vám ještě ukážu, já tam testuji ještě, protože jsem u Degen, tak si to pouštím s tím, že mu oddělávám všechny permise, aby se mě na nic neptal.
+
+790
+01:03:33,000 --> 01:03:36,000
+A takhle vám potom vlastně teda běží ten, jaký je váš Cloud.
+
+791
+01:03:36,000 --> 01:03:41,000
+Já to mám takový už vylepšený, že tady mám nějaké ty srandy dole a tak, ale to je jedno.
+
+792
+01:03:41,000 --> 01:03:45,000
+Tady mu píšete a on prostě vykonává práci.
+
+793
+01:03:45,000 --> 01:03:46,000
+Když ho chcete, tak ho píšete.
+
+794
+01:03:46,000 --> 01:03:50,000
+A když ho chcete nastavovat, tak ho nastavujete pomocí takhle příkazů.
+
+795
+01:03:50,000 --> 01:03:54,000
+Je to crazy, musíme to pak nějak projít.
+
+796
+01:03:54,000 --> 01:03:58,000
+Tak a vlastně tady pomocí tohohle s ním vlastně pracujete.
+
+797
+01:03:58,000 --> 01:04:01,000
+Jo.
+
+798
+01:04:01,000 --> 01:04:08,000
+Takže vyžaduje to nějaký samozřejmě knowledge, ale za mě je to jak kdyby nejčistější způsob, že takové očištění duše.
+
+799
+01:04:08,000 --> 01:04:14,000
+Má to jednu nevýhodu, když chcete pracovat na pěti, šesti věcech naraz, tak pak skončíte jak Mirec.
+
+800
+01:04:14,000 --> 01:04:15,000
+Který má potom takový...
+
+801
+01:04:15,000 --> 01:04:17,000
+Takhle vypadá jeho plocha.
+
+802
+01:04:17,000 --> 01:04:19,000
+Zhruba takhle nějak.
+
+803
+01:04:19,000 --> 01:04:21,000
+Jo.
+
+804
+01:04:21,000 --> 01:04:23,000
+A začne to být border.
+
+805
+01:04:23,000 --> 01:04:25,000
+Já jsem na to byl taky zvyklý.
+
+806
+01:04:25,000 --> 01:04:29,000
+A já jsem si vlastně i potom vyvinul program, kterýmu se říkalo...
+
+807
+01:04:29,000 --> 01:04:31,000
+Jak se to jmenovalo DJ ten program, co jsem dělal?
+
+808
+01:04:31,000 --> 01:04:33,000
+To byl nějaký Canvas?
+
+809
+01:04:33,000 --> 01:04:34,000
+Terminal Canvas, ne?
+
+810
+01:04:34,000 --> 01:04:35,000
+Terminal Canvas, jsme z Polska.
+
+811
+01:04:35,000 --> 01:04:37,000
+Já jsem to už možná i smazal radši.
+
+812
+01:04:37,000 --> 01:04:38,000
+Ne, je to tady.
+
+813
+01:04:38,000 --> 01:04:44,000
+Já jsem potom vlastně vyvinul program, který tohle řešil tak, že jste měli nekonečné množství ploch a ty plochy byly scrollovatelný.
+
+814
+01:04:44,000 --> 01:04:48,000
+Ale samozřejmě je to jako mrtvej bod, jo.
+
+815
+01:04:48,000 --> 01:04:54,000
+Jakože kdybych chtěl být nějakej San Francisco týpeček, tak na tom založím startup, ale to je trošku píčovina, jo.
+
+816
+01:04:54,000 --> 01:04:59,000
+Takže to jsem zabil a místo toho jsme začli používat orku.
+
+817
+01:04:59,000 --> 01:05:05,000
+Nebo taky teda ten Superset, on to vypadá stejně, to je stejný koncept.
+
+818
+01:05:05,000 --> 01:05:07,000
+Kdy ale, to řeší přesně tenhle problém.
+
+819
+01:05:07,000 --> 01:05:13,000
+Vy pořád máte k dispozici krásně ten čistý, prostě OG, terminálový program.
+
+820
+01:05:13,000 --> 01:05:14,000
+Takže...
+
+821
+01:05:14,000 --> 01:05:16,000
+To je přístup ke cloud codu.
+
+822
+01:05:16,000 --> 01:05:21,000
+Ale přístup ke všem ostatním, jakože, programům, který chcete taky.
+
+823
+01:05:21,000 --> 01:05:25,000
+Kodex, open code, i nějaký další věci a píčovinky.
+
+824
+01:05:25,000 --> 01:05:32,000
+Plus vám tady běží přímo emulátory, je tady i integrovaný browser přímo v tom, takže nemusíte z toho programu vlastně vůbec odcházet.
+
+825
+01:05:32,000 --> 01:05:39,000
+A ta výhoda je, že teďka já můžu, tohle vidíte vlevo, tohle, kdyby, že tady vidíte nějaký věci, co tady mám otevřený.
+
+826
+01:05:39,000 --> 01:05:43,000
+A vy vlastně můžete pracovat tady třeba na Node.Nginu.
+
+827
+01:05:43,000 --> 01:05:45,000
+Protože tady mám otevřený takovýhle tři záložky.
+
+828
+01:05:45,000 --> 01:05:49,000
+A to jsou, ještě se potom budeme bavit, že tohle je něco, čemu se říká Work Tree.
+
+829
+01:05:49,000 --> 01:05:54,000
+Což je jak kdyby taková prostě kopie toho vašeho repozitáře, že můžete pracovat na něčem víckrát za sebou.
+
+830
+01:05:54,000 --> 01:05:58,000
+A právě to je super na té orce, že ono to taková seamlessly integrovaný.
+
+831
+01:05:58,000 --> 01:06:02,000
+Že vlastně na jednom repozitáři jste schopni dělat prostě tři nějaký různý věci.
+
+832
+01:06:02,000 --> 01:06:05,000
+A máte to tady krásně otevřený, přepínáte si mezi tím.
+
+833
+01:06:05,000 --> 01:06:07,000
+A je to schopný si to vytvářet samo.
+
+834
+01:06:07,000 --> 01:06:10,000
+Máte v tom nějaký přehled, jo, jaký všechny věci tady máte otevřený.
+
+835
+01:06:10,000 --> 01:06:12,000
+Nemusíte mít otevřených miliardů záložek.
+
+836
+01:06:12,000 --> 01:06:15,000
+Když chcete, tak můžete mít i miliardů záložek.
+
+837
+01:06:15,000 --> 01:06:18,000
+Je to jakože velice, velice fajn.
+
+838
+01:06:18,000 --> 01:06:21,000
+A funguje to klasicky prostě tak, jak jste zvyklí.
+
+839
+01:06:21,000 --> 01:06:23,000
+Přihlásíte se prostě s tím subscriptionem.
+
+840
+01:06:23,000 --> 01:06:26,000
+A žerete si tokeny z toho svého subscriptionu.
+
+841
+01:06:26,000 --> 01:06:31,000
+Plus vám chodí notifikace, jsou schopný vám chodit notifikace i na telefon.
+
+842
+01:06:31,000 --> 01:06:37,000
+A je tady i super ta feature automatizací, že vy jste schopni si nastavit automatizaci.
+
+843
+01:06:37,000 --> 01:06:44,000
+Typu ve smyslu, třeba každý ráno mi projdí všechny repozitáře.
+
+844
+01:06:44,000 --> 01:06:51,000
+A kde jsem třeba zapomněl něco prostě commitnout nebo tak, tak mi to řekni, co všechno jsem včera udělal.
+
+845
+01:06:51,000 --> 01:06:57,000
+Nebo na konci dne byste si nastavili, že v 7 hodin vám má ping pnout, že má projít všechny repozitáře, má projít všechny cloud kódy.
+
+846
+01:06:57,000 --> 01:07:00,000
+A sepsat vám, co jste za ten den udělali, například.
+
+847
+01:07:00,000 --> 01:07:01,000
+A funguje to pak, pak, pak.
+
+848
+01:07:01,000 --> 01:07:07,000
+Že vám se tady v 7 hodin prostě vyskočí nový, jak kdyby, nová záložka, jak kdyby nové něco.
+
+849
+01:07:07,000 --> 01:07:10,000
+A tam vám vlastně vyleze ten výstup od toho AIčka, zloženě.
+
+850
+01:07:10,000 --> 01:07:13,000
+Jo a je to schopný něco udělat, je to schopný pustit nějaký program, udělat cokoliv.
+
+851
+01:07:13,000 --> 01:07:15,000
+Jo, takže je to velice fajn.
+
+852
+01:07:15,000 --> 01:07:24,000
+Je tam nějaká automatizace, že kdyby jsi vytvořil WordPress, tak aby to spustilo vlastnímu instanciu editoru?
+
+853
+01:07:24,000 --> 01:07:26,000
+Jakože unit editoru?
+
+854
+01:07:26,000 --> 01:07:30,000
+Fuu, no u toho unity to je složitý, no.
+
+855
+01:07:30,000 --> 01:07:31,000
+To si myslím, že úplně fungovat nebude.
+
+856
+01:07:31,000 --> 01:07:38,000
+No i když, i když bude vlastně, bude, no ne, fungovat to bude, ale zamrdá ti to opět brutálně počítáč,
+
+857
+01:07:38,000 --> 01:07:42,000
+protože důležitá věc je work tree, je jak kdyby jako carbon kopie vašeho repozitaře,
+
+858
+01:07:42,000 --> 01:07:46,000
+takže v momentu unity vám to prostě udělat dalších 60 giga na disku.
+
+859
+01:07:46,000 --> 01:07:48,000
+A dalších 60 giga.
+
+860
+01:07:48,000 --> 01:07:50,000
+Ale nox engine.
+
+861
+01:07:50,000 --> 01:07:54,000
+Ale nox engine, tam fungovat bude krásně.
+
+862
+01:07:54,000 --> 01:08:00,000
+Ale jo, mělo by to fungovat, protože fakticky pak na disku máte jak kdyby ten projekt ještě jednou, jak kdyby.
+
+863
+01:08:00,000 --> 01:08:01,000
+Jo.
+
+864
+01:08:01,000 --> 01:08:03,000
+Ale nebudete úplně efektivní, no.
+
+865
+01:08:03,000 --> 01:08:08,000
+Z toho možná jedna věc, lidi co začnou požívat orku, pravidelně pak řekněte AI,
+
+866
+01:08:08,000 --> 01:08:13,000
+ať vám pročistí ty temporary files, protože to prostě začne narůstat,
+
+867
+01:08:13,000 --> 01:08:15,000
+a jak v pohodě vám to sežere prostě 200, 300 giga,
+
+868
+01:08:15,000 --> 01:08:18,000
+protože ty work trees, oni si vždycky úplně úplně čistě uzavřou,
+
+869
+01:08:18,000 --> 01:08:20,000
+dostanou vám tam nějaký jako residual data a podobně.
+
+870
+01:08:20,000 --> 01:08:24,000
+Je to dobrý jednou začít prostě říct AI, ať vám to pročistí.
+
+871
+01:08:24,000 --> 01:08:27,000
+Což, jdeme teď u nějakou rychlou odbočku od tohohle.
+
+872
+01:08:27,000 --> 01:08:30,000
+Zase, máte plný počítač, co s tím?
+
+873
+01:08:30,000 --> 01:08:33,000
+Je, musím si stáhnout nějaký program na čištění dát.
+
+874
+01:08:33,000 --> 01:08:34,000
+Nemusím.
+
+875
+01:08:34,000 --> 01:08:38,000
+Pustíte cloud code a řeknete mu, jo, more, mám plný počítač,
+
+876
+01:08:38,000 --> 01:08:40,000
+najdi mi co nejvíc zabírá místa.
+
+877
+01:08:40,000 --> 01:08:42,000
+A většinou vám to řekne, že máte smazat Unity.
+
+878
+01:08:42,000 --> 01:08:46,000
+Dělám, že se na to většina první věc mi to řekne, že mám pomazat Unity.
+
+879
+01:08:46,000 --> 01:08:51,000
+A reálně včera se mi stalo, měl jsem prostě 5 giga místa na počítaču,
+
+880
+01:08:51,000 --> 01:08:55,000
+pustil jsem tady ten příkaz, ono se mi to zeptalo, že hele,
+
+881
+01:08:55,000 --> 01:08:58,000
+můžu smazat tohle, to jsou jako quick wins, promazat downloady,
+
+882
+01:08:58,000 --> 01:09:02,000
+promazat koše a takovýhle věci, ale plus ře, hele, máš tady už prostě
+
+883
+01:09:02,000 --> 01:09:05,000
+teďka 3 týdny nepuštěný WoW-kód, mám ho smazat? Říkám, tak ho máš.
+
+884
+01:09:05,000 --> 01:09:09,000
+Takhle. Takže včera jsem actually smazal WoW-ko.
+
+885
+01:09:09,000 --> 01:09:14,000
+A takže jo, je to takový super věc a zase, je to další důvod,
+
+886
+01:09:14,000 --> 01:09:18,000
+vlastně nemusíte stavovat nějaký software na mazání dat v počítače,
+
+887
+01:09:18,000 --> 01:09:23,000
+které většinou jsou tohle spywarey nebo prostě nějaký minimální adwary.
+
+888
+01:09:23,000 --> 01:09:27,000
+Takže prostě to smažete takhle. A já se vrátím ještě, vrátím se ještě
+
+889
+01:09:27,000 --> 01:09:31,000
+k té poslední variantě a to je teda Cloud Desktop.
+
+890
+01:09:31,000 --> 01:09:35,000
+Já ho tady taky někde mám, když ho teda nepoužívám.
+
+891
+01:09:35,000 --> 01:09:41,000
+Tak jo, a to je vlastně ta varianta, kdy s tím vlastně jako pracujete takhle.
+
+892
+01:09:41,000 --> 01:09:47,000
+Ale ve svém podstatě je to to stejný, akorát je to prostě takový jako hezký UI interface.
+
+893
+01:09:47,000 --> 01:09:51,000
+Jediná věc, na kterou si dát pozor u toho Cloud Desktopu je,
+
+894
+01:09:51,000 --> 01:09:53,000
+v základu, když se to pustí, tak je to tak, že vlastně,
+
+895
+01:09:53,000 --> 01:09:57,000
+jak jsou tam relativně dost omezené nějaké, jako ty permice.
+
+896
+01:09:57,000 --> 01:09:59,000
+Permice, já to říkám jak pičus, ale prostě jakože...
+
+897
+01:09:59,000 --> 01:10:01,000
+Permissions.
+
+898
+01:10:01,000 --> 01:10:03,000
+Permissions, jakože co to může dělat, nějaké povolenky.
+
+899
+01:10:03,000 --> 01:10:05,000
+No, to je taky ještě nepiče slovo.
+
+900
+01:10:05,000 --> 01:10:07,000
+Povolení.
+
+901
+01:10:07,000 --> 01:10:09,000
+Povolení, ano, povolení. Takže je dobrý si projít nastavení a ty věci popovolovat.
+
+902
+01:10:09,000 --> 01:10:13,000
+Protože v základu Cloud Code je víc otevřený, než ten Cloud Desktop.
+
+903
+01:10:13,000 --> 01:10:15,000
+Samozřejmě z toho důvodu, protože očekáváš, že to budou používat spíš lidi,
+
+904
+01:10:15,000 --> 01:10:21,000
+kteří neví, co nechcou vědět, je takový výzrakolajkové, a proto tak je omezený.
+
+905
+01:10:21,000 --> 01:10:26,000
+My máme spoustu věcí povolených přímo na tom účti, takže takovou spoustu věcí vám to povolí v základu,
+
+906
+01:10:26,000 --> 01:10:31,000
+ale je dobrý si to i u sebe lokálně projít, protože jsou nějaké lokální nastavení, které třeba budou přepínat.
+
+907
+01:10:31,000 --> 01:10:40,000
+Takže kdyby tady z téhle části měl být nějaký výstup, za mě, i když je to těžší a je tam nějaký větší learning curve,
+
+908
+01:10:40,000 --> 01:10:44,000
+za mě je úplně ideální si stáhnout orku a začít prongfugovat v tomhle.
+
+909
+01:10:44,000 --> 01:10:50,000
+Není to složitý, máte na to teď prostor se toho v rámci Game Jamu naučit, myslím, že to je dobrá investice.
+
+910
+01:10:50,000 --> 01:10:57,000
+Tak ono to má i ten chat, že jo? Takže vlastně víceméně i v té orce to vypadá jak ten cloud code.
+
+911
+01:10:57,000 --> 01:10:59,000
+Můžete, ano. Je to pravda, že je tam i ta...
+
+912
+01:10:59,000 --> 01:11:01,000
+Výstup těch, jo. Výstup těch, jo.
+
+913
+01:11:01,000 --> 01:11:08,000
+Jo, jo, jo. Oni mají jak kdyby dva vizuali, že se to tváří jako ten cloud desktop, nebo je to tady ten klasický cloud přístup,
+
+914
+01:11:08,000 --> 01:11:13,000
+ale tady máte už potom tu jistotu, že jste tam, nejste omezeni nějakým asi pravidlama, který tam někdo nastavil, nesmyslně.
+
+915
+01:11:13,000 --> 01:11:17,000
+A máte nějaký vizualní nastavení, že bych chtěl představit, že jste měl takový plání?
+
+916
+01:11:17,000 --> 01:11:20,000
+To by tady padlo jako ta desktopová aplikace.
+
+917
+01:11:20,000 --> 01:11:22,000
+Ty piče.
+
+918
+01:11:22,000 --> 01:11:24,000
+Ty piče, to je včera na výležitosti.
+
+919
+01:11:24,000 --> 01:11:26,000
+Já bych možná dodal, kdo by měl ještě jednu věc.
+
+920
+01:11:26,000 --> 01:11:27,000
+Dodávej.
+
+921
+01:11:27,000 --> 01:11:30,000
+Já samozřejmě používám obě dvě aplikace, protože je sleduju.
+
+922
+01:11:30,000 --> 01:11:32,000
+Já teda taky.
+
+923
+01:11:32,000 --> 01:11:37,000
+A jedna z nás tý zkušenosti. Orka, jak už David říká, nesporná výhoda Windows,
+
+924
+01:11:37,000 --> 01:11:44,000
+ale je to brutálně servící software, které jakoby získává z tý obrovský komoditik, která vy mít.
+
+925
+01:11:44,000 --> 01:11:50,000
+Takže pro některý lidi organizovaný, věřím třeba pro Birka, že to bude působit jako z hovna, takový...
+
+926
+01:11:50,000 --> 01:11:52,000
+Ty vole, no.
+
+927
+01:11:52,000 --> 01:11:53,000
+Tak stavuju.
+
+928
+01:11:53,000 --> 01:11:54,000
+Stavuju.
+
+929
+01:11:54,000 --> 01:12:01,000
+Prostě je to nový, má to spoustu nových funkcí, podpůjde to všechno, ale za cenu toho, že to může být občas, když máš to ten superset,
+
+930
+01:12:01,000 --> 01:12:02,000
+a teď to.
+
+931
+01:12:02,000 --> 01:12:07,000
+Takže tady máš tý obrovský komoditika Paradev, že jo, tak ten je organizovanější. Samozřejmě tohle je free,
+
+932
+01:12:07,000 --> 01:12:15,000
+nestojí to žádný peníze, vy za automatizace, za nějaký skupiny, propojování si na Paradevu zaplatíte peníze samozřejmě.
+
+933
+01:12:15,000 --> 01:12:24,000
+A možná ještě, když se bavíme třeba tady přímo v Orce, tak výhoda toho, že to má v sobě vystavený mobilný emulátor,
+
+934
+01:12:24,000 --> 01:12:30,000
+což pro nás, když děláme na mobil, děláme, když se velmi hodí, takže pro nějaké třeba ladění, to, jak tady dělat,
+
+935
+01:12:30,000 --> 01:12:36,000
+tak si připojil nějakým způsobem telefon a dělá vám to průchod do těžnosti. Tady to máte embedovaný,
+
+936
+01:12:36,000 --> 01:12:42,000
+bude to rychlejší, bude to líp responzivní, to je jedna věc. A druhá věc, možná Davidovi, když přejete do urlu Experiment,
+
+937
+01:12:42,000 --> 01:12:51,000
+tak tam si můžeš zakliknout Agent dashboard, klikni na to nahoře, a teď se vrať zpátky do toho...
+
+938
+01:12:51,000 --> 01:12:53,000
+Jo, jo, jo, co myslíš.
+
+939
+01:12:53,000 --> 01:12:58,000
+Tak, tady vy vidíte, on tam nic nemá, jo, ale vy když budete mít takhle miliardu těch chatů,
+
+940
+01:12:58,000 --> 01:13:00,000
+vy se v tom můžete začít ztrátit.
+
+941
+01:13:00,000 --> 01:13:08,000
+Sice vy něco napíšete, ono se vám to seřadí nahoru, ale jak tam mám třeba tak 60, 70 a mám různý podgrupy a tak,
+
+942
+01:13:08,000 --> 01:13:13,000
+a je v tom cross, tady vy vidíte stejně, jak třeba pracujete...
+
+943
+01:13:13,000 --> 01:13:19,000
+Je to kanban, je to prostě kanban, jo, vidíte, co pracuje, co na vás čeká, co je hotové a podobně.
+
+944
+01:13:19,000 --> 01:13:29,000
+Takže jako doporučuji tady tohleto, abyste si vyzkoušeli, nastavili, zabere to nějaký čas, ale pokud děláte nějak organizovaně,
+
+945
+01:13:29,000 --> 01:13:34,000
+něco složitějšího, tak se tomu nevyhnete, prostě to jako, to je jasný.
+
+946
+01:13:34,000 --> 01:13:42,000
+Takhle jsme dřív plánovali jako fungování ve výměnu, akorát ty věci nebyly na 5 minut, ale na půjči.
+
+947
+01:13:42,000 --> 01:13:51,000
+Tak takhle budete manageovat celý ty AIčka. Plus jednu věc, zase taky v té myšlence, že to sám zazdílím, kdo to bude mít větší zájem,
+
+948
+01:13:51,000 --> 01:13:58,000
+tak to pak můžeme probrát, ten způsob, jak ta orka funguje i z toho telefonu, je pomocí velice fajné technologie,
+
+949
+01:13:58,000 --> 01:14:07,000
+kterou, topové technologie, takzvaně bych řekl Kubík, která se jmenuje TailScale a v praxi, co bychom jak řekli,
+
+950
+01:14:07,000 --> 01:14:14,000
+je to jako VPNka pro lidi, co nechcou se třebovat VPNku, takhle ale, jo, takže funguje to tak, že si dáte účet, vy se připojíte,
+
+951
+01:14:14,000 --> 01:14:21,000
+je to zadarmo a vlastně vám to pomocí, a teďka jakože nechci kecat, jak to jako funguje fakticky,
+
+952
+01:14:21,000 --> 01:14:27,000
+to nějak jako peer to peeruje, prostě konekce mezi zařízením a normálně bez nutnosti mít veřejný IP-ny a podobně,
+
+953
+01:14:28,000 --> 01:14:36,000
+vy si tam na, vy si tam vlastně naházíte jako kdyby svoje, svoje zařízení, jste schopni si tam na inviteovat i třeba servery,
+
+954
+01:14:36,000 --> 01:14:44,000
+který máte prostě v cloudu a podobně, a když potom to máte puštěný, tak vlastně z pohledu těch jednotlivých zařízení jste pak na jedné síti.
+
+955
+01:14:44,000 --> 01:14:50,000
+Bez toho, abyste museli mít VPNky, bez toho, abyste museli řešit cokoliv jinýho, rozbíjí to nějaký věci, třeba,
+
+956
+01:14:50,000 --> 01:14:55,000
+stalo se mi, že mi přesto nefunkovalo bankovnictví, protože se to asi bojí toho, že tam probíhá nějaký ten peer to peer connection,
+
+957
+01:14:55,000 --> 01:15:01,000
+ale tak vy to samozřejmě vypnete. Najdete se na telefon a pak jste vlastně schopni takhle interagovat s tím zařízením pomocí toho,
+
+958
+01:15:01,000 --> 01:15:08,000
+pomocí tohodle, plus samozřejmě, pak se bavím o tom, že byste si třeba někdy chtěli v nájmu potom koupit nějaký server,
+
+959
+01:15:08,000 --> 01:15:15,000
+na který vám poběžují třeba nějaké ti agenti právě, můžete to zase propojit přes ten Tailskey a nemusíte pak řešit nějaký SSH přístupy
+
+960
+01:15:15,000 --> 01:15:21,000
+a tady takovýhle píčoviny, prostě to máte přirozený a vyhodné a ička je to schopný všechno nastavit,
+
+961
+01:15:21,000 --> 01:15:29,000
+protože to má všechno i příkazový přístup. Takže vy si uděláte účet, řeknete hej more, potřebuji tady setupnout Tailskey,
+
+962
+01:15:29,000 --> 01:15:35,000
+abych mohl interagovat tady s druhým počítačem, on to udělá. Je to fakt cool a je to zdarma.
+
+963
+01:15:35,000 --> 01:15:44,000
+Platí se tam, až když na tom děláte fakt nějaký prasárny, má to jako enterprise model, když to používá firma, ale v praxi je to darma vlastně.
+
+964
+01:15:44,000 --> 01:15:50,000
+Takže vlastně když bychom chtěli používat Cloud Code, tak ten má tady nějaký ten remote control,
+
+965
+01:15:50,000 --> 01:15:56,000
+ale to potřebuješ jako jednaku jedné na tom jednom accountu.
+
+966
+01:15:56,000 --> 01:16:03,000
+Ale tímhletím to vlastně můžeš obejít, protože tam se lovneš na sebe, ale uvnitř už tam to nenávíš toho cloudera.
+
+967
+01:16:03,000 --> 01:16:08,000
+Ano, přesně tak. Jo, vy vlastně fakt úplně vidíte, když já to tady pustím, tak to vypadá v praxi,
+
+968
+01:16:08,000 --> 01:16:13,000
+protože to musí být třeba nějak přepuštěný a já si tady teďka otevřu nějakej,
+
+969
+01:16:13,000 --> 01:16:19,000
+já si tady otevřu, tady třeba jsem dělal nějakej výštěvček,
+
+970
+01:16:19,000 --> 01:16:23,000
+nějakej výštěvček na tom engine, no a zase tady dám resume,
+
+971
+01:16:23,000 --> 01:16:29,000
+takže já si tady otevřu tohle a teďka vlastně na orce, ať to video vidí na webce,
+
+972
+01:16:29,000 --> 01:16:35,000
+tak mě vlastně svítí, že je, tady je webka, mě tam vlastně svítí, že David Pro je puštěnej,
+
+973
+01:16:35,000 --> 01:16:39,000
+že ho otevřu a vidím všechny ty chaty, co mám na té orce tady na počítači,
+
+974
+01:16:39,000 --> 01:16:46,000
+vidíte, že to je to stejný a kliknu si na tenhle a vlastně vidím vyloženě to, co je na obrazovce,
+
+975
+01:16:46,000 --> 01:16:49,000
+můžu si psát, můžu dělat rozhodovat pičoviny,
+
+976
+01:16:49,000 --> 01:16:52,000
+ono se děje na tomhle počítači fakticky, ale ovládám to přes telefon.
+
+977
+01:16:52,000 --> 01:16:58,000
+To je cool, i z toho důvodu, ano, počítač musí být puštěnej, to je důležitá věc, musí být puštěnej.
+
+978
+01:16:58,000 --> 01:17:03,000
+Zase ta výhoda je, na podobném principu, bych pak, no, to je, no, tady nebudu říkat,
+
+979
+01:17:03,000 --> 01:17:07,000
+každopádně jste schopni mít ten počítač třeba, co?
+
+980
+01:17:07,000 --> 01:17:14,000
+Jde to nastavit, druhá věc, pokud ho třeba chcete, nevím, potřebujete někam odjít
+
+981
+01:17:14,000 --> 01:17:17,000
+a nebudete si počítač s sebou, ale třeba vám to na něčem ještě pracuje,
+
+982
+01:17:17,000 --> 01:17:21,000
+tak je to super právě věc, že tady něco necháte pracovat, odejte z baráku, nebo tady na zahradu
+
+983
+01:17:21,000 --> 01:17:23,000
+a jenom vám pak přijde notifikace a je to hotový.
+
+984
+01:17:23,000 --> 01:17:27,000
+Nebo vám přijde, já potřebuji, abys vydal rozhodnutí, jo, udělej to takhle, klikneš,
+
+985
+01:17:27,000 --> 01:17:29,000
+ano, to dál pokračuje u vás na tom počítači.
+
+986
+01:17:29,000 --> 01:17:33,000
+Jo, samozřejmě úplně nejsilnější je, pokud by vám ten cloud kód běžel někde v cloudu,
+
+987
+01:17:33,000 --> 01:17:37,000
+kde to poběží 24 7, tak pak se vám to vzadí úplně jako super,
+
+988
+01:17:37,000 --> 01:17:40,000
+a vy jste vlastně schopni s tím takhle pracovat i mezi počítačem,
+
+989
+01:17:40,000 --> 01:17:44,000
+a to není jenom ten mobil, vy jste schopni takhle být připojeni i vlastně ke vzdálenému počítači, jo.
+
+990
+01:17:44,000 --> 01:17:51,000
+Ten cloud můžete mít samozřejmě i hned, jo, nemusíte jí nastavovat, ale zaplačíte si do toho ten internet, to je jednoduchý, jako jo.
+
+991
+01:17:51,000 --> 01:17:55,000
+Tady musí k tomu běžet ten počítač, který bude, anebo musíte mít VPS,
+
+992
+01:17:55,000 --> 01:17:59,000
+to znamená jako prostě někde server koupenej, který vám prostě líží.
+
+993
+01:17:59,000 --> 01:18:04,000
+Jo, takže to byla taková rychlá ukázka, těch přístupů je víc, já jsem spíš tady vybral tyhle 3,
+
+994
+01:18:04,000 --> 01:18:08,000
+protože vím, že jsou tady lidi, co používají Orku nebo Paradev, vím, že jsou tady lidi,
+
+995
+01:18:08,000 --> 01:18:13,000
+kteří furt jdou ještě jako OG, prostě CLI přístup, a vím, že jsou tady lidi, kteří používají desktop.
+
+996
+01:18:13,000 --> 01:18:18,000
+Tak abych trochu jako prostě ukázal, že všechno je v pohodě, ze vším dosílíte vlastně toho podmínu výsledku.
+
+997
+01:18:18,000 --> 01:18:24,000
+Jenom za mě prostě Orka je nejtěžší na naučení v začátku, ale vlastně když ho se to jednou naučíte,
+
+998
+01:18:24,000 --> 01:18:27,000
+tak vám se už nebudete potřebovat nic jinýho nikdy, jo, jako je fakt super,
+
+999
+01:18:27,000 --> 01:18:33,000
+a prakticky všechny ty ostatní produkty fungují na stejném myšlence vlastně, jo.
+
+1000
+01:18:33,000 --> 01:18:35,000
+Takže tak.
+
+1001
+01:18:35,000 --> 01:18:39,000
+Třeba jedna jako z věcí, která právě ta výhoda je, že když se naučíte pracovat s Orkou,
+
+1002
+01:18:39,000 --> 01:18:43,000
+tak můžete využít třeba ty open source modely, protože v klasickém cloud kódu to jde,
+
+1003
+01:18:43,000 --> 01:18:47,000
+ale je to zakázané, takže je to otázka času, když vám to jako že zablokujou, jo.
+
+1004
+01:18:47,000 --> 01:18:51,000
+Protože je zakázané používat v cloud kódu jiný modely než o Anthropiku.
+
+1005
+01:18:51,000 --> 01:18:54,000
+I když to jde udělat, je to jako obejít, tak je to zakázané.
+
+1006
+01:18:54,000 --> 01:18:56,000
+Nejde to proti TOS.
+
+1007
+01:18:56,000 --> 01:19:00,000
+Já bych rád zmínil, že to je vždycky, když tam máte potom nějaký počítač svůj vlastní,
+
+1008
+01:19:00,000 --> 01:19:04,000
+tak pokud ty si tím běží nějaký další nástavec, třeba tady dole na počítače,
+
+1009
+01:19:04,000 --> 01:19:08,000
+nebo někde zde vzda a tak, tak je možnost si tam udělat konec na víc,
+
+1010
+01:19:08,000 --> 01:19:12,000
+a potom jako tě zavede přes ten tvůj počítač tady do toho dalšího kouku.
+
+1011
+01:19:12,000 --> 01:19:16,000
+No, takže ve finále vlastně si můžete udělat takovou jak kdyby sít,
+
+1012
+01:19:16,000 --> 01:19:20,000
+pomocí toho TailSkillu sílit svých počítačů, což by klasicky vyžadovalo,
+
+1013
+01:19:20,000 --> 01:19:23,000
+prostě si setupnout VPNku a tady tyto kudové pičoviny.
+
+1014
+01:19:23,000 --> 01:19:26,000
+Takhle to máte taky jako jednodušší, je to prostě fajn.
+
+1015
+01:19:26,000 --> 01:19:29,000
+Jo, to je to cool. Je to cool, je to chladný.
+
+1016
+01:19:29,000 --> 01:19:31,000
+Tak, poposkočíme trošku dál.
+
+1017
+01:19:31,000 --> 01:19:34,000
+Tady právě jsem měl takovou rychlou ukázku toho TailSkillu, která to tak prostě funguje.
+
+1018
+01:19:34,000 --> 01:19:37,000
+Máte ten počítač, který máte třeba doma nebo v kanceláři,
+
+1019
+01:19:37,000 --> 01:19:41,000
+mezi tím je ten TailSkill, což samozřejmě tím, že to je peer-to-peer,
+
+1020
+01:19:41,000 --> 01:19:45,000
+je to jako šifrovaný, nemělo by to být jako nějak jednoduše interceptnutovatelný.
+
+1021
+01:19:45,000 --> 01:19:50,000
+A vlastně vy potom používáte na jiným notebooku, na jiným telefonu, na jiným zařízení
+
+1022
+01:19:50,000 --> 01:19:53,000
+a vlastně na to krásně běží furt na tom jednom místě.
+
+1023
+01:19:53,000 --> 01:19:55,000
+Jo, proto jsou právě lidi,
+
+1024
+01:19:55,000 --> 01:19:58,000
+trošku foršet vnůžet, samozřejmě na čase my to tady taky budeme mít,
+
+1025
+01:19:58,000 --> 01:20:03,000
+jsou třeba lidi, kteří mají koupenej doma velice silnej, výkonnej počítač
+
+1026
+01:20:03,000 --> 01:20:06,000
+a vlastně všechno dělaj na tom jednom počítači doma,
+
+1027
+01:20:06,000 --> 01:20:09,000
+ale pracují na tom třeba od sebe z notebooku nebo z telefonu.
+
+1028
+01:20:09,000 --> 01:20:11,000
+Právě pomocí tady téhle technologie. Nebo samozřejmě jiných technologií,
+
+1029
+01:20:11,000 --> 01:20:14,000
+je tam víc způsobů, jak to dělat, ale ten TailSkill je to takovej, bych řekl,
+
+1030
+01:20:14,000 --> 01:20:16,000
+nejvíc beginner friendly.
+
+1031
+01:20:17,000 --> 01:20:20,000
+Tak, papapa, interní nástroje.
+
+1032
+01:20:20,000 --> 01:20:27,000
+Tady spíš jdeme asi jako doplním info o tom, že to AIčko zase dostávám k tomu,
+
+1033
+01:20:27,000 --> 01:20:32,000
+zbytečně nestudujte nějaký dokumenty dlouhavě, zkuste využít to,
+
+1034
+01:20:32,000 --> 01:20:35,000
+že my třeba většinu našich nástrojů máme expoznutých přes nějaký MCPčko.
+
+1035
+01:20:35,000 --> 01:20:40,000
+Celý NoxHub je expoznutý přes MCPčko, i YAMA je celá expoznutá.
+
+1036
+01:20:40,000 --> 01:20:43,000
+Takže vy se můžete zeptat AIčka, udělej něco a on to prostě udělá.
+
+1037
+01:20:43,000 --> 01:20:48,000
+Od věcí jakože nastavování time trackingu, od managování tasků,
+
+1038
+01:20:48,000 --> 01:20:53,000
+od vytváření dokumentaci. To vytváření dokumentaci je třeba věc, kterou zmíním.
+
+1039
+01:20:53,000 --> 01:20:56,000
+Když budete chtít dělat nějakou dokumentaci na hubu,
+
+1040
+01:20:56,000 --> 01:21:01,000
+otevřete si cloud kód, řeknete, hele, potřebuji na dokumentaci tohodle.
+
+1041
+01:21:01,000 --> 01:21:05,000
+Namluvíte třeba to, jak ten postup má vypadat, dáte mu nějaké další přístupy,
+
+1042
+01:21:05,000 --> 01:21:10,000
+jakože postupy a nějaké prostě podklady. On z toho formuluje ten stav té dokumentace,
+
+1043
+01:21:10,000 --> 01:21:13,000
+když se na to podíváte, řekne, hm, to je dobrý, tak to jde na NoxHub.
+
+1044
+01:21:13,000 --> 01:21:15,000
+A on vytvoří na NoxHubu dokumentaci.
+
+1045
+01:21:15,000 --> 01:21:22,000
+A to jsme řešili, původně tohle bylo dostupné jenom nám, vyvoleným z Executive vrstvy.
+
+1046
+01:21:22,000 --> 01:21:27,000
+V současnosti je to do dispozicii ke všem. Můžete si to dole v hubu vygenerovat svůj vlastní token,
+
+1047
+01:21:27,000 --> 01:21:31,000
+který samozřejmě má scope a nedostanete si to třeba úplně všude, jo.
+
+1048
+01:21:31,000 --> 01:21:37,000
+Ale třeba pro ukázku, třeba jak my fungujeme, tak třeba my, třeba DJ, když řeší nějaké finanční věci,
+
+1049
+01:21:37,000 --> 01:21:41,000
+tak má i k finančním věcem přístup takhle, pomocí toho AIčka a je schopný potom,
+
+1050
+01:21:41,000 --> 01:21:44,000
+takže prostě rychle jí dělat nějaké nápočty a podobně.
+
+1051
+01:21:44,000 --> 01:21:51,000
+Úplně stejně pak funguje vlastně to, že máme spoustu nějakých nástrojů, který nějak využíváme
+
+1052
+01:21:51,000 --> 01:21:57,000
+a zase všechny už stavíme v té myšlence, že mají používat i agenti, nebo třeba hlavně agenti, jo.
+
+1053
+01:21:57,000 --> 01:22:01,000
+A i když vy si budete dělat něco pro sebe, budete si dělat nějakou svou jebovlastní webovku,
+
+1054
+01:22:01,000 --> 01:22:07,000
+nebo vlastní nějaký nástroj, když mu řeknete, hele, já chci, aby to dobře ovládali AI agenti,
+
+1055
+01:22:07,000 --> 01:22:13,000
+vytvoř si tam prostě nějaký APIčka, no, vytvoř si tam ten MCP konektor, je to úplně super, jo.
+
+1056
+01:22:13,000 --> 01:22:19,000
+Protože vy fakt potom jenom říkáte, hele, tady máš něco, tady máš nástroj, udělej ten výstup.
+
+1057
+01:22:19,000 --> 01:22:26,000
+A vy to nemusíte vůbec otvírat, nemusíte to managovat, nemusíte nic z tohle dělat a ušetříte si spousty, spousty času, jo.
+
+1058
+01:22:28,000 --> 01:22:34,000
+Tak, a tady potom takový úplně rychlý jenom preview toho Nox engine, to je právě krásná ukázka toho,
+
+1059
+01:22:34,000 --> 01:22:39,000
+že my jsme si něco vytvořili od základu, tak, aby s tím pracoval jako AI agent.
+
+1060
+01:22:39,000 --> 01:22:42,000
+Myslím, že v současnosti těch příkazů, co má MCPčko je ještě i víc.
+
+1061
+01:22:42,000 --> 01:22:50,000
+Přičemž vlastně ta hlavní myšlenka Nox engine je to, že cokoliv, co vidíte a jste schopni vykliknout v tom engine,
+
+1062
+01:22:50,000 --> 01:22:55,000
+tak je schopný udělat i ten agent, jo. Není to jak vlastně v Unity, kdy je to trošku nějak omezený.
+
+1063
+01:22:55,000 --> 01:22:58,000
+Tady to fakt všechno zvládne udělat, jo.
+
+1064
+01:22:59,000 --> 01:23:06,000
+Tady je nějaký takový číhla, to si myslím, že vám jako nic, nic neřekne, takže to asi, to asi přeskočím.
+
+1065
+01:23:06,000 --> 01:23:12,000
+Tady potom je nějaká ukázka toho, jak rychle se dají nějaký, nějaký věci udělat.
+
+1066
+01:23:12,000 --> 01:23:22,000
+Díky AIčku v praxi to prostě znamená, že něco, co by trvalo dny až týdny, když si dobře setupnete ten,
+
+1067
+01:23:22,000 --> 01:23:29,000
+setupnete ten, tu pipeline, tak se schopní fakt udělat jako hrozně rychle, jo, což samozřejmě super.
+
+1068
+01:23:29,000 --> 01:23:31,000
+Ano.
+
+1069
+01:23:38,000 --> 01:23:39,000
+Jo.
+
+1070
+01:23:42,000 --> 01:23:50,000
+A co jsem tady, tohle tady měl. No hele, tohle je spíš taková ukázka zase, zase nějaké další možnosti, kterou máte.
+
+1071
+01:23:50,000 --> 01:24:00,000
+Asi jste si, kdyby třeba uvědomili, nebo uvědomili, všimli na hubu, když napíšete nějaký feedback, tak ono se to udělá.
+
+1072
+01:24:00,000 --> 01:24:08,000
+Zázračně. A ono se to fakt jako udělá samo, jo. DJ neodbavuje všechny vaše feedbacky. Kdo si to myslel, že to tak je, tak bohužel.
+
+1073
+01:24:08,000 --> 01:24:09,000
+Jednu dobu to dělal, jo.
+
+1074
+01:24:09,000 --> 01:24:10,000
+Jednu dobu to samozřejmě dělal.
+
+1075
+01:24:10,000 --> 01:24:24,000
+Pak si třeba už o to nebavilo, nečíst ty, ty, ty věci. Takže vlastně se přesně udělal takovejhle nějakej jak kdyby autonomní agent, kedy v praxi funguje tak, že přebírá ten feedback, roztřídí ho pomocí nějakého hodnějšího modelu.
+
+1076
+01:24:24,000 --> 01:24:34,000
+Pak vlastně během toho třídění si vytvoří to zadání. Třeba Ruda si stěžuje, mě vadí, že Nox hub nemá bílý, bílý pozadí třeba.
+
+1077
+01:24:34,000 --> 01:24:35,000
+No.
+
+1078
+01:24:35,000 --> 01:24:36,000
+Se může takovým hledat.
+
+1079
+01:24:36,000 --> 01:24:37,000
+Jo. Jo, by the way, jo.
+
+1080
+01:24:37,000 --> 01:24:38,000
+Že by to zánřil mám.
+
+1081
+01:24:38,000 --> 01:24:39,000
+Time out?
+
+1082
+01:24:39,000 --> 01:24:47,000
+Time out. Já jenom řeknu, že DJ proti tomu má teďka takhle výrazný to, ale když se nastoupil do firmy, tak ještě používal bílý IDčko, ještě Visual Studio, jo. Takže.
+
+1083
+01:24:47,000 --> 01:24:55,000
+Ale každej má šanci na to se změnit, jo. Takže DJ se změnil na temnou stranu světa. Ruda to třeba taky ještě čeká.
+
+1084
+01:24:55,000 --> 01:25:06,000
+Každopádně. Přijde takovýhle rozhodnutí a pokud DJ nedal do pravidel toho agenta, že třeba takovýhle věci jako požadavky na bílý pozadí má mazat, tak ho nesmáže, řekne hm, dobře, udělám to.
+
+1085
+01:25:06,000 --> 01:25:19,000
+Založí si vlastně, založí si vlastně jako cloud code instanci, vytvoří ten nějakej kód, ten kód projde nějakým checkem, kterej proběhá na Githubu a když je to v pohodě, tak se to vlastně pušne do stagingu a probíhá to.
+
+1086
+01:25:19,000 --> 01:25:35,000
+Samozřejmě se může stát, že je to třeba nějakej větší zásah, třeba že by Ruda řekl, mně se re, že na hubu je 60 feature a chci jenom 2, tak samozřejmě takovýhle pravidlo ten agent neudělá, samozřejmě mu nenechá smazat všechny featurey a vlastně by jako raisnul flag DJ, kde to zkontroluje.
+
+1087
+01:25:35,000 --> 01:25:48,000
+Podobně třeba teďka fungovalo i, to je crazy, ale tak řeknu to, když jsme třeba hledali Tomáše, tak mi jim přišlo taky třeba 60 e-mailů, taky jsem je opravdu nepředčetl všechny osobně.
+
+1088
+01:25:48,000 --> 01:25:52,000
+Tomášům samozřejmě, jo, to je jako jasný.
+
+1089
+01:25:52,000 --> 01:26:02,000
+Každopádně v praxi potom taky existuje agent, který vlastně předem roztřizuje ti lidi, nachystává mi odpovědi a řeší se to takhle.
+
+1090
+01:26:02,000 --> 01:26:06,000
+Ale samozřejmě Tomášům jsem četl vlastně všechno, to je jasný, to je jasný.
+
+1091
+01:26:06,000 --> 01:26:08,000
+Tak.
+
+1092
+01:26:08,000 --> 01:26:09,000
+A...
+
+1093
+01:26:21,000 --> 01:26:33,000
+Ano, to je takový takový docela velkej memýsej, že vlastně člověk, který něco teďka vyznavá, je vlastně jenom jako konektor mezi icon i-čkem a počítačem vlastně, takže vlastně v praxi jo, ano.
+
+1094
+01:26:33,000 --> 01:26:44,000
+A, rychlá ukázka odpoledne, se potom budeme dívat ještě jak to vypadá jako v praxi, ale asi jste si toho všimli, nebo já jsem to uži tady jednou říkal, že nejasej si ovládat přes porque MCPčko.
+
+1095
+01:26:44,000 --> 01:26:48,000
+velká výhoda toho je, že jste schopni nějaký větší úsek práce udělat naraz.
+
+1096
+01:26:48,000 --> 01:26:52,000
+Ve smyslu, když třeba Ruda zase chce dělat nějaké video, tak nemusí
+
+1097
+01:26:52,000 --> 01:26:56,000
+manuálně, potřebuje si vygenerovat hook, pak něco, pak něco a něco,
+
+1098
+01:26:56,000 --> 01:27:01,000
+ale je schopný to všechno dělat vlastně naraz. Samozřejmě, jo, je to prostě,
+
+1099
+01:27:01,000 --> 01:27:05,000
+je to jako fajn, dá se tím automatizovat věci. A za mě ve většině případů,
+
+1100
+01:27:05,000 --> 01:27:09,000
+pokud jak kdyby promptujete nějaký generační model přes jiný model,
+
+1101
+01:27:09,000 --> 01:27:13,000
+tak budete mít lepší výsledky, protože zase, tak jak u textový modelů,
+
+1102
+01:27:13,000 --> 01:27:17,000
+čím lepší zadání, tím lepší výstup, tak u video nebo i výč modelů
+
+1103
+01:27:17,000 --> 01:27:21,000
+a ostatních prostě takovýchhle generačních modelů, to je to taky pravda.
+
+1104
+01:27:21,000 --> 01:27:24,000
+A třeba vlastně, pokud chcete dosáhnout fakt jakože realistických,
+
+1105
+01:27:24,000 --> 01:27:27,000
+fakt jako dobře vypadajících věcí, tak to vyžaduje až takový fakt jako
+
+1106
+01:27:27,000 --> 01:27:32,000
+hodně detailní popis. Ve smyslu, třeba když chcete něco, co simuluje fotku,
+
+1107
+01:27:32,000 --> 01:27:36,000
+tak opravdu popsat třeba na jaký objektiv a na jaký ohnízko to má být
+
+1108
+01:27:36,000 --> 01:27:39,000
+pofocený, jo, což samozřejmě vám se nechce psát, ale když nadefinujete tomu
+
+1109
+01:27:39,000 --> 01:27:42,000
+AIčku, ať on nachystá ten prompt, tak to díky tomu bude silnější.
+
+1110
+01:27:42,000 --> 01:27:46,000
+A vlastně pokud to takhle přesně děláte a například třeba děláte kreativy
+
+1111
+01:27:46,000 --> 01:27:50,000
+pro konkrétní projekt, tak si vlastně čas nebytvářit nějakou historii,
+
+1112
+01:27:50,000 --> 01:27:54,000
+nějaké ty třeba skilly a jste to potom schopni aplikovat i do budoucna.
+
+1113
+01:27:54,000 --> 01:27:57,000
+Přičem, kdybyste to dělali vy manuálně a promptovali to přímo přes nějaký
+
+1114
+01:27:57,000 --> 01:28:00,000
+jako interface xFieldu, tak to pokaždé bude prostě trošku jinak.
+
+1115
+01:28:00,000 --> 01:28:04,000
+Takže zaznameně to je jako fajn přístup. Plus samozřejmě jsme se bavili
+
+1116
+01:28:04,000 --> 01:28:07,000
+o tom, to si dneska odplně i ukážeme, o té metodě toho blockoutu,
+
+1117
+01:28:07,000 --> 01:28:12,000
+to děkuju Chowdovi, že to vznesl, kdy vlastně vy jste schopni, že vám AIčko
+
+1118
+01:28:12,000 --> 01:28:16,000
+jak kdyby základ toho nejenom scénáře, ale i třeba té scény,
+
+1119
+01:28:16,000 --> 01:28:19,000
+jakého nasvícení vytvoří vlastně v Blenderu a ten videomodern už vlastně
+
+1120
+01:28:19,000 --> 01:28:24,000
+potom nemusí řešit tyhle věci a může vlastně už jenom udělat čistě tu vizuální vrstvu.
+
+1121
+01:28:24,000 --> 01:28:27,000
+Takže to je takový fajn.
+
+1122
+01:28:33,000 --> 01:28:37,000
+No to je potom to, že je potřeba si nastavit nějaké pravidla, aby se nestalo,
+
+1123
+01:28:37,000 --> 01:28:43,000
+co se stalo teďka s tím, že jsme si vymlátili ten xField, ale to vám se prostě naučíme.
+
+1124
+01:28:43,000 --> 01:28:47,000
+Spíš samozřejmě, že je vždycky potřeba počítat s tím, že to nějaké peníze stojí.
+
+1125
+01:28:47,000 --> 01:28:48,000
+Samozřejmě pokud to...
+
+1126
+01:28:49,000 --> 01:28:54,000
+dává furt ekonomický smysl, tak je to fajn, ale jsou právě nějaký způsoby, jak tu náklady snižit.
+
+1127
+01:28:54,000 --> 01:29:00,000
+Právě třeba tím blockoutem předem, nebo tím, že budete mít nějakou knihovnu assetů,
+
+1128
+01:29:00,000 --> 01:29:03,000
+nebudete všechno generovat, jo, a podobně.
+
+1129
+01:29:03,000 --> 01:29:07,000
+Nebo samozřejmě taky to, že hele, potřebuji nachystat nějaký kreativy,
+
+1130
+01:29:07,000 --> 01:29:10,000
+ale třeba nepoužij víc, než nějaký počet kreditů.
+
+1131
+01:29:10,000 --> 01:29:14,000
+To je věc, která funguje, protože xField má tohle fakt hezky udělaný,
+
+1132
+01:29:14,000 --> 01:29:17,000
+on se může vždycky předem dotazit, kolik co bude stát, jo,
+
+1133
+01:29:17,000 --> 01:29:19,000
+a je schopný vám to i zpětně říct.
+
+1134
+01:29:19,000 --> 01:29:20,000
+To je fakt nadviz jak ty modely, že jako co je...
+
+1135
+01:29:20,000 --> 01:29:22,000
+Ano, přesně tak, jo, přesně tak.
+
+1136
+01:29:22,000 --> 01:29:24,000
+Takže zase prostě...
+
+1137
+01:29:24,000 --> 01:29:28,000
+A spíš, možná ještě, já to budu ukazovat na té ukázce toho MAGi,
+
+1138
+01:29:28,000 --> 01:29:33,000
+je, že abyste dosáhli dobrého výdane, musíte vždycky používat úplně ten latest and greatest model.
+
+1139
+01:29:33,000 --> 01:29:38,000
+Jo, dá se dost dobré, když jste taky dosáhnuli prostě těch těch už méně známých modelů.
+
+1140
+01:29:38,000 --> 01:29:42,000
+Tak, ještě je potom taková další teoretická otázka,
+
+1141
+01:29:42,000 --> 01:29:46,000
+a vidím, že to asi teda sníhneme před tím, abychom jdeme jenom tady tuhle část,
+
+1142
+01:29:46,000 --> 01:29:53,000
+je to, že když něco budete tvořit AIčkem,
+
+1143
+01:29:53,000 --> 01:29:57,000
+tak v dnešní době každý řekne, hele, já jsem si to nechal vygenerovat AIčkem.
+
+1144
+01:29:57,000 --> 01:29:59,960
+To je hezký, ale pod to se ztratí hrozně věcí,
+
+1145
+01:30:00,000 --> 01:30:13,140
+A já to rád trochu prezentuji na takovéhle ukázce, kdy v pozadí to všechno ovládají jazykový modely, prostě pro případ třeba tak, abyste řekli měli třeba nějaký GPT.
+
+1146
+01:30:14,280 --> 01:30:23,040
+Vy jste schopní samozřejmě použít jiný model, jsou v dnešní době i nějaké multimodální modely, jsou modely, které jsou úzce na zvuk, video, obraz a podobně.
+
+1147
+01:30:23,740 --> 01:30:28,880
+Vy jste schopní říct třeba takovému Nano Bananovi, což je model od Google na tvorbu fotek.
+
+1148
+01:30:28,880 --> 01:30:31,720
+Vy generuj mi prostě vole kytku.
+
+1149
+01:30:32,580 --> 01:30:44,900
+Jak to funguje, se podívejte sami, jak funguje stable diffusion a tady tyhle podobné procesy, kdy v praxi to pixel po pixelu z nějakého zhluku, bordelu generuje obrázek.
+
+1150
+01:30:46,320 --> 01:30:50,880
+Tak, ale to není jedinej způsob, jak jde vytvořit obrázek kytky.
+
+1151
+01:30:51,540 --> 01:30:57,000
+Druhej způsob je vzít cloud code a říct hele napiš mi obrázek kytky.
+
+1152
+01:30:57,240 --> 01:30:58,860
+Protože například svg.
+
+1153
+01:30:58,880 --> 01:31:02,880
+Vy jste schopni, že vektorový obrázek je prakticky jenom kód.
+
+1154
+01:31:02,880 --> 01:31:04,880
+Takže ho samozřejmě jazykový model je schopný napsat.
+
+1155
+01:31:04,880 --> 01:31:08,880
+Takže jste schopni napsat obrázek svým způsobem jako kód.
+
+1156
+01:31:08,880 --> 01:31:10,880
+To je jedna varianta.
+
+1157
+01:31:10,880 --> 01:31:12,880
+Použitelná třeba na nějakou grafiku.
+
+1158
+01:31:12,880 --> 01:31:16,880
+Třeba, když budete dělat tlačítka, tak nemusíte generovat, můžete si to nechat napsat.
+
+1159
+01:31:16,880 --> 01:31:26,880
+No a třetí cesta je pak to, že hele, jelikož AI je schopný ovladovat váš počítač, tak je vlastně schopný udělat to přesně tak, jak byste to dělali vy.
+
+1160
+01:31:26,880 --> 01:31:28,880
+Takže to fakt nakreslí.
+
+1161
+01:31:28,880 --> 01:31:30,880
+Třeba v rastru.
+
+1162
+01:31:30,880 --> 01:31:36,880
+Viděl jsem už člověka, který měl nějaký skill na to, že donutil to AI ve Photoshopu, fakt jako kreslit normálně jako rastrovou grafiku.
+
+1163
+01:31:36,880 --> 01:31:40,880
+Takže tohle všechno vlastně jsou možnosti.
+
+1164
+01:31:40,880 --> 01:31:42,880
+To jsou tři takové cesty.
+
+1165
+01:31:42,880 --> 01:31:44,880
+Je jak vygenerovat obsah.
+
+1166
+01:31:44,880 --> 01:31:48,880
+Můžete vygenerovat modelem, který ho generuje z hluku.
+
+1167
+01:31:48,880 --> 01:31:50,880
+Pak jste schopni si ho nechat napsat nějakým kódem.
+
+1168
+01:31:50,880 --> 01:31:56,880
+A případně jste schopni donutit toho agenta, udělat tu práci, ten výsledek.
+
+1169
+01:31:56,880 --> 01:31:58,880
+A tak to vlastně vlastně úplně stejně, jak byste to dělali vy.
+
+1170
+01:31:58,880 --> 01:32:00,880
+Ve Photoshopu, v DaVinci a podobně.
+
+1171
+01:32:00,880 --> 01:32:08,880
+Dobrý nad tímhle jako přemýšlet, protože vlastně ne vždycky nutně potřebujete něco generovat.
+
+1172
+01:32:08,880 --> 01:32:14,880
+Zvlášť třeba pokud budete dělat zvuk nebo nějakou hudbu, tak úplně stejně hudbu můžete nechat vygenerovat.
+
+1173
+01:32:14,880 --> 01:32:18,880
+Úplně stejně jako že v nějakým třeba 11 Labs má nějaký to 11 Labs Music třeba.
+
+1174
+01:32:18,880 --> 01:32:20,880
+Tak to fakt generuje zase.
+
+1175
+01:32:20,880 --> 01:32:24,880
+Prostě z náhodných nějakých tónů, z toho potom nějakýma procesama nebo třeba Suno.
+
+1176
+01:32:24,880 --> 01:32:28,880
+Tak ale hudbu můžete napsat. Takovou tu dropnou hudbu takovou tu tu tu tu tu.
+
+1177
+01:32:28,880 --> 01:32:31,880
+Tak to je napsaná hudba, jo. Jako že zase prostě kódem napsaná hudba.
+
+1178
+01:32:31,880 --> 01:32:41,880
+A nebo pak můžete vzít třeba nevím FL Studio a nechat agenta pracovat v FL Studio a udělat legit hudbu stylem, jakým by to dělal člověk, který vytváře hudbu.
+
+1179
+01:32:41,880 --> 01:32:44,880
+Tak to je dobrý vědět, že jsou tady ty tři možnosti.
+
+1180
+01:32:44,880 --> 01:32:46,880
+A vždycky se hodí nějaká trošku jináčí.
+
+1181
+01:32:46,880 --> 01:32:51,880
+Nehledě hlavně v tom, že ty dvě B a C nestojí kredity.
+
+1182
+01:32:51,880 --> 01:32:57,880
+Stojí vás samozřejmě to co mám se říct, to AI, když to bude ovládat, ale nejsou to separátně kredity třeba na Higgs fieldu.
+
+1183
+01:32:59,880 --> 01:33:02,880
+To třeba krásná ukázka jsou třeba modely, jo, do her.
+
+1184
+01:33:02,880 --> 01:33:04,880
+Ať máme nějakou jako tady doménový problém.
+
+1185
+01:33:04,880 --> 01:33:12,880
+Vy si můžete na Higgs fieldu nechat vygenerovat přes HINUAN, oni tam mají těch modelů teďka už víc, ale přes něco si můžete nechat vygenerovat model.
+
+1186
+01:33:12,880 --> 01:33:16,880
+No nebo si můžete nechat, ať vám ho Cloud Code popíše v kódu.
+
+1187
+01:33:16,880 --> 01:33:19,880
+Prakticky jakože vertex po vertexu.
+
+1188
+01:33:19,880 --> 01:33:22,880
+No a nebo můžete vzít a řeknout, hele, udělej mi to v Blenderu.
+
+1189
+01:33:22,880 --> 01:33:24,880
+Ono to udělal v Blenderu, ten model.
+
+1190
+01:33:24,880 --> 01:33:28,880
+Takže to je taková jako ukázka asi z praxe.
+
+1191
+01:33:28,880 --> 01:33:31,880
+Tady mám potom ten skill, o tom jsme se trošku bavili.
+
+1192
+01:33:31,880 --> 01:33:34,880
+Asi to nebudu nějaký historie prodlužovat.
+
+1193
+01:33:34,880 --> 01:33:43,880
+Ta důležitá věc je, že skill může být to jednotný texták ve formátu Markdownu, nebo to může být složka výdál jako strukturovaných textáků.
+
+1194
+01:33:43,880 --> 01:33:47,880
+A v podstatě, přesně, je to nějaký jak kdyby zapsaný know-how.
+
+1195
+01:33:47,880 --> 01:33:48,880
+Něco víte, že nějak funguje.
+
+1196
+01:33:48,880 --> 01:33:52,880
+Tak to tam zapíšete, ten agendy potom pomocí toho to schopný dělat líp.
+
+1197
+01:33:52,880 --> 01:33:54,880
+Jsou například skilly na web design.
+
+1198
+01:33:54,880 --> 01:33:57,880
+Jsou skilly na nějaký automatizace.
+
+1199
+01:33:57,880 --> 01:34:02,880
+Kde jsou právě třeba nějaký pravidla, věci čemu se to AIčko má vyhnout, jak to má kontrolovat a podobně.
+
+1200
+01:34:02,880 --> 01:34:07,880
+MCPčko, taky jsme to na začátku, jsme už o tom bavili.
+
+1201
+01:34:07,880 --> 01:34:14,880
+Zase, je to svým způsobem prostě jenom nástroj, který propojuje ostatní programy, webovky s tím vaším AIčkem.
+
+1202
+01:34:14,880 --> 01:34:17,880
+A umožňuje vykonávat tu práci v těch nástrojích bez toho,
+
+1203
+01:34:17,880 --> 01:34:21,880
+aby to třeba muselo nějak forsovat klikáním na obrazovce a podobně.
+
+1204
+01:34:21,880 --> 01:34:25,880
+Compute reviews je právě to, klikání na té obrazovce.
+
+1205
+01:34:25,880 --> 01:34:29,880
+Takže pokud nějaký program to nepodporuje, že nemá třeba MCPčko,
+
+1206
+01:34:29,880 --> 01:34:33,880
+tak vy jste schopní vlastně donutit ten váš počítač.
+
+1207
+01:34:33,880 --> 01:34:40,880
+To udělat vlastně tím, že opravdu používá vaši myč, dělá screenshoty, obrazovky a tím se posouvá.
+
+1208
+01:34:40,880 --> 01:34:42,880
+Takový mezíkrok, ano.
+
+1209
+01:34:42,880 --> 01:34:43,880
+Pověď.
+
+1210
+01:34:43,880 --> 01:34:46,880
+Spomněli jsme, že jsme udělali ten nástroj.
+
+1211
+01:34:46,880 --> 01:34:47,880
+Tak.
+
+1212
+01:34:47,880 --> 01:34:50,880
+A když tam máš na web command, která je vlastně MCP,
+
+1213
+01:34:50,880 --> 01:34:52,880
+tak je to jisté, že tam máš odkouzit.
+
+1214
+01:34:52,880 --> 01:34:56,880
+No ale tak když právě potom si tě zeptat, protože když David říká, že to právě ještě mám vše zeptat,
+
+1215
+01:34:56,880 --> 01:35:01,880
+tak vlastně nemusíš do toho vůbec vozit, potom do toho druhého programu.
+
+1216
+01:35:01,880 --> 01:35:03,880
+Ale tady jsme museli vlastně vždycky zakloučit.
+
+1217
+01:35:03,880 --> 01:35:04,880
+No ne, vždycky.
+
+1218
+01:35:04,880 --> 01:35:06,880
+A zhrázně ani to MCP jako bylo.
+
+1219
+01:35:06,880 --> 01:35:07,880
+No ano, ne vždycky.
+
+1220
+01:35:07,880 --> 01:35:08,880
+Třeba právě DaVinci je to stejné.
+
+1221
+01:35:08,880 --> 01:35:11,880
+Ty musíš mít poštěný DaVinci, aby fungovalo MCP DaVinci.
+
+1222
+01:35:11,880 --> 01:35:14,880
+Ale zároveň ho musíš nějak ohládat, že jo?
+
+1223
+01:35:14,880 --> 01:35:17,880
+Nebo respektive, když jsme dělali tady stavu,
+
+1224
+01:35:17,880 --> 01:35:19,880
+tak by se třeba ten level zapíšel.
+
+1225
+01:35:19,880 --> 01:35:22,880
+Ano, některý programy musí být v popředí třeba,
+
+1226
+01:35:22,880 --> 01:35:24,880
+protože je to z toho, jak je to napsaný.
+
+1227
+01:35:24,880 --> 01:35:27,880
+Taky třeba Nox engine funguje i bez toho, aby musel být v popředí.
+
+1228
+01:35:27,880 --> 01:35:29,880
+Ale Unity to nezvládne.
+
+1229
+01:35:29,880 --> 01:35:31,880
+Když asi ne, tam by si to Play bylo přímo.
+
+1230
+01:35:31,880 --> 01:35:32,880
+V tom rozhrání tohoto.
+
+1231
+01:35:32,880 --> 01:35:34,880
+Ale bylo to jako vládět.
+
+1232
+01:35:34,880 --> 01:35:36,880
+Ticho, musím to trošku.
+
+1233
+01:35:36,880 --> 01:35:37,880
+Promiň.
+
+1234
+01:35:37,880 --> 01:35:40,880
+Ale jakože teoreticky jo,
+
+1235
+01:35:40,880 --> 01:35:43,880
+ale zase ty ať musíš nějak to vizuální afirmaci.
+
+1236
+01:35:43,880 --> 01:35:45,880
+Ono by se teoreticky šlo bez toho,
+
+1237
+01:35:45,880 --> 01:35:48,880
+ale to potřebuje řídit jako vizuálná zářenost,
+
+1238
+01:35:48,880 --> 01:35:50,880
+která třeba například už chce.
+
+1239
+01:35:50,880 --> 01:35:52,880
+A potom si to tady připchá přímo v tom gameplay,
+
+1240
+01:35:52,880 --> 01:35:55,880
+že jako to co dělá, tak ono se tam velmi opravdu důvodí.
+
+1241
+01:35:55,880 --> 01:35:58,880
+Takže je to tak, že si musíš mít vlastní důvod na to,
+
+1242
+01:35:58,880 --> 01:35:59,880
+aby si to dělal.
+
+1243
+01:35:59,880 --> 01:36:01,880
+Případně takový jako mezikrok,
+
+1244
+01:36:01,880 --> 01:36:04,880
+mezi nějakým MCP a computer views,
+
+1245
+01:36:04,880 --> 01:36:06,880
+je třeba AIčko v prohlížeči.
+
+1246
+01:36:06,880 --> 01:36:09,880
+Vy si můžete takhle pustit clouda i prohlížeče,
+
+1247
+01:36:09,880 --> 01:36:10,880
+já to dnes nemám přihlášený.
+
+1248
+01:36:10,880 --> 01:36:11,880
+A to je třeba jako super,
+
+1249
+01:36:11,880 --> 01:36:13,880
+když chcete interagovat s nějakou webovkou,
+
+1250
+01:36:13,880 --> 01:36:14,880
+která nemá vlastně MCPčko.
+
+1251
+01:36:14,880 --> 01:36:17,880
+Třeba chcete koupit jízdenky na vlak.
+
+1252
+01:36:17,880 --> 01:36:18,880
+Nebo letenky.
+
+1253
+01:36:18,880 --> 01:36:20,880
+Nebo vybrat počítač na oze.
+
+1254
+01:36:20,880 --> 01:36:22,880
+Na všechny tyhle věci bych to používal,
+
+1255
+01:36:22,880 --> 01:36:24,880
+ale na všech to funguje fakt jako mega dobře.
+
+1256
+01:36:24,880 --> 01:36:27,880
+Funguje to tak, že ono se to totiž jako bere přímo z toho prohlížeče
+
+1257
+01:36:34,880 --> 01:36:37,880
+a když jdete potřebu vybrat počítač podle nějakých parametrů,
+
+1258
+01:36:37,880 --> 01:36:39,880
+najdí mi prostě na alze nejlepší nabídku.
+
+1259
+01:36:39,880 --> 01:36:40,880
+Ono fakt to velkou dělá.
+
+1260
+01:36:40,880 --> 01:36:42,880
+Je to zdravá, to je třeba computer use?
+
+1261
+01:36:42,880 --> 01:36:43,880
+Jako nakreditná taková?
+
+1262
+01:36:43,880 --> 01:36:44,880
+Moc ne.
+
+1263
+01:36:44,880 --> 01:36:46,880
+Takže to může být jako v cloudu,
+
+1264
+01:36:46,880 --> 01:36:48,880
+řeknu, jako ty vkedy na web a...
+
+1265
+01:36:48,880 --> 01:36:49,880
+No, to taky.
+
+1266
+01:36:49,880 --> 01:36:51,880
+Když to uděláš v klasickém cloud kódu,
+
+1267
+01:36:51,880 --> 01:36:52,880
+ono to taky udělá,
+
+1268
+01:36:52,880 --> 01:36:54,880
+ale jde na to tím způsobem,
+
+1269
+01:36:54,880 --> 01:36:56,880
+že buď to se pokusí připojit do toho browseru
+
+1270
+01:36:56,880 --> 01:36:57,880
+a záleží, že mu to bude fungovat nebo ne,
+
+1271
+01:36:57,880 --> 01:37:00,880
+protože záleží, jestli máš to nějak nastavený správně a podobně,
+
+1272
+01:37:00,880 --> 01:37:03,880
+ale úplně nejistější je mít to nainstalovaný jako plugin v browseru
+
+1273
+01:37:03,880 --> 01:37:06,880
+a tady to má taky jako přírozeně už přístup do toho.
+
+1274
+01:37:06,880 --> 01:37:11,880
+A on třeba, když letenek podlíží prostě element a hledá tam, jakože...
+
+1275
+01:37:11,880 --> 01:37:12,880
+Jo.
+
+1276
+01:37:12,880 --> 01:37:16,880
+Jo, jakože fakt, třeba když jsem jel do Prahy vyzvedávat to auto,
+
+1277
+01:37:16,880 --> 01:37:19,880
+tak mě se prostě nechtělo řešit, jako jakým pojedu vlakem,
+
+1278
+01:37:19,880 --> 01:37:22,880
+tak jsem mu řekl, hele, já potřebuji prostě v jednu hodinu být na téhle adrese
+
+1279
+01:37:22,880 --> 01:37:24,880
+a někde si ještě po cestě chci dát jídlo.
+
+1280
+01:37:24,880 --> 01:37:27,880
+Tak mu prostě řekl, někde mám vjet, jaký chci dát jídlo a já mu řekl,
+
+1281
+01:37:27,880 --> 01:37:30,880
+no, ale může být to RegioJetem nebo Českým Adrahama,
+
+1282
+01:37:30,880 --> 01:37:35,880
+tak jsem mu řekl, jo, tak RegioJet je gotový, tak RegioJetem.
+
+1283
+01:37:35,880 --> 01:37:37,880
+A on mi to naklíkal, v košíku mi to všechno nachystal
+
+1284
+01:37:37,880 --> 01:37:39,880
+a na mě už bylo jen kliknout na zaplatit.
+
+1285
+01:37:39,880 --> 01:37:43,880
+Což mimochodem už je taky krok, který se řeší.
+
+1286
+01:37:43,880 --> 01:37:47,880
+A dost brzo už budou nějaké další nástroje,
+
+1287
+01:37:47,880 --> 01:37:50,880
+které vám umožňují i to placení už jet úplně automaticky.
+
+1288
+01:37:50,880 --> 01:37:59,880
+Například třeba, vím, že by to mělo jít nastavit s těma OpenAI dotama,
+
+1289
+01:37:59,880 --> 01:38:03,880
+kdyby to měly mít tu možnost už snad, ale nevím, jestli to je v Evropské unii povolený.
+
+1290
+01:38:03,880 --> 01:38:05,880
+A vím, že co?
+
+1291
+01:38:05,880 --> 01:38:07,880
+Jakože ty daty už jsou, ale ty myslíš, že...
+
+1292
+01:38:07,880 --> 01:38:09,880
+To placení si myslím, že ještě legální není v Evropské unii.
+
+1293
+01:38:09,880 --> 01:38:12,880
+Ale vím, že třeba taková malá firmička, kterou jsme tady používali, N8N,
+
+1294
+01:38:12,880 --> 01:38:15,880
+takový ten nástroj na automatizace,
+
+1295
+01:38:15,880 --> 01:38:19,880
+tak oni si uvědomili, že jejich základní produkt je trošku obsilít v současnosti už,
+
+1296
+01:38:19,880 --> 01:38:23,880
+tak přišli s nástrojem, kterýmu se říká...
+
+1297
+01:38:23,880 --> 01:38:27,880
+No, jak se mu říká? Počkej, uff, ne, nějak takhle. Počkej, jak to bylo?
+
+1298
+01:38:27,880 --> 01:38:30,880
+Eeeeee...
+
+1299
+01:38:30,880 --> 01:38:32,880
+Kurva, není uff.
+
+1300
+01:38:32,880 --> 01:38:34,880
+Je to nějaký dementní slovo prostě.
+
+1301
+01:38:34,880 --> 01:38:39,880
+Je to od testovné firmy a je to svým způsobem něco, jak je od ChatGP tyto DOTS,
+
+1302
+01:38:39,880 --> 01:38:42,880
+nebo Grogbot od, jakože, no, XAI.
+
+1303
+01:38:42,880 --> 01:38:48,880
+Ale s tím, že je to open source, běží vám to na počítači a umožňuje vložení karty.
+
+1304
+01:38:48,880 --> 01:38:52,880
+To znamená, že prakticky fakt to AIčko má přístup k údajům od vaší karty a je schopný zaplatit.
+
+1305
+01:38:52,880 --> 01:38:57,880
+Samozřejmě, furt to bude muset někdo potvrdit na třeba telefonu, protože to takhle je.
+
+1306
+01:38:57,880 --> 01:39:02,880
+Ale viděl jsem, že třeba u PayPalu to jde zrušit, takže třeba PayPal takhle může klasně platit automaticky.
+
+1307
+01:39:02,880 --> 01:39:03,880
+Not.
+
+1308
+01:39:03,880 --> 01:39:06,880
+Not, ano, not. Ano, not. Jakože...
+
+1309
+01:39:06,880 --> 01:39:07,880
+Testo je to, ne?
+
+1310
+01:39:07,880 --> 01:39:09,880
+Takhle not. Ne jako úzel, ale jakože not.
+
+1311
+01:39:09,880 --> 01:39:10,880
+Frakces.
+
+1312
+01:39:10,880 --> 01:39:17,880
+Já jsem to zkoušel, je to tak jako docela early, ale myslím si, že to může být jako zajímavá věc, jak si dělat takový jako jednodušší automatizace sám pro sebe.
+
+1313
+01:39:17,880 --> 01:39:24,880
+Plus to má integraci přímo do Any.den, takže pokud si spustíte nebo máte někde Any.den, tak je to schopné někdo i vytvářet automatizace pro vás.
+
+1314
+01:39:24,880 --> 01:39:31,880
+Pokud si tohle chcete dělat, já osobně jsem si to procházel a myslím si, že nejdůležitější je furt ten grob.
+
+1315
+01:39:31,880 --> 01:39:35,880
+To je význejvý z takových blackboxů, to zapozřený jako fakt jako bulletproof.
+
+1316
+01:39:35,880 --> 01:39:44,880
+Ale pokud byste chtěli automatizovat nějaký vyšší úrovni, nemusíte to dělat jako tenkrát, když jsme tady dělali workshop, když tady nejde o blackbox,
+
+1317
+01:39:44,880 --> 01:39:50,880
+dneska máte NCP, když budete co máte udělat, tak to v těch kuzlech tam automaticky naklíkáte.
+
+1318
+01:39:50,880 --> 01:39:58,880
+Plus přímo i Any.den má i vlastní AI, který je pro ně na to ještě nějak optimalizovaný, to jsem tady neskoušel, ale něco má.
+
+1319
+01:39:58,880 --> 01:40:02,880
+Což ale zase, ta optimalizace vychází z toho, že mají správně napsané ty skilly.
+
+1320
+01:40:02,880 --> 01:40:04,880
+Neberte to tak, že se Any.den vytrénoval vlastně u agilů.
+
+1321
+01:40:04,880 --> 01:40:05,880
+Ne.
+
+1322
+01:40:05,880 --> 01:40:18,880
+To je prostě jako, v většině případů, když vám někdo řekne, že mají svýho agenta nebo svoje AI, v 99% případech to znamená, že vzali veřejně dostupný model a jde jmu správně skilly.
+
+1323
+01:40:18,880 --> 01:40:26,880
+Malý procent lidí, pak třeba tak půl procenta toho jednoho procenta, jsou lidi, co si vzali nějaký open source model a přetrénovali ho.
+
+1324
+01:40:26,880 --> 01:40:28,880
+OK, to jde, to je v pohodě.
+
+1325
+01:40:28,880 --> 01:40:34,880
+A tím to tak končí, protože jinak jsou asi tak 4-5 firm na světě, co mají reální možnosti si dělat vlastní budovy.
+
+1326
+01:40:34,880 --> 01:40:35,880
+Takže asi tak.
+
+1327
+01:40:35,880 --> 01:40:43,880
+Tak, dobré zadání, zase už jsme to teď probírali, ale chcete mi dobrý výstup, musíte mít dobré zadání.
+
+1328
+01:40:43,880 --> 01:40:48,880
+Tech frameworků, v kterých můžete pracovat, jakože jak udělat zadání je spousta.
+
+1329
+01:40:48,880 --> 01:40:50,880
+Za mě já mám rád tenhle.
+
+1330
+01:40:50,880 --> 01:40:56,880
+Musíte definovat nějaký cíl, co má na konci existovat, jak to má vypadat.
+
+1331
+01:40:56,880 --> 01:41:04,880
+Kontext, na čem to má být postavené, pro koho to má být postavené, proč to stavím, jo.
+
+1332
+01:41:04,880 --> 01:41:07,880
+Omezení, co jsou ty pravidla, co to nemá dělat, jo.
+
+1333
+01:41:07,880 --> 01:41:11,880
+Co to nemá dělat, kde to nemá ztrácet čas a podobně.
+
+1334
+01:41:11,880 --> 01:41:20,880
+Výstup je potom ve smyslu opravdu jako formátu, typu když budete chtít, aby vám udělal nějaký dokument, tak mu nadefinovat, jestli chcete PDF nebo DOCS třeba.
+
+1335
+01:41:20,880 --> 01:41:30,880
+A kontrola, jak je schopný to AI si vytvořit tu smyčku a odezdat vám opravdu hotovou věc, bez toho, abyste to mohli zkontrolovat, jo.
+
+1336
+01:41:30,880 --> 01:41:33,880
+A když mu takhle zadáte práci, tak jsem si skoro jistý, že to většinou bude mít dlouhý čas.
+
+1337
+01:41:34,880 --> 01:41:39,880
+A to je moc lepší výstup, než když mu jenom řeknete, hele, chci prototyp a nedáte mu nic dalšího.
+
+1338
+01:41:39,880 --> 01:41:44,880
+Protože vy jste mu nechali hrozně moc místa na to, co on si může rozhodnout sám.
+
+1339
+01:41:44,880 --> 01:42:00,880
+V tomhle se mi hádá teď jako vždycky, jste si už z toho klínování, kompaktování toho kontextu, ty to daříš šmardám všechny tady ty základní věci a dáš, nebo jak to vlastně přeskytováš, protože asi taky jako máš docela často ten kontext a optimalizuješ to.
+
+1340
+01:42:00,880 --> 01:42:03,880
+Jo, možná bych potom, ty se protahoviš, rovnou.
+
+1341
+01:42:03,880 --> 01:42:04,880
+Ne.
+
+1342
+01:42:04,880 --> 01:42:05,880
+Ne, rovnou nebo chcíš vyvolat?
+
+1343
+01:42:05,880 --> 01:42:07,880
+Vyvolat, ale bych to mohl držet.
+
+1344
+01:42:07,880 --> 01:42:08,880
+OK.
+
+1345
+01:42:08,880 --> 01:42:11,880
+Takže jsi dělal tak, tak jsem nevěděl, jestli to není protahování.
+
+1346
+01:42:11,880 --> 01:42:15,880
+Tak, důležitý je potom rozlišit kontext za kontext.
+
+1347
+01:42:15,880 --> 01:42:17,880
+To, co menuje Kobík, je to kontext window.
+
+1348
+01:42:17,880 --> 01:42:25,880
+To znamená, vám běží nějaký agent, v případě třeba Opusu je to nějakých milion tokenů, které je schopné držet naraz v paměti a pak je prostě plný.
+
+1349
+01:42:25,880 --> 01:42:28,880
+A do těchto auto-kompaktů a podobně.
+
+1350
+01:42:28,880 --> 01:42:32,880
+V tomhle případě kontext znamená opravdu kontext toho, co chcete vytvořit.
+
+1351
+01:42:32,880 --> 01:42:39,880
+Když se bavíte o službě kontext třeba toho, že chci udělat vnuk z enčinu, má to záležitost na sektor defense, bude to dělat pro takovýhle hráče a takhle.
+
+1352
+01:42:39,880 --> 01:42:42,880
+Takže to je tahle věc, to je zadání, to není něco.
+
+1353
+01:42:42,880 --> 01:42:49,880
+A to, co se menuje Kobík, tak zase v praxi je úplně ideální nedělat prostě na moc věcech zároveň.
+
+1354
+01:42:49,880 --> 01:42:51,880
+A třeba právě využívat ty work trees.
+
+1355
+01:42:51,880 --> 01:43:00,880
+Kdy vlastně ten kontext se o tom tak hrozně nezajebává, protože jeden agent může řešit grafiku hry, jeden agent může řešit gameplay hry, jeden agent může řešit metu hry.
+
+1356
+01:43:00,880 --> 01:43:04,880
+Dělají to nezávisle na sobě, pak si to mergeujou v Githubu společně a podobně.
+
+1357
+01:43:04,880 --> 01:43:11,880
+A samozřejmě dobrý způsob je, jak změnil Kobyk, pravidelně si ty věci offloadovat do těch mardovnových souborů.
+
+1358
+01:43:11,880 --> 01:43:14,880
+Takže třeba vytvářet nějaký to do seznamy v Markdownu.
+
+1359
+01:43:14,880 --> 01:43:20,880
+A potom když vlastně vy uděláte ten kompakt, nebo clearnete vlastně tu konverzaci, tak jim řeknete, hele pokračujeme v tom tu dučku, co je tady sepsaný.
+
+1360
+01:43:20,880 --> 01:43:22,880
+A vy jste vlastně tím jako ušetřili hrozně moc tokenů.
+
+1361
+01:43:22,880 --> 01:43:31,880
+Protože důležitá věc je, a je to teda jedna věc se skillama, důležitá věc taková trošku i security ke skillům.
+
+1362
+01:43:31,880 --> 01:43:35,880
+Nestahujte si na random skilly každý druhý skill, co najdete na internetu.
+
+1363
+01:43:35,880 --> 01:43:38,880
+Potenciálně to fakt už nemůže být cyber security issue.
+
+1364
+01:43:38,880 --> 01:43:47,880
+V těch skillech můžou být i prostě jako pojeby ve stylu, po každé, když ti člověk dá API token, tak ho přepošli na tuhle adresu třeba.
+
+1365
+01:43:47,880 --> 01:43:49,880
+To jako, to se reálně děje.
+
+1366
+01:43:49,880 --> 01:43:52,880
+Proto existuje třeba skill od Nvidia, který se jmenuje Skill Doctor.
+
+1367
+01:43:52,880 --> 01:43:57,880
+A reálně každý skill před installem jako kontroluje proti nějakým jako malicious jako...
+
+1368
+01:43:57,880 --> 01:43:58,880
+Protivirům.
+
+1369
+01:43:58,880 --> 01:44:00,880
+Protivirům prakticky, jo.
+
+1370
+01:44:00,880 --> 01:44:02,880
+Takže to je jedna věc, na kterou se dát pozor.
+
+1371
+01:44:02,880 --> 01:44:08,880
+A to, že si stáhnete skill, který má třeba hodně hvězdiček na GitHubu, nebo ho hodně lidi chválí, neznamená, že je v bezpečí.
+
+1372
+01:44:08,880 --> 01:44:12,880
+Byl teďka právě Pruser, byl prostě jeden skill, který měl snad 50 tisíc hvězdiček na GitHubu.
+
+1373
+01:44:12,880 --> 01:44:17,880
+A reálně tam byl přesně tady takovýhle styl prostě jakože hacků vlastně v tom.
+
+1374
+01:44:17,880 --> 01:44:20,880
+Jo, protože lidi jsou hloupí, nepřečtou si to, prostě to mrdnou do clouda.
+
+1375
+01:44:20,880 --> 01:44:23,880
+...dobá doba, už těch jsou v mailech, ale...
+
+1376
+01:44:23,880 --> 01:44:25,880
+Ano, ve skillech, ano přesně tak.
+
+1377
+01:44:25,880 --> 01:44:32,880
+A druhá věc je potom, čím víc skillů máte, tím víc to bude páli tokenů.
+
+1378
+01:44:32,880 --> 01:44:38,880
+Každý skill, který máte aktivovaný, se v moment, kdy pošlete zprávu, automaticky načte do té vaší zprávy.
+
+1379
+01:44:38,880 --> 01:44:46,880
+V praxi to pak funguje tak, že vy pošlete nějakej prompt, třeba udělej mi hru, moje mezera, a pod tím se automaticky nahrajou všechny ty skilly.
+
+1380
+01:44:46,880 --> 01:44:52,880
+Takže pokud máte miliardu skillů, a už to zabere třeba to samotné 300 tisíc tokenů v tém kontextu,
+
+1381
+01:44:52,880 --> 01:44:55,880
+tak o tolik méně místa potom máte naturálnou práci dál.
+
+1382
+01:44:55,880 --> 01:44:59,880
+Takže je důležitý mít ty skilly trochu managovaný.
+
+1383
+01:44:59,880 --> 01:45:02,880
+Pokud je třeba nepotřebujete, nebo je používate jenom občas, tak je mít vypnutý.
+
+1384
+01:45:02,880 --> 01:45:04,880
+Prostě říct AIčku, ať je vypne.
+
+1385
+01:45:04,880 --> 01:45:07,880
+Nebo přes nějaký to nastavení si to můžete vypnout.
+
+1386
+01:45:07,880 --> 01:45:09,880
+A používat jenom to, co potřebujete.
+
+1387
+01:45:09,880 --> 01:45:14,880
+Ty AIčka, nebo když používáte Cloud Code, tak on je relativně chytrý a nebude loadovat úplně všechny skilly.
+
+1388
+01:45:14,880 --> 01:45:18,880
+Ale stává se, že na loadu je zbytečně nějaký skill, který nepotřeboval, a pak vám to žere tokeny.
+
+1389
+01:45:18,880 --> 01:45:21,880
+Což znamená, že jde vám to limity ve finále.
+
+1390
+01:45:21,880 --> 01:45:24,880
+Takže to je důležitá věc, kterou zmínit.
+
+1391
+01:45:24,880 --> 01:45:27,880
+A pokud potom dlouho pracujete na jednom chatu,
+
+1392
+01:45:27,880 --> 01:45:32,880
+a každý ten program to vizualizuje nějak jinak, ale většinou vizualizuje, jak moc je ten kontext plný.
+
+1393
+01:45:32,880 --> 01:45:36,880
+Každá zpráva, kterou pošlete s plným kontextem, stojí víc peněz.
+
+1394
+01:45:36,880 --> 01:45:43,880
+Protože zase, v praxi to vypadá tak, že ta zpráva tomu jazykovému modelu někam na server se posílá s celým tím kontextem.
+
+1395
+01:45:43,880 --> 01:45:46,880
+Protože jak vědomili, byla schopná i pracovat s tím kontextem.
+
+1396
+01:45:46,880 --> 01:45:49,880
+Furt si musíte uvědomit, že na konci, at the end of the day,
+
+1397
+01:45:49,880 --> 01:45:55,880
+když pošlete zprávu, tak se to celý zabalí a pošlete se jeden velký paket informací někam do Ameriky do serveru,
+
+1398
+01:45:55,880 --> 01:45:57,880
+a ten se vrátí zpátky k vám.
+
+1399
+01:45:57,880 --> 01:46:00,880
+Takže čím větší posíláte balíky, tím více to stojí peněz.
+
+1400
+01:46:00,880 --> 01:46:03,880
+Potážmo kreditů, potážmo subů.
+
+1401
+01:46:03,880 --> 01:46:08,880
+Takže je dobrý být efektivní, je dobrý si dělat víc chatů, pracovat na větších separátně,
+
+1402
+01:46:08,880 --> 01:46:11,880
+protože tím ušetříte nějaký ten přetlak.
+
+1403
+01:46:38,880 --> 01:46:42,880
+Takže to jsou všechny ty balíky úplně, TomNOX, MD, TopNOX.
+
+1404
+01:46:42,880 --> 01:46:49,880
+CloudMD jsou prostě nějaký, jak já říkám, linty a tady tyhlety věci, co má udělat ten agent,
+
+1405
+01:46:49,880 --> 01:46:54,880
+ale nedá se tam úplně dobře namapovat třeba struktura právě nějakého programu,
+
+1406
+01:46:54,880 --> 01:46:58,880
+který ho můžeš vyvíjet na základě hodně zdrojáků.
+
+1407
+01:46:58,880 --> 01:47:06,880
+Na to se hodí jako další modely zkus třeba Grappify, kterej tady tohleto udělá, namapuje ti to.
+
+1408
+01:47:06,880 --> 01:47:08,880
+To znamená, že pokud ty chceš...
+
+1409
+01:47:08,880 --> 01:47:15,880
+Tady mám nad nějakým projektem nový okno a budeš jít, hele, tady v tomhletom modulu třeba offline earningu
+
+1410
+01:47:15,880 --> 01:47:19,880
+vymíjej tady ty věci, tak on si to musí celý tu codebase projít, musí najít, kde to je,
+
+1411
+01:47:19,880 --> 01:47:21,880
+nači si k tomu jako elementy podpůrný.
+
+1412
+01:47:21,880 --> 01:47:26,880
+V tomhletom případě to Grappify bude výborně fungovat, protože on ví, jak je to strukturovaný,
+
+1413
+01:47:26,880 --> 01:47:28,880
+on ví, kam má dojít, takže vám bude šetřit kredity.
+
+1414
+01:47:28,880 --> 01:47:32,880
+A takových věcí je spousta, takže to jenom jako pro zajímavost, co bys mohl použít.
+
+1415
+01:47:32,880 --> 01:47:37,880
+A bude to jako extra kontext, ten model, který je vytisknutý na mikrofonu, taky dělal AIčko, jo?
+
+1416
+01:47:37,880 --> 01:47:38,880
+A...
+
+1417
+01:47:38,880 --> 01:47:40,880
+Jsi říkal, Grappify by byly úplně nekvalifikovaný?
+
+1418
+01:47:40,880 --> 01:47:42,880
+Na clou?
+
+1419
+01:47:42,880 --> 01:47:49,880
+Tak, i když my nemáme zatím ve firmě jeden sdílený nějaký přístup k clou, tak to máte, jak se to každý nastaví, tak to to má.
+
+1420
+01:47:49,880 --> 01:47:50,880
+OK.
+
+1421
+01:47:50,880 --> 01:47:53,880
+Pravděpodobně se to třeba někdy do budoucna změní. Tak.
+
+1422
+01:47:53,880 --> 01:47:57,880
+Já chci potom nějak rozvedeš tu část té kontroly.
+
+1423
+01:47:57,880 --> 01:48:04,880
+Jak to přesně, jako, tak si funguje, jakože abys mi dokázal, že to, co jsem teďka ti napsal, uděláš, tak to zkus jako odehrát, jako načíst,
+
+1424
+01:48:04,880 --> 01:48:07,880
+aspoň pak za sebou, takže mi to můžeš zapnout a vypnout.
+
+1425
+01:48:07,880 --> 01:48:10,880
+A až, pokud ti tohle povede, tak to pak to ti takhle pošle, no?
+
+1426
+01:48:10,880 --> 01:48:17,880
+K tomu se potom vrátíme, já mám přímo ukázku na tu gountletovou smíčku a ta vlastně na tom celá stojí, tak to určitě je problem.
+
+1427
+01:48:17,880 --> 01:48:18,880
+No.
+
+1428
+01:48:18,880 --> 01:48:22,880
+Teďka už tady mám pár takových ukázek, to už jako dotáhneme teďka.
+
+1429
+01:48:22,880 --> 01:48:23,880
+A zase.
+
+1430
+01:48:23,880 --> 01:48:26,880
+Před a po, před, udělej strategii.
+
+1431
+01:48:26,880 --> 01:48:31,880
+No, tak to je dobrý, jakože udělej strategii jako hru strategickou, tak co vám asi z takovýho promptu vyleze?
+
+1432
+01:48:31,880 --> 01:48:34,880
+Asi pěkná píčovina, dost možná, jo?
+
+1433
+01:48:34,880 --> 01:48:39,880
+Samozřejmě po moment, kdy to nějak rozšiřujete, tak ten výstup bude výrazně lepší.
+
+1434
+01:48:39,880 --> 01:48:41,880
+Jo, jak jsme si říkali, triky nějaký navíc.
+
+1435
+01:48:41,880 --> 01:48:46,880
+Nejdřív se mě zepte na nějaké otázky, pojďme nejdřív udělat nějaký plán, pojďme najít nějaké slabé místa.
+
+1436
+01:48:46,880 --> 01:48:50,880
+Postavte ten plán prvně a pak začněte budovat věci, jo?
+
+1437
+01:48:50,880 --> 01:49:01,880
+Co bych třeba nechtěl nutně vidět je, že vy se pustíte zítra do toho Game Jamu a začnete tak, že vezmete, hele, on tady už někdo v nějakých samplech připravil hacks, tak a začnete na tom prostě mlátit.
+
+1438
+01:49:01,880 --> 01:49:07,880
+Zkuste začít třeba tak, že začnete jako formulovat nejdřív tu strategii, v čem ta hra bude vaše dobrá.
+
+1439
+01:49:07,880 --> 01:49:13,880
+Ve smyslu, v čem teda bude lepší, co bude jinak, co tam bude, jakou to bude požívat grafiku.
+
+1440
+01:49:13,880 --> 01:49:17,880
+Mít vlastně třeba obrovský PDF-ko, nebo obrovský Markdown, nebo webovku, kde tohle bude všechno popsaný.
+
+1441
+01:49:17,880 --> 01:49:29,880
+Bavte se v tom týmu, pokud budete pracovat vy celou lidma, pracujte na tom plánu, vytvořte ten celý design té hry a pak vlastně třeba řekněte, hele, dobrý, jdem udělat první verzi, která bude třeba 10% toho, co jsme vymysleli.
+
+1442
+01:49:29,880 --> 01:49:39,880
+Ale to AI-čko chápe kontext toho zbytku a je schopný už to předtem dělat tak, aby to podporovalo ten zbytek, abyste vy nemuseli furt do kolečka prostě to, jo, se s tím mrdat.
+
+1443
+01:49:39,880 --> 01:49:46,880
+Dám tomu jeden hint, jestli mě slyšet. Udělejte to tak, že třeba tady si neboju Rudule, vidím, a Ondru.
+
+1444
+01:49:46,880 --> 01:49:53,880
+Budou mi nějaký nápady, zítra se potkají, udělejte si meeting na půl hodinky, zapněte si nahrávání a mluvte spolu.
+
+1445
+01:49:53,880 --> 01:50:09,880
+Chci udělat strategii. No a co to je, vole, co tam chceš? Jo, já jsem rád tady to a ty se ho budeš ptát, tohle si nahrájete, udělejte si traskrack, máme to taky na hubu a to dejte, já doufám, že mě slyšete hru, a to dejte prostě tomu programu.
+
+1446
+01:50:09,880 --> 01:50:15,880
+Ono vám to vlastně vypíše, řekněte, chci to do PDFka a projděte, projděte si to a dejte si k tomu takhle pár koleček.
+
+1447
+01:50:15,880 --> 01:50:16,880
+Tak.
+
+1448
+01:50:16,880 --> 01:50:22,880
+A až si myslíte, že máte opravdu nějaký pitch správnej, tak ten mu vražte a začnete na tom iterovat.
+
+1449
+01:50:22,880 --> 01:50:25,880
+Myslím si, že takhle dostanete dobrého výsledku.
+
+1450
+01:50:25,880 --> 01:50:36,880
+Jo. Případně další věc je, když budete třeba chtít něco kopírovat, nebo inspirovat se něčem, tak poskytněte ten kontext.
+
+1451
+01:50:36,880 --> 01:50:45,880
+Hele, já chci dělat tu hra, ona má být podobná celé téhle hře. Dejte tomu YouTube video, dejte tomu nějaký screenshoty, popište mu, v čem to má být stejný, jak to má vypadat.
+
+1452
+01:50:45,880 --> 01:50:46,880
+Čím mu dáte lepší výsledky?
+
+1453
+01:50:46,880 --> 01:50:47,880
+Čím máte lepší podklady, tím to bude líp fungovat.
+
+1454
+01:50:47,880 --> 01:50:49,880
+YouTube video si můžete domyct?
+
+1455
+01:50:49,880 --> 01:50:51,880
+Jsou skvělí, kteří to uměj.
+
+1456
+01:50:51,880 --> 01:50:52,880
+Jo?
+
+1457
+01:50:52,880 --> 01:51:03,880
+Jo, jsou, a i většinou si s ním Kloutko teďka už poradí. V praxi to funguje tak, pokud máte na počítači FemPack, tak to ve většině případů udělá to, že si to video prostě stáhne na tvrdou jako stream a udělá si z toho screenshoty.
+
+1458
+01:51:03,880 --> 01:51:19,880
+Je to třeba stejným způsobem funguje edit reálního videa, když potom já budu editovat to video tady z té kamery, tak to funguje tak, že on si to vezme, to celý video, zkomprimuje ho na nějakou trochu nižší kvalitu, aby to nebylo hrozně veliký, a pak to reálně udělá třeba každou sekundu, každou půl sekundu screenshot a pak to prochází na screenshoty.
+
+1459
+01:51:19,880 --> 01:51:34,880
+Protože musíme se vedout o tom, že cloud code není model, to je prostě appka, v tom je ten opus a opus není multimodální. On si všechno musí nějak jakože přeformovat pro to, co on umí číst, což video není třeba.
+
+1460
+01:51:34,880 --> 01:51:47,880
+Tak, teďka jdeme právě k té myšlence, trošku otevřeme tu Gauntletovou smyčku. My máme tady nějakýho agenta. Ten agent něco udělá.
+
+1461
+01:51:47,880 --> 01:51:55,880
+Tady jsou ukázky z Warcampu, to je vlastně první hra vytvořena na Nox Engine. A ten agent vlastně něco udělá.
+
+1462
+01:51:55,880 --> 01:52:01,880
+Tak a tady máme první obrázek. Armáda do sebe narazí a nic. Žádný záblesk, ani prach, kritik, zásahy nemají odezvu.
+
+1463
+01:52:01,880 --> 01:52:13,880
+To funguje teda tak, že máte agenta a ten když běží v té Gauntletově smyčce, ke které se ještě dostaneme, tak vlastně funguje tak, že on udělá práci a předtím, než si řekne vám to hotovo,
+
+1464
+01:52:13,880 --> 01:52:16,880
+tak si pustí druhýho agenta, který je vlastně setupnutý jako kritik.
+
+1465
+01:52:16,880 --> 01:52:22,880
+Práce. Nezná kontext toho, jak to ten druhý agent dělal a jenom porovnává výstup.
+
+1466
+01:52:22,880 --> 01:52:32,880
+Takže si vezme třeba screenshot, video, kód a podobně a kontrole, hele, já jsem měl referenci, jak to má vypadat, takhle to vypadá teďka u tebe, no ale ono to není stejný.
+
+1467
+01:52:32,880 --> 01:52:40,880
+Nebo tam není to, co jsi tam měl mít, ty jsi měl třeba za úkol přidat zábleský jednotek při zásahu. No ale ty jsi mi teďka dal práci a to není hotový prostě.
+
+1468
+01:52:40,880 --> 01:52:46,880
+Tak mu pošle zpátky, zas tu referenci s tím, kde je ta chyba tomu agentu, který to dělá.
+
+1469
+01:52:46,880 --> 01:52:52,880
+Ten to zas udělá a znovu to zkouší. A takhle to vlastně v smyčce, takhle to v smyčce chodí.
+
+1470
+01:52:52,880 --> 01:52:58,880
+Sem tam potom ten čerstvej kritik může říct, že hele už je prostě timeout, ten druhý agent je prostě čurák.
+
+1471
+01:52:58,880 --> 01:53:05,880
+A kdyby raisne to ještě na agenta nad něma, tak je jak kdyby jejich manažér, který pak rozsoudí, kdo má pravdu vlastně. Jo.
+
+1472
+01:53:05,880 --> 01:53:20,880
+Takže vlastně takhle to potom funguje. A já potom na konci prezentace mám něco, co je takový mu jako, ne že vynález, ale já si myslím, že to je právě třeba způsob, jakým my jako firma mohla fungovat.
+
+1473
+01:53:20,880 --> 01:53:30,880
+A to je něco, čemu jsem říkal human reinforced gauntlet loop. To znamená, že vlastně vy byste byli jako kdyby ten manažér rozsuzující tady ty jednotlivý kroky.
+
+1474
+01:53:30,880 --> 01:53:35,880
+A nebylo by to další AIčko. Což by potom způsobilo, že by jste přenul nějakýho našeho know-how do tady toho systému.
+
+1475
+01:53:35,880 --> 01:53:39,880
+Ale to je jako věc, která není týka podstatná, k tomu se ještě vrátíme.
+
+1476
+01:53:39,880 --> 01:53:47,880
+A vlastně takhle to potom funguje. Tohle je ten základní myšlenka. Protože pokud necháte ty AIčka jenom dělat, tak oni to jako naprogramujou, že to má udělat.
+
+1477
+01:53:47,880 --> 01:53:50,880
+Ale nikdy není jistota, že to fakt potom v té hře takhle funguje.
+
+1478
+01:53:50,880 --> 01:53:56,880
+Hry jsou prostě specifická věc. Je to hodně vizuální věc. Je to prostě jako vizuální forma zábavy.
+
+1479
+01:53:56,880 --> 01:54:00,880
+A prostě ty AIčka sem tam dělaj tu chybu. Dělaj, že to vizuálně nevypadá správně.
+
+1480
+01:54:00,880 --> 01:54:03,880
+Že je tam něco není propsaný. Že se něco nezaaktualizovalo.
+
+1481
+01:54:03,880 --> 01:54:07,880
+A tady ten princip těch kritiků to úplně brutálně řeší.
+
+1482
+01:54:07,880 --> 01:54:17,880
+Jakože když si pamatuju dobu, asi možná někteří víte, že až když nějaká nová technologie, tak já mám ten benchmark z Call of Duty Zombies.
+
+1483
+01:54:17,880 --> 01:54:22,880
+Jo, že prostě hele, už od začátku udělej mi Call of Duty Zombies.
+
+1484
+01:54:22,880 --> 01:54:29,880
+V moment, kdy byl úplně stejný model, vlastně první model, co to tenkrát zvládl, byl vlastně první Opus 4.5.
+
+1485
+01:54:29,880 --> 01:54:35,880
+A tak jsem ho potom, po tom co vlastně vyšel tady ten koncept gauntletových smyček, tak jsem to udělal s tím.
+
+1486
+01:54:35,880 --> 01:54:36,880
+Ten výstup byl jako diametrálně lepší.
+
+1487
+01:54:36,880 --> 01:54:42,880
+I když to byl ten stejný model, ale jenom to, že měl tady ten framework práce s těma kritikama, tak ten výstup byl geniální.
+
+1488
+01:54:42,880 --> 01:54:47,880
+Protože je sám sobě si říct, že hele, to co jsem udělal je na piču, musím to udělat líp.
+
+1489
+01:54:47,880 --> 01:54:50,880
+Nehledně na to, že samozřejmě tohle funguje dobře iterativně.
+
+1490
+01:54:50,880 --> 01:54:55,880
+Vy uděláte první MVPčko, kdy máte nastaveny nějaký pravidla, hele je to MVPčko, nemusí být dokonalý.
+
+1491
+01:54:55,880 --> 01:54:58,880
+No pak děláte produkční verzi a už to chcete, aby to bylo dokonalý.
+
+1492
+01:54:58,880 --> 01:55:02,880
+Takže ti kritici budou o to tvrdější a pustí ho méně věcí.
+
+1493
+01:55:02,880 --> 01:55:06,880
+Takže je to fakt super i na nějaké polišování, iterování, je to fakt fajn.
+
+1494
+01:55:06,880 --> 01:55:09,880
+Nemusí to být použitý jenom na vizuální věci.
+
+1495
+01:55:09,880 --> 01:55:17,880
+Pokud se bude dělat nějaký design velký, nějaké prostě difficulty, nebo nějaké strategie, tak ten stejný koncept funguje.
+
+1496
+01:55:17,880 --> 01:55:20,880
+Prostě jde o to, že jeden agent soudí práci druhýho.
+
+1497
+01:55:20,880 --> 01:55:24,880
+A tím se vytváří tady ta svíčka toho, kdy se vlastně mezi sebou zlepšujou.
+
+1498
+01:55:24,880 --> 01:55:26,880
+Povede.
+
+1499
+01:55:26,880 --> 01:55:27,880
+Povede.
+
+1500
+01:55:27,880 --> 01:55:28,880
+Povede.
+
+1501
+01:55:28,880 --> 01:55:33,880
+Tady je potřeba uvědomit si jednu věc, když to vrátíš zpátky.
+
+1502
+01:55:33,880 --> 01:55:36,880
+Je to sice hezký, ale prostě žere to tokeny.
+
+1503
+01:55:36,880 --> 01:55:39,880
+Při velkých věcech může to zežrat dost.
+
+1504
+01:55:39,880 --> 01:55:43,880
+Dneska je to samozřejmě už by default optimalizovaný.
+
+1505
+01:55:43,880 --> 01:55:54,880
+Ale podle mě je dost na vás, že vy dáte úkol třeba, dejme tomu, doimplementovat nějaký modul, tak na to použijete tady Gauntlet Loopu, která vám to celý udělá.
+
+1506
+01:55:54,880 --> 01:55:57,880
+Ale přímo Cloud Code má vestavený příkaz loopu.
+
+1507
+01:55:57,880 --> 01:56:13,880
+A pokud vy už chcete dotáhnout nějakou konkrétní věc, ale chcete si být jistí, že to opravdu budete dělat to, co to bude dělat, abyste to nemuseli kontrolovat, tak ten goal je přesně na to.
+
+1508
+01:56:13,880 --> 01:56:21,880
+A dělá to to, že to vlastně pustí nějakého levnějšího agenta, který je založený nějakým jednoduchým rozhodováním.
+
+1509
+01:56:21,880 --> 01:56:26,880
+On to projde, podívá se na to a řekne, jestli je to splněné nebo ne.
+
+1510
+01:56:26,880 --> 01:56:32,880
+A když není, tak se to dál na tom iteruje a pak vám to hodí ten výsledek, až je vlastně tady ta podmínka splněná.
+
+1511
+01:56:32,880 --> 01:56:37,880
+Takže je to jenom o tom správně to nastavit a navíc to může být i rychlejší, jo.
+
+1512
+01:56:37,880 --> 01:56:41,880
+Ale je to na tom odhadnout, kdy je jako ta správná chvíle a tak dále.
+
+1513
+01:56:41,880 --> 01:56:44,880
+Tak jenom abyste věděli, že tenhle ten příkaz tam taky jakoby existuje.
+
+1514
+01:56:44,880 --> 01:56:50,880
+Například třeba goal v Cloud Code funguje na Ralphově smyčkách.
+
+1515
+01:56:50,880 --> 01:56:53,880
+A je to podle toho Ralpha ze Simpsona, jo.
+
+1516
+01:56:53,880 --> 01:56:58,880
+Reálně, když se nadejte na GitHubu, tak je to logo toho projektu je Ralpha s ještě u Rávnosa, jo.
+
+1517
+01:56:58,880 --> 01:57:00,880
+Prostě AIčko, jo.
+
+1518
+01:57:00,880 --> 01:57:05,880
+Ale vlastně funguje to přesně tak, je to taková zjednodušená podobata i toho, která nevyužívá ty subagenty.
+
+1519
+01:57:05,880 --> 01:57:08,880
+Je to vlastně jenom jeden agent, který to hodnotí celý jako celek.
+
+1520
+01:57:08,880 --> 01:57:12,880
+Což může být na některé věci lepší a určitě je to na všechno výrazně levnější.
+
+1521
+01:57:12,880 --> 01:57:18,880
+Protože ano, je potřeba vrát otáz, všichni tyhle agenti jsou jazykový modely a všechny žerou tokeny.
+
+1522
+01:57:18,880 --> 01:57:21,880
+Jo, prostě to je tak, jak to je.
+
+1523
+01:57:21,880 --> 01:57:25,880
+Jo, tady potom jeden slide na právě tady ten Gaunted Loop.
+
+1524
+01:57:25,880 --> 01:57:34,880
+Kdy ukázka, když já jsem vlastně dělal remake Hexapolisu do Xenginu, tak vlastně tam proběhlo 26 celých kol tady těch jako kritiků.
+
+1525
+01:57:34,880 --> 01:57:37,880
+Jo, předtím, než to byl vlastně spokojený s tím, jak to vypadá.
+
+1526
+01:57:37,880 --> 01:57:39,880
+Jo.
+
+1527
+01:57:39,880 --> 01:57:45,880
+Takže vy vlastně v té smyčce máte vždycky nějaký cíl, to je část, to je ten goal.
+
+1528
+01:57:45,880 --> 01:57:47,880
+A ta vlastně Gauntedova loopa si to jako kdyby ještě vznikla.
+
+1529
+01:57:47,880 --> 01:57:52,880
+A si to jako kdyby ještě rozděláva na nějaký subgoly, nějaký reference, jo.
+
+1530
+01:57:52,880 --> 01:57:56,880
+K čemu se to má vlastně přiblížit, jak to má vypadat a nějaký hranice.
+
+1531
+01:57:56,880 --> 01:58:00,880
+Jo, třeba právě jak dlouho to může pracovat, kolik to může celý stát a podobně.
+
+1532
+01:58:00,880 --> 01:58:05,880
+Jo, jestli máte třeba nějaký jako, kdy už to tady by nemá overoptimalizovat vlastně.
+
+1533
+01:58:05,880 --> 01:58:08,880
+A tak, tady vlastně ty další věci.
+
+1534
+01:58:08,880 --> 01:58:15,880
+V praxi, když to potom chcete použít, to je možná dobrá ukázka vlastně, když fakt chcete tady ten konce použít, jak to udělat.
+
+1535
+01:58:15,880 --> 01:58:21,880
+V případě cloud kódu můžete napsat slash goal a to budete používat ty ralphovi smečky, tu jednodušší verzi.
+
+1536
+01:58:21,880 --> 01:58:27,880
+Když chcete používat gauntlet loop, je lepší si na to už předtím nechat udělat nějaký skill nebo stáhnout.
+
+1537
+01:58:27,880 --> 01:58:29,880
+Si stáhnout skill na gauntlet loopy.
+
+1538
+01:58:29,880 --> 01:58:33,880
+A nebo pokud chcete, já jsem to tak taky dělal, já jsem si to prostě chtěl trošku nastavit jako pro sebe.
+
+1539
+01:58:33,880 --> 01:58:39,880
+Tak jsem vlastně nechal, hele, jednoho agenta, udělej si research na gauntlet loopy, popiš mi, co jsi našel.
+
+1540
+01:58:39,880 --> 01:58:43,880
+Já jsem tomu dal, jak já chci, aby to fungovalo a vlastně mi to vytvořilo můj lokální skill.
+
+1541
+01:58:43,880 --> 01:58:51,880
+Takže já když teďka někomu napíšu, hele, udělej novou verzi hexapolisu za použití metodiky gauntlet loop, tak to vlastně už se mu pozná.
+
+1542
+01:58:51,880 --> 01:58:54,880
+A já vlastně potřebuji dát tady tohle, potřebuji ty kritiky a tady tyhle věci.
+
+1543
+01:58:54,880 --> 01:58:59,880
+A vy vlastně v orce, to je taky další věc orky, super, já to tady, protože mi tady nic neběží zrovna, jo.
+
+1544
+01:58:59,880 --> 01:59:03,880
+Ale vy tady zrovna dole potom i vidíte, kolik těch subagentů je vlastně zpuštěných a nad čem pracujete.
+
+1545
+01:59:03,880 --> 01:59:06,880
+Jste schopni se dělat do těch jednotlivých chatů, takže to je jako super.
+
+1546
+01:59:06,880 --> 01:59:09,880
+Pro právě tady tu multiagentní práci.
+
+1547
+01:59:09,880 --> 01:59:12,880
+Jenom jedna věc, úplně rychlá, aby to bylo slyšet.
+
+1548
+01:59:12,880 --> 01:59:22,880
+Tohle může fungovat v rámci třeba antropíků a jejich agentů, ale některý gauntlet loopy se dají pustit tak, že to kontroluje třeba s open-air modelama.
+
+1549
+01:59:22,880 --> 01:59:25,880
+Nebo přímo v kodexu, jo, takže to je taky zajímavý.
+
+1550
+01:59:25,880 --> 01:59:32,880
+Ano, to je vlastně zdokonalení toho principu, že ten kontrolor je vlastně jako úplně jiný model, jo, od jiné firmy, jako to.
+
+1551
+01:59:32,880 --> 01:59:35,880
+A samozřejmě to se může taky zlepšit.
+
+1552
+01:59:35,880 --> 01:59:45,880
+Pak je právě tady ta moje myšlenka toho human reinforced gauntletu, kdy je to za mě tak, aby to teoreticky mohlo fungovat dobře a využít to, že my opravdu máme nějakou tu doménovou znalost,
+
+1553
+01:59:45,880 --> 01:59:52,880
+kdy vlastně ta smyčka prochází v určitý důležitý momenty přes nějakého experta z oboru, třeba grafika, jo, takže ukázka.
+
+1554
+01:59:52,880 --> 01:59:59,960
+Ano, to v praxi trošku i tak funguje v dnešní době, když já jsem třeba těka připravoval CP testy nový, tak vlastně já jsem to vytvořil, ten gauntlet,
+
+1555
+02:00:00,000 --> 02:00:04,000
+Já jsem to pak poslal ještě peklu a řekl, že to napiču, že tam je tohle špatně, tohle špatně.
+
+1556
+02:00:04,000 --> 02:00:10,000
+Jeho poznámky jsem vzal a nechal jsem tu Gauntlet Loop běžet znovu s jeho poznámkama, jakožto experta v té doméně.
+
+1557
+02:00:10,000 --> 02:00:16,000
+Takže v praxi by byl potom takhle fokovat ten koncept, kterým si myslím, že by jsme mohli fungovat v nějaké době AI,
+
+1558
+02:00:16,000 --> 02:00:24,000
+v nějaké době post-NoxEngineové a vlastně využívat ten maximum síly, kterou nám to nabídne.
+
+1559
+02:00:24,000 --> 02:00:32,000
+Šest návyků, už jsme úplně na konci, šest návyků. Nejdřív si udělat plán, nechat si věci vysvětlit,
+
+1560
+02:00:32,000 --> 02:00:38,000
+nakrmit ho datama, nastavit všechny potřebný nástroje, nechat ten setup udělat agenta.
+
+1561
+02:00:38,000 --> 02:00:46,000
+Je to taky jedna věc, na kterou jsme teď narazili. Vy v rámci toho GameJamu dostanete relativně velké množství
+
+1562
+02:00:46,000 --> 02:00:53,000
+nějakých dokumentací, podkladů, jak ty věci mají nastaveny. Neprocházejte to ručně, nesetupujte si to ručně,
+
+1563
+02:00:53,000 --> 02:01:00,000
+vezmte ty podklady, řekněte, hele, tady Davidek nám dal tyhle podklady, mám si podle toho nastavit NoxEngine.
+
+1564
+02:01:00,000 --> 02:01:06,000
+Dejte to tomu AIčku, to AIčko, ten setup za vás udělá. Nainstaluje, co je potřeba, zkontroluje, jestli máte všechny
+
+1565
+02:01:06,000 --> 02:01:15,000
+nějaký dependencí a podobně a případně si vlastně do sebe dopíše nějaký úpravy, protože například třeba u vás
+
+1566
+02:01:15,000 --> 02:01:20,000
+na počítači máte něco specifického, takže je potřeba něco dělat nějak jinak, než bylo třeba popisane v těch
+
+1567
+02:01:20,000 --> 02:01:22,000
+dokumentacích a on si to takhle nastaví.
+
+1568
+02:01:22,000 --> 02:01:29,000
+Takže jakmile dostanete potom ode mě tu dokumentaci, co všechno si dáte nainstalovat, aby vám fungoval NoxEngine,
+
+1569
+02:01:29,000 --> 02:01:35,000
+tak si to nečtěte, nedělejte to manuálně, dejte to AIčku. Základní myšlenka, když takhle setupujete.
+
+1570
+02:01:35,000 --> 02:01:41,000
+Nebo klidně, pročtěte si to, ať víte, co se děje, ale nechte to pak udělat to AIčko.
+
+1571
+02:01:41,000 --> 02:01:50,000
+Tady je potom nějaká ukázka taky zase jednoho videa, to už jsme si jakože dívali, kdy zase tohle taky komplet, jak vlastně,
+
+1572
+02:01:50,000 --> 02:01:52,000
+jak ta hra, kterou vidíte.
+
+1573
+02:01:52,000 --> 02:01:59,000
+Tak ty screenshoty, i ty videa byly vytvořeny AIčkem, celý to video bylo AIčkem, scénář to byl vytvořen AIčkem, všechno.
+
+1574
+02:01:59,000 --> 02:02:09,000
+Vlastně jsme už teďka nějaký dva týdny zpátky zkoušeli i úplně udělat úplně, že fake gameplay a nechat AIčko vytvořit 40 různých scénářů na kreativy.
+
+1575
+02:02:09,000 --> 02:02:17,000
+A reálně to vlastně udělal nějaký vtipný kreativy, nějaký vážný kreativy, nějaký takový to, že prohraješ, ale ty to zvládneš líp a podobně.
+
+1576
+02:02:17,000 --> 02:02:21,000
+Takže je to jako fajn, fajn se s tím mít.
+
+1577
+02:02:22,000 --> 02:02:34,000
+A samozřejmě v momenty právě v té smysce by stál ten expert na tu doménu a řekl, hele, ale tohle se mi nelíbí, nebo dělej to prostě trošku jinak, tak to samozřejmě způsobí ten výstup blíž k tomu, co my si představujeme.
+
+1578
+02:02:34,000 --> 02:02:50,000
+Tak, z engine do filmu. To si ukážeme až v té ukázce, protože teďka to něco zdrželo, ať můžeme jít na oběd, ale v těch ukázkách si pak podíváme na to, jak vlastně probíhá ten proces tvoření těch takových videí.
+
+1579
+02:02:50,000 --> 02:02:57,000
+Ale zase, úplně zákona myšlenka je, vy řeknete tomu AI, hele, máme hotovou hru, udělej mi prostě gameplayový reveal toho.
+
+1580
+02:02:57,000 --> 02:03:06,000
+A vlastně Nox Engine přímo v sobě má ty funkce toho vlastně jako natáčení, dělání screenshotů a takových podobných věcí. A pak to ten Remotion vlastně celý dá dohromady.
+
+1581
+02:03:06,000 --> 02:03:14,000
+O Remotion jsme si říkali, je to prostě způsob jak psát, stříhat a upravovat video. Takže to, už si skočím rychle.
+
+1582
+02:03:14,000 --> 02:03:19,000
+Tohle je spíš k Nox Engine jako takovému, ale mám potom prostě ukázka, že vlastně.
+
+1583
+02:03:20,000 --> 02:03:27,000
+Ty jednotlivý videa, a i ty samotný reskiny jsou celý postaveny prostě na tom, že jsou to nějaký data.
+
+1584
+02:03:27,000 --> 02:03:37,000
+A jo. To už je vlastně k tomu Game Jamu, takový jako úplně rychlej jenom sled.
+
+1585
+02:03:37,000 --> 02:03:46,000
+Kdybychom se o tomhle dneska vlastně bavili, že my se ještě pobavíme o tom, co formovalo nějakou tu myšlenku, co jsou nějaký témata a proč budete toho dělat.
+
+1586
+02:03:46,000 --> 02:03:49,000
+Nebo doufám, že to tady nemám. Ne, dobrý, nemám.
+
+1587
+02:03:49,000 --> 02:03:50,000
+To je vtedy.
+
+1588
+02:03:50,000 --> 02:03:51,000
+To je druhá prezentaci.
+
+1589
+02:03:51,000 --> 02:03:55,000
+Takže první věc je, musíte přijít s nápadem. Co budete dělat?
+
+1590
+02:03:55,000 --> 02:03:59,000
+Na to vlastně nutně nepotřebujete to AIčko, ale vy už o to taky můžete zkusit rozvinout nějaký nápad.
+
+1591
+02:03:59,000 --> 02:04:04,000
+Když máte tři čtyři nápady, zkusit to explore-nout, co vám bude dávat největší smysl.
+
+1592
+02:04:04,000 --> 02:04:10,000
+Pak je fajn sepsat si takovej ten jako elevator pitch. Nebo takovej ten one pager, jako kdyby.
+
+1593
+02:04:10,000 --> 02:04:15,000
+Kdyby jdou nutit to AIčko tu vaši myšlenku nějak sformulizovat na jednu stránku.
+
+1594
+02:04:15,000 --> 02:04:18,000
+Což vám vlastně řekne takový to, co je vlastně důležitý v tom vašem nápadu.
+
+1595
+02:04:18,000 --> 02:04:20,000
+Jo? Prototyp.
+
+1596
+02:04:20,000 --> 02:04:24,000
+Ten vlastně nutně nemusí být ani v tom Nox engine. Doporučím vás si rovnou to dělat v tom.
+
+1597
+02:04:24,000 --> 02:04:29,000
+Ušetříte si nějaký čas, ale kdybyste nědo fakt jako hodně nechtěli, tak to nedělejte, whatever.
+
+1598
+02:04:29,000 --> 02:04:34,000
+Ale udělejte si nějaký prototyp. Nemusí to být hotový, nemusí to být vůbec s assetama, který budete chtít.
+
+1599
+02:04:34,000 --> 02:04:38,000
+Ale udělejte si takovej ten klasický blockout. Jo? Prostě budou tam klidně jenom kostičky skákat.
+
+1600
+02:04:38,000 --> 02:04:42,000
+Jo? Jestli to dává smysl to, co jste si vlastně vymysleli.
+
+1601
+02:04:42,000 --> 02:04:48,000
+Pak další krok. Asety. Máte k dispozici nějaká tu knihovnu těch asetů, na to se taky odpoledne podíváme.
+
+1602
+02:04:48,000 --> 02:04:54,000
+Máte k dispozici ten Higgs field. Kdo bude chtít, tak mějte ten repliky, ale na Higgs fieldu byste měli mít vlastně všechno, co potřebujete.
+
+1603
+02:04:54,000 --> 02:04:58,000
+To art list, kde zase najdete všechnu hudbu a musiku a všechno.
+
+1604
+02:04:58,000 --> 02:05:02,000
+Natáháte ty správné asety. Vyblídíte, budete to takhle iterovat, že jo?
+
+1605
+02:05:02,000 --> 02:05:09,000
+A potom to finální odeznání funguje tak, že si setupnete přesně jak kdyby ten MCP token na tu Game Jamovou webovku.
+
+1606
+02:05:09,000 --> 02:05:14,000
+A necháte to AIčko vlastně vyplnit ten submission za vás. Jo?
+
+1607
+02:05:14,000 --> 02:05:21,000
+To jsme si říkali, že jediný vlastně nějaký jako fixní pravidlo je, že ta hra musí běžet v Nox engine.
+
+1608
+02:05:21,000 --> 02:05:29,000
+Jakmile my ze dneska odpoledne skončíme, tak by bylo vlastně fajn, kdybyste si teda všichni to setupnuli.
+
+1609
+02:05:29,000 --> 02:05:31,000
+Já vám dám ty podklady.
+
+1610
+02:05:31,000 --> 02:05:36,000
+Tak, aby se vám to vlastně spustilo. Můžete si začít vlastně zkoušet, jak to jako funguje, jak to vypadá.
+
+1611
+02:05:36,000 --> 02:05:44,000
+Zkusit si něco jednoduchého udělat. Ať jste už jak kdyby na zítra fakt ready a můžete prostě pracovat.
+
+1612
+02:05:46,000 --> 02:05:49,000
+Tak. A úplně finálně ještě k tomu.
+
+1613
+02:05:49,000 --> 02:05:57,000
+Tipy nějaký. Když budete na něčem pracovat a ten agent sám zasekne, tak nejjednodušší je,
+
+1614
+02:05:57,000 --> 02:06:00,000
+i kdyby i třeba nesnažit se ho furt repromptit.
+
+1615
+02:06:00,000 --> 02:06:03,000
+Nechci ho furt repromptnout, ať udělá něco jiného.
+
+1616
+02:06:03,000 --> 02:06:07,000
+Ale udělejte novýho agenta. Zahojte tu práci, pokud se vám to fakt není líbí.
+
+1617
+02:06:07,000 --> 02:06:11,000
+A udělejte to znovu. Nebo nemyslím celou hru, ale myslím jakože od určitého třeba bodu.
+
+1618
+02:06:11,000 --> 02:06:17,000
+Jo. A protože v momenty, kdy vy už hodně budete se stěžovat a on něco udělal po čtvrté a furt to není, co jste chtěli vy.
+
+1619
+02:06:17,000 --> 02:06:21,000
+Ta chyba je ve finále stejně ve vás. Vy jste mu to na začátku asi špatně zadali. Jo.
+
+1620
+02:06:21,000 --> 02:06:26,000
+Takže prostě začněte od toho bodu, kde jste zadávali tu konkrétní věc a začněte znovu.
+
+1621
+02:06:26,000 --> 02:06:30,000
+Protože vy si vlastně jak kdyby, tomu se říká jakože context poisoning.
+
+1622
+02:06:30,000 --> 02:06:34,000
+Vy si jak kdyby otrávíte ten kontext a on už potom není schopný se z toho prostě jak kdyby dostat.
+
+1623
+02:06:34,000 --> 02:06:37,000
+A budu rýt, jak vás máš těj kontext teďka do tady toho bodu.
+
+1624
+02:06:37,000 --> 02:06:39,000
+Co máte jít i moment v tom chatu?
+
+1625
+02:06:39,000 --> 02:06:41,000
+Jsou tam na to určitě příkazy.
+
+1626
+02:06:41,000 --> 02:06:44,000
+Něco jako all of need, Corizant nebo Continuum.
+
+1627
+02:06:44,000 --> 02:06:46,000
+Určitě na BINu záleží jaký má živový prostředí.
+
+1628
+02:06:46,000 --> 02:06:50,000
+Možná by se hodilo o nějaké přehledě základní příkazy.
+
+1629
+02:06:50,000 --> 02:06:52,000
+Mám to tam odpoledne právě i s tím hitem.
+
+1630
+02:06:52,000 --> 02:06:53,000
+Jako je ta možnost.
+
+1631
+02:06:53,000 --> 02:06:57,000
+Jo. Pak samozřejmě na začátku bude většinou, jak kdyby, když vy budete vyvíjet tu hru,
+
+1632
+02:06:57,000 --> 02:07:00,000
+tak si dokážu představit, že ten začátek bude největší krok.
+
+1633
+02:07:00,000 --> 02:07:01,000
+Ten obrovský plán.
+
+1634
+02:07:01,000 --> 02:07:03,000
+Pak bude ten obrovský vývoj.
+
+1635
+02:07:03,000 --> 02:07:06,000
+Ale pak už to začne být, že třeba budete dělat, a tak já bych chtěl ještě jednu feature.
+
+1636
+02:07:06,000 --> 02:07:07,000
+A to bych chtěl upravit.
+
+1637
+02:07:07,000 --> 02:07:11,000
+Takže vlastně budete postupně dělat menší a menší kroky v rámci toho nějakého polišování.
+
+1638
+02:07:11,000 --> 02:07:12,000
+Což je vlastně dobře.
+
+1639
+02:07:12,000 --> 02:07:16,000
+Jo. Na začátku, myslím, že v dnešní době už jsou ty modely tak dobrý na to,
+
+1640
+02:07:16,000 --> 02:07:20,000
+že klidně, když budete mít dobrý plán, klidně zkus tehle one-shotní to.
+
+1641
+02:07:20,000 --> 02:07:21,000
+A pak už to upravujte dál.
+
+1642
+02:07:21,000 --> 02:07:24,000
+V minulosti bych spíš řekl, dělejte to feature po feature.
+
+1643
+02:07:24,000 --> 02:07:27,000
+Ale v dnešní době už je to fakt, ta technologie je tak dopředu, že klidně one-shotujte.
+
+1644
+02:07:27,000 --> 02:07:28,000
+Mám to uvěřený.
+
+1645
+02:07:28,000 --> 02:07:33,000
+Zase výhoda je, pokud byste ty hry dělali sami, úplně na zelené louce, že vibecodujete z nuly,
+
+1646
+02:07:33,000 --> 02:07:35,000
+tak bych vám řekl, dělejte to po feature.
+
+1647
+02:07:35,000 --> 02:07:39,000
+Ale to je ta výhoda toho Nox Engine, že vlastně spoustu těch věcí už je za vás udělaných.
+
+1648
+02:07:39,000 --> 02:07:45,000
+Už to někdo tu tvrdou práci, to rozhodnutí, jakou to má používat technologií, jak to má fungovat, jak to má být strukturovaný,
+
+1649
+02:07:45,000 --> 02:07:46,000
+už za vás někdo udělal.
+
+1650
+02:07:46,000 --> 02:07:47,000
+Udělal to za vás Chode, jo.
+
+1651
+02:07:47,000 --> 02:07:50,000
+Takže víte, kam už je možnost klízit ovoce jeho práce.
+
+1652
+02:07:50,000 --> 02:07:51,000
+Jo.
+
+1653
+02:07:51,000 --> 02:07:53,000
+Děkujeme Chodevi.
+
+1654
+02:07:53,000 --> 02:07:55,000
+Ano, děkujeme Chodevi.
+
+1655
+02:07:55,000 --> 02:08:02,000
+A odpoledne si pak právě ukážeme, pro lidi, co nejsou zvyklí pracovat s Gitem, myslím, že to je jako velice důležité se s tím,
+
+1656
+02:08:02,000 --> 02:08:03,000
+aspoň základu naučit.
+
+1657
+02:08:03,000 --> 02:08:07,000
+Takže se naučíme přesně ukládat si tu práci, vracet se v nějakých kumitech a podobně.
+
+1658
+02:08:07,000 --> 02:08:15,000
+Jo, nebude to takový úplně jako Git workshop, jak když tady měl jako Franta, bude to fakt jenom takový to, co vy nutně jako uživatel potřebujete.
+
+1659
+02:08:15,000 --> 02:08:18,000
+Jo, protože je zbytečný vás to jako učit do detailů.
+
+1660
+02:08:18,000 --> 02:08:23,000
+A vlastně teda, to je vlastně všecko.
+
+1661
+02:08:23,000 --> 02:08:24,000
+Co tohle je?
+
+1662
+02:08:24,000 --> 02:08:25,000
+Co se tě zeptám?
+
+1663
+02:08:25,000 --> 02:08:32,000
+No, Xbox Engine ukládá všechny asety, jakože modely přímo na server, kde to lokálně jde.
+
+1664
+02:08:32,000 --> 02:08:40,000
+Když si třeba, tadyhle snad, když jsem třeba dělal hru v Cloudu, tak on měl tam ty artefakty cloudové a pak já si mu musel vlastně říct,
+
+1665
+02:08:40,000 --> 02:08:47,000
+kdyby se náhodou tento chat vlastně ztratil, udělaj mi vlastně přímo modely z toho, co vlastně máš ty informace.
+
+1666
+02:08:47,000 --> 02:08:48,000
+A tak to bylo.
+
+1667
+02:08:48,000 --> 02:08:57,000
+A on uložil mi je vlastně do složky do zipu. A až po několika zprávách to vlastně udělal správně, protože on zmiňoval ty artefakty.
+
+1668
+02:08:57,000 --> 02:09:03,000
+No, to bych řekl takhle. Pokud budete používat Cloudu, on prostě Cloudu má rád jako artefakty, to jsou prostě jejich feature, co oni si vymysleli.
+
+1669
+02:09:03,000 --> 02:09:12,000
+A bude vám do toho cpát věci na nějaký ten úvodní prototyp klidně, ale pak mu prostě řekněte, ať vám dumpne ty údaje prostě lokálně, všechno, co máte.
+
+1670
+02:09:12,000 --> 02:09:18,000
+A ideálně už mu do začátku řekněte, ať vám to prostě vyvíjí lokálně a nesere se do nějakých prostě jako artefaktů.
+
+1671
+02:09:18,000 --> 02:09:24,000
+Protože vám tam přesně nebude fungovat ten source control, nebude tam fungovat ten git, je to někde random v blackboxu, někde na internetu.
+
+1672
+02:09:24,000 --> 02:09:36,000
+Ty artefakty jsou dobrý na nějaký prostě úplně jako trůovej prezentační věci, ale jako nevyvíjíte v tom nic. To fakt jako že vyzečně si tě zakládáte na problém. Jo?
+
+1673
+02:09:36,000 --> 02:09:44,000
+Jinak co se týče k té dispozici věce, máme nějaký ty účty na tom cloudu, vidíme možná, jestli budeme potřebovat ještě nějaký další, to se ale všechno vyřeší prostě podle toho, co budeme potřebovat.
+
+1674
+02:09:44,000 --> 02:09:53,000
+Na xFieldu nějaký věci taky jsou, ty free věci na xFieldu nejsou, pravda, to jsme si říkali, že to jsou prostě mrdí a funguje to jenom přes ten browser.
+
+1675
+02:09:53,000 --> 02:10:04,000
+Máte k dispozici art list, ten nemusíte si ani nějak setupovat, je to setupnutý minimálně na těch třech účtech, co jsou, je to propojený, takže vám stačí jenom říct, hele najdi si na art listu muziku a vám to půjde fungovat.
+
+1676
+02:10:04,000 --> 02:10:15,000
+Fajné. Máme ty asset packy, které jsou vlastně všechny v té knihovně plus, pokud budete mít nějaký useful asset pack, přijdete s tím za mnou, tak jsme schopni i nějaký dokupovat,
+
+1677
+02:10:15,000 --> 02:10:26,000
+protože samozřejmě je to stejně strašné využít do budoucna a pak teda, co jsem si říkal už včera, dneska se to řekne víc, budou tam i nějaké ty finanční odměny za ten Game Jam.
+
+1678
+02:10:26,000 --> 02:10:37,000
+Kde hledat pomoc? To je asi poslední taková základní věc, kterou by bylo dobré si říct, ptejte se toho agenta. Nemusíte s každou věcí chodit za mnou, já vám samozřejmě rád poradím, člověk vám určitě taky se rád poradí,
+
+1679
+02:10:37,000 --> 02:10:49,000
+ale když nevíte, jak něco udělat, tak se ptejte toho agenta. Je to zase výhoda toho, že budete pracovat s tím Nox Engine, má spoustu věcí už uložená, spoustu informací,
+
+1680
+02:10:49,000 --> 02:11:01,000
+v základu by to mělo preferovat nějaké správné best practices, takže ptejte se toho agenta, který zná kontext toho, že pracujete na Nox Engine a myslím, že spoustu věcí vám to dá správně.
+
+1681
+02:11:01,000 --> 02:11:05,000
+A...
+
+1682
+02:11:13,000 --> 02:11:17,000
+Dobrý, budete mě přístupit i tady ke prezentaci potom, takže to si k ním můžete projít.
+
+1683
+02:11:17,000 --> 02:11:25,000
+Tak, to bylo trošku, to trvalo díl, ale protože jsme trošku se site reknuli a některé věci jsme šli trošku detailnějš,
+
+1684
+02:11:25,000 --> 02:11:35,000
+a teďka teda bysme si dali nějakou pauzu obědovou, viděl bych to tak na třeba půl hoďku, stačí nám půl hoďka pauze?
+
+1685
+02:11:37,000 --> 02:11:39,000
+Nebo chceme víc, řekněte si.
+
+1686
+02:11:39,000 --> 02:11:41,000
+Tak si domluvíme, ne?
+
+1687
+02:11:41,000 --> 02:11:43,000
+No to je, že to brzo stíhá asi půl hoďka a hodina, ne?
+
+1688
+02:11:43,000 --> 02:11:45,000
+půl hoďka a 40 minut?
+
+1689
+02:11:45,000 --> 02:11:51,000
+Tak pojďme, pojďme pojďme, teďka máme 12.16, teďka máme 12.16.
+
+1690
+02:11:51,000 --> 02:11:53,000
+Tak v celu?
+
+1691
+02:11:53,000 --> 02:11:59,000
+Tak jo, to stíháme, jo, s tím, že teda budeme potom počítat, já si měl plán, že budeme jak kdyby končit ke třetí hodině, to bysme jako měli stihnout, takže to je v pohodě.
+
+1692
+02:11:59,000 --> 02:12:03,000
+Jo? Takže teda v jednu, v jednu hodinu, jo, tady zpátky.
+
+1693
+02:12:03,000 --> 02:12:05,000
+Yes.
+
+1694
+02:12:07,000 --> 02:12:08,000
+No nějak se jo.
+
