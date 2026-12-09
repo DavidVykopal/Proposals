@@ -23,9 +23,10 @@ export const themeLabel = (id: string) => THEMES.find((t) => t.id === id)?.label
 export const LIMITS = { teamSize: 3, buildZipMB: 80, buildFiles: 3000, buildUnzippedMB: 200, coverMB: 4, videoMB: 95, apkMB: 95, onepager: 8000, title: 80 };
 
 export const CATEGORIES: { id: Category; label: string }[] = [
-  { id: 'vizual', label: 'Nejlepší vizuál' },
-  { id: 'hratelnost', label: 'Nejzábavnější hratelnost' },
-  { id: 'potencial', label: 'Největší potenciál pro rok 2027' },
+  // ids stay as created in migration 0002; labels follow the printed award cards
+  { id: 'potencial', label: 'Best Concept' },
+  { id: 'hratelnost', label: 'Best Gameplay' },
+  { id: 'vizual', label: 'Best Execution' },
 ];
 export type Category = 'vizual' | 'hratelnost' | 'potencial';
 export type MediaKind = 'video' | 'apk';

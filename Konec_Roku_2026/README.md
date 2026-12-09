@@ -7,6 +7,7 @@ Pro lidi i AI agenty. Zdroj pravdy pro termíny: `KONEC_ROKU_A_GAMEJAM.md` (kapi
 | Web GameJamu (účty, týmy, odevzdání, MCP, galerie, hlasování, admin) | `gamejam-web/` | https://nox-gamejam.studio-0b0.workers.dev |
 | Hraní nahraných buildů (oddělená doména, veřejná) | `gamejam-web/play/` | https://nox-gamejam-play.studio-0b0.workers.dev |
 | Prezentace za heslem (rozcestník + 4 decky) | `prezentace/` | https://nox-konec-roku.studio-0b0.workers.dev |
+| Sdílená verze pro celou firmu (bez decku 18. 12. a kalkulačky) | `prezentace/` → `dist-share/` | https://nox-prednasky-2026.studio-0b0.workers.dev |
 
 Obě aplikace jsou Cloudflare Workers na účtu NOXGAMES (`CF_PROFILE=nox`).
 
@@ -15,6 +16,7 @@ Obě aplikace jsou Cloudflare Workers na účtu NOXGAMES (`CF_PROFILE=nox`).
 - Kód jamu pro registraci: `security find-generic-password -a david -s nox-gamejam-code -w` (Worker secret `JAM_CODE`, změna: `cd gamejam-web && npm run cf:secrets`). Je i na slajdu 13 decku GameJamu.
 - Heslo ke kalkulačce odměn (`/kalkulacka`, jen vedení; samo stačí, přihlášení otevře i prezentace): `security find-generic-password -a david -s nox-kalkulacka-heslo -w` (Worker secret `KALK_PASSWORD`, změna: `cd prezentace && npm run cf:password:kalk`).
 - Heslo k prezentacím: `security find-generic-password -a david -s nox-konec-roku-heslo -w` (Worker secret `SITE_PASSWORD`, změna: `cd prezentace && npm run cf:password`).
+- Heslo ke sdílené verzi (`nox-prednasky-2026`): `security find-generic-password -a david -s nox-prednasky-heslo -w` (změna: `cd prezentace && npm run cf:password:share`). Nasazení: `npm run cf:deploy:share` (skript `scripts/build-share.sh` vynechá `year-review` a `kalkulacka`).
 
 ## Web GameJamu (`gamejam-web/`)
 

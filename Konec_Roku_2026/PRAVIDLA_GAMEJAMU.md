@@ -11,7 +11,7 @@
 - **Jediná technická podmínka:** výsledná hra **běží v NoxEngine**.
 - **Téma:** čím blíž produktové strategii 2027, tím líp: obnova Hexu, strategické hry, reskiny a twisty MF-branch.
 - **Odevzdání:** přes web jamu nebo přes jeho MCP z Claude Code. Hratelný build + jedna stránka o hře.
-- **Výhra:** první tři místa **10, 5 a 3 tis. Kč**, k tomu tři kategorie (nejlepší vizuál, nejzábavnější hratelnost a největší potenciál pro rok 2027) a **cena Jirky: lahev slivovice**. Nejlepší hry dostanou v lednu slot v CPI pipeline.
+- **Výhra:** první tři místa **10, 5 a 3 tis. Kč**, k tomu tři kategorie (Best Concept, Best Gameplay a Best Execution) a **cena Jirky: lahev slivovice**. Nejlepší hry dostanou v lednu slot v CPI pipeline.
 
 ## 2. Harmonogram
 
@@ -76,11 +76,11 @@ Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **�
 
 - **Hlasuje celá firma na webu jamu** během večírku 18. 12., po ukázkách. Hlasovat může každý s účtem, i ten, kdo nic neodevzdal.
 - Každý rozdá **3 hlasy: 3 body, 2 body a 1 bod** třem různým hrám. Pro vlastní hru hlasovat nejde.
-- K tomu každý vybere jednu hru v každé ze **tří kategorií** (nejlepší vizuál, nejzábavnější hratelnost, největší potenciál pro rok 2027). Může to být i hra, které dal body, jen ne vlastní.
+- K tomu každý vybere jednu hru v každé ze **tří kategorií** (Best Concept, Best Gameplay, Best Execution). Může to být i hra, které dal body, jen ne vlastní.
 - Při hlasování mysli na: **zábavu, napojení na strategii 2027, proveditelnost a potenciál pro CPI test**.
 - **Pořadí podle bodů.** Při shodě rozhoduje exekutiva.
 - **Ceny za umístění:** 1. místo **10 tis. Kč**, 2. místo **5 tis. Kč**, 3. místo **3 tis. Kč**. Tým si cenu dělí rovným dílem.
-- **Tři kategorie:** nejlepší vizuál, nejzábavnější hratelnost, největší potenciál pro rok 2027. Vyhrává hra s nejvíc hlasy v kategorii, při shodě rozhodne exekutiva. Vyhlásíme je na večírku spolu s pořadím.
+- **Tři kategorie:** Best Concept, Best Gameplay, Best Execution. Vyhrává hra s nejvíc hlasy v kategorii, při shodě rozhodne exekutiva. Vyhlásíme je na večírku spolu s pořadím.
 - **Cena Jirky (CEO):** hra, která se nejvíc líbí Jirkovi, dostane **lahev slivovice**. Vybírá Jirka, David ji zapíše na web do výsledků.
 - Nejlepší hry dostanou v lednu slot v CPI pipeline včetně kreativ a o jejich pokračování rozhodne exekutiva.
 - Ukázka každé hry na večírku trvá **nejvýš 3 minuty** (návrh).

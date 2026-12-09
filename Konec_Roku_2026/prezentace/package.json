@@ -7,7 +7,9 @@
     "cf:deploy": "wrangler deploy",
     "cf:password": "wrangler secret put SITE_PASSWORD",
     "cf:password:kalk": "wrangler secret put KALK_PASSWORD",
-    "cf:upload-token": "wrangler secret put UPLOAD_TOKEN"
+    "cf:upload-token": "wrangler secret put UPLOAD_TOKEN",
+    "cf:deploy:share": "./scripts/build-share.sh && wrangler deploy -c wrangler.share.jsonc",
+    "cf:password:share": "wrangler secret put SITE_PASSWORD -c wrangler.share.jsonc"
   },
   "devDependencies": {
     "wrangler": "^4.157.0"

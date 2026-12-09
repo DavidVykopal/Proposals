@@ -56,7 +56,7 @@ const TOOLS: Tool[] = [
         start: env.JAM_START, deadline: env.JAM_DEADLINE, deadline_local: 'čt 17. 12. 2026 18:00 (Praha)',
         hard_rule: 'Výsledná hra musí běžet v NoxEngine. Pracovat se smí s čímkoliv (AI, asset packy, cokoliv).',
         teams: `jednotlivci nebo týmy do ${LIMITS.teamSize} lidí`,
-        prize: '1. až 3. místo 10, 5 a 3 tis. Kč (tým dělí rovným dílem); kategorie nejlepší vizuál, nejzábavnější hratelnost, největší potenciál pro 2027; cena Jirky (CEO): lahev slivovice; nejlepší hry slot v CPI pipeline v lednu',
+        prize: '1. až 3. místo 10, 5 a 3 tis. Kč (tým dělí rovným dílem); kategorie Best Concept, Best Gameplay, Best Execution; cena Jirky (CEO): lahev slivovice; nejlepší hry slot v CPI pipeline v lednu',
         voting: 'pá 18. 12. na vánočním večírku, každý rozdá 3, 2 a 1 bod třem různým hrám, ne vlastní',
         web: env.PUBLIC_URL, rules_tool: 'jam_rules', docs_tool: 'engine_docs',
       };

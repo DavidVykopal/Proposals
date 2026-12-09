@@ -247,7 +247,7 @@ function home(c: Ctx): Response {
   const nowIdx = c.phase === 'hlasovani' || c.phase === 'vysledky' ? 4 : schedule.reduce((idx, row, i) => (Date.now() >= Date.parse(row[4]) ? i : idx), -1);
   const late = c.phase === 'uzavreno' || c.phase === 'hlasovani' || c.phase === 'vysledky';
   const howTo = late
-    ? `<section class="block"><h2>Jak hlasovat</h2><ol class="steps"><li><b>Projdi hry</b> v <a href="/hry">galerii</a>, každá se dá zahrát v prohlížeči, stáhnout jako APK nebo pustit jako video.</li><li><b>Rozdej body</b> v <a href="/hlasovani">hlasování</a>: 3, 2 a 1 bod třem různým hrám, vlastní hra nejde.</li><li><b>Vyber vítěze kategorií:</b> nejlepší vizuál, nejzábavnější hratelnost a největší potenciál pro rok 2027.</li><li><b>Hlas můžeš změnit</b>, dokud hlasování běží. Výsledky vyhlásíme na večírku.</li></ol></section>`
+    ? `<section class="block"><h2>Jak hlasovat</h2><ol class="steps"><li><b>Projdi hry</b> v <a href="/hry">galerii</a>, každá se dá zahrát v prohlížeči, stáhnout jako APK nebo pustit jako video.</li><li><b>Rozdej body</b> v <a href="/hlasovani">hlasování</a>: 3, 2 a 1 bod třem různým hrám, vlastní hra nejde.</li><li><b>Vyber vítěze kategorií:</b> Best Concept, Best Gameplay a Best Execution.</li><li><b>Hlas můžeš změnit</b>, dokud hlasování běží. Výsledky vyhlásíme na večírku.</li></ol></section>`
     : `<section class="block">
   <h2>Jak na to</h2>
   <ol class="steps">
@@ -285,7 +285,7 @@ ${late ? howTo : `<section class="block split">
 <section class="block prize">
   <h2>O co se hraje</h2>
   <p class="prize-line">První tři místa: <strong>10, 5 a 3 tis. Kč</strong>.</p>
-  <p class="muted">Tým si cenu dělí rovným dílem. Tři kategorie: nejlepší vizuál, nejzábavnější hratelnost a největší potenciál pro rok 2027. Cena Jirky (CEO) pro hru, která se mu nejvíc líbí: lahev slivovice. Nejlepší hry dostanou v lednu slot v CPI pipeline včetně kreativ. Hlasuje celá firma na večírku 18. 12.: každý rozdá 3, 2 a 1 bod třem různým hrám, pro vlastní hlasovat nejde.</p>
+  <p class="muted">Tým si cenu dělí rovným dílem. Tři kategorie: Best Concept, Best Gameplay a Best Execution. Cena Jirky (CEO) pro hru, která se mu nejvíc líbí: lahev slivovice. Nejlepší hry dostanou v lednu slot v CPI pipeline včetně kreativ. Hlasuje celá firma na večírku 18. 12.: každý rozdá 3, 2 a 1 bod třem různým hrám, pro vlastní hlasovat nejde.</p>
 </section>
 
 ${howTo}`}`;
