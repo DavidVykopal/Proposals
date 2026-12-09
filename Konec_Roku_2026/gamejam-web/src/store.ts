@@ -324,30 +324,38 @@ export async function castVotes(env: Env, user: User, picks: Record<number, stri
   return null;
 }
 
-export interface Result { id: string; title: string; members: string; points: number; firsts: number; voters: number }
+export interface Result { id: string; title: string; members: string; points: number; firsts: number; voters: number; eligible: number; avg: number }
 
+/** Voters who cast a ballot and are not on the game's team: the people who could vote for it. */
+const ELIGIBLE = (table: string) => `(SELECT COUNT(DISTINCT x.voter_id) FROM ${table} x WHERE x.voter_id NOT IN (SELECT mm.user_id FROM members mm WHERE mm.project_id = p.id))`;
+
+/** Ranking by average points per eligible voter, so a 3-person team (3 fewer possible voters) is not handicapped against a solo entry. */
 export async function results(env: Env): Promise<{ rows: Result[]; voters: number }> {
   const r = await env.DB.prepare(
     `SELECT p.id, p.title, (SELECT GROUP_CONCAT(u.name, ', ') FROM members m JOIN users u ON u.id = m.user_id WHERE m.project_id = p.id) AS members,
-     COALESCE(SUM(v.points), 0) AS points, COALESCE(SUM(v.points = 3), 0) AS firsts, COUNT(v.voter_id) AS voters
-     FROM projects p LEFT JOIN votes v ON v.project_id = p.id GROUP BY p.id ORDER BY points DESC, firsts DESC, p.title COLLATE NOCASE`,
-  ).all<Result>();
+     COALESCE(SUM(v.points), 0) AS points, COALESCE(SUM(v.points = 3), 0) AS firsts, COUNT(v.voter_id) AS voters, ${ELIGIBLE('votes')} AS eligible
+     FROM projects p LEFT JOIN votes v ON v.project_id = p.id GROUP BY p.id`,
+  ).all<Omit<Result, 'avg'>>();
+  const rows = r.results.map((x) => ({ ...x, avg: x.eligible ? x.points / x.eligible : 0 }));
+  rows.sort((a, b) => b.avg - a.avg || b.points - a.points || b.firsts - a.firsts || a.title.localeCompare(b.title, 'cs'));
   const v = await env.DB.prepare('SELECT COUNT(DISTINCT voter_id) AS n FROM votes').first<{ n: number }>();
-  return { rows: r.results, voters: v?.n || 0 };
+  return { rows, voters: v?.n || 0 };
 }
 
-export interface CategoryResult { category: Category; label: string; leaders: { id: string; title: string; members: string; votes: number }[]; total: number }
+export interface CategoryResult { category: Category; label: string; leaders: { id: string; title: string; members: string; votes: number; eligible: number; share: number }[]; total: number }
 
-/** Winner(s) per category: most votes, ties listed together. */
+/** Winner(s) per category by share of votes from eligible voters (same fairness rule as the points), ties listed together. */
 export async function categoryResults(env: Env): Promise<CategoryResult[]> {
   const r = await env.DB.prepare(
-    `SELECT cv.category, p.id, p.title, (SELECT GROUP_CONCAT(u.name, ', ') FROM members m JOIN users u ON u.id = m.user_id WHERE m.project_id = p.id) AS members, COUNT(*) AS votes
-     FROM category_votes cv JOIN projects p ON p.id = cv.project_id GROUP BY cv.category, p.id ORDER BY votes DESC, p.title COLLATE NOCASE`,
-  ).all<{ category: Category; id: string; title: string; members: string; votes: number }>();
+    `SELECT cv.category, p.id, p.title, (SELECT GROUP_CONCAT(u.name, ', ') FROM members m JOIN users u ON u.id = m.user_id WHERE m.project_id = p.id) AS members,
+     COUNT(*) AS votes, ${ELIGIBLE('category_votes')} AS eligible
+     FROM category_votes cv JOIN projects p ON p.id = cv.project_id GROUP BY cv.category, p.id`,
+  ).all<{ category: Category; id: string; title: string; members: string; votes: number; eligible: number }>();
+  const all = r.results.map((x) => ({ ...x, share: x.eligible ? x.votes / x.eligible : 0 }));
   return CATEGORIES.map((c) => {
-    const rows = r.results.filter((x) => x.category === c.id);
-    const top = rows[0]?.votes || 0;
-    return { category: c.id, label: c.label, leaders: rows.filter((x) => x.votes === top && top > 0), total: rows.reduce((n, x) => n + x.votes, 0) };
+    const rows = all.filter((x) => x.category === c.id).sort((a, b) => b.share - a.share || b.votes - a.votes);
+    const top = rows[0]?.share || 0;
+    return { category: c.id, label: c.label, leaders: rows.filter((x) => top > 0 && Math.abs(x.share - top) < 1e-9), total: rows.reduce((n, x) => n + x.votes, 0) };
   });
 }
 

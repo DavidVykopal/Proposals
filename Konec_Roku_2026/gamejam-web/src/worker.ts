@@ -678,7 +678,7 @@ async function votePage(c: Ctx, error = ''): Promise<Response> {
   const body = `
 <section class="vote-page">
   <h1>Hlasování</h1>
-  <p class="lead">Rozdej ${pts.length === 3 ? '3, 2 a 1 bod třem různým hrám' : pts.length === 2 ? '3 a 2 body dvěma různým hrám' : '3 body jedné hře'}. Myslí se na zábavu, napojení na strategii 2027, proveditelnost a potenciál pro CPI test. Pak vyber vítěze tří kategorií. Pro vlastní hru hlasovat nejde.</p>
+  <p class="lead">Rozdej ${pts.length === 3 ? '3, 2 a 1 bod třem různým hrám' : pts.length === 2 ? '3 a 2 body dvěma různým hrám' : '3 body jedné hře'}. Myslí se na zábavu, napojení na strategii 2027, proveditelnost a potenciál pro CPI test. Pak vyber vítěze tří kategorií. Pro vlastní hru hlasovat nejde. Pořadí se počítá jako průměr bodů od lidí, kteří pro hru hlasovat mohli, takže tým tří lidí není znevýhodněný proti jednotlivci.</p>
   ${voted && !fl.flash ? '<p class="flash ok">Hlas máš odevzdaný. Do konce hlasování ho můžeš změnit.</p>' : ''}
   <form method="post" action="/hlasovani" class="vote" data-points="${pts.join(',')}">
     <fieldset>
@@ -705,23 +705,29 @@ async function doVote(c: Ctx): Promise<Response> {
   return err ? votePage(c, err) : back('/hlasovani', 'Díky, hlas je uložený.');
 }
 
+const avgFmt = (n: number) => n.toFixed(2).replace('.', ',');
+const ptsWord = (n: number) => (n === 1 ? 'bod' : n >= 2 && n <= 4 ? 'body' : 'bodů');
+const votedLine = (voters: number) => `${voters === 1 ? 'Hlasoval 1 člověk' : voters >= 2 && voters <= 4 ? `Hlasovali ${voters} lidé` : `Hlasovalo ${voters} lidí`}. Pořadí je podle průměru bodů od lidí, kteří pro hru hlasovat mohli (bez jejího týmu).`;
+const scoreCell = (r: { avg: number; points: number; eligible: number }) => `<span class="score"><b>${avgFmt(r.avg)}</b> Ø<small>${r.points} ${ptsWord(r.points)} od ${r.eligible}</small></span>`;
+
 async function resultsTable(c: Ctx, opts: { hero?: boolean } = {}): Promise<string> {
   const { rows, voters } = await results(c.env);
   if (!rows.length) return '<p class="empty">Žádné projekty.</p>';
   const ranked = rows.filter((r) => r.points > 0);
   const items = await gallery(c.env);
   const cover = (id: string) => { const g = items.find((x) => x.id === id); return g?.cover_key ? coverUrl(c.env, g) : ''; };
-  const tied = opts.hero && ranked.length > 1 && ranked[1].points === ranked[0].points ? ranked.filter((r) => r.points === ranked[0].points) : [];
+  const same = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+  const tied = opts.hero && ranked.length > 1 && same(ranked[1].avg, ranked[0].avg) ? ranked.filter((r) => same(r.avg, ranked[0].avg)) : [];
   if (tied.length) {
     const rest = rows.filter((r) => !tied.some((t) => t.id === r.id));
-    return `<div class="winner tie"><p class="winner-label">Shoda na prvním místě · ${tied[0].points} ${tied[0].points <= 4 ? 'body' : 'bodů'}</p><ul class="tie-list">${tied.map((t) => `<li><div class="winner-art">${cover(t.id) ? `<img src="${cover(t.id)}" alt="">` : ''}</div><h2><a href="/hry/${t.id}">${esc(t.title)}</a></h2><p class="winner-team">${esc(t.members || '')}</p></li>`).join('')}</ul><p class="muted">O vítězi rozhodne exekutiva. Bonus 5 až 10 tis. Kč (částku schvaluje exekutiva) a slot v CPI pipeline v lednu.</p></div>
-<p class="muted">${voters === 1 ? 'Hlasoval 1 člověk' : voters >= 2 && voters <= 4 ? `Hlasovali ${voters} lidé` : `Hlasovalo ${voters} lidí`}.</p><ol class="results">${rest.map((r, i) => `<li><span class="rank">${i + tied.length + 1}.</span><a href="/hry/${r.id}"><b>${esc(r.title)}</b><span class="muted">${esc(r.members || '')}</span></a><span class="score"><b>${r.points}</b> b.</span></li>`).join('')}</ol>`;
+    return `<div class="winner tie"><p class="winner-label">Shoda na prvním místě · průměr ${avgFmt(tied[0].avg)}</p><ul class="tie-list">${tied.map((t) => `<li><div class="winner-art">${cover(t.id) ? `<img src="${cover(t.id)}" alt="">` : ''}</div><h2><a href="/hry/${t.id}">${esc(t.title)}</a></h2><p class="winner-team">${esc(t.members || '')} · ${t.points} ${ptsWord(t.points)} od ${t.eligible}</p></li>`).join('')}</ul><p class="muted">O vítězi rozhodne exekutiva.</p></div>
+<p class="muted">${votedLine(voters)}</p><ol class="results">${rest.map((r, i) => `<li><span class="rank">${i + tied.length + 1}.</span><a href="/hry/${r.id}"><b>${esc(r.title)}</b><span class="muted">${esc(r.members || '')}</span></a>${scoreCell(r)}</li>`).join('')}</ol>`;
   }
   const win = opts.hero ? ranked[0] : undefined;
-  const hero = win ? `<div class="winner"><div class="winner-art">${cover(win.id) ? `<img src="${cover(win.id)}" alt="">` : ''}</div><div class="winner-text"><p class="winner-label">Vítěz GameJamu 2026</p><h2><a href="/hry/${win.id}">${esc(win.title)}</a></h2><p class="winner-team">${esc(win.members || '')}</p><p class="winner-pts"><b>${win.points}</b> ${win.points === 1 ? 'bod' : win.points <= 4 ? 'body' : 'bodů'}</p><p class="muted">Bonus 5 až 10 tis. Kč (částku schvaluje exekutiva) a slot v CPI pipeline v lednu.</p></div></div>` : '';
+  const hero = win ? `<div class="winner"><div class="winner-art">${cover(win.id) ? `<img src="${cover(win.id)}" alt="">` : ''}</div><div class="winner-text"><p class="winner-label">Vítěz GameJamu 2026</p><h2><a href="/hry/${win.id}">${esc(win.title)}</a></h2><p class="winner-team">${esc(win.members || '')}</p><p class="winner-pts"><b>${avgFmt(win.avg)}</b> bodu průměrně na hlasujícího</p><p class="muted">${win.points} ${ptsWord(win.points)} od ${win.eligible} lidí, kteří pro hru hlasovat mohli.</p></div></div>` : '';
   const list = win ? rows.filter((r) => r.id !== win.id) : rows;
   const start = win ? 2 : 1;
-  return `${hero}<p class="muted">${voters === 1 ? 'Hlasoval 1 člověk' : voters >= 2 && voters <= 4 ? `Hlasovali ${voters} lidé` : `Hlasovalo ${voters} lidí`}.</p><ol class="results">${list.map((r, i) => `<li class="${!win && i === 0 && r.points > 0 ? 'win' : ''}"><span class="rank">${i + start}.</span><a href="/hry/${r.id}"><b>${esc(r.title)}</b><span class="muted">${esc(r.members || '')}</span></a><span class="score"><b>${r.points}</b> b.${r.firsts ? `<small>${r.firsts}× 3 body</small>` : ''}</span></li>`).join('')}</ol>`;
+  return `${hero}<p class="muted">${votedLine(voters)}</p><ol class="results">${list.map((r, i) => `<li class="${!win && i === 0 && r.points > 0 ? 'win' : ''}"><span class="rank">${i + start}.</span><a href="/hry/${r.id}"><b>${esc(r.title)}</b><span class="muted">${esc(r.members || '')}</span></a>${scoreCell(r)}</li>`).join('')}</ol>`;
 }
 
 async function awardsBlock(c: Ctx): Promise<string> {
@@ -730,7 +736,7 @@ async function awardsBlock(c: Ctx): Promise<string> {
   const cell = (label: string, body: string) => `<div class="award"><p class="award-label">${label}</p>${body}</div>`;
   const game = (id: string, title: string, members: string, extra = '') => `<h3><a href="/hry/${id}">${esc(title)}</a></h3><p class="muted">${esc(members || '')}${extra}</p>`;
   const catCells = cats.map((cat) => cell(cat.label, cat.leaders.length
-    ? cat.leaders.map((l) => game(l.id, l.title, l.members, ` · ${plural(l.votes, 'hlas', 'hlasy', 'hlasů')}`)).join('') + (cat.leaders.length > 1 ? '<p class="hint">Shoda, rozhodne exekutiva.</p>' : '')
+    ? cat.leaders.map((l) => game(l.id, l.title, l.members, ` · ${plural(l.votes, 'hlas', 'hlasy', 'hlasů')} z ${l.eligible} možných (${Math.round(l.share * 100)} %)`)).join('') + (cat.leaders.length > 1 ? '<p class="hint">Shoda, rozhodne exekutiva.</p>' : '')
     : '<p class="muted">Zatím bez hlasů.</p>'));
   const jirkaCell = cell('Cena Jirky · lahev slivovice', jirka ? game(jirka.id, jirka.title, (await membersOf(c.env, jirka.id)).map((m) => m.name).join(', ')) : '<p class="muted">Jirka ještě nevybral.</p>');
   return `<h2>Kategorie a cena Jirky</h2><div class="awards">${catCells.join('')}${jirkaCell}</div>`;
