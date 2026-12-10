@@ -4,7 +4,7 @@
 
 ## 1. Shrnutí
 
-- **Celkem 9,01 mil. Kč:** mzdy 6,34 (konečné) a ostatní náklady 2,67 (cca 121 tis. USD) včetně 10 % rezervy. Od 10. 12. včetně licencí Unity a vývojářských nástrojů (0,47), které podle rozpočtu Operations (K2) nese Produkce.
+- **Celkem 12,85 mil. Kč:** mzdy 10,18, z toho tým 6,34 (konečné) a Peko a Mirek 3,84 (160 tis. měsíčně každý, od 10. 12. v Produkci), a ostatní náklady 2,67 (cca 121 tis. USD) včetně 10 % rezervy. Od 10. 12. včetně licencí Unity a vývojářských nástrojů (0,47), které podle rozpočtu Operations (K2) nese Produkce.
 - **Proti prvnímu návrhu:** ostatní náklady rostou z cca 0,08 na 2,67 mil. Kč. První návrh měl oceněné jen assety a research, zbytek byl „k doplnění“. Největší položky jsou rezerva na vlastní grafiky (0,63) a AI kredity nad rámec subscription (0,32).
 - **Změny podle Davida 7. 12.:** nákup assetů zdvojnásoben na 300 USD měsíčně. Přidán rozpočet na AI špičky (jam, experimenty, B2B): kredity, API a dočasné účty Claude nad rámec subscription, které platí Operations. Přidána práce na zakázku (externí designéři a specialisté). Outsourcing grafiky nebude, díru v grafice kryje AI pipeline a rezerva na vlastní grafiky.
 
@@ -13,6 +13,7 @@
 | Položka | Ročně | Jak spočteno | Stav |
 |---|---|---|---|
 | **Mzdy týmu Produkce** | **6,34** | při 100 % plnění, fixy 5,85, dnes 5,19; přemostění Q1, systém od Q2; celý náklad, nic navíc | konečné |
+| **Mzdy Peko a Mirek** | **3,84** | 2 × 160 tis. měsíčně, rada tří pracuje v Produkci | nové 10. 12. |
 | **Rezerva na 1 až 2 grafiky** | **0,63** | horní hranice z 0,38 až 0,63; jen při potřebě, kryje díru v grafice cca 10 ČM spolu s AI pipeline | z prvního návrhu, místo outsourcingu |
 | Externí designéři na zakázku | 0,21 | review game designu a monetizace u gate 5 titulů (5 × 30 h × 50 USD) plus 40 h ad hoc | nové |
 | Externí specialisté | 0,18 | zvuk nad rámec Artlistu, animace, UI polish, cca 8 tis. USD | nové |
@@ -28,7 +29,7 @@
 | Placené tryouty kandidátů | 0,03 | testovací úkoly při náboru do Produkce | nové |
 | Interní jamy | 0,05 | 2 ročně, ceny 18 tis. plus asset packy 50 USD na tým | nové |
 | **Rezerva 10 %** | **0,24** | z ne-mzdových položek, protože jsou to odhady | upřesněno z 5 až 10 % |
-| **Celkem** | **9,01** | z toho ostatní náklady 2,67 | |
+| **Celkem** | **12,85** | z toho mzdy 10,18 a ostatní náklady 2,67 | |
 
 **AI kredity nad rámec subscription (0,32 mil. Kč):**
 

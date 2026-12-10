@@ -5,7 +5,7 @@ Dnes = hub cashflow 1. 9. až 7. 12. 2026 (3,22 měsíce), mkt_profit / měsíc.
 Titul vydělává od 3. měsíce po soft launchi (jako rovnice 2027)."""
 
 M = range(1, 13)
-NEED = 1000 + 1328 + 250          # EBITDA + provozní náklady (rozpočet firmy 10. 12.) + podíly a pool
+NEED = 1000 + 1353 + 250          # EBITDA + provozní náklady (rozpočet firmy 10. 12.) + podíly a pool
 RAMP = 3
 
 
