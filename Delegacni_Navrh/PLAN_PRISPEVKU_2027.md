@@ -4,23 +4,23 @@
 
 ## 1. Shrnutí
 
-- **Potřebujeme 2,60 mil. USD příspěvku za rok, tedy v průměru 217 tis. měsíčně.** Dnes portfolio dává cca 115 tis. měsíčně.
-- **Konzervativně dáme 2,47 mil., chybí 0,14 mil.** Zavřou to 2 reskiny navíc v H1, nebo reskiny po 17 tis. místo 12 tis. měsíčně.
-- **Cílově dáme 3,68 mil.,** tedy o 1,1 mil. víc, než potřebujeme, a v prosinci 2027 poběžíme na 470 až 500 tis. měsíčně.
+- **Potřebujeme 2,75 mil. USD příspěvku za rok, tedy v průměru 230 tis. měsíčně.** Dnes portfolio dává cca 115 tis. měsíčně.
+- **Konzervativně dáme 2,47 mil., chybí 0,29 mil.** Zavřou to 4 reskiny navíc v dubnu, nebo reskiny po 22 tis. místo 12 tis. měsíčně, nebo 2 reskiny navíc a remaky na cílové úrovni.
+- **Cílově dáme 3,68 mil.,** tedy o 0,9 mil. víc, než potřebujeme, a v prosinci 2027 poběžíme na 470 až 500 tis. měsíčně.
 - **Nejvíc záleží na Sectoru:** plán počítá, že od dubna dá 50 tis. měsíčně jako Red Command. Dnes dává 2,7 tis., protože většinu výnosů vrací do UA. Když zůstane na 15 tis., chybí dalších 0,32 mil., tedy cca 5 reskinů navíc.
-- **Konzervativní plán překročí průměr 217 tis. měsíčně až v Q3.** První pololetí je pod čarou, zbytek roku to dohání. Proto co nejvíc vydání do června.
+- **Konzervativní plán překročí průměr 230 tis. měsíčně až v Q3.** První pololetí je pod čarou, zbytek roku to dohání. Proto co nejvíc vydání do června.
 
 ## 2. Kolik potřebujeme
 
 | Položka | Ročně mil. USD | Měsíčně tis. USD |
 |---|---|---|
 | Firmě po všech odměnách (EBITDA) | 1,00 | 83 |
-| Provozní náklady (rozpočet firmy 10. 12., 29,77 mil. Kč) | 1,35 | 113 |
+| Provozní náklady (rozpočet firmy 10. 12., 33,11 mil. Kč) | 1,50 | 125 |
 | Podíly vedení 20 % a pool týmu 5 % | 0,25 | 21 |
-| **Potřebný příspěvek po UA** | **2,60** | **217** |
+| **Potřebný příspěvek po UA** | **2,75** | **230** |
 | Dnes (IX až XII 2026) | 1,38 | 115 |
 
-- Proti rovnici 2027 (2,46 mil.) je potřeba vyšší o 0,15 mil., protože rozpočty segmentů vyšly nad 1,2 mil. USD nákladů.
+- Proti rovnici 2027 (2,46 mil.) je potřeba vyšší o 0,30 mil., protože rozpočty segmentů včetně variabilních složek rady tří vyšly nad 1,2 mil. USD nákladů.
 
 ## 3. Plán po hrách: stávající hry a remaky
 
@@ -52,7 +52,7 @@
 
 ## 5. Měsíčně po kvartálech
 
-Průměrný příspěvek za měsíc v daném kvartálu, tis. USD. Potřeba je průměr 217.
+Průměrný příspěvek za měsíc v daném kvartálu, tis. USD. Potřeba je průměr 230.
 
 | | Q1 | Q2 | Q3 | Q4 | Prosinec 2027 |
 |---|---|---|---|---|---|
@@ -75,14 +75,14 @@ Průměrný příspěvek za měsíc v daném kvartálu, tis. USD. Potřeba je pr
 | Nová hra po 6 tis. | 48 | 42 | 36 | 30 | 24 | 12 | 6 |
 | Nová hra po 15 tis. | 120 | 105 | 90 | 75 | 60 | 30 | 15 |
 
-**Jak zavřít konzervativní mezeru 0,14 mil.** (stačí jedna z cest):
+**Jak zavřít konzervativní mezeru 0,29 mil.** (stačí jedna z cest):
 
 | Cesta | Co to znamená | Dá |
 |---|---|---|
-| A | 2 reskiny navíc se soft launchem v IV | 144 |
-| B | reskiny po 17 tis. místo 12 tis. (7 reskinů) | 155 |
-| C | 3 nové hry navíc se soft launchem v II | 144 |
-| D | remaky na cílové úrovni místo konzervativní | 154 |
+| A | 4 reskiny navíc se soft launchem v IV | 288 |
+| B | reskiny po 22 tis. místo 12 tis. (7 reskinů) | 310 |
+| C | 2 reskiny navíc v IV a remaky na cílové úrovni | 298 |
+| D | 6 nových her navíc se soft launchem v II | 288 |
 
 **Co když Sector nedosáhne úrovně RC:**
 

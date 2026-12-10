@@ -1,11 +1,11 @@
 # Rozpočet firmy 2027 · všechny segmenty dohromady
 
-> Spojuje rozpočty segmentů k výjezdu 10. 12. 2026: Produkce (David, `ROZPOCET_PRODUKCE_2027.md`), Operations (DJ, `rozpocet-operations-2027.pdf`), Marketing (Kuba, `rozpocet-marketing-2027.pdf`) a nově Řízení (rozpočet vedení). Ročně v mil. Kč, kurz 22 Kč za USD, mzdy při 100 % plnění. UA je zvlášť, protože rovnice 2027 počítá s příspěvkem po UA. Mzdy vedení vychází z návrhu Davida (verze 8), Jirka, Peko a Mirek mají fix 160 tis. (10. 12.). Vedení (Řízení) jsou 4 lidé: Jirka, David, DJ a Kuba; Peko a Mirek jsou v Produkci. Finální návrhy do 19. 12., schválení do 15. 1.
+> Spojuje rozpočty segmentů k výjezdu 10. 12. 2026: Produkce (David, `ROZPOCET_PRODUKCE_2027.md`), Operations (DJ, `rozpocet-operations-2027.pdf`), Marketing (Kuba, `rozpocet-marketing-2027.pdf`) a nově Řízení (rozpočet vedení). Ročně v mil. Kč, kurz 22 Kč za USD, mzdy při 100 % plnění. UA je zvlášť, protože rovnice 2027 počítá s příspěvkem po UA. Mzdy vedení vychází z návrhu Davida (verze 8), Jirka, Peko a Mirek mají fix 160 tis. a od 10. 12. i variabilní složku stejnou metodou jako exekutiva (variabilní = fix minus měsíční úroveň podílu). Vedení (Řízení) jsou 4 lidé: Jirka, David, DJ a Kuba; Peko a Mirek jsou v Produkci. Finální návrhy do 19. 12., schválení do 15. 1.
 
 ## 1. Shrnutí
 
-- **Provozní náklady firmy 2027: 29,77 mil. Kč (cca 1,35 mil. USD)**, z toho mzdy 21,04 a ostatní náklady 8,73. Bez UA a bez podílů ze zisku.
-- **Proti rovnici 2027 je to o cca 3,3 mil. Kč (0,15 mil. USD) víc.** Rovnice počítá s náklady 1,0 mil. USD a navýšením mezd 0,2 mil. USD, tedy 26,5 mil. Kč. Potřebný příspěvek by tím vzrostl z 2,46 na cca 2,60 mil. USD. DJ srovná s výsledovkou, co z rozdílu je skutečně nové.
+- **Provozní náklady firmy 2027: 33,11 mil. Kč (cca 1,50 mil. USD)**, z toho mzdy 24,38 a ostatní náklady 8,73. Bez UA a bez podílů ze zisku.
+- **Proti rovnici 2027 je to o cca 6,6 mil. Kč (0,30 mil. USD) víc.** Rovnice počítá s náklady 1,0 mil. USD a navýšením mezd 0,2 mil. USD, tedy 26,5 mil. Kč. Potřebný příspěvek by tím vzrostl z 2,46 na cca 2,75 mil. USD. DJ srovná s výsledovkou, co z rozdílu je skutečně nové.
 - **Z výsledku navíc:** podíly vedení 4,48 a pool týmu 1,12 mil. Kč při splnění 1 mil. USD. Pod 50 % cíle se nevyplácí nic, strop 150 %.
 - **UA a testování:** 30,76 mil. Kč podle Kuby. Strategie verze 10 ale potřebuje víc launchů, než Marketing počítá: test launchů a remaků navrhujeme navýšit o cca 2,2 mil. Kč (kap. 7).
 - **Při spojení jsme našli 13 věcí k vyřešení** (kap. 8): AI kredity Marketingu nemá nikdo, rozdílná metoda rezervy, počet soft launchů proti strategii, podíly sdílených lidí.
@@ -14,11 +14,11 @@
 
 | Segment | Vedoucí | Mzdy | Ostatní | z toho rezerva | Celkem | USD |
 |---|---|---|---|---|---|---|
-| **Řízení** | Jirka | 7,98 | 0,53 | 0,05 | **8,51** | 387 tis. |
-| **Produkce** | David | 10,18 | 2,67 | 0,24 | **12,85** | 584 tis. |
+| **Řízení** | Jirka | 8,80 | 0,53 | 0,05 | **9,33** | 424 tis. |
+| **Produkce** | David | 12,70 | 2,67 | 0,24 | **15,37** | 699 tis. |
 | **Operations** | DJ | 0,33 | 4,59 | 0,42 | **4,92** | 224 tis. |
 | **Marketing** | Kuba | 2,55 | 0,94 | 0,09 | **3,49** | 159 tis. |
-| **Celkem** | | **21,04** | **8,73** | **0,80** | **29,77** | **1,35 mil.** |
+| **Celkem** | | **24,38** | **8,73** | **0,80** | **33,11** | **1,50 mil.** |
 
 - **Mimo celek:** podíly vedení a pool týmu (z výsledku, kap. 3), UA a testování (kap. 7), letní výjezd týmu 0,09 (jen při plnění plánu), železná rezerva (alokace, ne náklad, strategii připraví DJ v Q1), bonus 2026 vyplácený v roce 2027.
 - **Marketing je sjednocený** na stejnou metodu jako ostatní: rezerva 10 % z ne-mzdových položek a doplněné AI kredity. Kubův návrh je 3,59 (kap. 6).
@@ -27,19 +27,20 @@
 
 Vedení tvoří 4 lidé: Jirka (CEO) a vedoucí segmentů David, DJ a Kuba. Segment Řízení nese jejich mzdy, náklady na fungování vedení a obchodní reprezentaci, proto mzdy vedoucích nejsou v rozpočtech Produkce, Operations a Marketingu. Peko a Mirek jsou v Produkci (kap. 4).
 
-**Mzdy vedení** (v tis. Kč měsíčně, při 100 % plnění; Jirka fix 160 od 10. 12., ostatní návrh Davida verze 8):
+**Mzdy vedení** (v tis. Kč měsíčně, při 100 % plnění; Jirka fix 160 od 10. 12., exekutiva návrh Davida verze 8). Variabilní = fix minus měsíční úroveň podílu (3 % = 55 tis., 5 % = 92 tis.), takže fix, variabilní a podíl dají při 100 % vždy dvojnásobek fixu:
 
 | | Dnes | Fix | Variabilní | Měsíčně | Ročně mil. Kč | Podíl |
 |---|---|---|---|---|---|---|
-| Jirka (CEO) | 100 | 160 | | 160 | 1,92 | 5 % |
+| Jirka (CEO) | 100 | 160 | 68 | 228 | 2,74 | 5 % |
 | David (Produkce) | 111 | 120 | 65 | 185 | 2,22 | 3 % |
 | DJ (Operations) | 80 | 110 | 55 | 165 | 1,98 | 3 % |
 | Kuba (Marketing) | 82 | 105 | 50 | 155 | 1,86 | 3 % |
-| **Celkem** | **373** | **495** | **170** | **665** | **7,98** | **14 %** |
+| **Celkem** | **373** | **495** | **238** | **733** | **8,80** | **14 %** |
 
-- **Při 50 % plnění** klesne variabilní složka na polovinu a mzdy vedení na 6,96.
+- **Při 50 % plnění** klesne variabilní složka na polovinu a mzdy vedení na 7,37.
 - **Jirkova „dnes“** zahrnuje mzdu 16,1 a platby za ochrannou známku a licenci 83,5.
-- **Podíly:** vedení 14 % (Jirka 5 %, David, DJ a Kuba po 3 %), Peko a Mirek po 3 % jako rada tří; celkem 20 % z výsledku. Podíl ze zisku Peko a Mirek vybírat nemohou, kompenzaci (interní evidence nebo záloha) navrhne rada tří.
+- **Podíly:** vedení 14 % (Jirka 5 %, David, DJ a Kuba po 3 %), Peko a Mirek po 3 % jako rada tří; celkem 20 % z výsledku.
+- **Peko a Mirek** (v Produkci) stejnou metodou: fix 160, variabilní 105, měsíčně 265, ročně 3,18 každý. Podíl ze zisku Peko a Mirek vybírat nemohou, kompenzaci (interní evidence nebo záloha) navrhne rada tří.
 
 **Fungování vedení:**
 
@@ -58,7 +59,7 @@ Vedení tvoří 4 lidé: Jirka (CEO) a vedoucí segmentů David, DJ a Kuba. Segm
 
 ## 4. Produkce
 
-Celkem **12,85**: mzdy 10,18, z toho tým 6,34 (konečné, celý náklad) a **Peko a Mirek po 160 tis. měsíčně (3,84)**, a ostatní 2,67. Pekova částka „dnes“ (187) je s DPH, Mirkova 108. Hlavní položky: rezerva na 1 až 2 grafiky 0,63, **licence Unity a vývojářské nástroje 0,47** (převzato od Operations 10. 12.), AI kredity nad rámec subscription 0,32, externí designéři 0,21 a specialisté 0,18, školení 0,12, zařízení 0,10. Outsourcing grafiky nebude. Detail v `ROZPOCET_PRODUKCE_2027.md`.
+Celkem **15,37**: mzdy 12,70, z toho tým 6,34 (konečné, celý náklad) a **Peko a Mirek 6,36 (každý fix 160 a variabilní 105 tis. měsíčně při 100 %)**, a ostatní 2,67. Pekova částka „dnes“ (187) je s DPH, Mirkova 108. Hlavní položky: rezerva na 1 až 2 grafiky 0,63, **licence Unity a vývojářské nástroje 0,47** (převzato od Operations 10. 12.), AI kredity nad rámec subscription 0,32, externí designéři 0,21 a specialisté 0,18, školení 0,12, zařízení 0,10. Outsourcing grafiky nebude. Detail v `ROZPOCET_PRODUKCE_2027.md`.
 
 ## 5. Operations
 
@@ -97,8 +98,8 @@ Kubův návrh **3,59**: tým 2,55 (fix 2,21 a variabilní až 0,33), Singular 0,
 | N7 | Seaty pro nové grafiky jsou v Operations (0,08) i v dočasných seatech Produkce | Produkce, Operations | dočasné seaty Produkce jen pro externisty a B2B |
 | N8 | Konference: Produkce má 1 až 2, Operations Game Access, Řízení obchodní | všechny | Produkce jen odborné vývojářské, ne Game Access |
 | N9 | Ceny jamů: Operations počítá s 2 × 20 tis. v Produkci, Produkce má 2 × 18 tis. a asset packy | Produkce, Operations | sladit na 2 × 20 tis., rozdíl 4 tis. v rezervě |
-| N10 | Mzdy exekutivy (David, DJ, Kuba) nejsou uzavřené, Jirka, Peko a Mirek mají 160 | Řízení | kalkulace Jirka s DJ |
-| N11 | Provozní náklady 1,35 mil. USD proti 1,2 mil. v rovnici | celek | přijmout a zvýšit potřebný příspěvek, nebo škrtat (kap. 9) |
+| N10 | Mzdy exekutivy (David, DJ, Kuba) nejsou uzavřené, Jirka, Peko a Mirek mají fix 160 a variabilní podle stejné metody | Řízení | kalkulace Jirka s DJ |
+| N11 | Provozní náklady 1,50 mil. USD proti 1,2 mil. v rovnici | celek | přijmout a zvýšit potřebný příspěvek, nebo škrtat (kap. 9) |
 | N12 | Bonus 2026 (267 nebo 407 tis.) se vyplácí v 2027 | Řízení | cashflow Q1, v rozpočtu 2027 není |
 | N13 | Overmind server je v Operations jako AI hub, chybí zálohy a zabezpečení | Operations | DJ a Jirka doplní |
 
@@ -106,9 +107,9 @@ Kubův návrh **3,59**: tým 2,55 (fix 2,21 a variabilní až 0,33), Singular 0,
 
 | # | Otázka | Návrh |
 |---|---|---|
-| D1 | Rozpočet Řízení: 4 lidé, mzdy 7,98 a fungování vedení 0,53 | schválit strukturu, mzdy exekutivy po kalkulaci s DJ |
+| D1 | Rozpočet Řízení: 4 lidé, mzdy 8,80 a fungování vedení 0,53 | schválit strukturu, mzdy exekutivy po kalkulaci s DJ |
 | D2 | Jednotná pravidla rozpočtů: rezerva 10 % z ne-mzdových, schvalování do 500 USD vedoucí segmentu, nad Jirka | ano, pro všechny segmenty |
 | D3 | AI kredity na kreativy v Marketingu | 0,13, Kuba upřesní |
 | D4 | Testovací UA podle strategie v10 | 3,5 na launche a 0,19 na remaky, uvolňovat po vydáních |
-| D5 | Náklady 1,35 mil. USD proti rovnici | DJ srovná s výsledovkou; kandidáti na škrty: rezerva na grafiky (0,63, jen při potřebě), externí designéři a specialisté (0,39), navýšení externisty pro coworking (0,48), fungování vedení (0,53) |
+| D5 | Náklady 1,50 mil. USD proti rovnici | DJ srovná s výsledovkou; kandidáti na škrty: rezerva na grafiky (0,63, jen při potřebě), externí designéři a specialisté (0,39), navýšení externisty pro coworking (0,48), fungování vedení (0,53) |
 | D6 | Termíny | finální návrhy do 19. 12., schválení do 15. 1., čtvrtletní kontrola v hubu, první koncem března |
