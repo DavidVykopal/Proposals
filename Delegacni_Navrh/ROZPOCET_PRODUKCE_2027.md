@@ -4,8 +4,8 @@
 
 ## 1. Shrnutí
 
-- **Celkem 8,50 mil. Kč:** mzdy 6,34 (konečné) a ostatní náklady 2,16 (cca 98 tis. USD) včetně 10 % rezervy.
-- **Proti prvnímu návrhu:** ostatní náklady rostou z cca 0,08 na 2,16 mil. Kč. První návrh měl oceněné jen assety a research, zbytek byl „k doplnění“. Největší položky jsou rezerva na vlastní grafiky (0,63) a AI kredity nad rámec subscription (0,32).
+- **Celkem 9,01 mil. Kč:** mzdy 6,34 (konečné) a ostatní náklady 2,67 (cca 121 tis. USD) včetně 10 % rezervy. Od 10. 12. včetně licencí Unity a vývojářských nástrojů (0,47), které podle rozpočtu Operations (K2) nese Produkce.
+- **Proti prvnímu návrhu:** ostatní náklady rostou z cca 0,08 na 2,67 mil. Kč. První návrh měl oceněné jen assety a research, zbytek byl „k doplnění“. Největší položky jsou rezerva na vlastní grafiky (0,63) a AI kredity nad rámec subscription (0,32).
 - **Změny podle Davida 7. 12.:** nákup assetů zdvojnásoben na 300 USD měsíčně. Přidán rozpočet na AI špičky (jam, experimenty, B2B): kredity, API a dočasné účty Claude nad rámec subscription, které platí Operations. Přidána práce na zakázku (externí designéři a specialisté). Outsourcing grafiky nebude, díru v grafice kryje AI pipeline a rezerva na vlastní grafiky.
 
 ## 2. Rozpočet po položkách
@@ -19,15 +19,16 @@
 | Nákup assetů | 0,08 | **300 USD měsíčně** (dříve 150), asset packy s komerční licencí | zdvojnásobeno |
 | Research a reference | 0,04 | 150 USD měsíčně, hry, nástroje, předplatné na zkoušku | beze změny |
 | **AI kredity nad rámec subscription** | **0,32** | 14,7 tis. USD, rozpad v tabulce níže | nové |
-| Provoz SGB a NoxEngine | 0,05 | Cloudflare a servery při live ops ve všech hrách, cca 200 USD měsíčně | ověřit, jestli nenese Operations |
+| Provoz SGB a NoxEngine | 0,05 | Cloudflare a servery při live ops ve všech hrách, cca 200 USD měsíčně | potvrzeno: herní backend nese Produkce |
+| **Licence Unity a vývojářské nástroje** | **0,47** | Unity, ODIN a dev tools 39 tis. měsíčně, vývojářské účty v obchodech | převzato z Operations (K2) 10. 12. |
 | Testovací zařízení | 0,10 | 4 starší Androidy, 2 starší iPhony, 1 tablet, plus cloudová farma zařízení | nové |
 | Playtesty | 0,08 | 5 titulů × 15 testerů × 50 USD, odměny lokálním testerům | nové |
 | Lokalizace | 0,07 | AI překlad plus kontrola rodilým mluvčím, 5 titulů × 600 USD | nové |
 | Školení a konference | 0,12 | kurzy produktového myšlení pro leady, 1 až 2 konference | nové |
 | Placené tryouty kandidátů | 0,03 | testovací úkoly při náboru do Produkce | nové |
 | Interní jamy | 0,05 | 2 ročně, ceny 18 tis. plus asset packy 50 USD na tým | nové |
-| **Rezerva 10 %** | **0,20** | z ne-mzdových položek, protože jsou to odhady | upřesněno z 5 až 10 % |
-| **Celkem** | **8,50** | z toho ostatní náklady 2,16 | |
+| **Rezerva 10 %** | **0,24** | z ne-mzdových položek, protože jsou to odhady | upřesněno z 5 až 10 % |
+| **Celkem** | **9,01** | z toho ostatní náklady 2,67 | |
 
 **AI kredity nad rámec subscription (0,32 mil. Kč):**
 
