@@ -18,19 +18,47 @@
 - **Přemostění Q1:** v Q1 záloha ve výši dneška, v pololetí se započte proti odemčenému variabilu a podílům za H1.
 - **Moje předpoklady pro výpočet:** fix 82,5 % dneška (střed 15 až 20 %), při 100 % plnění 110 % dneška („o něco víc“), schod 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 145, 155.
 
-## 3. Kolik by kdo bral (tis. Kč měsíčně, plnění 50 % / 100 %)
+## 3. Kolik by kdo bral, po lidech
 
-| | Dnes | Verze 8 (mzda a podíl) | Aktuální (mzda a podíl) | CEO (jen mzda) | CEO a podíly navíc |
+**Náš aktuální návrh** (rozpočet 10. 12.; tis. Kč měsíčně; variabilní = fix minus měsíční úroveň podílu, podíl 3 % = 55, 5 % = 92):
+
+| | Dnes | Fix | Variabilní při 100 % | Podíl při 100 % | **Celkem 100 %** | Celkem 50 % | Pod plánem (jen fix) | Ročně 100 % mil. Kč | Proti dnešku při 100 % |
+|---|---|---|---|---|---|---|---|---|---|
+| Jirka (CEO) | 100 | 160 | 68 | 92 | **320** | 240 | 160 | 3,84 | +220 |
+| Peko (s DPH) | 187 | 160 | 105 | 55 | **320** | 240 | 160 | 3,84 | +133 |
+| Mirek | 108 | 160 | 105 | 55 | **320** | 240 | 160 | 3,84 | +212 |
+| David (Produkce) | 111 | 120 | 65 | 55 | **240** | 180 | 120 | 2,88 | +129 |
+| DJ (Operations) | 80 | 110 | 55 | 55 | **220** | 165 | 110 | 2,64 | +140 |
+| Kuba (Marketing) | 82 | 105 | 50 | 55 | **210** | 158 | 105 | 2,52 | +128 |
+| **Celkem** | **668** | **815** | **448** | **367** | **1 630** | **1 223** | **815** | **19,56** | **+962** |
+
+**Návrh CEO** (fix 82,5 % dneška, variabilní 27,5 % dneška, tedy při 100 % plnění 110 % dneška; podíly v návrhu nejsou, poslední sloupec ukazuje, kdyby zůstaly):
+
+| | Dnes | Fix | Variabilní při 100 % | **Celkem 100 %** | Celkem 50 % | Pod plánem (jen fix) | Ročně 100 % mil. Kč | Proti dnešku při 100 % | Kdyby zůstal podíl, 100 % |
+|---|---|---|---|---|---|---|---|---|---|
+| Jirka (CEO) | 100 | 82 | 28 | **110** | 96 | 82 | 1,32 | +10 | 202 |
+| Peko (s DPH) | 187 | 154 | 51 | **206** | 180 | 154 | 2,47 | +19 | 261 |
+| Mirek | 108 | 89 | 30 | **119** | 104 | 89 | 1,43 | +11 | 174 |
+| David (Produkce) | 111 | 92 | 31 | **122** | 107 | 92 | 1,47 | +11 | 177 |
+| DJ (Operations) | 80 | 66 | 22 | **88** | 77 | 66 | 1,06 | +8 | 143 |
+| Kuba (Marketing) | 82 | 68 | 23 | **90** | 79 | 68 | 1,08 | +8 | 145 |
+| **Celkem** | **668** | **551** | **184** | **735** | **643** | **551** | **8,82** | **+67** | **1 102** |
+
+**Vedle sebe při 100 % plnění** (tis. Kč měsíčně, v závorce verze 8, ze které Jirka vycházel):
+
+| | Dnes | Náš aktuální | CEO | CEO a podíl | Rozdíl náš minus CEO |
 |---|---|---|---|---|---|
-| Jirka | 100 | 196 / 242 | 240 / 320 | 96 / 110 | 142 / 202 |
-| Peko (s DPH) | 187 | 168 / 195 | 240 / 320 | 180 / 206 | 207 / 261 |
-| Mirek | 108 | 168 / 195 | 240 / 320 | 104 / 119 | 131 / 174 |
-| David | 111 | 180 / 240 | 180 / 240 | 107 / 122 | 134 / 177 |
-| DJ | 80 | 165 / 220 | 165 / 220 | 77 / 88 | 104 / 143 |
-| Kuba | 82 | 158 / 210 | 158 / 210 | 79 / 90 | 106 / 145 |
-| **Ročně mil. Kč** | **8,0** | **12,4 / 15,6** | **14,7 / 19,6** | **7,7 / 8,8** | **9,9 / 13,2** |
-| z toho mzdy (náklad) | 8,0 | 10,2 / 11,2 | 12,5 / 15,2 | 7,7 / 8,8 | 7,7 / 8,8 |
+| Jirka (CEO) | 100 | 320 (242) | 110 | 202 | 210 |
+| Peko (s DPH) | 187 | 320 (195) | 206 | 261 | 114 |
+| Mirek | 108 | 320 (195) | 119 | 174 | 201 |
+| David (Produkce) | 111 | 240 (240) | 122 | 177 | 118 |
+| DJ (Operations) | 80 | 220 (220) | 88 | 143 | 132 |
+| Kuba (Marketing) | 82 | 210 (210) | 90 | 145 | 120 |
+| **Ročně mil. Kč** | **8,0** | **19,6 (15,6)** | **8,8** | **13,2** | **10,7** |
+| z toho mzdy (náklad) | 8,0 | 15,2 (11,2) | 8,8 | 8,8 | 6,3 |
 
+- **Pod plánem** u CEO klesne každý pod dnešek (fix je 82,5 % dneška), u nás zůstává fix, který je u všech nad dneškem kromě Peka.
+- **Pevné body dneška:** Jirkových 100 je mzda 16,1 a 83,5 za známku a licenci; Pekových 187 je faktura s DPH (bez DPH cca 155). Procento z dneška u nich nedává fix odpovídající roli.
 - Podíly (20 % zisku) se platí až po uzávěrce roku z výsledku, do provozních nákladů nepatří. Náklad firmy dělají jen mzdy.
 
 ## 4. Dopad na náklady a zisk 2027
