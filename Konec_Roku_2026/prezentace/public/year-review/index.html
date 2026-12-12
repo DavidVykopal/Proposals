@@ -116,15 +116,13 @@
 /* 16 photos */
 .yr-photos4 { grid-auto-rows: 310px; }
 
-/* 16 people of the year: names large, grouped by area */
-.yr-people { margin-top: 70px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 76px 56px; }
-.yr-people .g { border-top: 3px solid var(--k, var(--cyan)); padding-top: 18px; }
-.yr-people .g h3 { margin: 0; font: 700 21px Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--k, var(--cyan)); }
-.yr-people .g .n { display: block; margin-top: 14px; font: 900 46px/1.08 Montserrat, sans-serif; letter-spacing: -0.01em; color: #fff; }
-.yr-people .g p { margin: 14px 0 0; font-size: 26px; line-height: 1.38; color: var(--muted); }
-.yr-people .g.wide { grid-column: span 2; }
-.yr-k-art { --k: #ff9ec7; } .yr-k-qa { --k: #6fe0ad; } .yr-k-mkt { --k: var(--amber); } .yr-k-live { --k: var(--cyan); }
-.yr-k-des { --k: #b49cff; } .yr-k-be { --k: #5fa8ff; } .yr-k-ops { --k: #9ec6ee; }
+/* 18a year review: what got done, by area */
+.yr-done { margin-top: 60px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px; }
+.yr-done h3 { font: 800 34px Montserrat, sans-serif; color: var(--cyan); margin: 0 0 8px; }
+.yr-done ul { list-style: none; margin: 0; padding: 0; }
+.yr-done li { display: grid; grid-template-columns: 26px 1fr; gap: 14px; padding: 15px 0; border-top: 1px solid var(--line); font-size: 25px; line-height: 1.32; color: #d7ebff; }
+.yr-done li b { color: #fff; font-weight: 700; }
+.yr-done svg { width: 26px; height: 26px; margin-top: 4px; fill: none; stroke: #6fe0ad; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* 17 segments: marketing colour distinct from the amber strategic branch on 20 */
 .branches .b.yr-seg-mkt { --k: #ff9ec7; }
@@ -218,7 +216,7 @@
 .yr-now .yr-qr-code { width: 320px; height: 320px; }
 .yr-now figcaption { margin-top: 16px; font-size: 26px; color: var(--muted); }
 </style>
-<script>window.DECK = { parts: [['A', 'Čísla'], ['B', 'Hry'], ['C', 'Postavili jsme'], ['D', 'Tým'], ['E', 'Cíle Q4'], ['F', 'Směr 2027'], ['G', 'Odměny'], ['H', 'GameJam']] };</script>
+<script>window.DECK = { parts: [['A', 'Čísla'], ['B', 'Hry'], ['C', 'Postavili jsme'], ['D', 'Tým'], ['E', 'Review'], ['F', 'Směr 2027'], ['G', 'Odměny'], ['H', 'GameJam']] };</script>
 </head>
 <body>
 <div class="viewport"><div class="stage" id="stage">
@@ -238,8 +236,8 @@
     <div class="row"><span class="l">A</span><b>Rok v&nbsp;číslech</b><span><span class="who david">David</span> <span class="who martin">DJ</span></span><span class="t">8 min</span></div>
     <div class="row"><span class="l">B</span><b>Hry a releasy 2026</b><span><span class="who david">David</span> <span class="who kuba">Kuba</span></span><span class="t">8 min</span></div>
     <div class="row"><span class="l">C</span><b>Co jsme postavili</b><span><span class="who david">David</span></span><span class="t">5 min</span></div>
-    <div class="row"><span class="l">D</span><b>Tým a lidé roku</b><span><span class="who david">David</span></span><span class="t">5 min</span></div>
-    <div class="row"><span class="l">E</span><b>Cíle Q4: jak jsme dopadli</b><span><span class="who david">David</span></span><span class="t">4 min</span></div>
+    <div class="row"><span class="l">D</span><b>Tým</b><span><span class="who david">David</span></span><span class="t">3 min</span></div>
+    <div class="row"><span class="l">E</span><b>Review roku a&nbsp;cíle Q4</b><span><span class="who david">David</span></span><span class="t">6 min</span></div>
     <div class="row"><span class="l">F</span><b>Směr 2027: co musíme udělat a proč</b><span><span class="who david">David</span> <span class="who jirka">Jirka</span></span><span class="t">10 min</span></div>
     <div class="row"><span class="l">G</span><b>Bonus 2026 a odměny 2027</b><span><span class="who jirka">Jirka</span> <span class="who martin">DJ</span></span><span class="t">5 min</span></div>
     <div class="row"><span class="l">H</span><b>A pak: hry z&nbsp;GameJamu</b><span><span class="who team">Všichni</span></span><span class="t"></span></div>
@@ -525,23 +523,7 @@
     <img src="conf-stage.jpg" alt="Konference" style="--w:6;object-position:center 35%">
     <img src="grill-eggs.jpg" alt="Grilování" style="--w:6; object-position: 50% 15%">
   </div>
-  <aside class="notes">Nová kancelář, motokáry, minigolf, konference, grilovačka. Nově v&nbsp;týmu letos: Milan (Unity vývoj) a&nbsp;Tomáš (testování a&nbsp;komunity). Doplnit, jestli někdo chybí.</aside>
-</section>
-
-<!-- 16 -->
-<section class="slide" data-part="D" data-who="david">
-  <h2>Lidé roku: kdo to letos nesl</h2>
-  <div class="yr-people">
-    <div class="g yr-k-live"><h3>Live hry</h3><span class="n">Milan a&nbsp;Čoud</span><p>drží hlavní live hry, Čoud k&nbsp;tomu přišel s&nbsp;nápadem NoxEngine</p></div>
-    <div class="g yr-k-des"><h3>Design</h3><span class="n">Aldy a&nbsp;Karel</span><p>roadmapa produkce, balanc a offery, content sprint Red Command do 11.&nbsp;11.</p></div>
-    <div class="g yr-k-be"><h3>Backend, PvP a City</h3><span class="n">Mirek a&nbsp;Kubík</span><p>PvP v&nbsp;Hexu, City&nbsp;V2 a&nbsp;integrace nového backendu do her</p></div>
-    <div class="g yr-k-art"><h3>Grafika her</h3><span class="n">Peko a&nbsp;David&nbsp;C.</span><p>art našich her, art direction a&nbsp;vánoční event</p></div>
-    <div class="g yr-k-art"><h3>Marketing art a video</h3><span class="n">Ondra a&nbsp;Ruda</span><p>kreativy, šablony a&nbsp;AI video pro UA</p></div>
-    <div class="g yr-k-qa"><h3>QA a vydávání</h3><span class="n">Akimo</span><p>testování, vydávání a&nbsp;správa obchodů pro každý release</p></div>
-    <div class="g yr-k-mkt"><h3>Marketing a UA</h3><span class="n">Kuba a&nbsp;Richi</span><p>UA, launch Sector Defense a&nbsp;od listopadu CPI testy</p></div>
-    <div class="g yr-k-ops"><h3>Operations</h3><span class="n">DJ</span><p>finance, smlouvy a&nbsp;provoz, aby všechno ostatní mohlo běžet</p></div>
-  </div>
-  <aside class="notes">Za každou věcí z&nbsp;dnešních čísel stojí konkrétní lidi, tady po oblastech. Live hry drželi Milan a Čoud, obnovu Hexu a nový backend Mirek a Kubík, design a roadmapu Aldy s&nbsp;Karlem. Bez grafiky, QA, marketingu a provozu by nic z&nbsp;toho nevyšlo. Díky i&nbsp;všem, kdo tu jmenovitě nejsou, a kdo chce, může přidat jméno, které chybí.</aside>
+  <aside class="notes">Nová kancelář, motokáry, minigolf, konference, grilovačka. Nově v&nbsp;týmu letos: Milan (Unity vývoj), David C. (grafika) a&nbsp;Tomáš (testování a&nbsp;komunity). Doplnit, jestli někdo chybí.</aside>
 </section>
 
 <!-- 17 -->
@@ -555,6 +537,43 @@
   <div class="base"><b>Nad segmenty</b><div class="pills"><span class="pill">exekutiva: Jirka (CEO), David, Kuba, DJ</span><span class="pill">rada tří: Jirka, Peko, Mirek</span></div></div>
   <p class="yr-change"><b>Co se pro tebe mění:</b>každý segment má jednoho jasného vlastníka, vlastní cíle a rozpočet a menší rozhodnutí padají blíž práci.</p>
   <aside class="notes">Výsledek delegačních porad: role, segmenty a činnosti máme popsané. Pro každého to znamená: víš, kdo je tvůj vlastník segmentu, a role uvnitř segmentu dostanou vlastní rozhodovací pásmo, takže se na všechno nemusí čekat nahoře. Každý segment bude mít vlastní cíle a rozpočet, schválíme je do 15. ledna. Peko a&nbsp;Mirek patří do Produkce. Ke každé roli vznikne jedna stránka, co se od ní čeká. Rozhodnutí najdete na jednom místě ve wiki (dekrety). Jak budou fungovat odměny, řekneme za chvíli.</aside>
+</section>
+
+<!-- 18a year review -->
+<section class="slide" data-part="E" data-who="david">
+  <h2>Co všechno jsme letos udělali</h2>
+  <div class="yr-done">
+    <div><h3>Hry</h3><ul>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span><b>Red Command</b> vydaný, splacený a&nbsp;na iOS</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span><b>Sector Defense</b> za jeden kvartál od nápadu na store</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>Sector i&nbsp;na <b>iOS a&nbsp;CrazyGames</b></span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span><b>Mecha Fortress</b>: live-ops update a&nbsp;dokončený vývoj</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>demo <b>Rise of a&nbsp;Nation</b> zaplacené</span></li>
+    </ul></div>
+    <div><h3>Technologie</h3><ul>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span><b>NoxHub</b> používá každý, cizí nástroje pryč</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>nové <b>analytické schéma</b> ve hrách</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span><b>Firebased V2</b> a&nbsp;jasný postup A/B testů</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span><b>AMA bot</b> funguje v&nbsp;praxi</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span><b>SGB</b>: pozvánky, klany a&nbsp;PvP vrstva</span></li>
+    </ul></div>
+    <div><h3>Marketing</h3><ul>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span><b>CPI testy</b> spuštěné i&nbsp;vyhodnocené</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>vlastní <b>AI nástroj</b> na automatizaci</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span><b>Discord komunity</b> pro naše hry</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span><b>levné kanály</b> vyzkoušené: web, playables, CrazyGames</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span><b>firemní posty</b> každý týden</span></li>
+    </ul></div>
+    <div><h3>Firma</h3><ul>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span><b>ztráta smazaná</b> a&nbsp;$258k navrch</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>nové portfolio: <b>80&nbsp;%</b> revenue v&nbsp;Q4</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span><b>nová kancelář</b></span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>nováčci <b>Milan, David&nbsp;C. a&nbsp;Tomáš</b></span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>sepsaný <b>postup, jak vzniká nová hra</b></span></li>
+    </ul></div>
+  </div>
+  <p class="note" style="margin-top:36px">Výběr ze splněných cílů v&nbsp;NoxHubu a&nbsp;výsledků roku. Jen v&nbsp;Q4 máme splněných cílů přes 20.</p>
+  <aside class="notes">Výběr splněných cílů z&nbsp;OKR v&nbsp;hubu za Q2 až Q4, doplněný o&nbsp;výsledky roku. Nečíst všechno, z&nbsp;každého sloupce vybrat jednu věc. Hlavní zpráva: na tolik lidí je to obrovský kus práce. Díky celému týmu. Co se nepovedlo, je na dalších dvou slidech.</aside>
 </section>
 
 <!-- 18 -->
