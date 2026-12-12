@@ -114,10 +114,9 @@ Mzdy doplníme po bloku A, pak u každého segmentu vyjde minimum (jen fixy) a m
 **Deset nových her do konce června** (návrh Davida po výjezdu). Minimum 5 nových titulů nestačí, potřebujeme zhruba dvojnásobek a mít ho hotový do konce Q2. Hry pak vydělávají celou druhou polovinu roku a my v ní připravujeme tituly pro 2028.
 
 - **Složení:** aspoň 3 reskiny, zbytek nové tituly: strategický pilíř a Hexapolis 2. Všechny v soft launchi do 30. 6. Remaky a republish jdou navíc.
-- **Vychází to?** (propočet metodou strategie verze 10: 3 reskiny, 6 nových titulů, Hexapolis 2, k tomu remaky) Nová produkce dá konzervativně cca 0,60 mil. USD, na úrovni MF z léta 1,31 mil. Potřeba je 0,99 mil. Nový titul počítáme zhruba na polovinu reskinu, proto jsou 3 reskiny minimum a čtvrtý až šestý výsledek zlepší.
+- **Vychází to?** (propočet metodou strategie verze 10: 3 reskiny, 6 nových titulů, Hexapolis 2, k tomu remaky) Nová produkce dá konzervativně cca 0,60 mil. USD, na úrovni MF z léta 1,31 mil. Potřeba je 0,99 mil. Reskin počítáme zhruba za dva nové tituly, každý další výsledek zlepší.
 - **Nápad: už první reskin MF v NoxEngine,** ne v Unity. Bez NoxEngine tolik her neuděláme, takže ho musíme rozchodit tak jako tak. První reskin ho ověří na naší nejdůležitější hře.
-- **Hlavní tým** se mezitím věnuje vylepšení stávajících her a integraci SharedGameBackendu.
-- **Až se NoxEngine osvědčí,** jedeme naplno: reskiny, nové hry, republish a spinoffy.
+- **Hlavní tým** mezitím vylepšuje stávající hry a integruje SharedGameBackend. Až se NoxEngine osvědčí, jedeme naplno.
 - **Riziko:** přijdeme o jistotu reskinu v Unity. Pojistka: rozhodnout 31. 1. po krocích 1 a 2, výroba měla v Unity začít až v únoru.
 - **Peníze:** soft launch stojí cca 0,29 mil. Kč, deset tedy 2,92 mil. V rozpočtu Marketingu je jich pět (1,46).
 
@@ -188,8 +187,6 @@ Stav k 12. 12. podle výjezdu, hubu a repozitářů. Co je otevřené, jde do ka
 | C3 | Jak se Pekovi a Mirkovi kompenzuje podíl ze zisku | rada tří: interní evidence, nebo záloha |
 | E | Výše železné rezervy (návrh 6 měsíců nákladů) | DJ přepočítá z nových rozpočtů |
 | F | Co řekneme 18. 12. a co až v lednu | 18. 12. bonus 2026 a princip systému, v lednu OKR a 1:1 k rolím |
-
-**Z produktové porady 7. 12. nezaznělo:** GDS lístky a sponzoring (Jirka), kalkulace Overmind serveru a zálohy (Jirka, DJ).
 
 ## 11. Kroky
 
