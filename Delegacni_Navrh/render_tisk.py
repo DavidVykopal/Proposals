@@ -4,7 +4,7 @@
 Usage: python3 -I render_tisk.py ROZPOCET_FIRMY_2027.md rozpocet-firmy-2027 ["footer text"]
 Uses md_to_body/inline/PRINT_CSS from ../Q4Plan/render.py (only "- " bullets, no links, no italics).
 """
-import html, re, shutil, subprocess, sys
+import html, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -25,7 +25,7 @@ out.write_text(f'<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><met
                f'<div class="meta">{inline(sub)} · NOXGAMES · interní, vedení</div><div class="origin">{o}</div></header>{secs}'
                f'<footer>{html.escape(footer)}</footer></div></body></html>')
 pdf = HERE / f"{stem}.pdf"
-subprocess.run(["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "--headless", "--disable-gpu",
+subprocess.run(["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "--headless", "--disable-gpu", f"--user-data-dir={tempfile.mkdtemp()}",
                 "--no-pdf-header-footer", f"--print-to-pdf={pdf}", out.as_uri()], check=True, capture_output=True)
 shutil.copy(pdf, Path.home() / "Downloads" / pdf.name)
 print(pdf)

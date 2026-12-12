@@ -83,10 +83,10 @@ Mzdy doplníme po bloku A, pak u každého segmentu vyjde minimum (jen fixy) a m
 | Segment | Ostatní náklady | Hlavní změna |
 |---|---|---|
 | Řízení | 0,94 | Petr 22 tis. měsíčně, konference 4 × 50 tis., vzdělávání 4 lidé × 50 tis. |
-| Produkce | 2,37 | bez playtestů, lokalizace a tryoutů, zařízení k Operations |
+| Produkce | 2,36 | bez playtestů, lokalizace a tryoutů, zařízení k Operations |
 | Operations | 4,70 | testovací zařízení od Produkce |
 | Marketing | 0,94 | rezerva z launchů a drobné licence se doplní |
-| **Firma** | **8,94** | |
+| **Firma** | **8,93** | |
 
 - **Řízení po položkách (tis. Kč ročně):** Petr 264, konference 200 (jedna za kvartál), vzdělávání vedení 200, výjezdy 100, reprezentace a dárky 50, porady 36, rezerva 85.
 - **OKR „náklady nejvýš 1,0 mil. USD“ neplatí.** Letos je průměr cca 88 tis. USD měsíčně (Jirkova poznámka v hubu), nový strop nastavíme, až budou mzdy.
@@ -113,7 +113,8 @@ Mzdy doplníme po bloku A, pak u každého segmentu vyjde minimum (jen fixy) a m
 
 **Deset nových her do konce června** (návrh Davida po výjezdu). Minimum 5 nových titulů nestačí, potřebujeme zhruba dvojnásobek a mít ho hotový do konce Q2. Hry pak vydělávají celou druhou polovinu roku a my v ní připravujeme tituly pro 2028.
 
-- **Složení (návrh):** 6 reskinů a 4 nové hry v soft launchi do 30. 6., tedy horní hranice strategie verze 10. Hexapolis 2, remaky a republish jdou navíc.
+- **Složení:** aspoň 3 reskiny, zbytek nové tituly: strategický pilíř a Hexapolis 2. Všechny v soft launchi do 30. 6. Remaky a republish jdou navíc.
+- **Vychází to?** (propočet metodou strategie verze 10: 3 reskiny, 6 nových titulů, Hexapolis 2, k tomu remaky) Nová produkce dá konzervativně cca 0,60 mil. USD, na úrovni MF z léta 1,31 mil. Potřeba je 0,99 mil. Nový titul počítáme zhruba na polovinu reskinu, proto jsou 3 reskiny minimum a čtvrtý až šestý výsledek zlepší.
 - **Nápad: už první reskin MF v NoxEngine,** ne v Unity. Bez NoxEngine tolik her neuděláme, takže ho musíme rozchodit tak jako tak. První reskin ho ověří na naší nejdůležitější hře.
 - **Hlavní tým** se mezitím věnuje vylepšení stávajících her a integraci SharedGameBackendu.
 - **Až se NoxEngine osvědčí,** jedeme naplno: reskiny, nové hry, republish a spinoffy.
