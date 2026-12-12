@@ -4,7 +4,7 @@
 Usage: python3 -I render_tisk.py ROZPOCET_FIRMY_2027.md rozpocet-firmy-2027 ["footer text"]
 Uses md_to_body/inline/PRINT_CSS from ../Q4Plan/render.py (only "- " bullets, no links, no italics).
 """
-import html, shutil, subprocess, sys
+import html, re, shutil, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -15,7 +15,7 @@ md, stem = HERE / sys.argv[1], sys.argv[2]
 footer = sys.argv[3] if len(sys.argv) > 3 else f"Interní podklad pro vedení NOXGAMES · Zdroj: {md.name}"
 title, origin, sections = md_to_body(md.read_text())
 main, _, sub = title.partition(" · ")
-strip = lambda x: x.replace('class="points"', "").replace('class="checks"', "")
+strip = lambda x: re.sub(r"<td>((?:<strong>)?[A-Z]-\d\d-\d\d)", r'<td style="white-space:nowrap">\1', x.replace('class="points"', "").replace('class="checks"', ""))
 secs = "".join(f'<section><h2><span class="no">{h.split(".")[0]}</span>{inline(h.split(". ", 1)[-1])}</h2>{strip(b)}</section>'
                for h, b in sections)
 o = "".join(f"<p>{inline(x)}</p>" for x in origin)

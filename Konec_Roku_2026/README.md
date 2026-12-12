@@ -7,7 +7,7 @@ Pro lidi i AI agenty. Zdroj pravdy pro termíny: `KONEC_ROKU_A_GAMEJAM.md` (kapi
 | Web GameJamu (účty, týmy, odevzdání, MCP, galerie, hlasování, admin) | `gamejam-web/` | https://nox-gamejam.studio-0b0.workers.dev |
 | Hraní nahraných buildů (oddělená doména, veřejná) | `gamejam-web/play/` | https://nox-gamejam-play.studio-0b0.workers.dev |
 | Prezentace za heslem (rozcestník + 4 decky) | `prezentace/` | https://nox-konec-roku.studio-0b0.workers.dev |
-| Sdílená verze pro celou firmu (bez decku 18. 12. a kalkulačky) | `prezentace/` → `dist-share/` | https://nox-prednasky-2026.studio-0b0.workers.dev |
+| Sdílená verze pro celou firmu (bez decků 18. 12. a kalkulačky) | `prezentace/` → `dist-share/` | https://nox-prednasky-2026.studio-0b0.workers.dev |
 
 Obě aplikace jsou Cloudflare Workers na účtu NOXGAMES (`CF_PROFILE=nox`).
 
@@ -16,7 +16,7 @@ Obě aplikace jsou Cloudflare Workers na účtu NOXGAMES (`CF_PROFILE=nox`).
 - Kód jamu pro registraci: `security find-generic-password -a david -s nox-gamejam-code -w` (Worker secret `JAM_CODE`, změna: `cd gamejam-web && npm run cf:secrets`). Je i na slajdu 13 decku GameJamu.
 - Heslo ke kalkulačce odměn (`/kalkulacka`, jen vedení; samo stačí, přihlášení otevře i prezentace): `security find-generic-password -a david -s nox-kalkulacka-heslo -w` (Worker secret `KALK_PASSWORD`, změna: `cd prezentace && npm run cf:password:kalk`).
 - Heslo k prezentacím: `security find-generic-password -a david -s nox-konec-roku-heslo -w` (Worker secret `SITE_PASSWORD`, změna: `cd prezentace && npm run cf:password`).
-- Heslo ke sdílené verzi (`nox-prednasky-2026`): `security find-generic-password -a david -s nox-prednasky-heslo -w` (změna: `cd prezentace && npm run cf:password:share`). Nasazení: `npm run cf:deploy:share` (skript `scripts/build-share.sh` vynechá `year-review` a `kalkulacka`).
+- Heslo ke sdílené verzi (`nox-prednasky-2026`): `security find-generic-password -a david -s nox-prednasky-heslo -w` (změna: `cd prezentace && npm run cf:password:share`). Nasazení: `npm run cf:deploy:share` (skript `scripts/build-share.sh` vynechá `year-review`, `vysledky-gamejamu` a `kalkulacka`).
 
 ## Web GameJamu (`gamejam-web/`)
 
@@ -46,12 +46,14 @@ npm install
 npm run cf:deploy      # nasadí public/ za heslo
 ```
 
-- `public/index.html` rozcestník, decky v `public/<deck>/index.html`: `year-review` (finální prezentace roku pá 18. 12., včetně vyhodnocení jamu), `gamejam`, `state-of-ai`, `sgb-noxengine`, `ukazky` (odpoledne 8. 12., ukázky naživo).
+- `public/index.html` rozcestník, decky v `public/<deck>/index.html`: `year-review` (prezentace roku, pá 18. 12. na začátku dne, končí předáním slova hrám z jamu), `vysledky-gamejamu` (vyhodnocení jamu, pouští se po 2 až 3 hodinách hraní), `gamejam`, `state-of-ai`, `sgb-noxengine`, `ukazky` (odpoledne 8. 12., ukázky naživo).
 - Den přednášek 8. 12.: 10:00 State of AI, 11:30 oběd, 12:00 SGB + NoxEngine, 13:00 Jak to děláme, 14:10 příprava na jam, 15:00 konec.
 - Záloha ukázky blockoutu: `prezentace/demo-blockout/render.sh` (Blender bez okna vyrenderuje šedý blockout do `blockout.mp4` za ~12 s; MAGI-2 je na Higgsfieldu).
 - Sdílený engine decků: `public/assets/deck.css` + `deck.js` (stage 1920×1080, `window.DECK.parts`, `data-part`, `data-who`). Ovládání: šipky, `N` poznámky řečníka, `F` celá obrazovka, `#číslo` v URL = slajd. Tisk do PDF z prohlížeče (1 slajd = 1 strana).
 - Pravidla psaní decků pro agenty: `prezentace/BRIEF.md`. Nový deck: zkopírovat `public/_template.html` (na web se nenasazuje).
-- **Year review má místa `[doplnit]`** (prosinec, zisk za rok od DJ, OKR po poradě 3. 12., výsledky jamu 18. 12.): `grep -n doplnit prezentace/public/year-review/index.html`.
+- **Výsledky jamu se doplňují jen do `public/vysledky-gamejamu/vysledky.js`** (hry, kategorie, cena Jirky, pořadí, názvy obrázků ve stejné složce). Prázdné pole = volné místo na slidu. Bez internetu nebo rychle před vyhlášením: `python3 -m http.server 8790 -d public` a otevřít `/vysledky-gamejamu/`.
+- **Year review: volné slidy** čekají na DJ a Jirku do čt 17. 12. (finanční rok, bonus 2026): `grep -n "VOLNÝ SLIDE" prezentace/public/year-review/index.html`. Čísla jsou z hubu k 9. 12., den před prezentací je přepsat.
+- Deck se starou podobou jamu (pravidla, registrace) je `gamejam`, v prezentaci roku už není.
 
 ## Kalkulačka odměn 2027 (`prezentace/public/kalkulacka/`)
 

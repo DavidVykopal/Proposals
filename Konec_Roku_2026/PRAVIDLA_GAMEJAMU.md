@@ -22,7 +22,7 @@
 | **st 9. 12. 10:00** | **start jamu** |
 | 9. až 17. 12. | vývoj; průběžně můžeš nahrávat verze, platí poslední |
 | **čt 17. 12. 18:00** | **uzávěrka odevzdání**, web pak nové verze nepřijme |
-| pá 18. 12. | ukázky her a hlasování na vánočním večírku, vyhlášení vítězů |
+| pá 18. 12. | na začátku dne prezentace roku, hned po ní představení her (3 až 5 min na hru), 2 až 3 hodiny hraní a hlasování, vyhlášení vítězů |
 
 ## 3. Účast a týmy
 
@@ -84,7 +84,7 @@ Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **�
 - **Tři kategorie:** Best Concept, Best Gameplay, Best Execution. Vyhrává hra s největším podílem hlasů od oprávněných hlasujících, při shodě rozhodne exekutiva. Vyhlásíme je na večírku spolu s pořadím.
 - **Cena Jirky (CEO):** hra, která se nejvíc líbí Jirkovi, dostane **lahev slivovice**. Vybírá Jirka, David ji zapíše na web do výsledků.
 - Nejlepší hry dostanou v lednu slot v CPI pipeline včetně kreativ a o jejich pokračování rozhodne exekutiva.
-- Ukázka každé hry na večírku trvá **nejvýš 3 minuty** (návrh).
+- **Představení každé hry trvá 3 až 5 minut**, formou, jakou chceš: slovně, obrázky, slidy, video. Pak mají všichni 2 až 3 hodiny na hraní a hlasování, potom je vyhodnocení.
 
 ## 8. Web jamu a MCP
 

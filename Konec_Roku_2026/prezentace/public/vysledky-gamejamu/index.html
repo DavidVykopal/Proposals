@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Výsledky GameJamu 2026 · NOXGAMES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/deck.css">
+<style>
+/* vysledky-gamejamu deck; data v ./vysledky.js */
+.slide > .vj-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.slide > .vj-shade { position: absolute; inset: 0; z-index: 1; }
+.vj-bleed .rail, .vj-bleed .foot { z-index: 3; }
+.vj-bleed > *:not(.vj-bg):not(.vj-shade):not(.rail):not(.foot) { z-index: 2; }
+/* H: party opening */
+.vj-jam { display: grid; grid-template-columns: 1fr 600px; gap: 80px; align-items: center; }
+.vj-jam .kick { font: 800 28px Montserrat, sans-serif; color: var(--amber); letter-spacing: 0.02em; }
+.vj-jam h1 { font: 900 158px/0.94 Montserrat, sans-serif; letter-spacing: -0.04em; margin-top: 18px; }
+.vj-jam .sub { font-size: 34px; }
+.vj-jam .facts3 { display: flex; gap: 46px; margin-top: 50px; }
+.vj-jam .facts3 div { border-top: 4px solid var(--amber); padding-top: 16px; font-size: 24px; color: var(--muted); }
+.vj-jam .facts3 b { display: block; color: #fff; font: 800 34px Montserrat, sans-serif; }
+.vj-jam > img { width: 100%; height: 760px; object-fit: cover; border-radius: 22px; border: 1px solid rgba(255, 189, 74, 0.5); display: block; }
+
+/* H: gallery */
+.vj-ph { border: 2px dashed rgba(0, 210, 255, 0.35); border-radius: 16px; display: grid; place-items: center; text-align: center; padding: 20px; color: var(--faint); font-size: 22px; line-height: 1.4; background: rgba(0, 77, 153, 0.12); }
+.vj-ph b { display: block; color: var(--muted); font: 800 30px Montserrat, sans-serif; margin-bottom: 6px; }
+.vj-gallery { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 300px; gap: 22px; margin-top: 48px; }
+
+/* H: voting */
+.vj-vote { display: grid; grid-template-columns: 1fr 640px; gap: 90px; align-items: center; margin-top: 30px; }
+.vj-vote .rule { display: flex; gap: 22px; margin-top: 40px; }
+.vj-vote .rule div { flex: 1; text-align: center; padding: 22px 0 18px; border-radius: 16px; background: rgba(255, 189, 74, 0.1); border: 1px solid rgba(255, 189, 74, 0.45); }
+.vj-vote .rule b { display: block; font: 900 96px/1 Montserrat, sans-serif; color: var(--amber); }
+.vj-vote .rule span { font-size: 24px; color: var(--muted); }
+.vj-vote ul { margin: 46px 0 0; padding: 0; list-style: none; display: grid; gap: 18px; }
+.vj-vote li { font-size: 30px; line-height: 1.35; color: #e3f1ff; padding-left: 36px; position: relative; }
+.vj-vote li::before { content: ''; position: absolute; left: 0; top: 18px; width: 18px; height: 4px; border-radius: 2px; background: var(--amber); }
+.vj-vote figure { margin: 0; text-align: center; }
+.vj-vote svg { display: block; width: 600px; height: 600px; margin: 0 auto; border-radius: 16px; }
+.vj-vote figcaption { margin-top: 20px; font: 700 28px Inter, sans-serif; color: #fff; white-space: nowrap; }
+
+/* H: party end with photo */
+.vj-xmas .vj-bg { object-position: center 40%; }
+.vj-xmas .vj-shade { background: linear-gradient(90deg, rgba(0, 20, 40, 0.92) 0%, rgba(0, 20, 40, 0.7) 45%, rgba(0, 20, 40, 0.2) 100%); }
+.vj-xmas .sub { color: #e3f1ff; }
+
+/* H: podium with step reveal */
+.vj-podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: end; height: 600px; margin-top: 40px; }
+.vj-podium .s { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; }
+.vj-podium .slot { display: grid; align-items: end; min-height: 190px; margin-bottom: 20px; }
+.vj-podium .slot > * { grid-area: 1 / 1; }
+.vj-podium .name { display: block; font: 800 40px/1.15 Montserrat, sans-serif; }
+.vj-podium .team { display: block; font-size: 24px; color: var(--muted); margin-top: 8px; }
+.vj-podium .pts { display: block; font: 900 44px Montserrat, sans-serif; color: var(--amber); margin-top: 10px; }
+.vj-podium .q { font: 900 120px/1 Montserrat, sans-serif; color: rgba(255, 255, 255, 0.28); transition: opacity 0.3s var(--ease); }
+.vj-podium .reveal.shown + .q { opacity: 0; }
+.vj-podium .blk { border-radius: 16px 16px 0 0; display: grid; place-items: start center; padding-top: 22px; font: 900 96px Montserrat, sans-serif; color: var(--navy); transform-origin: bottom; }
+.vj-podium .s1 .blk { background: var(--amber); height: 300px; }
+.vj-podium .s2 .blk { background: #9ec6ee; height: 220px; }
+.vj-podium .s3 .blk { background: #6a9fd4; height: 160px; }
+
+/* H: winner celebration */
+.vj-win { display: flex; flex-direction: column; justify-content: center; }
+.vj-win-cover { position: absolute !important; top: 0; right: 0; bottom: 0; width: 54%; z-index: 0; display: grid; place-items: center; text-align: center; color: var(--faint); font-size: 24px; line-height: 1.4;
+  background: radial-gradient(600px 400px at 60% 40%, rgba(255, 189, 74, 0.18), transparent 70%), repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 18px, transparent 18px 36px), #002244; border-left: 2px dashed rgba(255, 189, 74, 0.4); }
+.vj-win-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vj-win-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 26, 51, 0.95) 0%, rgba(0, 26, 51, 0) 35%); pointer-events: none; }
+.vj-win .rail, .vj-win .foot { z-index: 3; }
+.vj-win .txt { z-index: 2; max-width: 660px; }
+.vj-win .kick { font: 800 30px Montserrat, sans-serif; color: var(--amber); letter-spacing: 0.02em; }
+.vj-win h2 { font-size: 120px; margin-top: 20px; }
+.vj-win .team { font-size: 32px; color: var(--muted); margin-top: 20px; }
+.vj-win .pts { font: 900 96px/1 Montserrat, sans-serif; color: var(--amber); margin-top: 34px; }
+.vj-win .prize { font-size: 28px; line-height: 1.4; margin-top: 34px; color: #e3f1ff; }
+.vj-win .prize b { color: var(--amber); }
+.vj-win .note { margin-top: 16px; }
+
+.vj-tbd { color: var(--faint) !important; }
+.vj-ph { border: 2px dashed rgba(0, 210, 255, 0.35); border-radius: 16px; background: rgba(0, 77, 153, 0.12); }
+
+/* gallery: 3 columns up to 9 games, 4 columns above */
+.vj-gallery { grid-auto-rows: auto; gap: 26px 28px; }
+.vj-gallery.many { grid-template-columns: repeat(4, 1fr); }
+.vj-game { display: grid; gap: 12px; min-width: 0; }
+.vj-game .pic { height: var(--h, 270px); border-radius: 16px; overflow: hidden; }
+.vj-game img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vj-game .meta { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.vj-game b { font: 800 28px/1.2 Montserrat, sans-serif; overflow-wrap: anywhere; }
+.vj-game span { font-size: 22px; color: var(--muted); text-align: right; }
+
+/* 3 rows of games: name above team, lower pictures */
+.vj-gallery.dense .vj-game { gap: 8px; }
+.vj-gallery.dense .meta { display: block; }
+.vj-gallery.dense b { display: block; font-size: 25px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vj-gallery.dense span { display: block; text-align: left; font-size: 20px; }
+.vj-win-cover.has-img { border-left: 0; }
+
+/* categories: rows, revealed one by one */
+.vj-cats { margin-top: 56px; display: grid; }
+.vj-cats .c { display: grid; grid-template-columns: 560px 1fr; gap: 60px; align-items: center; min-height: 210px; border-top: 1px solid var(--line); }
+.vj-cats .c:last-child { border-bottom: 1px solid var(--line); }
+.vj-cats h3 { font: 900 52px/1.05 Montserrat, sans-serif; margin: 0; color: var(--cyan); }
+.vj-cats p { margin: 10px 0 0; font-size: 25px; color: var(--muted); }
+.vj-cats .who-won b { display: block; font: 900 64px/1.05 Montserrat, sans-serif; letter-spacing: -0.02em; }
+.vj-cats .who-won span { display: block; margin-top: 10px; font-size: 27px; color: var(--muted); }
+
+/* Jirka's prize */
+.vj-jirka { display: flex; flex-direction: column; justify-content: center; }
+.vj-jirka .prize { font-size: 38px; color: #e3f1ff; margin: 26px 0 0; }
+.vj-jirka .won { margin-top: 70px; }
+.vj-jirka .won b { display: block; font: 900 130px/1 Montserrat, sans-serif; letter-spacing: -0.03em; color: var(--amber); overflow-wrap: anywhere; }
+.vj-jirka .won span { display: block; font-size: 34px; color: var(--muted); margin-top: 20px; }
+</style>
+<script>window.DECK = { parts: [['A', 'Hry'], ['B', 'Ceny'], ['C', 'Co dál']] };</script>
+</head>
+<body>
+<div class="viewport"><div class="stage" id="stage">
+
+<!-- 1 -->
+<section class="slide vj-jam" data-part="" data-who="david">
+  <div>
+    <h1>Výsledky GameJamu</h1>
+    <p class="sub">Devět dní, jeden engine a hry od celé firmy. Zahráli jste si je, teď se dozvíte, jak dopadly.</p>
+    <div class="facts3">
+      <div><b>9. až 17. 12.</b>jam</div>
+      <div><b>NoxEngine</b>jediná podmínka</div>
+      <div><b data-jam="pocet"></b>her v&nbsp;soutěži</div>
+    </div>
+  </div>
+  <img src="doodle.jpg" alt="Ukázka hry na NoxEngine">
+  <aside class="notes">Pouštět až po 2 až 3 hodinách hraní. Předem: výsledky doplněné ve vysledky.js, obrázky her ve složce decku, po ruce ceny (10, 5 a&nbsp;3 tis. Kč, lahev slivovice).</aside>
+</section>
+
+<!-- 2 voting -->
+<section class="slide" data-part="A" data-who="david">
+  <h2>Poslední hlasy</h2>
+  <div class="vj-vote">
+    <div>
+      <p class="sub" style="margin:0">Načti QR kód, přihlas se účtem z&nbsp;jamu a rozdej body třem různým hrám. Pak vyber hru v&nbsp;každé kategorii.</p>
+      <div class="rule"><div><b>3</b><span>body</span></div><div><b>2</b><span>body</span></div><div><b>1</b><span>bod</span></div></div>
+      <ul>
+        <li>pro vlastní hru hlasovat nejde</li>
+        <li>počítá se průměr od těch, kdo pro hru hlasovat mohli, velký tým tak nemá nevýhodu</li>
+        <li>hlas můžeš změnit, dokud hlasování běží</li>
+      </ul>
+    </div>
+    <figure>
+      <svg role="img" aria-label="QR kód hlasování GameJamu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h41v41H0z"/><path stroke="#000000" d="M4 4.5h7m2 0h2m2 0h2m2 0h1m1 0h2m2 0h1m2 0h7M4 5.5h1m5 0h1m2 0h7m1 0h1m2 0h3m3 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m2 0h3m3 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h3m5 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h3m2 0h2m3 0h2m2 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h3m4 0h1m2 0h1m2 0h2m1 0h1M4 12.5h1m1 0h5m6 0h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h5M7 13.5h1m4 0h1m2 0h1m4 0h1m2 0h3m1 0h1m2 0h2m1 0h4M4 14.5h2m2 0h1m1 0h3m3 0h1m2 0h1m2 0h1m2 0h1m3 0h2m1 0h1m1 0h2M9 15.5h1m1 0h1m1 0h2m3 0h2m3 0h4m3 0h1m1 0h5M4 16.5h1m1 0h1m1 0h1m1 0h2m1 0h3m3 0h1m2 0h2m2 0h4m1 0h3m1 0h2M4 17.5h1m1 0h4m1 0h1m1 0h1m1 0h2m1 0h3m2 0h2m1 0h2m2 0h2m2 0h3M5 18.5h2m1 0h3m1 0h2m1 0h1m1 0h2m6 0h2m2 0h2m1 0h1m2 0h1M4 19.5h1m1 0h1m1 0h1m2 0h3m1 0h1m4 0h1m2 0h5m1 0h3m1 0h2M6 20.5h2m2 0h3m2 0h1m2 0h1m1 0h2m1 0h1m2 0h4m1 0h2m3 0h1M4 21.5h3m1 0h1m3 0h2m4 0h1m2 0h3m1 0h1m1 0h2m1 0h2m1 0h2m1 0h1M4 22.5h1m1 0h2m2 0h1m1 0h1m4 0h1m1 0h3m2 0h1m3 0h2m1 0h2m1 0h2M4 23.5h2m1 0h1m3 0h3m1 0h2m2 0h4m1 0h3m1 0h1m2 0h6M4 24.5h1m1 0h1m2 0h2m5 0h1m1 0h1m1 0h1m2 0h1m2 0h4m2 0h2m1 0h1M4 25.5h2m2 0h2m2 0h3m2 0h3m2 0h4m1 0h2m1 0h1m5 0h1M4 26.5h1m2 0h2m1 0h4m1 0h3m1 0h2m3 0h3m1 0h6m1 0h1M4 27.5h1m7 0h4m2 0h2m2 0h1m2 0h3m2 0h2m1 0h2M4 28.5h1m1 0h1m3 0h5m4 0h1m1 0h1m4 0h1m1 0h5m2 0h1M12 29.5h2m4 0h1m3 0h3m2 0h2m3 0h1m1 0h3M4 30.5h7m5 0h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h2M4 31.5h1m5 0h1m1 0h1m2 0h3m2 0h1m4 0h4m3 0h3m1 0h1M4 32.5h1m1 0h3m1 0h1m1 0h2m1 0h1m6 0h1m3 0h1m1 0h6m1 0h2M4 33.5h1m1 0h3m1 0h1m1 0h4m1 0h5m1 0h2m1 0h2m1 0h1m2 0h5M4 34.5h1m1 0h3m1 0h1m1 0h1m3 0h1m5 0h1m4 0h1m2 0h2m1 0h2M4 35.5h1m5 0h1m3 0h1m1 0h2m2 0h1m2 0h3m1 0h1m1 0h1m2 0h3M4 36.5h7m1 0h6m3 0h1m4 0h4m1 0h1m1 0h1m1 0h1"/></svg>
+      <figcaption>nox-gamejam.studio-0b0.workers.dev/hlasovani</figcaption>
+    </figure>
+  </div>
+  <aside class="notes">Poslední výzva, dát lidem dvě až tři minuty. Pak v&nbsp;adminu webu jamu přepnout fázi na Výsledky a&nbsp;opsat pořadí z&nbsp;/vysledky do souboru vysledky.js. Nejjednodušší je uzavřít hlasování a&nbsp;čísla doplnit ještě před začátkem vyhodnocení a&nbsp;tenhle slide přeskočit. Při shodě rozhoduje exekutiva.</aside>
+</section>
+
+<!-- 3 gallery -->
+<section class="slide" data-part="A" data-who="team">
+  <h2>Hry, které vznikly</h2>
+  <div class="vj-gallery" id="galerie"></div>
+  <aside class="notes">Krátké připomenutí všech her, ke každé jednu větu. Poděkovat všem, i&nbsp;těm, kdo nevyhrají.</aside>
+</section>
+
+<!-- 4 categories -->
+<section class="slide" data-part="B" data-who="david">
+  <h2>Tři kategorie</h2>
+  <div class="vj-cats">
+    <div class="c"><div><h3>Best Concept</h3><p>nejlepší nápad</p></div><div class="who-won reveal" data-step="1" data-kat="concept"></div></div>
+    <div class="c"><div><h3>Best Gameplay</h3><p>nejlíp se hraje</p></div><div class="who-won reveal" data-step="2" data-kat="gameplay"></div></div>
+    <div class="c"><div><h3>Best Execution</h3><p>nejlíp provedená</p></div><div class="who-won reveal" data-step="3" data-kat="execution"></div></div>
+  </div>
+  <aside class="notes">Šipkou odhalit jednu kategorii po druhé. Procento je podíl hlasů od lidí, kteří pro hru hlasovat mohli.</aside>
+</section>
+
+<!-- 5 Jirka -->
+<section class="slide vj-jirka" data-part="B" data-who="jirka">
+  <h2>Cena Jirky</h2>
+  <p class="prize">Hra, která se nejvíc líbila Jirkovi, vyhrává lahev slivovice.</p>
+  <div class="won reveal" data-step="1" id="jirka"></div>
+  <aside class="notes">Mluví Jirka: proč právě tahle hra. Šipkou odhalit název a&nbsp;předat lahev.</aside>
+</section>
+
+<!-- 6 podium -->
+<section class="slide" data-part="B" data-who="team">
+  <h2>Pořadí</h2>
+  <div class="vj-podium">
+    <div class="s s2"><div class="slot"><div class="reveal" data-step="2" data-misto="1"></div><span class="q" aria-hidden="true">?</span></div><div class="blk grow-y" style="--i:1">2</div></div>
+    <div class="s s1"><div class="slot"><div class="reveal" data-step="3" data-misto="0"></div><span class="q" aria-hidden="true">?</span></div><div class="blk grow-y" style="--i:2">1</div></div>
+    <div class="s s3"><div class="slot"><div class="reveal" data-step="1" data-misto="2"></div><span class="q" aria-hidden="true">?</span></div><div class="blk grow-y">3</div></div>
+  </div>
+  <aside class="notes">Šipkou postupně třetí (3 tis. Kč), druhé (5 tis. Kč) a&nbsp;první místo (10 tis. Kč), další šipka přejde na vítěze. Tým si cenu dělí rovným dílem.</aside>
+</section>
+
+<!-- 7 winner -->
+<section class="slide vj-win" data-part="B" data-who="david">
+  <div class="vj-win-cover" id="vitez-obr"></div>
+  <div class="txt">
+    <span class="kick">Vítěz GameJamu 2026</span>
+    <div id="vitez"></div>
+    <p class="prize">Výhra: <b>10 tis. Kč pro tým</b> a&nbsp;slot v&nbsp;lednových CPI testech.</p>
+  </div>
+  <aside class="notes">Předat cenu, nechat tým říct pár vět. Krátce dodat, proč hra vyhrála a&nbsp;na co ze strategie 2027 navazuje.</aside>
+</section>
+
+<!-- 8 next -->
+<section class="slide" data-part="C" data-who="david kuba">
+  <h2>Co bude s&nbsp;hrami dál</h2>
+  <div class="tl" style="margin-top:80px;gap:40px">
+    <div class="m"><h3>Leden</h3><ul><li>nejlepší hry jdou do <b>CPI testu</b>, kreativy připraví marketing</li><li>jednu vybereme jako <b>první novou hru z&nbsp;NoxEngine na store</b></li></ul></div>
+    <div class="m"><h3>Po testu</h3><ul><li>rozhodnou <b>data, ne pořadí v&nbsp;jamu</b></li><li>co má levné hráče, dostane čas na prototyp</li></ul></div>
+    <div class="m"><h3>NoxEngine</h3><ul><li>co vás na enginu brzdilo, <b>napište Davidovi nebo Čoudovi</b></li><li>opravíme to, než na něm začneme stavět další hry</li></ul></div>
+  </div>
+  <div class="lesson"><b>Díky všem.</b> Poprvé na našem enginu dělala hry celá firma.</div>
+  <aside class="notes">Kolik her půjde do CPI testů, rozhodne exekutiva (návrh jedna až tři). Neslibovat konkrétní hře vydání.</aside>
+</section>
+
+<!-- 9 -->
+<section class="slide end vj-bleed vj-xmas" data-part="C" data-who="david martin jirka kuba">
+  <img class="vj-bg" src="minigolf-group.jpg" alt="">
+  <div class="vj-shade"></div>
+  <h2>Veselé Vánoce</h2>
+  <p class="sub" style="font-size:40px">Díky za rok 2026. Uvidíme se v&nbsp;lednu.</p>
+  <div class="where"><span class="pill">volno od 21.&nbsp;12.</span></div>
+  <aside class="notes">Poděkovat všem za rok. Párty pokračuje.</aside>
+</section>
+
+</div></div>
+<button class="navbtn prev" aria-label="Předchozí slide"></button><button class="navbtn next" aria-label="Další slide"></button>
+<div class="hud"><i id="bar"></i></div>
+<div class="help">← → listování · N poznámky · F celá obrazovka</div>
+<div class="notes-panel" id="notes" aria-live="polite"></div>
+<script src="vysledky.js"></script>
+<script>
+(function () {
+  var J = window.JAM;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function name(tag, cls, v) { return el(tag, (cls || '') + (v ? '' : ' vj-tbd'), v || 'Název hry'); }
+  document.querySelector('[data-jam="pocet"]').textContent = J.hry.length;
+
+  var g = document.getElementById('galerie'), n = J.hry.length, cols = n > 9 ? 4 : 3, rows = Math.ceil(n / cols);
+  if (cols === 4) g.classList.add('many');
+  if (rows > 2) g.classList.add('dense');
+  g.style.setProperty('--h', rows > 2 ? '150px' : '270px');
+  J.hry.forEach(function (h) {
+    var c = el('div', 'vj-game'), p = el('div', 'pic' + (h.obr ? '' : ' vj-ph')), m = el('div', 'meta');
+    if (h.obr) { var i = el('img'); i.src = h.obr; i.alt = h.nazev; p.append(i); }
+    m.append(el('b', '', h.nazev), el('span', '', h.tym)); c.append(p, m); g.append(c);
+  });
+
+  document.querySelectorAll('[data-kat]').forEach(function (e) {
+    var k = J.kategorie[e.dataset.kat];
+    e.append(name('b', '', k.nazev), el('span', '', [k.tym || 'tým', k.podil && k.podil + ' hlasů'].filter(Boolean).join(' · ')));
+  });
+  document.getElementById('jirka').append(name('b', '', J.jirka.nazev), el('span', '', [J.jirka.tym || 'tým', J.jirka.proc].filter(Boolean).join(' · ')));
+  document.querySelectorAll('[data-misto]').forEach(function (e) {
+    var p = J.poradi[e.dataset.misto];
+    e.append(name('span', 'name', p.nazev), el('span', 'team', p.tym || 'tým'), el('span', 'pts', 'Ø ' + (p.prumer || '?') + ' b.'));
+  });
+  var v = J.poradi[0], o = document.getElementById('vitez-obr');
+  document.getElementById('vitez').append(name('h2', '', v.nazev), el('p', 'team', v.tym || 'jména autorů'),
+    el('p', 'team', 'průměr ' + (v.prumer || '?') + ' bodu' + (J.hlasovalo ? ', hlasovalo ' + J.hlasovalo + ' lidí' : '')));
+  var h2 = document.querySelector('#vitez h2'), longest = Math.max.apply(null, (v.nazev || 'Název hry').split(' ').map(function (w) { return w.length; }));
+  h2.style.fontSize = Math.min(120, Math.floor(980 / longest)) + 'px';
+  if (v.obr) { o.classList.add('has-img'); var i = el('img'); i.src = v.obr; i.alt = v.nazev; o.append(i); } else o.append(el('span', '', 'obrázek vítězné hry'));
+})();
+</script>
+<script src="/assets/deck.js"></script>
+</body>
+</html>

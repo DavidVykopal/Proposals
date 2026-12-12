@@ -14,6 +14,8 @@
 - Od 21. 12. volno.
 - Podle Aldyho roadmapy to sedí: Red Command nejpozději 11. 11., pak sprinty Sector Defense a MF, 7. až 11. 12. úklid a opravy, 14. až 18. 12. XMAS JAM.
 
+> **Program pá 18. 12. (upřesnění 12. 12.):** na začátku dne prezentace roku (`year-review`), hned po ní představení her z jamu (3 až 5 min na hru, libovolná forma), 2 až 3 hodiny hraní a hlasování, pak vyhodnocení (`vysledky-gamejamu`). Vše k prezentaci uzavřené do čt 17. 12. večer.
+
 ## 2. Harmonogram do konce roku (verze 29. 11.)
 
 > Nahrazuje kalendář ze 6. 11. (ten je níž jako historie). Změny: releasy do 4. 12. místo 11. 12., ceremonie už 7. 12., jam od 9. 12. místo 14. 12., porady vedení zhuštěné do 1. až 14. 12., aby poslední týden zůstal na doladění prezentace pro 18. 12.
