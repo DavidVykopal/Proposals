@@ -63,16 +63,11 @@
 
 ## 6. Příprava: blok A, odměny vedení
 
-Jirka přepočítá částky podle společného principu. Výchozí čísla z rozpočtu 10. 12., tis. Kč měsíčně, bez podílu ze zisku:
+Částky zatím nejsou stanovené, proto tu nejsou. Jirka je přepočítá podle společného principu a **výsledek přinese na tuhle poradu.**
 
-| | Dnes | Fix | Variabilní až | Otázka |
-|---|---|---|---|---|
-| Jirka | 100 | 160 | 68 | kdo hodnotí variabilní CEO |
-| Peko | 187 s DPH | 160 | 105 | s jakým fixem a s jakým celkem je spokojený |
-| Mirek | 108 | 160 | 105 | stejná otázka; odpověděl zatím bez čísel |
-| David | 111 | 120 | 65 | |
-| DJ | 80 | 110 | 55 | |
-| Kuba | 82 | 105 | 50 | |
+- **Vedení:** u každého fix a nejvyšší variabilní složka.
+- **Peko a Mirek:** s jakým fixem a s jakým celkem při plné variabilní jsou spokojení.
+- **Jirka:** kdo hodnotí variabilní složku CEO.
 
 | # | K rozhodnutí | Návrh |
 |---|---|---|
@@ -83,19 +78,17 @@ Jirka přepočítá částky podle společného principu. Výchozí čísla z ro
 
 ## 7. Příprava: blok B, rozpočty s minimem a maximem
 
-Propočet po změnách z 10. 12., mil. Kč ročně. Minimum = jen fixy, maximum = celá variabilní složka. Bez UA a podílů ze zisku.
+Mzdy doplníme po bloku A, pak u každého segmentu vyjde minimum (jen fixy) a maximum (plná variabilní). Ostatní náklady po změnách z 10. 12. (propočet, mil. Kč ročně včetně rezervy 10 %, bez UA):
 
-| Segment | Mzdy min | Mzdy max | Ostatní | Celkem min | Celkem max |
-|---|---|---|---|---|---|
-| Řízení | 5,94 | 8,80 | 0,75 | 6,69 | 9,55 |
-| Produkce | 9,69 | 12,70 | 2,37 | 12,06 | 15,07 |
-| Operations | 0,33 | 0,33 | 4,70 | 5,03 | 5,03 |
-| Marketing | 2,21 | 2,55 | 0,94 | 3,15 | 3,49 |
-| **Firma** | **18,17** | **24,38** | **8,76** | **26,93** | **33,14** |
-| **mil. USD** | | | | **1,22** | **1,51** |
+| Segment | Ostatní náklady | Hlavní změna |
+|---|---|---|
+| Řízení | 0,75 | Petr měsíčně; konference, dárky a koučink se ještě dopočítají |
+| Produkce | 2,37 | bez playtestů, lokalizace a tryoutů, zařízení k Operations |
+| Operations | 4,70 | testovací zařízení od Produkce |
+| Marketing | 0,94 | rezerva z launchů a drobné licence se doplní |
+| **Firma** | **8,76** | |
 
-- **Co z toho plyne:** minimum sedí na rovnici (1,2 mil. USD), maximum je o 0,3 mil. výš. Plnou variabilní tedy smíme vyplatit, jen když ji hry vydělají.
-- **OKR „náklady nejvýš 1,0 mil. USD“ neplatí.** Letos je průměr cca 88 tis. USD měsíčně ještě před změnou mezd (Jirkova poznámka v hubu).
+- **OKR „náklady nejvýš 1,0 mil. USD“ neplatí.** Letos je průměr cca 88 tis. USD měsíčně (Jirkova poznámka v hubu), nový strop nastavíme, až budou mzdy.
 
 | # | K rozhodnutí | Návrh |
 |---|---|---|
@@ -106,7 +99,7 @@ Propočet po změnách z 10. 12., mil. Kč ročně. Minimum = jen fixy, maximum 
 
 ## 8. Příprava: bloky C a D
 
-**C · Red Command 30 místo 42 tis. USD měsíčně** (propočet z plánu příspěvku, potřeba 2,75 mil. USD):
+**C · Red Command 30 místo 42 tis. USD měsíčně** (propočet z plánu příspěvku; potřeba 2,75 mil. USD počítá s rozpočtem z 10. 12., po bloku A se upraví):
 
 | Konzervativní plán, tis. USD za rok | Příspěvek | Chybí |
 |---|---|---|
@@ -148,8 +141,8 @@ Stav k 12. 12. podle výjezdu, hubu a repozitářů. Co je otevřené, jde do ka
 | # | Kdo | Co | Stav |
 |---|---|---|---|
 | U-03-01 | Jirka | Odměny s Pekem a Mirkem, pak kalkulace s DJ | **částečně:** mluvil s oběma, čísla nejsou |
-| U-03-02 | David, DJ | Kritické pozice na 1:1; Milanových 85 ve fakturaci; ověřit Davida Č. | **otevřené:** část 1:1 proběhla, zbytek do 18. 12.; Milan a David Č. nezazněli |
-| U-03-03 | Jirka | Richi: navýšení 5 až 10 tis. | **otevřené,** schůzka před 18. 12. |
+| U-03-02 | David, DJ | Kritické pozice na 1:1; Milanova fakturace; ověřit Davida Č. | **otevřené:** část 1:1 proběhla, zbytek do 18. 12.; Milan a David Č. nezazněli |
+| U-03-03 | Jirka | Richi: úprava od 1. 1. | **otevřené,** schůzka před 18. 12. |
 | U-03-04 | DJ | Bonus 2026: částka (267, nebo 407 tis. USD základ), klíč, dvě tranše; prasátko na stránce OKR | **otevřené, spěchá** kvůli 18. 12. |
 | U-03-05 | DJ | Investiční strategie a železná rezerva | rozpracované, návrh dvou bran je, čísla v Q1 |
 | U-03-06 | DJ | Sada tasků pro time tracking, doplnit listopad | **otevřené,** nezaznělo |
@@ -202,7 +195,7 @@ Stav k 12. 12. podle výjezdu, hubu a repozitářů. Co je otevřené, jde do ka
 | U-10-08 | David | Prezentace na 18. 12.: poslat verzi s volnými slidy, zapracovat připomínky |
 | U-10-09 | DJ | Finanční review roku do prezentace |
 | U-10-10 | všichni | Připomínky k prezentaci a ke své části |
-| U-10-11 | David, DJ, Jirka | Dokončit 1:1 o úpravách od 1. 1., Richi je Jirkův; ověřit Milanových 85 a Davida Č. |
+| U-10-11 | David, DJ, Jirka | Dokončit 1:1 o úpravách od 1. 1., Richi je Jirkův; ověřit Milanovu fakturaci a Davida Č. |
 | U-10-12 | všichni | Připomínky k rozpočtu Operations (do 18. 12.) |
 | U-10-13 | všichni | Krátká porada k OKR (kapitola 9) |
 
