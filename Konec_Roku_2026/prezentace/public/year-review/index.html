@@ -197,6 +197,16 @@
 .yr-why-bars b { font: 900 40px Montserrat, sans-serif; margin-top: 16px; }
 .yr-why-bars em { font-style: normal; font-size: 24px; color: var(--muted); }
 
+/* 20 four branches, 21 minimum counts */
+.branches.four { grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.branches.four .b { display: flex; flex-direction: column; padding: 28px 28px 30px; }
+.branches.four .b h3 { font-size: 38px; }
+.branches.four .b p { font-size: 25px; flex: 1; }
+.branches.four .b .goal { font-size: 27px; line-height: 1.15; }
+.yr-c-rep { --k: #5fa8ff; }
+.yr-count .num { display: block; font-size: 130px; line-height: 0.95; color: var(--k); margin-bottom: 18px; }
+.yr-count .b h3 { font-size: 38px; }
+
 /* 23 reward layers: stacked, base widest */
 .yr-layers { display: grid; gap: 10px; margin-top: 50px; }
 .yr-layers > div { display: grid; grid-template-columns: 440px 1fr; align-items: center; gap: 40px; padding: 0 44px; height: 150px; border-radius: 16px; color: var(--navy); }
@@ -265,7 +275,7 @@
       <li class="hot"><b>30. 9.</b> vychází <b>Sector Defense</b></li>
     </ul></div>
     <div class="m"><h3>Q4</h3><ul>
-      <li><b>Strategie 2027</b>: tři větve, víc her, rychlejší výroba</li>
+      <li><b>Strategie 2027</b>: čtyři větve, víc her, rychlejší výroba</li>
       <li class="hot"><b>NoxEngine</b>: od experimentu ke GameJamu celé firmy</li>
       <li>Sector přihlášený do <b>České hry roku</b></li>
       <li><b>8. 12.</b> den přednášek, <b>9. až 17. 12.</b> GameJam</li>
@@ -632,14 +642,15 @@
 
 <!-- 20 -->
 <section class="slide" data-part="F" data-who="david">
-  <h2>2027: tři větve, jeden základ</h2>
-  <div class="branches">
+  <h2>2027: čtyři větve, jeden základ</h2>
+  <div class="branches four">
     <div class="b c-mf"><h3>MF-branch</h3><p>Ověřený recept na rychle splatnou hru. Gameplay neměníme, měníme témata.</p><span class="goal">reskiny</span></div>
-    <div class="b c-hex"><h3>Hexapolis</h3><p>PvP a&nbsp;City V2 nejdřív v&nbsp;původním Hexu. Z&nbsp;toho, co se osvědčí, postavíme Hexapolis 2.</p><span class="goal">obnova Hexu</span></div>
-    <div class="b c-str"><h3>Strategická větev</h3><p>Hry mezi Hexem a MF. Víc idle, větší rozhodnutí, PvP tam, kde sedí.</p><span class="goal">nové tituly</span></div>
+    <div class="b yr-c-rep"><h3>Republish</h3><p>Obnova portfolia: starší hry vylepšíme a&nbsp;vydáme znovu. Začíná Tank Arena, pak Age of Tanks a&nbsp;další.</p><span class="goal">rerelease a&nbsp;upgrade</span></div>
+    <div class="b c-hex"><h3>Spinoffs</h3><p>Vezmeme, co fungovalo, a&nbsp;uděláme to líp: Hexapolis s&nbsp;PvP a&nbsp;City&nbsp;V2 a&nbsp;naše merge hry.</p><span class="goal">Hexapolis a&nbsp;Mergers</span></div>
+    <div class="b c-str"><h3>Nové hry</h3><p>Strategie mezi Hexem a MF. Víc idle, větší rozhodnutí, PvP tam, kde sedí.</p><span class="goal">strategie</span></div>
   </div>
   <div class="base"><b>Pod všemi hrami</b><div class="pills"><span class="pill">City V2</span><span class="pill">SharedGameBackend</span><span class="pill">meta z&nbsp;Mecha Fortress</span><span class="pill">NoxEngine</span></div></div>
-  <aside class="notes">Celá strategie je ve wiki, kategorie Strategie. Hlavní obchodní důvod: dnes máme skoro jen hry pro jednoho hráče a nemonetizujeme ty, kteří chtějí soupeřit s&nbsp;ostatními. PvP a sociální vrstva to mění. Společný základ znamená, že věc uděláme jednou a&nbsp;dostanou ji všechny hry.</aside>
+  <aside class="notes">Čtyři větve: reskiny MF, obnova starších her, spinoffy toho, co už jednou fungovalo, a&nbsp;úplně nové strategie. Rozdíl mezi Republish a&nbsp;Spinoffs: Republish je stejná hra ve vylepšené podobě, spinoff je nová hra postavená na osvědčeném základu. U&nbsp;Hexu nejdřív ověříme PvP a&nbsp;City V2 v&nbsp;dnešní hře a&nbsp;z&nbsp;toho vznikne Hexapolis 2. Hlavní obchodní důvod: dnes máme skoro jen hry pro jednoho hráče a nemonetizujeme ty, kteří chtějí soupeřit s&nbsp;ostatními. PvP a sociální vrstva to mění. Společný základ znamená, že věc uděláme jednou a&nbsp;dostanou ji všechny hry.</aside>
 </section>
 
 <!-- 20b start of 2027 -->
@@ -658,8 +669,8 @@
     </ul></div>
     <div class="m"><h3>Od dubna<small>přidáváme v&nbsp;tom, co funguje</small></h3><ul>
       <li>další reskiny a&nbsp;nové hry</li>
-      <li>remaky <b>Age of Tanks a&nbsp;merge her</b></li>
-      <li>výroba <b>Hexapolis 2</b></li>
+      <li>republish <b>Age of Tanks</b> a&nbsp;dalších her</li>
+      <li>spinoffy: <b>Hexapolis 2 a&nbsp;merge hry</b></li>
     </ul></div>
   </div>
   <div class="lesson"><b>Konec března:</b> sedneme si nad daty a&nbsp;řekneme, který způsob výroby vydělává. Do něj dáme zbytek roku.</div>
@@ -668,13 +679,13 @@
 
 <!-- 21 -->
 <section class="slide" data-part="F" data-who="david">
-  <h2>Tři cesty k&nbsp;novým příjmům</h2>
-  <div class="branches" style="margin-top:70px">
-    <div class="b c-mf"><h3>Reskiny</h3><p>Ověřená hra v&nbsp;novém tématu. Témata vyberou CPI testy, ne naše chuť.</p><span class="goal">aspoň 3 za rok</span></div>
-    <div class="b c-str"><h3>Nové hry</h3><p>Nejlepší hry z&nbsp;GameJamu, idle strategie a&nbsp;prototypy, které projdou CPI testem.</p><span class="goal">aspoň 5 za rok</span></div>
-    <div class="b c-hex"><h3>Oživení starých her</h3><p>Tank Arena, Age of Tanks a&nbsp;merge hry na jedné technologii, zase s&nbsp;eventy a&nbsp;kampaněmi.</p><span class="goal">aspoň 5 za rok</span></div>
+  <h2>Kolik her chceme vydat</h2>
+  <div class="branches yr-count" style="margin-top:70px">
+    <div class="b c-mf"><b class="num">3+</b><h3>MF-branch</h3><p>Reskiny. Témata vyberou CPI testy, ne naše chuť.</p></div>
+    <div class="b c-hex"><b class="num">5+</b><h3>Republish a&nbsp;Spinoffs</h3><p>Starší hry a&nbsp;Mergers na jedné technologii, zase s&nbsp;eventy a&nbsp;kampaněmi. K&nbsp;tomu Hexapolis 2.</p></div>
+    <div class="b c-str"><b class="num">5+</b><h3>Nové hry</h3><p>Nejlepší hry z&nbsp;GameJamu, strategie a&nbsp;prototypy, které projdou CPI testem.</p></div>
   </div>
-  <div class="band" style="margin-top:80px"><span>Pravidla</span><span class="pill">nejdřív CPI test, pak výroba</span><span class="pill">hra se musí rychle začít vracet</span><span class="pill">vydáváme jen v&nbsp;naší kvalitě</span><span class="pill">co nefunguje, včas zastavíme</span></div>
+  <div class="band" style="margin-top:60px"><span>Pravidla</span><span class="pill">nejdřív CPI test, pak výroba</span><span class="pill">hra se musí rychle začít vracet</span><span class="pill">vydáváme jen v&nbsp;naší kvalitě</span><span class="pill">co nefunguje, včas zastavíme</span></div>
   <aside class="notes">Počty jsou minimum domluvené na poradě 10. 12., uděláme víc, když hry budou vydělávat. Za kvalitu ručí lidé: AI připraví koncept nebo verzi, člověk, který hře rozumí, rozhodne. Re-releasy starých her jsme na konci roku zastavili schválně, ať je neděláme dvakrát.</aside>
 </section>
 
@@ -699,7 +710,7 @@
       <div class="r" style="--k:#5fa8ff"><i></i><span><b>Red Command</b>pětina</span></div>
       <div class="r" style="--k:#3d82d9"><i></i><span><b>Sector Defense</b>pětina, když ho dotáhneme k&nbsp;zisku</span></div>
       <div class="r" style="--k:#2a64a8"><i></i><span><b>Starší portfolio</b>pětina, Mecha Fortress, Hexapolis, Tank Arena a&nbsp;další</span></div>
-      <div class="r new" style="--k:#00d2ff"><i></i><span><b>Nová produkce: dvě pětiny</b>reskiny MF, rereleasy, hry z&nbsp;jamu a&nbsp;idle strategie</span></div>
+      <div class="r new" style="--k:#00d2ff"><i></i><span><b>Nová produkce: dvě pětiny</b>MF-branch, Republish, Spinoffs a&nbsp;nové hry</span></div>
       <div class="lesson">Když se některé z&nbsp;dnešních her nebude dařit, <b>musí nové hry přinést i&nbsp;její díl.</b></div>
     </div>
   </div>
