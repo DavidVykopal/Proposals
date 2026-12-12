@@ -29,8 +29,8 @@
 .s.tune { background: rgba(255, 189, 74, 0.16); color: var(--amber); }
 
 /* 7 profit: before / after */
-.yr-flip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 90px; margin-top: 90px; }
-.yr-flip .c { display: grid; grid-template-rows: 250px 150px auto; position: relative; }
+.yr-flip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 90px; margin-top: 50px; }
+.yr-flip .c { display: grid; grid-template-rows: 330px 90px auto; position: relative; }
 .yr-flip .up { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 3px solid rgba(255,255,255,0.4); }
 .yr-flip .dn { display: flex; flex-direction: column; align-items: center; }
 .yr-flip i { display: block; width: 58%; }
@@ -38,11 +38,12 @@
 .yr-flip .dn i { background: var(--red); border-radius: 0 0 10px 10px; transform-origin: top; }
 .yr-flip .v { font: 900 72px/1 Montserrat, sans-serif; letter-spacing: -0.02em; margin-bottom: 16px; font-variant-numeric: tabular-nums; }
 .yr-flip .loss .v { color: #ff9b9b; }
-.yr-flip .zero .v { color: #fff; }
+.yr-flip .year .v { color: #fff; }
+.yr-flip .year .up i { background: #5fa8ff; }
 .yr-flip .win .v { color: var(--cyan); }
 .yr-flip .k { text-align: center; margin-top: 18px; font-size: 24px; color: var(--muted); line-height: 1.35; }
 .yr-flip .k b { display: block; color: #fff; font: 800 30px Montserrat, sans-serif; }
-.yr-flip .c + .c::before { content: '→'; position: absolute; left: -72px; top: 216px; font: 700 54px Montserrat, sans-serif; color: var(--faint); }
+.yr-flip .c + .c::before { content: '→'; position: absolute; left: -72px; top: 296px; font: 700 54px Montserrat, sans-serif; color: var(--faint); }
 
 /* 8 Red Command */
 .yr-rc { display: grid; grid-template-columns: 820px 1fr; gap: 70px; align-items: center; margin-top: 56px; }
@@ -130,9 +131,6 @@
 .yr-change { margin-top: 26px; font-size: 26px; line-height: 1.4; color: var(--muted); }
 .yr-change b { color: #fff; font-weight: 700; margin-right: 6px; }
 
-/* 7 profit: separate the H2 column so it does not read as a running balance */
-.yr-flip .c.win { border-left: 2px dashed var(--line); padding-left: 32px; }
-.yr-flip .c.win::before { display: none; }
 .yr-flip-msg { margin-top: 46px; font: 800 38px Montserrat, sans-serif; }
 
 /* 10 MF and Hex side by side */
@@ -335,23 +333,23 @@
   <div class="yr-flip">
     <div class="c loss">
       <div class="up"><span class="v">−$140k</span></div>
-      <div class="dn"><i class="grow-y" style="height:140px"></i></div>
+      <div class="dn"><i class="grow-y" style="height:77px"></i></div>
       <span class="k"><b>2024 a 2025</b>ztráta, kterou jsme si nesli</span>
     </div>
-    <div class="c zero">
-      <div class="up"><span class="v">$0</span></div>
+    <div class="c year">
+      <div class="up"><span class="v">+$398k</span><i class="grow-y" style="--i:1;height:219px"></i></div>
       <div class="dn"></div>
-      <span class="k"><b>během 2026</b>dorovnáno, cíl splněný</span>
+      <span class="k"><b>zisk 2026</b>1.&nbsp;1. až 9.&nbsp;12.</span>
     </div>
     <div class="c win">
-      <div class="up"><span class="v">+$176k</span><i class="grow-y" style="--i:2;height:176px"></i></div>
+      <div class="up"><span class="v">+$258k</span><i class="grow-y" style="--i:2;height:142px"></i></div>
       <div class="dn"></div>
-      <span class="k"><b>H2 2026: +$176k zisk</b>samostatně za 1.&nbsp;7. až 9.&nbsp;12.</span>
+      <span class="k"><b>zůstává po umoření ztráty</b>$398k minus $140k</span>
     </div>
   </div>
-  <p class="yr-flip-msg">Ztráta z&nbsp;let 2024 a 2025 smazaná.</p>
-  <p class="note" style="margin-top:14px">Zisk = revenue minus UA minus všechny náklady firmy (NoxHub). Zisk za celý rok po uzávěrce v&nbsp;lednu.</p>
-  <aside class="notes">Zisk firmy = revenue minus UA minus všechny náklady firmy, podle hubu. Ztrátu z&nbsp;let 2024 a 2025 jsme letos dorovnali a H2 je zatím 176 tisíc dolarů v&nbsp;plusu. První bonusová hranice H2 je $200k (bronz), chybí 24 tisíc a&nbsp;tři týdny prosince. Platba za Rise of a Nation ($39,7k, srpen) je v&nbsp;tom započtená. Pozor, na účtu to vypadá jinak: platby od sítí a&nbsp;partnerů chodí se zpožděním. Číslo potvrdí DJ.</aside>
+  <p class="yr-flip-msg">Ztráta je celá zaplacená a&nbsp;ještě nám zbylo $258k.</p>
+  <p class="note" style="margin-top:14px">Zisk = revenue minus UA minus všechny náklady firmy (NoxHub). Celý rok uzavřeme v&nbsp;lednu.</p>
+  <aside class="notes">Za rok 2026 jsme zatím vydělali 398 tisíc dolarů, po odečtení reklamy a&nbsp;všech nákladů firmy. Z&nbsp;toho jsme zaplatili ztrátu 140 tisíc z&nbsp;let 2024 a 2025 a&nbsp;zůstává 258 tisíc. Sedí to s&nbsp;odhadem DJ na celý rok (407 tisíc před umořením, 267 po něm). Platba za Rise of a Nation ($39,7k, srpen) je v&nbsp;tom započtená. Na účtu to vypadá jinak, platby od sítí a&nbsp;partnerů chodí se zpožděním. Samotné druhé pololetí je +$176k, to číslo je na slidu s&nbsp;cíli Q4 kvůli bonusové hranici. Číslo potvrdí DJ.</aside>
 </section>
 
 <!-- 7b finance DJ -->
