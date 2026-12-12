@@ -49,13 +49,13 @@
 
 ## 5. Příprava: program další porady
 
-**Na konci musí být rozhodnuto:** částky odměn vedení, rozpočty s minimem a maximem, plán B pro Red Command, bonus 2026 a co přesně řekneme v pátek 18. 12.
+**Na konci musí být rozhodnuto:** částky odměn vedení, rozpočty s minimem a maximem, plán B pro Red Command, počet her do konce června, bonus 2026 a co přesně řekneme v pátek 18. 12.
 
 | Blok | Výstup | Kdo přinese | Čas |
 |---|---|---|---|
 | **A · Odměny vedení** | fix a variabilní pro šest lidí | Jirka | 30 min |
 | **B · Rozpočty** | minimum a maximum za firmu | David, DJ, Kuba | 30 min |
-| **C · Red Command a plán B** | nový předpoklad, kde mezeru vykryjeme, test verzí | David, Kuba | 15 min |
+| **C · Red Command, plán B a deset her** | nový předpoklad, kde mezeru vykryjeme, cíl 10 her do konce června, první reskin v NoxEngine | David, Kuba | 25 min |
 | **D · Pátek 18. 12.** | bonus 2026, finanční review, kdo co říká | DJ, Jirka, David | 20 min |
 | **E · Nedořešené kroky a otázky** | projít kapitoly 10 a 11 | všichni | 15 min |
 
@@ -82,19 +82,20 @@ Mzdy doplníme po bloku A, pak u každého segmentu vyjde minimum (jen fixy) a m
 
 | Segment | Ostatní náklady | Hlavní změna |
 |---|---|---|
-| Řízení | 0,75 | Petr měsíčně; konference, dárky a koučink se ještě dopočítají |
+| Řízení | 0,94 | Petr 22 tis. měsíčně, konference 4 × 50 tis., vzdělávání 4 lidé × 50 tis. |
 | Produkce | 2,37 | bez playtestů, lokalizace a tryoutů, zařízení k Operations |
 | Operations | 4,70 | testovací zařízení od Produkce |
 | Marketing | 0,94 | rezerva z launchů a drobné licence se doplní |
-| **Firma** | **8,76** | |
+| **Firma** | **8,94** | |
 
+- **Řízení po položkách (tis. Kč ročně):** Petr 264, konference 200 (jedna za kvartál), vzdělávání vedení 200, výjezdy 100, reprezentace a dárky 50, porady 36, rezerva 85.
 - **OKR „náklady nejvýš 1,0 mil. USD“ neplatí.** Letos je průměr cca 88 tis. USD měsíčně (Jirkova poznámka v hubu), nový strop nastavíme, až budou mzdy.
 
 | # | K rozhodnutí | Návrh |
 |---|---|---|
 | B1 | Pravidlo min a max | schválit maximum, na kontrole sledovat skutečnost |
 | B2 | Rezerva na grafiky | jeden od začátku, druhý až po kontrole koncem března |
-| B3 | Strop UA a minimum launchů | 5 + 5 + 3 předem, nad to podle návratnosti do 30 dnů; Kuba ověří základ 29 mil. Kč |
+| B3 | Strop UA a minimum launchů | 5 + 5 + 3 předem (při schválení C1 víc), nad to podle návratnosti do 30 dnů; Kuba ověří základ 29 mil. Kč |
 | B4 | Jednotné schvalování | do 500 USD vedoucí segmentu, nad to Jirka |
 
 ## 8. Příprava: bloky C a D
@@ -109,6 +110,21 @@ Mzdy doplníme po bloku A, pak u každého segmentu vyjde minimum (jen fixy) a m
 
 - Jeden reskin vydaný do dubna dá konzervativně 72 tis. za rok. **Samotný výpadek Red Command jsou dva reskiny navíc.** Při cílovém výkonu titulů vychází plán i tak.
 - **K rozhodnutí:** plánovat nově s 30 tis.? Je cíl Sectoru „úroveň Red Command“ 50, nebo 30 tis.? Test verzí Red Command měl termín 14. 12.
+
+**Deset nových her do konce června** (návrh Davida po výjezdu). Minimum 5 nových titulů nestačí, potřebujeme zhruba dvojnásobek a mít ho hotový do konce Q2. Hry pak vydělávají celou druhou polovinu roku a my v ní připravujeme tituly pro 2028.
+
+- **Složení (návrh):** 6 reskinů a 4 nové hry v soft launchi do 30. 6., tedy horní hranice strategie verze 10. Hexapolis 2, remaky a republish jdou navíc.
+- **Nápad: už první reskin MF v NoxEngine,** ne v Unity. Bez NoxEngine tolik her neuděláme, takže ho musíme rozchodit tak jako tak. První reskin ho ověří na naší nejdůležitější hře.
+- **Hlavní tým** se mezitím věnuje vylepšení stávajících her a integraci SharedGameBackendu.
+- **Až se NoxEngine osvědčí,** jedeme naplno: reskiny, nové hry, republish a spinoffy.
+- **Riziko:** přijdeme o jistotu reskinu v Unity. Pojistka: rozhodnout 31. 1. po krocích 1 a 2, výroba měla v Unity začít až v únoru.
+- **Peníze:** soft launch stojí cca 0,29 mil. Kč, deset tedy 2,92 mil. V rozpočtu Marketingu je jich pět (1,46).
+
+| # | K rozhodnutí | Návrh |
+|---|---|---|
+| C1 | Cíl 10 nových her do 30. 6. místo minima 5 nových titulů | ano, počítají se reskiny i nové hry |
+| C2 | První reskin MF v NoxEngine | ano, s pojistkou Unity k 31. 1. |
+| C3 | UA na deset soft launchů a kapacita Marketingu | Kuba potvrdí cash flow a kalendář |
 
 **D · Pátek 18. 12.:** prezentace roku je hned na začátku. Po ní představení her z jamu (3 až 5 min na hru), 2 až 3 hodiny hraní a pak vyhodnocení ve vlastní prezentaci.
 
@@ -181,7 +197,7 @@ Stav k 12. 12. podle výjezdu, hubu a repozitářů. Co je otevřené, jde do ka
 | # | Kdo | Co |
 |---|---|---|
 | U-10-01 | Jirka | Přepočítat odměny vedení podle nového principu, s Pekem a Mirkem dohodnout částku při fixu a při plné variabilní |
-| U-10-02 | David | Dopočítat rozpočet Řízení (Petr, konference, dárky, koučink) a upravit rozpočet Produkce |
+| U-10-02 | David | Rozpočty Řízení a Produkce: návrh dopočítaný (kap. 7), zapsat do hubu a upravit tam roadmapu na deset her |
 | U-10-03 | Kuba | Upravit rozpočet Marketingu: minimum launchů, rezerva, licence, ověřit UA 29 mil. Kč |
 | U-10-04 | DJ | Doplnit do Operations testovací zařízení, spojit min a max za firmu |
 | U-10-05 | DJ, Jirka | Bonus 2026: částka, klíč a termíny dvou tranší |
