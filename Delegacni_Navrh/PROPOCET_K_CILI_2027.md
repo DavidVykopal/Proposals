@@ -1,6 +1,6 @@
 # Propočet k cíli 2027 · kolik co vydělá a jak se dostaneme na potřebný příspěvek
 
-> Stav 14. 12. 2026, podklad pro vedení. Vše v tis. USD příspěvku po UA za rok 2027, kurz 22 Kč/USD. Hra jde rovnou do globálu, v měsíci vydání nevydělává nic, další měsíc polovinu a pak naplno (náběh 1 až 1,5 měsíce). Od každé hry kromě republishe odečítáme náklad vydání 13 tis. (0,29 mil. Kč na rozjezd UA). Stávající hry a remaky jsou z plánu příspěvku, výkony nových her jsou předpoklady, ne data. Model: `propocet/model.js`, tabulky `node propocet/tabulky.js`. Stavebnice pro vlastní plán: dokument „Stavebnice cíle 2027“ v hubu (https://hub.noxgames.com/vedeni?tab=documentsStavebnice pro vlastní plán: dokument „Stavebnice cíle 2027“ v hubu.doc=8bfdc587-a2d8-4cb1-91bb-838c25d2e00b).
+> Stav 14. 12. 2026, podklad pro vedení. Vše v tis. USD příspěvku po UA za rok 2027, kurz 22 Kč/USD. Hra jde rovnou do globálu, v měsíci vydání nevydělává nic, další měsíc polovinu a pak naplno (náběh 1 až 1,5 měsíce). Od každé hry kromě republishe odečítáme náklad vydání 13 tis. (0,29 mil. Kč na rozjezd UA). Stávající hry a remaky jsou z plánu příspěvku, výkony nových her jsou předpoklady, ne data. Model: `propocet/model.js`, tabulky `node propocet/tabulky.js`. Stavebnice pro vlastní plán: dokument „Stavebnice cíle 2027“ v hubu (https://hub.noxgames.com/vedeni?tab=documents&doc=8bfdc587-a2d8-4cb1-91bb-838c25d2e00b).
 
 ## 1. Shrnutí
 
@@ -122,7 +122,7 @@ Proti rozpočtu po výjezdu (33,31 mil. Kč), mil. Kč ročně. Každá položka
 | B. Většina v Q1 | 41 % (−94) | 48 % (−20) | 55 % (+55) | 79 % (+299) |
 | C. Q1 + v Q2 navíc | 68 % (+222) | 74 % (+296) | 79 % (+370) | 93 % (+615) |
 
-- **Lehký balík** se dá schválit hned, nikoho nebolí a odpovídá zhruba jednomu republishi měsíčně celý rok.
+- **Lehký balík** se dá schválit hned, nikoho nebolí a dá zhruba tolik jako reskin vydaný v dubnu (77 tis. konzervativně).
 - **Střední balík** vrací náklady k 1,37 mil. USD. U11 je odhad, U12 a U13 patří do bloku A (mzdy).
 - **Velký balík** dává největší rozdíl a nic nestojí, když cíl splníme. Variabilní složky vedení a rady tří přestanou být náklad, který musíme vydělat předem, a vyplatí se z výsledku nad cílem. Vychází z dohody z výjezdu, že variabilní je v základu nula. Rozhoduje Jirka v bloku A.
 - **Na čem nešetřit:** AI kredity, Unity a nástroje a UA na vydání. To jsou páky rychlosti a počtu her.
