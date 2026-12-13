@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stavebnice cíle 2027</title>
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1c1a; --muted: #5d5a54; --line: #dedad2;
+  --accent: #1f5f8b; --accent-ink: #ffffff; --good: #1d6b3f; --bad: #a3322a; --chip: #eeebe4;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #151514; --panel: #1f1e1c; --ink: #ecebe7; --muted: #a8a49c; --line: #34322e;
+    --accent: #6fb0dd; --accent-ink: #0d1a24; --good: #6cc391; --bad: #f08a80; --chip: #2a2926; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 48px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+.lead { color: var(--muted); margin: 0 0 24px; max-width: 72ch; }
+h2 { font-size: 1.05rem; margin: 0 0 12px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+.panel + .panel { margin-top: 20px; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+button, select, input { font: inherit; color: inherit; }
+button { min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--chip); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+select, input[type=number] { min-height: 44px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+input[type=number] { width: 4.5rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+.rm { min-height: 44px; min-width: 44px; padding: 0; background: transparent; border-color: transparent; color: var(--muted); }
+.rm:hover { color: var(--bad); border-color: var(--line); }
+.rm svg { width: 18px; height: 18px; vertical-align: middle; }
+.add { margin-top: 12px; }
+.settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.settings label { display: grid; gap: 4px; font-size: 0.9rem; color: var(--muted); }
+.result { display: grid; gap: 2px; }
+.big { font-size: 2.6rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.sub { color: var(--muted); font-size: 0.95rem; }
+.pos { color: var(--good); } .neg { color: var(--bad); }
+.dist { position: relative; height: 34px; margin: 16px 0 6px; background: var(--chip); border-radius: 6px; overflow: hidden; }
+.dist .band { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 28%, transparent); }
+.dist .med { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+.dist .need { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); }
+.legend { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); }
+.note { color: var(--muted); font-size: 0.88rem; margin: 12px 0 0; max-width: 70ch; }
+.sum td { font-weight: 700; border-bottom: none; }
+.grid > div { min-width: 0; }
+.scroll { overflow-x: auto; }
+select { max-width: 100%; }
+@media (max-width: 600px) {
+  .settings { grid-template-columns: 1fr; }
+  .wrap { padding: 20px 12px 40px; }
+  .panel { padding: 14px 10px; }
+  th, td { padding: 6px 3px; }
+  #rows td:first-child select { width: 9.5rem; }
+  #rows td:nth-child(2) select { width: 4.2rem; }
+  input[type=number] { width: 3.2rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Stavebnice cíle 2027</h1>
+  <p class="lead">Poskládejte plán vydání a hned uvidíte, kolik dá v roce 2027, kolik chybí do potřebného příspěvku a jaká je šance na cíl. Tis. USD příspěvku po UA. Hra jde rovnou do globálu a vydělává po 1 až 1,5 měsíce. Výkony her jsou předpoklady, podrobnosti v dokumentu „Propočet k cíli 2027“.</p>
+  <div class="grid">
+    <div>
+      <section class="panel">
+        <h2>Plán vydání</h2>
+        <div class="presets" id="presets"></div>
+        <div class="scroll"><table>
+          <thead><tr><th>Krok</th><th>Měsíc vydání</th><th>Počet</th><th class="n">Konz.</th><th class="n">Cílově</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+          <tfoot><tr class="sum"><td colspan="3">Nové hry celkem (<span id="cnt"></span>)</td><td class="n" id="sk"></td><td class="n" id="sc"></td><td></td></tr></tfoot>
+        </table></div>
+        <button class="add" id="add">Přidat krok</button>
+      </section>
+      <section class="panel">
+        <h2>Předpoklady</h2>
+        <div class="settings">
+          <label>Red Command (náš podíl měsíčně)<select id="rc"><option value="30">30 tis., dnes</option><option value="42">42 tis., původní plán</option><option value="50">50 tis.</option></select></label>
+          <label>Sector Defense od dubna<select id="sector"><option value="50">50 tis., úroveň RC</option><option value="30">30 tis.</option><option value="15">15 tis., dnešek</option></select></label>
+          <label>Skluzy vydání<select id="slips"><option value="realne">realistické (40 % včas, NoxEngine 25 %)</option><option value="male">malé (60 % včas, NoxEngine 15 %)</option><option value="zadne">žádné, vše přesně</option></select></label>
+          <label>Provozní náklady<select id="costs"><option value="rozpocet">1,51 mil., rozpočet po výjezdu</option><option value="rovnice">1,2 mil., rovnice 2027</option></select></label>
+        </div>
+      </section>
+    </div>
+    <div>
+      <section class="panel result" aria-live="polite">
+        <h2>Šance na cíl</h2>
+        <div class="big" id="chance"></div>
+        <div class="sub" id="median"></div>
+        <div class="dist" id="dist"><div class="band" id="band"></div><div class="med" id="med"></div><div class="need" id="needl"></div></div>
+        <div class="legend"><span>špatný rok (P10) <b id="p10"></b></span><span>dobrý rok (P90) <b id="p90"></b></span></div>
+        <p class="note">Svislá čára je potřeba, modrý pruh je 80 % možných průběhů roku. 20 000 simulací: úroveň studia mezi konzervativní a cílovou, každá hra propadák, průměr, nebo úspěch, skluzy podle volby.</p>
+      </section>
+      <section class="panel">
+        <h2>Rozdíl k cíli</h2>
+        <table>
+          <thead><tr><th></th><th class="n">Konz.</th><th class="n">Cílově</th></tr></thead>
+          <tbody>
+            <tr><td>Stávající hry a remaky</td><td class="n" id="bk"></td><td class="n" id="bc"></td></tr>
+            <tr><td>Nové hry podle plánu</td><td class="n" id="nk"></td><td class="n" id="nc"></td></tr>
+            <tr><td>Celkem</td><td class="n" id="tk"></td><td class="n" id="tc"></td></tr>
+            <tr><td>Potřeba</td><td class="n" id="need1"></td><td class="n" id="need2"></td></tr>
+            <tr class="sum"><td>Rozdíl</td><td class="n" id="dk"></td><td class="n" id="dc"></td></tr>
+          </tbody>
+        </table>
+        <p class="note">Bez skluzů, každá hra přesně na konzervativním (reskin 12, nový titul 6, Hex 2 10, spinoff 8, republish 1,5 tis. měsíčně), nebo cílovém výkonu (24, 15, 22, 16, 3).</p>
+      </section>
+    </div>
+  </div>
+</div>
+<script>
+// Propočet k cíli 2027: jeden model pro dokument (node tabulky.js) i stavebnici (stavebnice.html).
+// Vše v tis. USD příspěvku po UA za rok 2027. Kurz 22 Kč/USD.
+// Hra jde rovnou do globálu: v měsíci vydání nic, další měsíc polovina, pak plný výkon (náběh 1 až 1,5 měsíce).
+// Od výsledku se odečítá náklad vydání (UA na rozjezd, cca 0,29 mil. Kč = 13 tis. USD), republish ho nemá.
+(function (root) {
+  const M = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  const step = (before, after, from) => M.reduce((s, m) => s + (m < from ? before : after), 0);
+
+  const COSTS = { rozpocet: 1514, rovnice: 1205 };        // 33,31 mil. Kč / 22; rovnice 1,0 + navýšení mezd 0,205
+  const need = (costs) => 1000 + costs + 250;             // EBITDA + náklady + podíly vedení a pool týmu
+
+  // Stávající hry a remaky (plan_prispevku_2027.py), konzervativně a na cílové úrovni.
+  // Red Command a Sector se volí zvlášť. Oživení stažených her je krok "republish", ne základ.
+  function base(level, rc, sector) {
+    const k = level === 'cil';
+    const sec = sector >= 35 ? [15, 25, 35].concat(Array(9).fill(sector)) : [15, 15, 15].concat(Array(9).fill(sector));
+    const rows = [
+      ['Red Command (náš podíl)', 12 * rc],
+      ['Sector Defense (od IV)', sec.reduce((a, b) => a + b, 0)],
+      ['Mecha Fortress', step(16, k ? 20 : 17.7, 3)],
+      ['Hexapolis (dnešní)', step(16.6, k ? 22 : 18, 2)],
+      ['Car Race a ostatní staré hry', 12 * (k ? 8 : 7) + 48],
+      ['Remake Tanks Arena', step(4.4, k ? 15 : 8, 3)],
+      ['Remaky AoT a merge her', step(2.7, k ? 8 : 5, 5) + step(11, k ? 22 : 16, 5)],
+    ];
+    return { rows, total: rows.reduce((s, r) => s + r[1], 0) };
+  }
+
+  // Ceník kroků: tis. USD měsíčně po náběhu, konzervativně / cílová úroveň (MF v létě 2026).
+  const KINDS = {
+    reskin: { name: 'Reskin MF', kons: 12, cil: 24, launch: 13 },
+    novy: { name: 'Nový titul', kons: 6, cil: 15, launch: 13 },
+    hex2: { name: 'Hexapolis 2', kons: 10, cil: 22, launch: 13 },
+    spinoff: { name: 'Spinoff (Hex idle, MF)', kons: 8, cil: 16, launch: 13 },
+    republish: { name: 'Republish staré hry', kons: 1.5, cil: 3, launch: 0 },
+  };
+
+  const months = (launch) => (launch >= 12 ? 0 : 0.5 + (12 - launch - 1)); // výdělečné měsíce v roce 2027
+  const value = (kind, launch, level) => {
+    const k = KINDS[kind];
+    return k[level] * months(launch) - k.launch;
+  };
+
+  // Plán = seznam {kind, month, count}
+  const planValue = (plan, level) => plan.reduce((s, p) => s + p.count * value(p.kind, p.month, level), 0);
+
+  // Monte Carlo: výsledek každé hry je násobek výkonu (propadák, průměr, hit), skluzy a riziko NoxEngine.
+  const SPREAD = {
+    default: [[0.25, 0.25], [0.5, 1], [0.25, 1.75]],
+    novy: [[0.5, 0.2], [0.35, 1], [0.15, 3.6]],
+  };
+  const SLIPS = {
+    realne: { dist: [[0.4, 0], [0.35, 1], [0.25, 2]], engine: 0.25 },
+    male: { dist: [[0.6, 0], [0.3, 1], [0.1, 2]], engine: 0.15 },
+    zadne: { dist: [[1, 0]], engine: 0 },
+  };
+  function rng(seed) { // mulberry32, stejný výsledek v node i v prohlížeči
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  const pick = (r, dist) => { let x = r(), acc = 0; for (const [p, v] of dist) { acc += p; if (x < acc) return v; } return dist[dist.length - 1][1]; };
+
+  function chance(o) {
+    const { plan, level, slips, rc, sector, costs, n = 20000, seed = 7 } = o;
+    // level 'mix': úroveň studia neznáme, každý běh si ji vylosuje rovnoměrně mezi konzervativní a cílovou (pro všechny hry stejně)
+    const r = rng(seed), target = need(costs), s = SLIPS[slips];
+    const bk = base('kons', rc, sector).total, bc = base('cil', rc, sector).total;
+    const rate = (k, u) => (level === 'mix' ? k.kons + u * (k.cil - k.kons) : k[level]);
+    const totals = [];
+    for (let i = 0; i < n; i++) {
+      const u = level === 'mix' ? r() : level === 'cil' ? 1 : 0;
+      const fail = r() < s.engine;
+      let t = (bk + u * (bc - bk)) * (0.9 + 0.2 * r());
+      for (const p of plan) for (let c = 0; c < p.count; c++) {
+        const k = KINDS[p.kind], mult = pick(r, SPREAD[p.kind] || SPREAD.default);
+        const launch = Math.min(12, p.month + pick(r, s.dist) + (fail ? 2 : 0));
+        t += rate(k, u) * mult * months(launch) - k.launch;
+      }
+      totals.push(t);
+    }
+    totals.sort((x, y) => x - y);
+    return { p: totals.filter((t) => t >= target).length / n, p10: totals[Math.floor(n / 10)], p50: totals[Math.floor(n / 2)], p90: totals[Math.floor(9 * n / 10)], need: target };
+  }
+
+  // Hotové skladby k porovnání
+  const PLANS = {
+    dnes: { name: 'A. Dnešní roadmapa (III až VI)', plan: [
+      { kind: 'reskin', month: 3, count: 1 }, { kind: 'reskin', month: 4, count: 1 }, { kind: 'reskin', month: 5, count: 1 },
+      { kind: 'novy', month: 3, count: 1 }, { kind: 'novy', month: 4, count: 2 }, { kind: 'novy', month: 5, count: 1 }, { kind: 'novy', month: 6, count: 2 },
+      { kind: 'hex2', month: 6, count: 1 }, { kind: 'republish', month: 7, count: 5 }] },
+    q1: { name: 'B. Většina v Q1 (II až V)', plan: [
+      { kind: 'reskin', month: 2, count: 1 }, { kind: 'reskin', month: 3, count: 2 },
+      { kind: 'novy', month: 2, count: 1 }, { kind: 'novy', month: 3, count: 2 }, { kind: 'novy', month: 4, count: 2 }, { kind: 'novy', month: 5, count: 1 },
+      { kind: 'hex2', month: 5, count: 1 }, { kind: 'republish', month: 3, count: 5 }] },
+    q1plus: { name: 'C. Q1 a v Q2 navíc 2 reskiny a 2 spinoffy', plan: [
+      { kind: 'reskin', month: 2, count: 1 }, { kind: 'reskin', month: 3, count: 2 }, { kind: 'reskin', month: 4, count: 1 }, { kind: 'reskin', month: 5, count: 1 },
+      { kind: 'novy', month: 2, count: 1 }, { kind: 'novy', month: 3, count: 2 }, { kind: 'novy', month: 4, count: 2 }, { kind: 'novy', month: 5, count: 1 },
+      { kind: 'spinoff', month: 4, count: 1 }, { kind: 'spinoff', month: 6, count: 1 },
+      { kind: 'hex2', month: 5, count: 1 }, { kind: 'republish', month: 3, count: 5 }, { kind: 'republish', month: 6, count: 5 }] },
+  };
+
+  const api = { M, COSTS, need, base, KINDS, months, value, planValue, chance, PLANS };
+  if (typeof module !== 'undefined') module.exports = api; else root.Propocet = api;
+})(this);
+
+</script>
+<script>
+(function () {
+  const P = window.Propocet;
+  const MN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+  const fmt = (x) => Math.round(x).toLocaleString('cs-CZ');
+  const sg = (x) => (x >= 0 ? '+' : '−') + fmt(Math.abs(x));
+  const $ = (id) => document.getElementById(id);
+  let plan = [], active = 'q1plus';
+
+  function presets() {
+    $('presets').innerHTML = '';
+    for (const [k, v] of Object.entries(P.PLANS)) {
+      const b = document.createElement('button');
+      b.textContent = v.name; b.className = k === active ? 'on' : '';
+      b.onclick = () => { active = k; plan = v.plan.map((p) => ({ ...p })); presets(); rows(); calc(); };
+      $('presets').appendChild(b);
+    }
+  }
+  function rows() {
+    const tb = $('rows'); tb.innerHTML = '';
+    plan.forEach((p, i) => {
+      const tr = document.createElement('tr');
+      const kind = `<select aria-label="Krok">${Object.entries(P.KINDS).map(([k, v]) => `<option value="${k}"${k === p.kind ? ' selected' : ''}>${v.name}</option>`).join('')}</select>`;
+      const mon = `<select aria-label="Měsíc vydání">${MN.map((m, j) => `<option value="${j + 1}"${j + 1 === p.month ? ' selected' : ''}>${m}</option>`).join('')}</select>`;
+      tr.innerHTML = `<td>${kind}</td><td>${mon}</td><td><input type="number" min="0" max="20" value="${p.count}" aria-label="Počet"></td><td class="n"></td><td class="n"></td>` +
+        `<td><button class="rm" aria-label="Odebrat krok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td>`;
+      const [s1, s2] = tr.querySelectorAll('select'), inp = tr.querySelector('input');
+      s1.onchange = () => { p.kind = s1.value; edited(); };
+      s2.onchange = () => { p.month = +s2.value; edited(); };
+      inp.oninput = () => { p.count = Math.max(0, Math.min(20, +inp.value || 0)); edited(); };
+      tr.querySelector('.rm').onclick = () => { plan.splice(i, 1); edited(); rows(); };
+      tb.appendChild(tr);
+    });
+  }
+  function edited() { active = null; presets(); calc(); }
+  let timer;
+  function calc() {
+    const rc = +$('rc').value, sector = +$('sector').value, costs = P.COSTS[$('costs').value], need = P.need(costs);
+    [...$('rows').children].forEach((tr, i) => {
+      const p = plan[i]; tr.children[3].textContent = fmt(p.count * P.value(p.kind, p.month, 'kons')); tr.children[4].textContent = fmt(p.count * P.value(p.kind, p.month, 'cil'));
+    });
+    const nk = P.planValue(plan, 'kons'), nc = P.planValue(plan, 'cil');
+    const bk = P.base('kons', rc, sector).total, bc = P.base('cil', rc, sector).total;
+    $('cnt').textContent = `${plan.filter((p) => p.kind !== 'republish').reduce((s, p) => s + p.count, 0)} her a ${plan.filter((p) => p.kind === 'republish').reduce((s, p) => s + p.count, 0)} republishů`;
+    $('sk').textContent = fmt(nk); $('sc').textContent = fmt(nc);
+    $('bk').textContent = fmt(bk); $('bc').textContent = fmt(bc); $('nk').textContent = fmt(nk); $('nc').textContent = fmt(nc);
+    $('tk').textContent = fmt(bk + nk); $('tc').textContent = fmt(bc + nc); $('need1').textContent = $('need2').textContent = fmt(need);
+    for (const [id, v] of [['dk', bk + nk - need], ['dc', bc + nc - need]]) { $(id).textContent = sg(v); $(id).className = 'n ' + (v >= 0 ? 'pos' : 'neg'); }
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const c = P.chance({ plan, level: 'mix', slips: $('slips').value, rc, sector, costs });
+      $('chance').textContent = Math.round(c.p * 100) + ' %';
+      $('median').innerHTML = `Medián proti potřebě <b class="${c.p50 >= c.need ? 'pos' : 'neg'}">${sg(c.p50 - c.need)}</b> tis. USD`;
+      $('p10').textContent = sg(c.p10 - c.need); $('p90').textContent = sg(c.p90 - c.need);
+      const lo = Math.min(c.p10, c.need) - 300, hi = Math.max(c.p90, c.need) + 300, x = (v) => ((v - lo) / (hi - lo)) * 100 + '%';
+      Object.assign($('band').style, { left: x(c.p10), width: `calc(${x(c.p90)} - ${x(c.p10)})` });
+      $('med').style.left = x(c.p50); $('needl').style.left = x(c.need);
+    }, 60);
+  }
+  $('add').onclick = () => { plan.push({ kind: 'reskin', month: 4, count: 1 }); edited(); rows(); calc(); };
+  for (const id of ['rc', 'sector', 'slips', 'costs']) $(id).onchange = calc;
+  plan = P.PLANS[active].plan.map((p) => ({ ...p }));
+  presets(); rows(); calc();
+})();
+</script>
+</body>
+</html>
