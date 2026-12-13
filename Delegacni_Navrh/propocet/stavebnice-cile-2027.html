@@ -54,7 +54,15 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 .legend { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); }
 .note { color: var(--muted); font-size: 0.88rem; margin: 12px 0 0; max-width: 70ch; }
 .sum td { font-weight: 700; border-bottom: none; }
+.savings { display: grid; gap: 2px; }
+.savings label { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 44px; padding: 4px 6px; border-radius: 8px; cursor: pointer; }
+.savings label:hover { background: var(--chip); }
+.savings input { width: 20px; height: 20px; accent-color: var(--accent); }
+.savings small { display: block; color: var(--muted); font-size: 0.82rem; }
+.savings .kc { white-space: nowrap; }
+.savings .grp { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin: 10px 0 2px; }
 .grid > div { min-width: 0; }
+@media (min-width: 861px) { .grid > div:last-child { position: sticky; top: 16px; } }
 .scroll { overflow-x: auto; }
 select { max-width: 100%; }
 @media (max-width: 600px) {
@@ -90,8 +98,13 @@ select { max-width: 100%; }
           <label>Red Command (náš podíl měsíčně)<select id="rc"><option value="30">30 tis., dnes</option><option value="42">42 tis., původní plán</option><option value="50">50 tis.</option></select></label>
           <label>Sector Defense od dubna<select id="sector"><option value="50">50 tis., úroveň RC</option><option value="30">30 tis.</option><option value="15">15 tis., dnešek</option></select></label>
           <label>Skluzy vydání<select id="slips"><option value="realne">realistické (40 % včas, NoxEngine 25 %)</option><option value="male">malé (60 % včas, NoxEngine 15 %)</option><option value="zadne">žádné, vše přesně</option></select></label>
-          <label>Provozní náklady<select id="costs"><option value="rozpocet">1,51 mil., rozpočet po výjezdu</option><option value="rovnice">1,2 mil., rovnice 2027</option></select></label>
         </div>
+      </section>
+      <section class="panel">
+        <h2>Úspory v rozpočtu</h2>
+        <div class="presets" id="packs"></div>
+        <div id="savings" class="savings"></div>
+        <p class="note" id="savesum"></p>
       </section>
     </div>
     <div>
@@ -111,7 +124,7 @@ select { max-width: 100%; }
             <tr><td>Stávající hry a remaky</td><td class="n" id="bk"></td><td class="n" id="bc"></td></tr>
             <tr><td>Nové hry podle plánu</td><td class="n" id="nk"></td><td class="n" id="nc"></td></tr>
             <tr><td>Celkem</td><td class="n" id="tk"></td><td class="n" id="tc"></td></tr>
-            <tr><td>Potřeba</td><td class="n" id="need1"></td><td class="n" id="need2"></td></tr>
+            <tr><td>Potřeba (po úsporách)</td><td class="n" id="need1"></td><td class="n" id="need2"></td></tr>
             <tr class="sum"><td>Rozdíl</td><td class="n" id="dk"></td><td class="n" id="dc"></td></tr>
           </tbody>
         </table>
@@ -222,7 +235,27 @@ select { max-width: 100%; }
       { kind: 'hex2', month: 5, count: 1 }, { kind: 'republish', month: 3, count: 5 }, { kind: 'republish', month: 6, count: 5 }] },
   };
 
-  const api = { M, COSTS, need, base, KINDS, months, value, planValue, chance, PLANS };
+  // Návrhy úspor provozních nákladů, mil. Kč ročně (rozpočet po výjezdu). Balík: 1 lehký, 2 střední, 3 velký.
+  const SAVINGS = [
+    { id: 'U1', seg: 'Řízení', pack: 1, kc: 0.18, name: 'Petr kvartálně místo měsíčně', how: '4 × 22 tis. místo 12 × 22 tis.' },
+    { id: 'U2', seg: 'Řízení', pack: 1, kc: 0.10, name: 'Konference vedení 2 ročně místo 4', how: '2 × 50 tis.' },
+    { id: 'U3', seg: 'Řízení', pack: 1, kc: 0.10, name: 'Vzdělávání vedení 25 tis. na člověka', how: 'místo 50 tis.' },
+    { id: 'U4', seg: 'Produkce', pack: 1, kc: 0.32, name: 'Druhý grafik jen při potřebě po kontrole v březnu', how: 'rozpočtovat jen prvního' },
+    { id: 'U5', seg: 'Produkce', pack: 1, kc: 0.19, name: 'Externí designéři a specialisté na polovinu', how: 'review u gate interně a s AI' },
+    { id: 'U6', seg: 'Produkce', pack: 1, kc: 0.06, name: 'Školení a konference Produkce na polovinu', how: '60 tis.' },
+    { id: 'U7', seg: 'Operations', pack: 1, kc: 0.17, name: 'Přechod na Mac a AI hub odložit podle výsledků', how: 'nákup až po pololetí, z výsledku' },
+    { id: 'U8', seg: 'Operations', pack: 1, kc: 0.11, name: 'Tým, wellbeing a R&D o 30 % méně', how: 'z 0,37' },
+    { id: 'U9', seg: 'Celek', pack: 1, kc: 0.40, name: 'Jedna centrální rezerva 5 % místo 10 % v každém segmentu', how: 'čerpání přes Jirku' },
+    { id: 'U10', seg: 'Operations', pack: 2, kc: 0.48, name: 'Externista pro coworking a podklady bez navýšení', how: 'dnešní rozsah' },
+    { id: 'U11', seg: 'Operations', pack: 2, kc: 0.30, name: 'Kanceláře: menší prostor nebo podnájem části', how: 'odhad 20 %, DJ prověří' },
+    { id: 'U12', seg: 'Produkce', pack: 2, kc: 0.48, name: 'Peko a Mirek fix 140 místo 160 tis.', how: 'jako v rovnici 2027' },
+    { id: 'U13', seg: 'Řízení', pack: 2, kc: 0.37, name: 'Nové fixy vedení až od dubna', how: 'Q1 na dnešních fixech, po kontrole' },
+    { id: 'U14', seg: 'Řízení a Produkce', pack: 3, kc: 5.38, name: 'Variabilní vedení a rady tří jen z výsledku nad cílem', how: 'vedení 2,86 a Peko s Mirkem 2,52; podle výjezdu je variabilní v základu nula' },
+  ];
+  const saved = (ids) => SAVINGS.filter((x) => ids.includes(x.id)).reduce((s, x) => s + x.kc, 0) * 1000 / 22; // tis. USD
+  const pack = (n) => SAVINGS.filter((x) => x.pack <= n).map((x) => x.id);
+
+  const api = { M, COSTS, need, SAVINGS, saved, pack, base, KINDS, months, value, planValue, chance, PLANS };
   if (typeof module !== 'undefined') module.exports = api; else root.Propocet = api;
 })(this);
 
@@ -234,7 +267,7 @@ select { max-width: 100%; }
   const fmt = (x) => Math.round(x).toLocaleString('cs-CZ');
   const sg = (x) => (x >= 0 ? '+' : '−') + fmt(Math.abs(x));
   const $ = (id) => document.getElementById(id);
-  let plan = [], active = 'q1plus';
+  let plan = [], active = 'q1plus', picked = [];
 
   function presets() {
     $('presets').innerHTML = '';
@@ -261,10 +294,33 @@ select { max-width: 100%; }
       tb.appendChild(tr);
     });
   }
+  const PACKS = [[0, 'Bez úspor'], [1, 'Lehký balík'], [2, 'Střední balík'], [3, 'Velký balík']];
+  const kc = (x) => x.toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function savings() {
+    $('packs').innerHTML = '';
+    for (const [n, name] of PACKS) {
+      const ids = n ? P.pack(n) : [], b = document.createElement('button');
+      b.textContent = name; b.className = ids.length === picked.length && ids.every((i) => picked.includes(i)) ? 'on' : '';
+      b.onclick = () => { picked = ids.slice(); savings(); calc(); };
+      $('packs').appendChild(b);
+    }
+    const box = $('savings'); box.innerHTML = '';
+    const groups = { 1: 'Lehký balík: bez zásahu do mezd', 2: 'Střední balík: provoz a fixy', 3: 'Velký balík: variabilní z výsledku nad cílem' };
+    let g = 0;
+    for (const x of P.SAVINGS) {
+      if (x.pack !== g) { g = x.pack; const d = document.createElement('div'); d.className = 'grp'; d.textContent = groups[g]; box.appendChild(d); }
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="checkbox"${picked.includes(x.id) ? ' checked' : ''}><span>${x.id} ${x.name}<small>${x.seg} · ${x.how}</small></span><span class="kc">${kc(x.kc)}</span>`;
+      l.querySelector('input').onchange = (e) => { picked = e.target.checked ? picked.concat(x.id) : picked.filter((i) => i !== x.id); savings(); calc(); };
+      box.appendChild(l);
+    }
+    const sum = P.SAVINGS.filter((x) => picked.includes(x.id)).reduce((t, x) => t + x.kc, 0);
+    $('savesum').textContent = `Vybráno ${kc(sum)} mil. Kč ročně, tedy ${fmt(P.saved(picked))} tis. USD. Provozní náklady ${kc((P.COSTS.rozpocet - P.saved(picked)) / 1000)} mil. USD místo 1,51.`;
+  }
   function edited() { active = null; presets(); calc(); }
   let timer;
   function calc() {
-    const rc = +$('rc').value, sector = +$('sector').value, costs = P.COSTS[$('costs').value], need = P.need(costs);
+    const rc = +$('rc').value, sector = +$('sector').value, costs = P.COSTS.rozpocet - P.saved(picked), need = P.need(costs);
     [...$('rows').children].forEach((tr, i) => {
       const p = plan[i]; tr.children[3].textContent = fmt(p.count * P.value(p.kind, p.month, 'kons')); tr.children[4].textContent = fmt(p.count * P.value(p.kind, p.month, 'cil'));
     });
@@ -287,9 +343,9 @@ select { max-width: 100%; }
     }, 60);
   }
   $('add').onclick = () => { plan.push({ kind: 'reskin', month: 4, count: 1 }); edited(); rows(); calc(); };
-  for (const id of ['rc', 'sector', 'slips', 'costs']) $(id).onchange = calc;
+  for (const id of ['rc', 'sector', 'slips']) $(id).onchange = calc;
   plan = P.PLANS[active].plan.map((p) => ({ ...p }));
-  presets(); rows(); calc();
+  presets(); rows(); savings(); calc();
 })();
 </script>
 </body>

@@ -99,6 +99,26 @@
       { kind: 'hex2', month: 5, count: 1 }, { kind: 'republish', month: 3, count: 5 }, { kind: 'republish', month: 6, count: 5 }] },
   };
 
-  const api = { M, COSTS, need, base, KINDS, months, value, planValue, chance, PLANS };
+  // Návrhy úspor provozních nákladů, mil. Kč ročně (rozpočet po výjezdu). Balík: 1 lehký, 2 střední, 3 velký.
+  const SAVINGS = [
+    { id: 'U1', seg: 'Řízení', pack: 1, kc: 0.18, name: 'Petr kvartálně místo měsíčně', how: '4 × 22 tis. místo 12 × 22 tis.' },
+    { id: 'U2', seg: 'Řízení', pack: 1, kc: 0.10, name: 'Konference vedení 2 ročně místo 4', how: '2 × 50 tis.' },
+    { id: 'U3', seg: 'Řízení', pack: 1, kc: 0.10, name: 'Vzdělávání vedení 25 tis. na člověka', how: 'místo 50 tis.' },
+    { id: 'U4', seg: 'Produkce', pack: 1, kc: 0.32, name: 'Druhý grafik jen při potřebě po kontrole v březnu', how: 'rozpočtovat jen prvního' },
+    { id: 'U5', seg: 'Produkce', pack: 1, kc: 0.19, name: 'Externí designéři a specialisté na polovinu', how: 'review u gate interně a s AI' },
+    { id: 'U6', seg: 'Produkce', pack: 1, kc: 0.06, name: 'Školení a konference Produkce na polovinu', how: '60 tis.' },
+    { id: 'U7', seg: 'Operations', pack: 1, kc: 0.17, name: 'Přechod na Mac a AI hub odložit podle výsledků', how: 'nákup až po pololetí, z výsledku' },
+    { id: 'U8', seg: 'Operations', pack: 1, kc: 0.11, name: 'Tým, wellbeing a R&D o 30 % méně', how: 'z 0,37' },
+    { id: 'U9', seg: 'Celek', pack: 1, kc: 0.40, name: 'Jedna centrální rezerva 5 % místo 10 % v každém segmentu', how: 'čerpání přes Jirku' },
+    { id: 'U10', seg: 'Operations', pack: 2, kc: 0.48, name: 'Externista pro coworking a podklady bez navýšení', how: 'dnešní rozsah' },
+    { id: 'U11', seg: 'Operations', pack: 2, kc: 0.30, name: 'Kanceláře: menší prostor nebo podnájem části', how: 'odhad 20 %, DJ prověří' },
+    { id: 'U12', seg: 'Produkce', pack: 2, kc: 0.48, name: 'Peko a Mirek fix 140 místo 160 tis.', how: 'jako v rovnici 2027' },
+    { id: 'U13', seg: 'Řízení', pack: 2, kc: 0.37, name: 'Nové fixy vedení až od dubna', how: 'Q1 na dnešních fixech, po kontrole' },
+    { id: 'U14', seg: 'Řízení a Produkce', pack: 3, kc: 5.38, name: 'Variabilní vedení a rady tří jen z výsledku nad cílem', how: 'vedení 2,86 a Peko s Mirkem 2,52; podle výjezdu je variabilní v základu nula' },
+  ];
+  const saved = (ids) => SAVINGS.filter((x) => ids.includes(x.id)).reduce((s, x) => s + x.kc, 0) * 1000 / 22; // tis. USD
+  const pack = (n) => SAVINGS.filter((x) => x.pack <= n).map((x) => x.id);
+
+  const api = { M, COSTS, need, SAVINGS, saved, pack, base, KINDS, months, value, planValue, chance, PLANS };
   if (typeof module !== 'undefined') module.exports = api; else root.Propocet = api;
 })(this);
