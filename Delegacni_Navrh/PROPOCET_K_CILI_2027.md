@@ -5,10 +5,10 @@
 ## 1. Shrnutí
 
 - **Potřebujeme 2,74 mil. USD** příspěvku po UA. Se stávajícími hrami a remaky máme konzervativně 1,75 mil., **na nové hry zbývá cca 1,0 mil.** Pozor: 1,75 je příspěvek her, které už běží, ne náklady. Náklady jsou 1,49 mil. USD stejně jako v rozpočtu.
-- **Tři scénáře, šance na cíl:** A dnešní roadmapa 24 %, B většina her v Q1 43 %, C Q1 a v Q2 navíc 2 reskiny a 2 spinoffy 70 %. **Minimum, na které cílíme, je 68 %** (DJ 14. 12.): splní ho jen C. B nedosáhne ani se středním balíkem úspor (57 %). Počítáno s Red Command 30 tis. měsíčně, Sectorem 50 tis. od dubna a realistickými skluzy.
+- **Tři scénáře, šance na cíl:** A dnešní roadmapa 24 %, B většina her v Q1 43 %, C Q1 a v Q2 navíc 2 reskiny a 2 spinoffy 70 %. **Minimum, na které cílíme, je 68 %** (DJ 14. 12.): splní ho jen C. B nedosáhne ani se zredukovaným rozpočtem (57 %). Počítáno s Red Command 30 tis. měsíčně, Sectorem 50 tis. od dubna a realistickými skluzy.
 - **Nejvíc rozhoduje kvalita her, ne jejich počet.** Na úrovni MF z léta vychází cíl i s dnešní roadmapou (+0,44 mil.). Konzervativně nevychází ani scénář C (−0,13 mil.).
 - **Každý měsíc dřív je zhruba 12 % výdělku hry v roce 2027.** Reskin vydaný v únoru dá 101 až 215 tis., v červnu 53 až 119 tis.
-- **Úspory jsou druhá páka (kap. 6).** Lehký balík bez zásahu do mezd ušetří 1,63 mil. Kč, střední 3,26 mil. Kč. Šance ve scénáři C tím roste ze 70 na 75 a 80 %. Variabilní složky mezd zůstávají, jsou páka na hodnocení individuálního výkonu.
+- **Úspory jsou druhá páka (kap. 6).** Zredukovaný rozpočet ze 14. 12. ušetří 3,10 mil. Kč (29,75 místo 32,85) a šance ve scénáři C roste ze 70 na 80 %. Variabilní složky mezd zůstávají, jsou páka na hodnocení individuálního výkonu.
 - **Jak porovnat udělat a ušetřit:** 1 mil. Kč úspory snižuje potřebu o 45 tis. USD. To je zhruba polovina reskinu vydaného v únoru při konzervativním výkonu.
 
 ## 2. Kolik potřebujeme a proč 2,74, ne 2,46
@@ -110,56 +110,46 @@ Losování má pevný seed, takže stejný plán dá vždy stejné číslo. Rozd
 | Celé na konzervativní úrovni | 0 | 1 | 8 |
 | Celé na cílové úrovni | 66 | 87 | 98 |
 
-## 6. Návrhy úspor
+## 6. Hlavní a zredukovaný rozpočet
 
-Proti rozpočtu po výjezdu (32,85 mil. Kč, položky v kap. 10 rozpočtu), mil. Kč ročně. Každá položka snižuje potřebu o svou částku: 1 mil. Kč je 45 tis. USD. Balíky se sčítají: střední obsahuje lehký. **Variabilní složky mezd neškrtáme.** Podíly ze zisku se nově vyplácí až od 50 % cíle, variabilní složka je proto hlavní páka vedení, jak ohodnotit individuální výkon během roku (rozhodnuto 14. 12.).
+Rozpočet má od 14. 12. dvě verze, obě po položkách v dokumentu „Rozpočet firmy 2027 po výjezdu 10. 12.“, kapitola 10. **Hlavní** je rozpočet po výjezdu, **zredukovaný** je rozhodnutí Davida po řádcích. Variabilní složky mezd se neškrtají: podíly ze zisku se vyplácí až od 50 % cíle a variabilní složka je hlavní páka vedení na hodnocení individuálního výkonu. 1 mil. Kč úspory snižuje potřebu o 45 tis. USD.
 
-| # | Návrh | Segment | Ušetří | Jak |
-|---|---|---|---|---|
-| **Lehký balík** | **bez zásahu do mezd** | | **1,63** | **74 tis. USD** |
-| U1 | Petr kvartálně místo měsíčně | Řízení | 0,18 | 4 × 22 tis. místo 12 × 22 tis. |
-| U2 | Konference vedení 2 ročně místo 4 | Řízení | 0,10 | 2 × 50 tis. |
-| U3 | Vzdělávání vedení 25 tis. na člověka | Řízení | 0,10 | místo 50 tis. |
-| U4 | Druhý grafik jen při potřebě po kontrole v březnu | Produkce | 0,32 | rozpočtovat jen prvního |
-| U5 | Externí designéři a specialisté na polovinu | Produkce | 0,19 | review u gate interně a s AI |
-| U6 | Školení a konference Produkce na polovinu | Produkce | 0,06 | 60 tis. |
-| U7 | Přechod na Mac a AI hub odložit podle výsledků | Operations | 0,17 | nákup až po pololetí, z výsledku |
-| U8 | Tým, wellbeing a R&D o 30 % méně | Operations | 0,11 | z 0,37 |
-| U9 | Jedna centrální rezerva 5 % místo 10 % v každém segmentu | celek | 0,40 | čerpání přes Jirku |
-| **Střední balík** | **lehký + provoz a fixy** | | **3,26** | **148 tis. USD** |
-| U10 | Externista pro coworking a podklady bez navýšení | Operations | 0,48 | dnešní rozsah |
-| U11 | Kanceláře: menší prostor nebo podnájem části | Operations | 0,30 | odhad 20 %, DJ prověří |
-| U12 | Peko a Mirek fix 140 místo 160 tis. | Produkce | 0,48 | jako v rovnici 2027 |
-| U13 | Nové fixy vedení až od dubna | Řízení | 0,37 | Q1 na dnešních fixech, po kontrole |
-
-**Šance na cíl podle balíku** (RC 30, Sector 50, realistické skluzy; v závorce medián proti potřebě, tis. USD):
-
-| Scénář | Bez úspor | Lehký | Střední |
+| Segment, mil. Kč | Hlavní | Zredukovaný | Co se škrtá |
 |---|---|---|---|
-| Náklady mil. USD / potřeba | 1,49 / 2,74 | 1,42 / 2,67 | 1,35 / 2,60 |
-| A. Dnešní roadmapa | 24 % (−273) | 30 % (−199) | 37 % (−124) |
-| B. Většina v Q1 | 43 % (−73) | 50 % (+1) | 57 % (+76) |
-| C. Q1 + v Q2 navíc | 70 % (+243) | 75 % (+317) | 80 % (+391) |
+| Řízení | 9,73 | 9,34 | konference, vzdělávání a výjezdy na polovinu, reprezentace a porady zrušit |
+| Produkce | 14,93 | 13,67 | rezerva na grafiky zrušit, Unity a Odin předběžně na polovinu, externisté, školení, jam a research na polovinu |
+| Operations | 4,70 | 3,30 | externista pro coworking zrušit (k potvrzení), wellbeing, Game Access a R&D na polovinu, testovací zařízení a nábor na čtvrtinu |
+| Marketing | 3,49 | 3,44 | jen rezerva |
+| **Celkem** | **32,85** | **29,75** | **úspora 3,10 mil. Kč (141 tis. USD)**, všechny rezervy 5 % místo 10 % |
 
-- **Lehký balík** se dá schválit hned, nikoho nebolí a dá zhruba tolik jako reskin vydaný v dubnu (77 tis. konzervativně).
-- **Střední balík** vrací náklady k 1,35 mil. USD. U11 je odhad, U12 a U13 patří do bloku A (mzdy).
-- **Na čem nešetřit:** AI kredity, Unity a nástroje a UA na vydání. To jsou páky rychlosti a počtu her.
+**Šance na cíl podle rozpočtu** (RC 30, Sector 50, realistické skluzy; v závorce medián proti potřebě, tis. USD):
+
+| Scénář | Hlavní | Zredukovaný | Zredukovaný + fixy z bloku A |
+|---|---|---|---|
+| Náklady mil. USD / potřeba | 1,49 / 2,74 | 1,35 / 2,60 | 1,31 / 2,56 |
+| A. Dnešní roadmapa | 24 % (−273) | 37 % (−132) | 40 % (−93) |
+| B. Většina v Q1 | 43 % (−73) | 57 % (+68) | 60 % (+107) |
+| C. Q1 + v Q2 navíc | 70 % (+243) | 80 % (+384) | 83 % (+423) |
+
+- **Fixy z bloku A** jsou navíc 0,85 mil. Kč: Peko a Mirek fix 140 místo 160 tis. (0,48) a nové fixy vedení až od dubna (0,37). Rozhoduje Jirka.
+- **K dořešení:** rozsah asistence Petra (pevná cena), Unity a Odin dopočítat podle potřebného počtu licencí, potvrdit zrušení externisty pro coworking (0,78, největší položka úspory), co obsahuje provozní software.
+- **Na čem nešetřit:** AI kredity a subscriptions, AI hub a přechod na Mac (mají se zaplatit úsporami) a UA na vydání. To jsou páky rychlosti a počtu her.
 
 ## 7. Co z toho plyne
 
-- **Minimum je šance 68 %** (DJ 14. 12.). Splní ho jen C (70 %). A ani B nestačí ani se středním balíkem úspor (37 a 57 %).
-- **Bezpečná cesta je C: 10 her do konce dubna a další 4 do června.** Šance 70 % a v polovině průběhů máme rezervu 0,24 mil. Výš ji zvedne už lehký balík úspor (75 %).
+- **Minimum je šance 68 %** (DJ 14. 12.). Splní ho jen C (70 %, se zredukovaným rozpočtem 80 %). A ani B nestačí ani se zredukovaným rozpočtem (37 a 57 %).
+- **Bezpečná cesta je C: 10 her do konce dubna a další 4 do června.** Šance 70 % a v polovině průběhů máme rezervu 0,24 mil. Zredukovaný rozpočet ji zvedne na 80 %.
 - **B je podmínka, ne bonus.** Únorová vydání znamenají výrobu od ledna souběžně s ověřením NoxEngine a první hru z jamu (známe ji 18. 12.) vydanou do konce února.
 - **Kvalita je hlavní páka:** posun od konzervativní k cílové úrovni dá víc než 4 hry navíc. Proto kill nebo scale po prvním měsíci a rychlé škálování toho, co funguje.
-- **Úspory jsou druhá páka:** střední balík přidá ke každému scénáři 10 až 14 bodů. Víc z úspor bez zásahu do variabilních složek nevytáhneme, zbytek musí dát hry.
+- **Úspory jsou druhá páka:** zredukovaný rozpočet přidá ke každému scénáři 10 až 14 bodů. Víc bez zásahu do variabilních složek nevytáhneme, zbytek musí dát hry.
 
 ## 8. Jak si postavit vlastní plán
 
-V kalkulačce v hubu (uložený HTML dokument „Kalkulačka cílů 2027“) se přidávají kroky z ceníku s měsícem a počtem. Hned ukáže výsledek konzervativně i cílově, rozdíl k potřebě a šanci podle stejného modelu. Přepínat jde Red Command, Sector a skluzy a zaškrtnout jednotlivé úspory U1 až U13 nebo celé balíky. Scénáře A, B a C jsou předvyplněné jako výchozí bod. Postup pro tým: vybrat, kolik her jsme schopni opravdu udělat, pak dozaškrtávat úspory, dokud šance nebude aspoň 68 % (minimum), lépe kolem 75 %. Úspory po položkách jsou v rozpočtu, kapitola 10.
+V kalkulačce v hubu (uložený HTML dokument „Kalkulačka cílů 2027“) se přidávají kroky z ceníku s měsícem a počtem. Hned ukáže výsledek konzervativně i cílově, rozdíl k potřebě a šanci podle stejného modelu. Přepínat jde Red Command, Sector a skluzy a přepnout hlavní, nebo zredukovaný rozpočet, případně odškrtnout jednotlivé řádky úspor. Scénáře A, B a C jsou předvyplněné jako výchozí bod. Postup pro tým: vybrat, kolik her jsme schopni opravdu udělat, pak zvolit rozpočet a hlídat, aby šance byla aspoň 68 % (minimum), lépe kolem 75 %. Obě verze rozpočtu po položkách jsou v rozpočtu, kapitola 10.
 
 | # | K rozhodnutí | Návrh |
 |---|---|---|
 | P1 | Kterou skladbu bereme jako plán roku | C jako minimum (70 %); B cíl nesplní ani s úsporami |
 | P2 | S jakým Red Command a Sectorem plánujeme | RC 30, Sector 50 od dubna |
-| P3 | Lehký balík úspor (U1 až U9) | ano, hned (C se dostane na 75 %) |
-| P4 | Střední balík (U10 až U13) | U10 a U11 prověří DJ, U12 a U13 v bloku A |
+| P3 | Zredukovaný rozpočet (úspora 3,10 mil. Kč) | ano, s dořešením R05, R15, R26, R35 a R37 (C se dostane na 80 %) |
+| P4 | Fixy z bloku A (Peko a Mirek 140, nové fixy vedení od dubna) | rozhoduje Jirka v bloku A |

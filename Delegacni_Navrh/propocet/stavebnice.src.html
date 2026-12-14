@@ -108,7 +108,7 @@ select { max-width: 100%; }
         </div>
       </section>
       <section class="panel">
-        <h2>Úspory v rozpočtu</h2>
+        <h2>Rozpočet: hlavní, nebo zredukovaný</h2>
         <div class="presets" id="packs"></div>
         <div id="savings" class="savings"></div>
         <p class="note" id="savesum"></p>
@@ -164,7 +164,7 @@ select { max-width: 100%; }
         <tr><td>Republish</td><td class="n">1,5 / 3</td><td>odhad z dnešních výnosů starých her</td></tr>
         <tr><td>Náklad vydání</td><td class="n">13</td><td>0,29 mil. Kč na rozjezd UA podle rozpočtu Marketingu</td></tr>
         <tr><td>Rozptyl a skluzy</td><td class="n">viz výše</td><td>odhad vedení, ne data; do konce března nahradíme skutečností z prvních vydání</td></tr>
-        <tr><td>Úspory U1 až U13</td><td class="n">mil. Kč</td><td>rozpočet po výjezdu, položky v kapitole 10 dokumentu „Rozpočet firmy 2027 po výjezdu 10. 12.“</td></tr>
+        <tr><td>Úspory po řádcích</td><td class="n">mil. Kč</td><td>rozpočet po výjezdu, položky v kapitole 10 dokumentu „Rozpočet firmy 2027 po výjezdu 10. 12.“</td></tr>
       </tbody>
     </table></div>
     <p class="note">Částky jsou tis. USD měsíčně po náběhu. Kurz 22 Kč za USD.</p>
@@ -207,7 +207,7 @@ select { max-width: 100%; }
       tb.appendChild(tr);
     });
   }
-  const PACKS = [[0, 'Bez úspor'], [1, 'Lehký balík'], [2, 'Střední balík']];
+  const PACKS = [[0, 'Hlavní rozpočet'], [1, 'Zredukovaný rozpočet'], [2, 'Zredukovaný + fixy z bloku A']];
   const kc = (x) => x.toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   function savings() {
     $('packs').innerHTML = '';
@@ -218,7 +218,7 @@ select { max-width: 100%; }
       $('packs').appendChild(b);
     }
     const box = $('savings'); box.innerHTML = '';
-    const groups = { 1: 'Lehký balík: bez zásahu do mezd', 2: 'Střední balík: provoz a fixy' };
+    const groups = { 1: 'Zredukovaný rozpočet 14. 12. (řádky z rozpočtu, kap. 10)', 2: 'Navíc fixy z bloku A, rozhoduje Jirka' };
     let g = 0;
     for (const x of P.SAVINGS) {
       if (x.pack !== g) { g = x.pack; const d = document.createElement('div'); d.className = 'grp'; d.textContent = groups[g]; box.appendChild(d); }

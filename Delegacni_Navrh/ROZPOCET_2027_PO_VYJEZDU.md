@@ -23,7 +23,7 @@
 
 - **Mimo celek:** podíly vedení a pool týmu (z výsledku, kap. 3), UA a testování (kap. 7), letní výjezd týmu 0,09 (jen při plnění plánu), železná rezerva (alokace, ne náklad), bonus 2026 vyplácený v roce 2027, holding a struktura.
 - **Minimum a maximum:** po bloku A vyjde u každého segmentu minimum (jen fixy) a maximum (plná variabilní).
-- **Položkový rozpočet ke škrtání** je v kapitole 10: všech 43 položek v jedné tabulce s návrhy úspor U1 až U13.
+- **Zredukovaný rozpočet** (rozhodnutí po řádcích 14. 12.): 29,75 mil. Kč, cca 1,35 mil. USD, o 3,10 mil. Kč méně. Šance ve scénáři C roste ze 70 na 80 %. Obě verze po položkách jsou v kapitole 10.
 
 ## 3. Řízení: rozpočet vedení
 
@@ -142,57 +142,67 @@ Beze změny proti 10. 12., **3,49:** tým 2,55 (fix 2,21 a variabilní až 0,33)
 | D5 | UA na vydání nových her | 2,92 na deset her (4,06 při scénáři C) a 0,12 na republishe, uvolňovat po vydáních |
 | D6 | Termíny | finální návrhy do 19. 12., schválení do 15. 1., evidence v hubu od ledna, čtvrtletní kontrola, první koncem března |
 
-## 10. Položkový rozpočet ke škrtání
+## 10. Hlavní a zredukovaný rozpočet po položkách
 
-Všechny provozní náklady 2027 po položkách, v tis. Kč ročně, mzdy při 100 % plnění. Součet sedí na 32 854 (kap. 2). Sloupec „Návrh úspory“ odkazuje na balíky U1 až U13 z Propočtu k cíli (kap. 6), sloupec „Rozhodnutí“ je prázdný pro poradu: ponechat, snížit na, nebo škrtnout. Každý 1 mil. Kč úspory snižuje potřebný příspěvek o 45 tis. USD.
+Dvě verze provozních nákladů 2027 v tis. Kč ročně, mzdy při 100 % plnění. **Hlavní** je rozpočet po výjezdu (kap. 2). **Zredukovaný** je rozhodnutí Davida po řádcích ze 14. 12.: variabilní složky mezd se neškrtají (podíly se vyplácí až od 50 % cíle a variabilní je páka na hodnocení individuálního výkonu), rezervy segmentů jsou 5 % místo 10 %. Každý 1 mil. Kč úspory snižuje potřebný příspěvek o 45 tis. USD.
 
-| # | Segment | Položka | Ročně | Druh | Návrh úspory | Rozhodnutí |
-| --- | --- | --- | --- | --- | --- | --- |
-| R01 | Řízení | Mzda Jirka (fix 160 + variabilní 68) | 2 736 | mzda | U13 | |
-| R02 | Řízení | Mzda David (120 + 65) | 2 220 | mzda | U13 | |
-| R03 | Řízení | Mzda DJ (110 + 55) | 1 980 | mzda | U13 | |
-| R04 | Řízení | Mzda Kuba (105 + 50) | 1 860 | mzda | U13 | |
-| R05 | Řízení | Petr, facilitace a konzultace | 264 | provoz | U1: −176 (kvartálně) | |
-| R06 | Řízení | Konference vedení | 200 | provoz | U2: −100 (2 ročně) | |
-| R07 | Řízení | Vzdělávání vedení | 200 | provoz | U3: −100 (25 tis. na člověka) | |
-| R08 | Řízení | Výjezdní zasedání | 100 | provoz | | |
-| R09 | Řízení | Reprezentace a dárky | 50 | provoz | | |
-| R10 | Řízení | Porady vedení | 36 | provoz | | |
-| R11 | Řízení | Rezerva 10 % | 85 | rezerva | U9 | |
-| R12 | Produkce | Mzdy týmu Produkce (včetně celého Akima a Hutise) | 6 340 | mzda | konečné | |
-| R13 | Produkce | Mzdy Peko a Mirek (2 × 160 + 105) | 6 360 | mzda | U12: −480 | |
-| R14 | Produkce | Rezerva na 1 až 2 grafiky | 630 | provoz | U4: −315 (jen první) | |
-| R15 | Produkce | Unity a Odin | 350 | provoz | nešetřit | |
-| R16 | Produkce | AI kredity nad rámec subscription | 323 | provoz | nešetřit | |
-| R17 | Produkce | Externí designéři | 209 | provoz | U5: polovina | |
-| R18 | Produkce | Externí specialisté | 176 | provoz | U5: polovina | |
-| R19 | Produkce | Školení a konference | 120 | provoz | U6: −60 | |
-| R20 | Produkce | Nákup assetů | 79 | provoz | | |
-| R21 | Produkce | Provoz SGB a NoxEngine | 53 | provoz | | |
-| R22 | Produkce | Interní jamy | 50 | provoz | | |
-| R23 | Produkce | Research a reference | 40 | provoz | | |
-| R24 | Produkce | Rezerva 10 % | 203 | rezerva | U9 | |
-| R25 | Operations | Kanceláře Divadlo | 1 610 | provoz | U11: −300 (odhad, DJ) | |
-| R26 | Operations | Externista pro coworking a podklady | 780 | provoz | U10: −480 (bez navýšení) | |
-| R27 | Operations | Subscriptions a AI | 550 | provoz | | |
-| R28 | Operations | Účetnictví, daně a právo | 400 | provoz | | |
-| R29 | Operations | Podíl mezd Akima a Hutise | 0 | mzda | vyřešeno: platí celé Produkce v R12 (dřív 330) | |
-| R30 | Operations | Tým a wellbeing | 250 | provoz | U8: −30 % | |
-| R31 | Operations | Přechod na Mac a AI hub | 170 | provoz | U7: odložit | |
-| R32 | Operations | Vzdělávání a Game Access | 150 | provoz | | |
-| R33 | Operations | R&D | 120 | provoz | U8: −30 % | |
-| R34 | Operations | Testovací zařízení | 100 | provoz | | |
-| R35 | Operations | Provozní software | 100 | provoz | | |
-| R36 | Operations | Banka | 20 | provoz | | |
-| R37 | Operations | HR a nábor | 20 | provoz | | |
-| R38 | Operations | Rezerva | 430 | rezerva | U9 | |
-| R39 | Marketing | Tým Marketingu (fix 2,21 + variabilní až 0,33) | 2 550 | mzda | | |
-| R40 | Marketing | Singular | 530 | provoz | | |
-| R41 | Marketing | AppMagic | 190 | provoz | | |
-| R42 | Marketing | AI kredity na kreativy | 130 | provoz | nešetřit | |
-| R43 | Marketing | Rezerva 10 % | 90 | rezerva | U9 | |
-| | | **Celkem** | **32 854** | | | |
+| Segment | Hlavní | Zredukovaný | Úspora |
+| --- | --- | --- | --- |
+| Řízení | 9 731 | 9 336 | 395 |
+| Produkce | 14 933 | 13 674 | 1 259 |
+| Operations | 4 700 | 3 297 | 1 403 |
+| Marketing | 3 490 | 3 443 | 47 |
+| **Celkem** | **32 854** | **29 750** | **3 104** |
+| **v mil. USD** | **1,49** | **1,35** | **141 tis.** |
 
-- **Po druzích:** mzdy 24 046 (z toho vedení 8 796, Peko a Mirek 6 360), provoz 8 000, rezervy 808. Mzdy jsou tři čtvrtiny nákladů. Variabilní složky ale neškrtáme: podíly se vyplácí až od 50 % cíle a variabilní je páka na hodnocení individuálního výkonu. U mezd jsou ve hře jen fixy (U12, U13).
-- **Mimo provozní náklady** (neškrtá se tady, ale ovlivňuje cash flow): UA portfolia 29 040, CPI testy 240, vydání nových her 2 920 při deseti (4 060 při scénáři C), republishe 120, letní výjezd 90 (jen při plnění), podíly vedení 4 480 a pool týmu 1 120 (jen z výsledku), bonus 2026.
-- **Jak s tabulkou pracovat:** projít řádek po řádku, do „Rozhodnutí“ zapsat novou částku, součet úspor přepsat do Kalkulačky cílů (sekce Úspory) a podívat se, jak se změní šance.
+- **Potřebný příspěvek:** hlavní 2,74 mil. USD, zredukovaný 2,60. Šance na cíl (A / B / C): hlavní 24 / 43 / 70 %, zredukovaný 37 / 57 / 80 %, zredukovaný s fixy z bloku A (Peko a Mirek 140, nové fixy vedení od dubna, dalších 0,85 mil. Kč) 40 / 60 / 83 %. Detail v Propočtu k cíli, kap. 6.
+- **K dořešení na poradě:** R05 (rozsah asistence Petra), R15 (Unity a Odin dopočítat), R26 (externista, potvrdit zrušení), R35 (co je provozní software), R37 (potvrdit, že „vyhledávání“ je nábor).
+
+| # | Segment | Položka | Hlavní | Zredukovaný | Poznámka |
+| --- | --- | --- | --- | --- | --- |
+| R01 | Řízení | Mzda Jirka (fix 160 + variabilní 68) | 2 736 | 2 736 | mzdy vedení si nastaví vedení v bloku A |
+| R02 | Řízení | Mzda David (120 + 65) | 2 220 | 2 220 |  |
+| R03 | Řízení | Mzda DJ (110 + 55) | 1 980 | 1 980 |  |
+| R04 | Řízení | Mzda Kuba (105 + 50) | 1 860 | 1 860 |  |
+| R05 | Řízení | Petr, facilitace a konzultace | 264 | 264 | pevná cena; **na poradu:** omezit rozsah asistence? |
+| R06 | Řízení | Konference vedení | 200 | 100 | na polovinu |
+| R07 | Řízení | Vzdělávání vedení | 200 | 100 | na polovinu |
+| R08 | Řízení | Výjezdní zasedání | 100 | 50 | na polovinu, celé se stejně nevyužije |
+| R09 | Řízení | Reprezentace a dárky | 50 | 0 | škrtnout |
+| R10 | Řízení | Porady vedení | 36 | 0 | škrtnout, takové náklady nemáme |
+| R11 | Řízení | Rezerva | 85 | 26 | 5 % z ne-mzdových |
+| R12 | Produkce | Mzdy týmu Produkce (včetně celého Akima a Hutise) | 6 340 | 6 340 | konečné |
+| R13 | Produkce | Mzdy Peko a Mirek (2 × 160 + 105) | 6 360 | 6 360 | po potvrzení Jirkou |
+| R14 | Produkce | Rezerva na 1 až 2 grafiky | 630 | 0 | zrušit; grafika navíc až z lepšího výsledku, když nestíháme |
+| R15 | Produkce | Unity a Odin | 350 | 175 | **předběžně** na polovinu, dopočítat podle potřebného počtu licencí a hráčů |
+| R16 | Produkce | AI kredity nad rámec subscription | 323 | 323 |  |
+| R17 | Produkce | Externí designéři | 209 | 105 | na polovinu |
+| R18 | Produkce | Externí specialisté | 176 | 88 | na polovinu |
+| R19 | Produkce | Školení a konference | 120 | 60 | na polovinu |
+| R20 | Produkce | Nákup assetů | 79 | 79 |  |
+| R21 | Produkce | Provoz SGB a NoxEngine | 53 | 53 |  |
+| R22 | Produkce | Interní jamy | 50 | 25 | jen jeden |
+| R23 | Produkce | Research a reference | 40 | 20 | na polovinu |
+| R24 | Produkce | Rezerva | 203 | 46 | 5 % z ne-mzdových |
+| R25 | Operations | Kanceláře Divadlo | 1 610 | 1 610 | neovlivníme |
+| R26 | Operations | Externista pro coworking a podklady | 780 | 0 | **k potvrzení:** návrh „nebude vůbec“ |
+| R27 | Operations | Subscriptions a AI | 550 | 550 | nesnižovat, spíš poroste; letos už ušetřeno |
+| R28 | Operations | Účetnictví, daně a právo | 400 | 400 |  |
+| R29 | Operations | Podíl mezd Akima a Hutise | 0 | 0 | platí celé Produkce v R12 |
+| R30 | Operations | Tým a wellbeing | 250 | 125 | na polovinu |
+| R31 | Operations | Přechod na Mac a AI hub | 170 | 170 | nešetřit, má se zaplatit úsporami |
+| R32 | Operations | Vzdělávání a Game Access | 150 | 75 | na polovinu |
+| R33 | Operations | R&D | 120 | 60 | na polovinu |
+| R34 | Operations | Testovací zařízení | 100 | 25 | na čtvrtinu |
+| R35 | Operations | Provozní software | 100 | 100 | **DJ vysvětlí,** co obsahuje, projít s R27 |
+| R36 | Operations | Banka | 20 | 20 |  |
+| R37 | Operations | HR a nábor | 20 | 5 | na čtvrtinu (**k potvrzení,** v diktátu „vyhledávání“) |
+| R38 | Operations | Rezerva | 430 | 157 | 5 % z ne-mzdových |
+| R39 | Marketing | Tým Marketingu (fix 2,21 + variabilní až 0,33) | 2 550 | 2 550 | neovlivníme |
+| R40 | Marketing | Singular | 530 | 530 |  |
+| R41 | Marketing | AppMagic | 190 | 190 | beze změny |
+| R42 | Marketing | AI kredity na kreativy | 130 | 130 |  |
+| R43 | Marketing | Rezerva | 90 | 43 | 5 % z ne-mzdových |
+| | | **Celkem** | **32 854** | **29 750** | |
+
+- **Mimo provozní náklady** (ovlivňuje cash flow, ne tuto tabulku): UA portfolia 29 040, CPI testy 240, vydání nových her 2 920 při deseti (4 060 při scénáři C), republishe 120, letní výjezd 90 (jen při plnění), podíly vedení 4 480 a pool týmu 1 120 (jen z výsledku), bonus 2026.

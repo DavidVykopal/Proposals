@@ -108,7 +108,7 @@ select { max-width: 100%; }
         </div>
       </section>
       <section class="panel">
-        <h2>Úspory v rozpočtu</h2>
+        <h2>Rozpočet: hlavní, nebo zredukovaný</h2>
         <div class="presets" id="packs"></div>
         <div id="savings" class="savings"></div>
         <p class="note" id="savesum"></p>
@@ -164,7 +164,7 @@ select { max-width: 100%; }
         <tr><td>Republish</td><td class="n">1,5 / 3</td><td>odhad z dnešních výnosů starých her</td></tr>
         <tr><td>Náklad vydání</td><td class="n">13</td><td>0,29 mil. Kč na rozjezd UA podle rozpočtu Marketingu</td></tr>
         <tr><td>Rozptyl a skluzy</td><td class="n">viz výše</td><td>odhad vedení, ne data; do konce března nahradíme skutečností z prvních vydání</td></tr>
-        <tr><td>Úspory U1 až U13</td><td class="n">mil. Kč</td><td>rozpočet po výjezdu, položky v kapitole 10 dokumentu „Rozpočet firmy 2027 po výjezdu 10. 12.“</td></tr>
+        <tr><td>Úspory po řádcích</td><td class="n">mil. Kč</td><td>rozpočet po výjezdu, položky v kapitole 10 dokumentu „Rozpočet firmy 2027 po výjezdu 10. 12.“</td></tr>
       </tbody>
     </table></div>
     <p class="note">Částky jsou tis. USD měsíčně po náběhu. Kurz 22 Kč za USD.</p>
@@ -272,21 +272,30 @@ select { max-width: 100%; }
       { kind: 'hex2', month: 5, count: 1 }, { kind: 'republish', month: 3, count: 5 }, { kind: 'republish', month: 6, count: 5 }] },
   };
 
-  // Návrhy úspor provozních nákladů, mil. Kč ročně (rozpočet po výjezdu). Balík: 1 lehký, 2 střední. Variabilní složky mezd se neškrtají (páka na individuální výkon, rozhodnuto 14. 12.).
+  // Zredukovaný rozpočet 14. 12. (rozhodnutí Davida po řádcích, rozpočet kap. 10), úspora v mil. Kč ročně.
+  // pack 1 = zredukovaný rozpočet, pack 2 = navíc fixy z bloku A (rozhoduje Jirka). Variabilní složky mezd se neškrtají.
   const SAVINGS = [
-    { id: 'U1', seg: 'Řízení', pack: 1, kc: 0.18, name: 'Petr kvartálně místo měsíčně', how: '4 × 22 tis. místo 12 × 22 tis.' },
-    { id: 'U2', seg: 'Řízení', pack: 1, kc: 0.10, name: 'Konference vedení 2 ročně místo 4', how: '2 × 50 tis.' },
-    { id: 'U3', seg: 'Řízení', pack: 1, kc: 0.10, name: 'Vzdělávání vedení 25 tis. na člověka', how: 'místo 50 tis.' },
-    { id: 'U4', seg: 'Produkce', pack: 1, kc: 0.32, name: 'Druhý grafik jen při potřebě po kontrole v březnu', how: 'rozpočtovat jen prvního' },
-    { id: 'U5', seg: 'Produkce', pack: 1, kc: 0.19, name: 'Externí designéři a specialisté na polovinu', how: 'review u gate interně a s AI' },
-    { id: 'U6', seg: 'Produkce', pack: 1, kc: 0.06, name: 'Školení a konference Produkce na polovinu', how: '60 tis.' },
-    { id: 'U7', seg: 'Operations', pack: 1, kc: 0.17, name: 'Přechod na Mac a AI hub odložit podle výsledků', how: 'nákup až po pololetí, z výsledku' },
-    { id: 'U8', seg: 'Operations', pack: 1, kc: 0.11, name: 'Tým, wellbeing a R&D o 30 % méně', how: 'z 0,37' },
-    { id: 'U9', seg: 'Celek', pack: 1, kc: 0.40, name: 'Jedna centrální rezerva 5 % místo 10 % v každém segmentu', how: 'čerpání přes Jirku' },
-    { id: 'U10', seg: 'Operations', pack: 2, kc: 0.48, name: 'Externista pro coworking a podklady bez navýšení', how: 'dnešní rozsah' },
-    { id: 'U11', seg: 'Operations', pack: 2, kc: 0.30, name: 'Kanceláře: menší prostor nebo podnájem části', how: 'odhad 20 %, DJ prověří' },
-    { id: 'U12', seg: 'Produkce', pack: 2, kc: 0.48, name: 'Peko a Mirek fix 140 místo 160 tis.', how: 'jako v rovnici 2027' },
-    { id: 'U13', seg: 'Řízení', pack: 2, kc: 0.37, name: 'Nové fixy vedení až od dubna', how: 'Q1 na dnešních fixech, po kontrole' },
+    { id: 'R06', seg: 'Řízení', pack: 1, kc: 0.100, name: 'Konference vedení na polovinu', how: '200 → 100' },
+    { id: 'R07', seg: 'Řízení', pack: 1, kc: 0.100, name: 'Vzdělávání vedení na polovinu', how: '200 → 100' },
+    { id: 'R08', seg: 'Řízení', pack: 1, kc: 0.050, name: 'Výjezdní zasedání na polovinu', how: '100 → 50' },
+    { id: 'R09', seg: 'Řízení', pack: 1, kc: 0.050, name: 'Reprezentace a dárky zrušit', how: '50 → 0' },
+    { id: 'R10', seg: 'Řízení', pack: 1, kc: 0.036, name: 'Porady vedení zrušit', how: '36 → 0' },
+    { id: 'R14', seg: 'Produkce', pack: 1, kc: 0.630, name: 'Rezerva na grafiky zrušit', how: 'grafika navíc až z lepšího výsledku' },
+    { id: 'R15', seg: 'Produkce', pack: 1, kc: 0.175, name: 'Unity a Odin na polovinu', how: '350 → 175, předběžně, dopočítat' },
+    { id: 'R17', seg: 'Produkce', pack: 1, kc: 0.104, name: 'Externí designéři na polovinu', how: '209 → 105' },
+    { id: 'R18', seg: 'Produkce', pack: 1, kc: 0.088, name: 'Externí specialisté na polovinu', how: '176 → 88' },
+    { id: 'R19', seg: 'Produkce', pack: 1, kc: 0.060, name: 'Školení Produkce na polovinu', how: '120 → 60' },
+    { id: 'R22', seg: 'Produkce', pack: 1, kc: 0.025, name: 'Jeden interní jam místo dvou', how: '50 → 25' },
+    { id: 'R23', seg: 'Produkce', pack: 1, kc: 0.020, name: 'Research a reference na polovinu', how: '40 → 20' },
+    { id: 'R26', seg: 'Operations', pack: 1, kc: 0.780, name: 'Externista pro coworking a podklady zrušit', how: '780 → 0, k potvrzení' },
+    { id: 'R30', seg: 'Operations', pack: 1, kc: 0.125, name: 'Tým a wellbeing na polovinu', how: '250 → 125' },
+    { id: 'R32', seg: 'Operations', pack: 1, kc: 0.075, name: 'Vzdělávání a Game Access na polovinu', how: '150 → 75' },
+    { id: 'R33', seg: 'Operations', pack: 1, kc: 0.060, name: 'R&D na polovinu', how: '120 → 60' },
+    { id: 'R34', seg: 'Operations', pack: 1, kc: 0.075, name: 'Testovací zařízení na čtvrtinu', how: '100 → 25' },
+    { id: 'R37', seg: 'Operations', pack: 1, kc: 0.015, name: 'HR a nábor na čtvrtinu', how: '20 → 5' },
+    { id: 'REZ', seg: 'Celek', pack: 1, kc: 0.536, name: 'Rezervy segmentů 5 % místo 10 %', how: '808 → 272' },
+    { id: 'U12', seg: 'Produkce', pack: 2, kc: 0.48, name: 'Peko a Mirek fix 140 místo 160 tis.', how: 'blok A, rozhoduje Jirka' },
+    { id: 'U13', seg: 'Řízení', pack: 2, kc: 0.37, name: 'Nové fixy vedení až od dubna', how: 'blok A, rozhoduje Jirka' },
   ];
   const saved = (ids) => SAVINGS.filter((x) => ids.includes(x.id)).reduce((s, x) => s + x.kc, 0) * 1000 / 22; // tis. USD
   const pack = (n) => SAVINGS.filter((x) => x.pack <= n).map((x) => x.id);
@@ -330,7 +339,7 @@ select { max-width: 100%; }
       tb.appendChild(tr);
     });
   }
-  const PACKS = [[0, 'Bez úspor'], [1, 'Lehký balík'], [2, 'Střední balík']];
+  const PACKS = [[0, 'Hlavní rozpočet'], [1, 'Zredukovaný rozpočet'], [2, 'Zredukovaný + fixy z bloku A']];
   const kc = (x) => x.toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   function savings() {
     $('packs').innerHTML = '';
@@ -341,7 +350,7 @@ select { max-width: 100%; }
       $('packs').appendChild(b);
     }
     const box = $('savings'); box.innerHTML = '';
-    const groups = { 1: 'Lehký balík: bez zásahu do mezd', 2: 'Střední balík: provoz a fixy' };
+    const groups = { 1: 'Zredukovaný rozpočet 14. 12. (řádky z rozpočtu, kap. 10)', 2: 'Navíc fixy z bloku A, rozhoduje Jirka' };
     let g = 0;
     for (const x of P.SAVINGS) {
       if (x.pack !== g) { g = x.pack; const d = document.createElement('div'); d.className = 'grp'; d.textContent = groups[g]; box.appendChild(d); }
