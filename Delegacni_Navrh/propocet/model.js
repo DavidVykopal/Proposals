@@ -6,7 +6,7 @@
   const M = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   const step = (before, after, from) => M.reduce((s, m) => s + (m < from ? before : after), 0);
 
-  const COSTS = { rozpocet: 1514, rovnice: 1205 };        // 33,31 mil. Kč / 22; rovnice 1,0 + navýšení mezd 0,205
+  const COSTS = { rozpocet: 1508, rovnice: 1205 };        // 33,18 mil. Kč / 22 (rozpočet po výjezdu, Unity a Odin 350); rovnice 1,0 + navýšení mezd 0,205
   const need = (costs) => 1000 + costs + 250;             // EBITDA + náklady + podíly vedení a pool týmu
 
   // Stávající hry a remaky (plan_prispevku_2027.py), konzervativně a na cílové úrovni.

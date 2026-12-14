@@ -4,11 +4,11 @@
 
 ## 1. Shrnutí
 
-- **Potřebujeme 2,76 mil. USD** příspěvku po UA. Se stávajícími hrami a remaky máme konzervativně 1,75 mil., **na nové hry zbývá cca 1,0 mil.**
-- **Tři scénáře, šance na cíl:** A dnešní roadmapa 23 %, B většina her v Q1 41 %, C Q1 a v Q2 navíc 2 reskiny a 2 spinoffy 68 %. Počítáno s Red Command 30 tis. měsíčně, Sectorem 50 tis. od dubna a realistickými skluzy.
-- **Nejvíc rozhoduje kvalita her, ne jejich počet.** Na úrovni MF z léta vychází cíl i s dnešní roadmapou (+0,42 mil.). Konzervativně nevychází ani scénář C (−0,15 mil.).
+- **Potřebujeme 2,76 mil. USD** příspěvku po UA. Se stávajícími hrami a remaky máme konzervativně 1,75 mil., **na nové hry zbývá cca 1,0 mil.** Pozor: 1,75 je příspěvek her, které už běží, ne náklady. Náklady jsou 1,51 mil. USD stejně jako v rozpočtu.
+- **Tři scénáře, šance na cíl:** A dnešní roadmapa 23 %, B většina her v Q1 42 %, C Q1 a v Q2 navíc 2 reskiny a 2 spinoffy 69 %. **Minimum, na které cílíme, je 68 %** (DJ 14. 12.): splní ho jen C, nebo B s velkým balíkem úspor. Počítáno s Red Command 30 tis. měsíčně, Sectorem 50 tis. od dubna a realistickými skluzy.
+- **Nejvíc rozhoduje kvalita her, ne jejich počet.** Na úrovni MF z léta vychází cíl i s dnešní roadmapou (+0,43 mil.). Konzervativně nevychází ani scénář C (−0,14 mil.).
 - **Každý měsíc dřív je zhruba 12 % výdělku hry v roce 2027.** Reskin vydaný v únoru dá 101 až 215 tis., v červnu 53 až 119 tis.
-- **Úspory jsou druhá páka (kap. 6).** Lehký balík bez zásahu do mezd ušetří 1,63 mil. Kč, střední 3,26 mil. Kč, velký 8,64 mil. Kč. Velký balík platí variabilní složky vedení a rady tří jen z výsledku nad cílem. Šance ve scénáři C tím roste z 68 na 74, 79 a 93 %.
+- **Úspory jsou druhá páka (kap. 6).** Lehký balík bez zásahu do mezd ušetří 1,63 mil. Kč, střední 3,26 mil. Kč, velký 8,64 mil. Kč. Velký balík platí variabilní složky vedení a rady tří jen z výsledku nad cílem. Šance ve scénáři C tím roste z 69 na 74, 79 a 93 %.
 - **Jak porovnat udělat a ušetřit:** 1 mil. Kč úspory snižuje potřebu o 45 tis. USD. To je zhruba polovina reskinu vydaného v únoru při konzervativním výkonu.
 
 ## 2. Kolik potřebujeme a proč 2,76, ne 2,46
@@ -19,9 +19,9 @@
 | + podíly vedení a pool týmu | 2,25 | 25 % z 1 mil. zisku (rozhodnuto 3. 12.) |
 | + navýšení mezd při splnění | **2,46** | tým, exekutiva, rada tří 0,205 (náklady 1,2) |
 | Rozpočet firmy 10. 12. | 2,75 | rozpočty segmentů 1,50 |
-| **Rozpočet po výjezdu** | **2,76** | provozní náklady 33,31 mil. Kč = 1,51 |
+| **Rozpočet po výjezdu** | **2,76** | provozní náklady 33,18 mil. Kč = 1,51 (s Unity a Odin 350 podle DJ) |
 
-- Rozdíl proti 2,46 je celý v nákladech: rozpočty segmentů vyšly o 0,31 mil. USD (6,8 mil. Kč) nad 1,2 mil. z rovnice. Každých 0,1 mil. USD úspory (2,2 mil. Kč) snižuje potřebu o stejnou částku.
+- Rozdíl proti 2,46 je celý v nákladech: rozpočty segmentů vyšly o 0,30 mil. USD (6,7 mil. Kč) nad 1,2 mil. z rovnice. Každých 0,1 mil. USD úspory (2,2 mil. Kč) snižuje potřebu o stejnou částku.
 
 ## 3. Co máme z her, které už běží
 
@@ -35,7 +35,7 @@
 | Remake Tanks Arena | 89 | 159 |
 | Remaky AoT a merge her | 223 | 295 |
 | **Celkem** | **1 752** | **1 973** |
-| **Chybí do 2 764, mají dát nové hry** | **1 012** | **791** |
+| **Chybí do 2 758, mají dát nové hry** | **1 006** | **785** |
 
 ## 4. Ceník kroků: kolik dá jedna hra v roce 2027
 
@@ -64,34 +64,55 @@ Podle měsíce vydání, po odečtení nákladu vydání. Konzervativně / cílo
 | Republish | 5 v červenci | 5 v březnu | 5 v březnu, 5 v červnu |
 | **Her bez republishů** | **10** | **10** | **14** |
 | Nové hry konzervativně / cílově | 475 / 1 214 | 605 / 1 497 | 866 / 2 071 |
-| Rozdíl k cíli konzervativně | −537 | −407 | −146 |
-| Rozdíl k cíli na cílové úrovni | +423 | +706 | +1 280 |
-| **Šance na cíl** | **23 %** | **41 %** | **68 %** |
-| Medián proti potřebě | −294 | −94 | +222 |
-| Špatný rok (P10) / dobrý rok (P90) | −684 / +233 | −540 / +513 | −329 / +944 |
+| Rozdíl k cíli konzervativně | −531 | −401 | −140 |
+| Rozdíl k cíli na cílové úrovni | +429 | +712 | +1 286 |
+| **Šance na cíl** | **23 %** | **42 %** | **69 %** |
+| Medián proti potřebě | −288 | −88 | +228 |
+| Špatný rok (P10) / dobrý rok (P90) | −678 / +239 | −534 / +519 | −323 / +950 |
 
-**Jak počítáme šanci** (20 tisíc možných průběhů roku na scénář, stejný model v kalkulačce):
+### Jak počítáme šanci
 
-- **Úroveň studia** neznáme, každý průběh ji vylosuje mezi konzervativní a cílovou a platí pro všechny hry i remaky stejně.
-- **Každá hra** je propadák (čtvrtina průměru), průměr, nebo úspěch (1,75násobek). Nový titul má víc propadáků (50 %) a 15 % šanci na hit.
-- **Skluzy:** 40 % her vyjde včas, 35 % o měsíc později, 25 % o dva. Ve 25 % průběhů NoxEngine neprojde gate 31. 1. a všechno se posune o další 2 měsíce.
-- Stávající hry kolísají o ±10 %. Red Command a Sector jsou pevné podle zvolené varianty.
+Šance je podíl z 20 tisíc vylosovaných průběhů roku, ve kterých příspěvek dosáhne potřeby 2 758 tis. USD. Kalkulačka cílů počítá stejným kódem (`propocet/model.js`), proto ukazuje stejná čísla. Jeden průběh vypadá takto:
+
+1. **Úroveň studia.** Vylosuje se jedno číslo mezi 0 a 1: 0 je konzervativní úroveň, 1 cílová (MF v létě 2026). Platí pro všechny hry i pro stávající portfolio najednou, protože dobrý nebo špatný rok se projeví na všem.
+2. **Stávající hry** dají příspěvek podle úrovně (mezi 1 752 a 1 973), náhodně ±10 %. Red Command a Sector jsou pevné podle zvolené varianty.
+3. **Každá nová hra** dostane svůj výsledek: propadák (čtvrtina průměru, 25 %), průměr (50 %), nebo úspěch (1,75násobek, 25 %). Nový titul má víc propadáků (50 % na pětině průměru) a 15 % šanci na hit (3,6násobek). V průměru vydělá každý druh hry zhruba tolik jako v ceníku, rozptyl jen ukazuje riziko.
+4. **Skluz:** 40 % her vyjde včas, 35 % o měsíc později a 25 % o dva. Ve 25 % průběhů NoxEngine neprojde gate 31. 1. a všechny hry se posunou o další 2 měsíce.
+5. **Výdělek hry v roce 2027** = měsíční výdělek podle úrovně × výsledek hry × výdělečné měsíce po skluzu (měsíc vydání 0, další polovina, pak plně) − náklad vydání 13 tis.
+6. **Součet** stávajících a nových her se porovná s potřebou. Šance = kolik průběhů z 20 tisíc potřebu splní. Medián je prostřední průběh, P10 desátý nejhorší ze sta (špatný rok), P90 desátý nejlepší (dobrý rok).
+
+Losování má pevný seed, takže stejný plán dá vždy stejné číslo. Rozdíl 1 až 2 body mezi plány je v rámci přesnosti, rozhodují rozdíly v desítkách bodů.
+
+### Z čeho jsou čísla
+
+| Vstup | Hodnota | Podklad |
+|---|---|---|
+| Stávající hry a remaky | 1 752 až 1 973 | plán příspěvku 2027 (`PLAN_PRISPEVKU_2027.md`) z dat v hubu a Singularu, Red Command a Sector podle varianty |
+| Reskin MF | 12 / 24 tis. měsíčně | konzervativně jako v rovnici 2027, cílově úroveň MF reskinů v létě 2026; stejné jako strategie verze 10 |
+| Nový titul | 6 / 15 | strategie verze 10 (nové hry mají nižší úspěšnost) |
+| Hexapolis 2 | 10 / 22 | odhad: mezi novým titulem a dnešním Hexem (16 až 22 tis. měsíčně) |
+| Spinoff | 8 / 16 | odhad: menší hra na ověřeném základu, mezi reskinem a novým titulem |
+| Republish | 1,5 / 3 | odhad z dnešních výnosů starých her, bez nákladu vydání |
+| Náklad vydání | 13 tis. USD | 0,29 mil. Kč na rozjezd UA podle rozpočtu Marketingu |
+| Rozptyl výsledků a skluzy | viz výše | odborný odhad vedení, ne data. Do konce března je nahradíme skutečností z prvních vydání |
+| Potřeba | 2 758 | zisk 1 000 + náklady 1 508 (33,18 mil. Kč) + podíly a pool 250 |
+
 
 **Jak se šance mění** (A / B / C, v %):
 
 | Varianta | A | B | C |
 |---|---|---|---|
-| Základ: RC 30, Sector 50, realistické skluzy | 23 | 41 | 68 |
-| Red Command zpět na 42 tis. | 35 | 55 | 79 |
+| Základ: RC 30, Sector 50, realistické skluzy | 23 | 42 | 69 |
+| Red Command zpět na 42 tis. | 35 | 56 | 79 |
 | Sector jen 30 tis. | 11 | 25 | 51 |
 | Malé skluzy (60 % včas, NoxEngine riziko 15 %) | 30 | 49 | 76 |
 | Náklady 1,2 mil. jako v rovnici | 52 | 71 | 89 |
 | Celé na konzervativní úrovni | 0 | 1 | 7 |
-| Celé na cílové úrovni | 63 | 86 | 98 |
+| Celé na cílové úrovni | 64 | 86 | 98 |
 
 ## 6. Návrhy úspor
 
-Proti rozpočtu po výjezdu (33,31 mil. Kč), mil. Kč ročně. Každá položka snižuje potřebu o svou částku: 1 mil. Kč je 45 tis. USD. Balíky se sčítají: střední obsahuje lehký, velký obsahuje oba.
+Proti rozpočtu po výjezdu (33,18 mil. Kč, položky v kap. 10 rozpočtu), mil. Kč ročně. Každá položka snižuje potřebu o svou částku: 1 mil. Kč je 45 tis. USD. Balíky se sčítají: střední obsahuje lehký, velký obsahuje oba.
 
 | # | Návrh | Segment | Ušetří | Jak |
 |---|---|---|---|---|
@@ -117,31 +138,32 @@ Proti rozpočtu po výjezdu (33,31 mil. Kč), mil. Kč ročně. Každá položka
 
 | Scénář | Bez úspor | Lehký | Střední | Velký |
 |---|---|---|---|---|
-| Náklady mil. USD / potřeba | 1,51 / 2,76 | 1,44 / 2,69 | 1,37 / 2,62 | 1,12 / 2,37 |
-| A. Dnešní roadmapa | 23 % (−294) | 29 % (−220) | 35 % (−145) | 61 % (+99) |
-| B. Většina v Q1 | 41 % (−94) | 48 % (−20) | 55 % (+55) | 79 % (+299) |
-| C. Q1 + v Q2 navíc | 68 % (+222) | 74 % (+296) | 79 % (+370) | 93 % (+615) |
+| Náklady mil. USD / potřeba | 1,51 / 2,76 | 1,43 / 2,68 | 1,36 / 2,61 | 1,12 / 2,37 |
+| A. Dnešní roadmapa | 23 % (−288) | 29 % (−214) | 36 % (−139) | 62 % (+105) |
+| B. Většina v Q1 | 42 % (−88) | 49 % (−14) | 56 % (+61) | 79 % (+305) |
+| C. Q1 + v Q2 navíc | 69 % (+228) | 74 % (+302) | 79 % (+376) | 93 % (+621) |
 
 - **Lehký balík** se dá schválit hned, nikoho nebolí a dá zhruba tolik jako reskin vydaný v dubnu (77 tis. konzervativně).
-- **Střední balík** vrací náklady k 1,37 mil. USD. U11 je odhad, U12 a U13 patří do bloku A (mzdy).
+- **Střední balík** vrací náklady k 1,36 mil. USD. U11 je odhad, U12 a U13 patří do bloku A (mzdy).
 - **Velký balík** dává největší rozdíl a nic nestojí, když cíl splníme. Variabilní složky vedení a rady tří přestanou být náklad, který musíme vydělat předem, a vyplatí se z výsledku nad cílem. Vychází z dohody z výjezdu, že variabilní je v základu nula. Rozhoduje Jirka v bloku A.
 - **Na čem nešetřit:** AI kredity, Unity a nástroje a UA na vydání. To jsou páky rychlosti a počtu her.
 
 ## 7. Co z toho plyne
 
-- **Bezpečná cesta je C: 10 her do konce dubna a další 4 do června.** Šance 68 % a v polovině průběhů máme rezervu 0,2 mil.
+- **Minimum je šance 68 %** (DJ 14. 12.). Splní ho jen C (69 %), nebo B s velkým balíkem úspor (79 %). A ani B se středním balíkem (56 %) nestačí.
+- **Bezpečná cesta je C: 10 her do konce dubna a další 4 do června.** Šance 69 % a v polovině průběhů máme rezervu 0,2 mil. Nad minimum ji zvedne už lehký balík úspor (74 %).
 - **B je podmínka, ne bonus.** Únorová vydání znamenají výrobu od ledna souběžně s ověřením NoxEngine a první hru z jamu (známe ji 18. 12.) vydanou do konce února.
 - **Kvalita je hlavní páka:** posun od konzervativní k cílové úrovni dá víc než 4 hry navíc. Proto kill nebo scale po prvním měsíci a rychlé škálování toho, co funguje.
-- **Úspory jsou druhá páka:** střední balík přidá ke každému scénáři 11 až 14 bodů, velký 25 až 38 bodů.
+- **Úspory jsou druhá páka:** střední balík přidá ke každému scénáři 10 až 14 bodů, velký 24 až 39 bodů.
 
 ## 8. Jak si postavit vlastní plán
 
-V kalkulačce v hubu (uložený HTML dokument „Kalkulačka cílů 2027“) se přidávají kroky z ceníku s měsícem a počtem. Hned ukáže výsledek konzervativně i cílově, rozdíl k potřebě a šanci podle stejného modelu. Přepínat jde Red Command, Sector a skluzy a zaškrtnout jednotlivé úspory U1 až U14 nebo celé balíky. Scénáře A, B a C jsou předvyplněné jako výchozí bod. Postup pro tým: vybrat, kolik her jsme schopni opravdu udělat, pak dozaškrtávat úspory, dokud šance nebude aspoň 70 %.
+V kalkulačce v hubu (uložený HTML dokument „Kalkulačka cílů 2027“) se přidávají kroky z ceníku s měsícem a počtem. Hned ukáže výsledek konzervativně i cílově, rozdíl k potřebě a šanci podle stejného modelu. Přepínat jde Red Command, Sector a skluzy a zaškrtnout jednotlivé úspory U1 až U14 nebo celé balíky. Scénáře A, B a C jsou předvyplněné jako výchozí bod. Postup pro tým: vybrat, kolik her jsme schopni opravdu udělat, pak dozaškrtávat úspory, dokud šance nebude aspoň 68 % (minimum), lépe kolem 75 %. Úspory po položkách jsou v rozpočtu, kapitola 10.
 
 | # | K rozhodnutí | Návrh |
 |---|---|---|
-| P1 | Kterou skladbu bereme jako plán roku | C, B jako minimum |
+| P1 | Kterou skladbu bereme jako plán roku | C jako minimum (69 %); B jen s velkým balíkem úspor |
 | P2 | S jakým Red Command a Sectorem plánujeme | RC 30, Sector 50 od dubna |
-| P3 | Lehký balík úspor (U1 až U9) | ano, hned |
+| P3 | Lehký balík úspor (U1 až U9) | ano, hned (C se dostane na 74 %) |
 | P4 | Střední balík (U10 až U13) | U10 a U11 prověří DJ, U12 a U13 v bloku A |
 | P5 | Variabilní vedení a rady tří jen z výsledku nad cílem (U14) | ano, rozhoduje Jirka v bloku A |

@@ -1,6 +1,6 @@
 # Zápis z výjezdu 10. 12. a příprava na další poradu · po 14. nebo út 15. 12. 2026
 
-> Jeden dokument: část 1 je zápis z výjezdu ve čtvrtek 10. 12. (Jirka, David, DJ, Kuba; cca 3 h 20 min, Peko a Mirek nebyli), část 2 příprava na další poradu, na konci kroky a otázky včetně těch z minulé přípravy, které jsme nestihli projít. Zdroj: přepisy v `prepisy/`. Přepis nerozlišuje mluvčí, u koho si nejste jistí, opravte. Přepočty označené „propočet“ jsou z rozpočtů a plánu příspěvku z 10. 12., na poradě nezazněly.
+> Jeden dokument: část 1 je zápis z výjezdu ve čtvrtek 10. 12. (Jirka, David, DJ, Kuba; cca 3 h 20 min, Peko a Mirek nebyli), část 2 příprava na další poradu, na konci kroky a otázky včetně těch z minulé přípravy, které jsme nestihli projít. Zdroj: přepisy v `prepisy/`. Přepis nerozlišuje mluvčí, u koho si nejste jistí, opravte. Přepočty označené „propočet“ jsou z rozpočtů a plánu příspěvku z 10. 12., na poradě nezazněly. Aktuální rozpočet je samostatný dokument „Rozpočet firmy 2027 po výjezdu 10. 12.“ ve složce Rozpočty 2027. **Úprava 14. 12.:** soft launch jako samostatnou fázi nemáme, hry vydáváme rovnou do globálu. Potřeba po výjezdu je 2,76 mil. USD a aktuální propočet her a šance na cíl je v dokumentu „Propočet k cíli 2027“; starší přepočty v kapitole 8 zůstávají kvůli záznamu, platí ten nový.
 
 ## 1. Zápis: v kostce
 
@@ -13,7 +13,7 @@
 
 ## 2. Zápis: strategie a Red Command
 
-- **Počet titulů neomezuje rozpočet, ale cash flow.** V rozpočtu je minimum, víc uděláme, když se hry vrací. Nový titul musí rychle vrátit 50 až 80 % UA, návratnost 2 až 3 měsíce firma neutáhne.
+- **Počet titulů neomezuje rozpočet, ale cash flow.** V rozpočtu je minimum, víc uděláme, když se hry vrací. Nový titul musí rychle vrátit 50 až 80 % UA, návratnost 2 až 3 měsíce firma neutáhne (14. 12.: cílíme na 1 až 1,5 měsíce).
 - **Bez zrychlení to nevyjde.** Klasická pipeline má strop kolem měsíce a půl na reskin. Když NoxEngine neprojde napoprvé, budeme hledat, jak ho rozchodit, ne jestli.
 - **Rychlost má lidem vrátit čas na design:** LTV, sociální funkce a meta přes SGB. Ne víc stejných her za sebou.
 - **Staré hry:** re-releasy na konci roku zrušené, abychom je nedělali dvakrát. Rovnou půjdou do NoxEngine. Tanks Arena a Age of Tanks ano, merge her 7 až 14.
@@ -100,7 +100,7 @@ Mzdy doplníme po bloku A, pak u každého segmentu vyjde minimum (jen fixy) a m
 
 ## 8. Příprava: bloky C a D
 
-**C · Red Command 30 místo 42 tis. USD měsíčně** (propočet z plánu příspěvku; potřeba 2,75 mil. USD počítá s rozpočtem z 10. 12., po bloku A se upraví):
+**C · Red Command 30 místo 42 tis. USD měsíčně** (propočet z plánu příspěvku; potřeba 2,75 mil. USD počítá s rozpočtem z 10. 12., po výjezdu je 2,76 a stávající hry s remaky dají konzervativně 1 752, viz Propočet k cíli):
 
 | Konzervativní plán, tis. USD za rok | Příspěvek | Chybí |
 |---|---|---|
@@ -108,23 +108,23 @@ Mzdy doplníme po bloku A, pak u každého segmentu vyjde minimum (jen fixy) a m
 | Red Command 30 tis. | 2 323 | 432 |
 | Red Command 30 a Sector nejvýš 30 tis. | 2 138 | 617 |
 
-- Jeden reskin vydaný do dubna dá konzervativně 72 tis. za rok. **Samotný výpadek Red Command jsou dva reskiny navíc.** Při cílovém výkonu titulů vychází plán i tak.
+- Jeden reskin vydaný do dubna dá konzervativně 72 tis. za rok (nový propočet s náběhem a nákladem vydání: 77 tis.). **Samotný výpadek Red Command jsou dva reskiny navíc.** Při cílovém výkonu titulů vychází plán i tak.
 - **K rozhodnutí:** plánovat nově s 30 tis.? Je cíl Sectoru „úroveň Red Command“ 50, nebo 30 tis.? Test verzí Red Command měl termín 14. 12.
 
 **Deset nových her do konce června** (návrh Davida po výjezdu). Minimum 5 nových titulů nestačí, potřebujeme zhruba dvojnásobek a mít ho hotový do konce Q2. Hry pak vydělávají celou druhou polovinu roku a my v ní připravujeme tituly pro 2028.
 
-- **Složení:** aspoň 3 reskiny, zbytek nové tituly: strategický pilíř a Hexapolis 2. Všechny v soft launchi do 30. 6. Remaky a republish jdou navíc.
-- **Vychází to?** (propočet metodou strategie verze 10: 3 reskiny, 6 nových titulů, Hexapolis 2, k tomu remaky) Nová produkce dá konzervativně cca 0,60 mil. USD, na úrovni MF z léta 1,31 mil. Potřeba je 0,99 mil. Reskin počítáme zhruba za dva nové tituly, každý další výsledek zlepší.
+- **Složení:** aspoň 3 reskiny, zbytek nové tituly: strategický pilíř a Hexapolis 2. Všechny vydané do 30. 6., rovnou do globálu. Remaky a republish jdou navíc.
+- **Vychází to?** (propočet metodou strategie verze 10: 3 reskiny, 6 nových titulů, Hexapolis 2, k tomu remaky) Nová produkce dá konzervativně cca 0,60 mil. USD, na úrovni MF z léta 1,31 mil. Potřeba je 0,99 mil. Reskin počítáme zhruba za dva nové tituly, každý další výsledek zlepší. **Aktualizace 14. 12.:** tři scénáře se šancí na cíl jsou v Propočtu k cíli. Deset her (scénář B) má šanci 42 %, minimum 68 % splní až scénář C se 14 hrami do června, nebo B s velkým balíkem úspor.
 - **Nápad: už první reskin MF v NoxEngine,** ne v Unity. Bez NoxEngine tolik her neuděláme, takže ho musíme rozchodit tak jako tak. První reskin ho ověří na naší nejdůležitější hře.
 - **Hlavní tým** mezitím vylepšuje stávající hry a integruje SharedGameBackend. Až se NoxEngine osvědčí, jedeme naplno.
 - **Riziko:** přijdeme o jistotu reskinu v Unity. Pojistka: rozhodnout 31. 1. po krocích 1 a 2, výroba měla v Unity začít až v únoru.
-- **Peníze:** soft launch stojí cca 0,29 mil. Kč, deset tedy 2,92 mil. V rozpočtu Marketingu je jich pět (1,46).
+- **Peníze:** vydání stojí cca 0,29 mil. Kč na rozjezd UA, deset tedy 2,92 mil., čtrnáct (scénář C) 4,06. V rozpočtu Marketingu je jich pět (1,46).
 
 | # | K rozhodnutí | Návrh |
 |---|---|---|
-| C1 | Cíl 10 nových her do 30. 6. místo minima 5 nových titulů | ano, počítají se reskiny i nové hry |
+| C1 | Cíl 10 nových her do 30. 6. místo minima 5 nových titulů | ano, počítají se reskiny i nové hry; podle propočtu 14. 12. spíš 14 (scénář C), viz P1 v Propočtu k cíli |
 | C2 | První reskin MF v NoxEngine | ano, s pojistkou Unity k 31. 1. |
-| C3 | UA na deset soft launchů a kapacita Marketingu | Kuba potvrdí cash flow a kalendář |
+| C3 | UA na vydání deseti až čtrnácti her a kapacita Marketingu | Kuba potvrdí cash flow a kalendář |
 
 **D · Pátek 18. 12.:** prezentace roku je hned na začátku. Po ní představení her z jamu (3 až 5 min na hru), 2 až 3 hodiny hraní a pak vyhodnocení ve vlastní prezentaci.
 

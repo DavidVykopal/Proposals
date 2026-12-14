@@ -62,6 +62,13 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 .savings .kc { white-space: nowrap; }
 .savings .grp { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin: 10px 0 2px; }
 .grid > div { min-width: 0; }
+.method { margin-top: 20px; }
+.method ol { margin: 0; padding-left: 1.3rem; max-width: 78ch; }
+.method li { margin-bottom: 8px; }
+.method p { max-width: 78ch; margin: 0 0 12px; }
+.method h2 + p, .method h2 + ol { margin-top: 0; }
+.method h2:not(:first-child) { margin-top: 22px; }
+.min { font-size: 0.95rem; font-weight: 600; margin-top: 4px; }
 @media (min-width: 861px) { .grid > div:last-child { position: sticky; top: 16px; } }
 .scroll { overflow-x: auto; }
 select { max-width: 100%; }
@@ -111,10 +118,11 @@ select { max-width: 100%; }
       <section class="panel result" aria-live="polite">
         <h2>Šance na cíl</h2>
         <div class="big" id="chance"></div>
+        <div class="min" id="minline"></div>
         <div class="sub" id="median"></div>
         <div class="dist" id="dist"><div class="band" id="band"></div><div class="med" id="med"></div><div class="need" id="needl"></div></div>
         <div class="legend"><span>špatný rok (P10) <b id="p10"></b></span><span>dobrý rok (P90) <b id="p90"></b></span></div>
-        <p class="note">Svislá čára je potřeba, modrý pruh je 80 % možných průběhů roku. 20 000 simulací: úroveň studia mezi konzervativní a cílovou, každá hra propadák, průměr, nebo úspěch, skluzy podle volby.</p>
+        <p class="note">Svislá čára je potřeba, modrý pruh je 80 % možných průběhů roku. 20 000 simulací, postup je popsaný pod kalkulačkou v části „Jak se počítá šance“.</p>
       </section>
       <section class="panel">
         <h2>Rozdíl k cíli</h2>
@@ -132,6 +140,35 @@ select { max-width: 100%; }
       </section>
     </div>
   </div>
+  <section class="panel method" id="metoda">
+    <h2>Jak se počítá šance</h2>
+    <p>Šance je podíl z 20 000 vylosovaných průběhů roku, ve kterých příspěvek dosáhne potřeby: zisk 1 000 + provozní náklady (1 508 bez úspor, tedy 33,18 mil. Kč) + podíly vedení a pool týmu 250 tis. USD. Dokument „Propočet k cíli 2027“ počítá stejným kódem. Jeden průběh:</p>
+    <ol>
+      <li><b>Úroveň studia.</b> Vylosuje se číslo mezi 0 (konzervativní úroveň) a 1 (cílová, MF v létě 2026). Platí pro všechny hry i stávající portfolio najednou, dobrý nebo špatný rok se projeví na všem.</li>
+      <li><b>Stávající hry a remaky</b> dají příspěvek podle úrovně, náhodně ±10 %. Red Command a Sector jsou pevné podle volby v Předpokladech.</li>
+      <li><b>Každá nová hra</b> dostane výsledek: propadák (čtvrtina průměru, 25 %), průměr (50 %), nebo úspěch (1,75násobek, 25 %). Nový titul má víc propadáků (50 % na pětině průměru) a 15 % šanci na hit (3,6násobek). V průměru každá hra vydělá zhruba tolik jako v ceníku, rozptyl ukazuje riziko.</li>
+      <li><b>Skluz.</b> Realisticky 40 % her vyjde včas, 35 % o měsíc později a 25 % o dva. Ve 25 % průběhů NoxEngine neprojde gate 31. 1. a všechno se posune o další 2 měsíce. Malé skluzy: 60 / 30 / 10 % a riziko NoxEngine 15 %.</li>
+      <li><b>Výdělek hry v roce 2027</b> = měsíční výdělek podle úrovně × výsledek hry × výdělečné měsíce (v měsíci vydání nic, další měsíc polovina, pak plně) − náklad vydání 13 tis. USD (republish ho nemá).</li>
+      <li><b>Součet</b> se porovná s potřebou. Šance = kolik průběhů potřebu splní. Medián je prostřední průběh, P10 desátý nejhorší ze sta, P90 desátý nejlepší.</li>
+    </ol>
+    <p>Losování má pevný seed, stejný plán dá vždy stejné číslo. Rozdíl 1 až 2 body je v rámci přesnosti. Minimum, na které cílíme, je 68 %.</p>
+    <h2>Z čeho jsou čísla</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Vstup</th><th class="n">Konz. / cílově</th><th>Podklad</th></tr></thead>
+      <tbody>
+        <tr><td>Stávající hry a remaky</td><td class="n">1 752 / 1 973</td><td>plán příspěvku 2027 z dat v hubu a Singularu; Red Command a Sector podle volby</td></tr>
+        <tr><td>Reskin MF</td><td class="n">12 / 24</td><td>konzervativně jako rovnice 2027, cílově MF reskiny v létě 2026; stejně jako strategie verze 10</td></tr>
+        <tr><td>Nový titul</td><td class="n">6 / 15</td><td>strategie verze 10, nové hry mají nižší úspěšnost</td></tr>
+        <tr><td>Hexapolis 2</td><td class="n">10 / 22</td><td>odhad mezi novým titulem a dnešním Hexem (16 až 22 tis. měsíčně)</td></tr>
+        <tr><td>Spinoff</td><td class="n">8 / 16</td><td>odhad: menší hra na ověřeném základu</td></tr>
+        <tr><td>Republish</td><td class="n">1,5 / 3</td><td>odhad z dnešních výnosů starých her</td></tr>
+        <tr><td>Náklad vydání</td><td class="n">13</td><td>0,29 mil. Kč na rozjezd UA podle rozpočtu Marketingu</td></tr>
+        <tr><td>Rozptyl a skluzy</td><td class="n">viz výše</td><td>odhad vedení, ne data; do konce března nahradíme skutečností z prvních vydání</td></tr>
+        <tr><td>Úspory U1 až U14</td><td class="n">mil. Kč</td><td>rozpočet po výjezdu, položky v kapitole 10 dokumentu „Rozpočet firmy 2027 po výjezdu 10. 12.“</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Částky jsou tis. USD měsíčně po náběhu. Kurz 22 Kč za USD.</p>
+  </section>
 </div>
 <script>
 // Propočet k cíli 2027: jeden model pro dokument (node tabulky.js) i stavebnici (stavebnice.html).
@@ -142,7 +179,7 @@ select { max-width: 100%; }
   const M = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   const step = (before, after, from) => M.reduce((s, m) => s + (m < from ? before : after), 0);
 
-  const COSTS = { rozpocet: 1514, rovnice: 1205 };        // 33,31 mil. Kč / 22; rovnice 1,0 + navýšení mezd 0,205
+  const COSTS = { rozpocet: 1508, rovnice: 1205 };        // 33,18 mil. Kč / 22 (rozpočet po výjezdu, Unity a Odin 350); rovnice 1,0 + navýšení mezd 0,205
   const need = (costs) => 1000 + costs + 250;             // EBITDA + náklady + podíly vedení a pool týmu
 
   // Stávající hry a remaky (plan_prispevku_2027.py), konzervativně a na cílové úrovni.
@@ -334,7 +371,9 @@ select { max-width: 100%; }
     clearTimeout(timer);
     timer = setTimeout(() => {
       const c = P.chance({ plan, level: 'mix', slips: $('slips').value, rc, sector, costs });
-      $('chance').textContent = Math.round(c.p * 100) + ' %';
+      const pc = Math.round(c.p * 100);
+      $('chance').textContent = pc + ' %';
+      $('minline').innerHTML = pc >= 68 ? '<span class="pos">Minimum 68 % splněno</span>' : `<span class="neg">Do minima 68 % chybí ${68 - pc} bodů</span>`;
       $('median').innerHTML = `Medián proti potřebě <b class="${c.p50 >= c.need ? 'pos' : 'neg'}">${sg(c.p50 - c.need)}</b> tis. USD`;
       $('p10').textContent = sg(c.p10 - c.need); $('p90').textContent = sg(c.p90 - c.need);
       const lo = Math.min(c.p10, c.need) - 300, hi = Math.max(c.p90, c.need) + 300, x = (v) => ((v - lo) / (hi - lo)) * 100 + '%';
