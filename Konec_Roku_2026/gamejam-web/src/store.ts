@@ -60,8 +60,21 @@ export async function editBlock(env: Env, user: User, kind: 'text' | 'upload'): 
   return null;
 }
 
-export async function projectOf(env: Env, userId: string): Promise<Project | null> {
-  return env.DB.prepare('SELECT p.* FROM projects p JOIN members m ON m.project_id = p.id WHERE m.user_id = ?').bind(userId).first<Project>();
+export async function projectsOf(env: Env, userId: string): Promise<Project[]> {
+  const rows = await env.DB.prepare('SELECT p.* FROM projects p JOIN members m ON m.project_id = p.id WHERE m.user_id = ? ORDER BY m.joined_at, p.id').bind(userId).all<Project>();
+  return rows.results;
+}
+
+// Old clients can omit the id only when there is exactly one possible target.
+export async function projectOf(env: Env, userId: string, id?: string): Promise<Project | null> {
+  const all = await projectsOf(env, userId);
+  return id ? all.find(p => p.id === id) ?? null : all.length === 1 ? all[0] : null;
+}
+
+async function teamBlock(env: Env, user: User) {
+  const phase = await getPhase(env);
+  if (phase === 'hlasovani' || phase === 'vysledky') return 'Během hlasování ani po něm už týmy neměníme.';
+  return editBlock(env, user, 'text');
 }
 
 export async function projectById(env: Env, id: string): Promise<Project | null> {
@@ -74,8 +87,7 @@ export async function membersOf(env: Env, projectId: string): Promise<Member[]> 
 }
 
 export async function createProject(env: Env, user: User, title: string, theme: string): Promise<Project | string> {
-  if (await projectOf(env, user.id)) return 'Už jsi v projektu. Nejdřív z něj odejdi.';
-  const block = await editBlock(env, user, 'text');
+  const block = await teamBlock(env, user);
   if (block) return block;
   const t = cleanText(title, LIMITS.title) || `Hra ${user.name}`;
   const th = THEMES.some((x) => x.id === theme) ? theme : 'volne';
@@ -89,42 +101,40 @@ export async function createProject(env: Env, user: User, title: string, theme: 
 }
 
 export async function joinTeam(env: Env, user: User, code: string): Promise<Project | string> {
-  if (await projectOf(env, user.id)) return 'Už jsi v projektu. Nejdřív z něj odejdi.';
-  const block = await editBlock(env, user, 'text');
+  const block = await teamBlock(env, user);
   if (block) return block;
   const p = await env.DB.prepare('SELECT * FROM projects WHERE team_code = ?').bind(cleanText(code, 12).toUpperCase()).first<Project>();
   if (!p) return 'Tým s tímhle kódem neexistuje. Zkontroluj ho u toho, kdo projekt založil.';
-  const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM members WHERE project_id = ?').bind(p.id).first<{ n: number }>();
-  if ((count?.n || 0) >= LIMITS.teamSize) return `Tým je plný (nejvýš ${LIMITS.teamSize} lidé).`;
-  await env.DB.prepare('INSERT INTO members (user_id, project_id) VALUES (?, ?)').bind(user.id, p.id).run();
+  const inserted = await env.DB.prepare(
+    'INSERT OR IGNORE INTO members (user_id, project_id) SELECT ?, ? WHERE (SELECT COUNT(*) FROM members WHERE project_id = ?) < ?'
+  ).bind(user.id, p.id, p.id, LIMITS.teamSize).run();
+  if (!inserted.meta.changes) return (await projectOf(env, user.id, p.id)) ? 'V tomhle týmu už jsi.' : `Tým je plný (nejvýš ${LIMITS.teamSize} lidé).`;
   return p;
 }
 
 /** Leaves the project; the last member leaving deletes it (with its build). */
-export async function leaveProject(env: Env, user: User): Promise<string | null> {
-  const p = await projectOf(env, user.id);
-  if (!p) return 'Nejsi v žádném projektu.';
-  const block = await editBlock(env, user, 'text');
+export async function leaveProject(env: Env, user: User, id?: string): Promise<string | null> {
+  const p = await projectOf(env, user.id, id);
+  if (!p) return 'Vyber svou hru v Moje projekty. V MCP zadej project_id z my_project.';
+  const block = await teamBlock(env, user);
   if (block) return block;
-  await env.DB.prepare('DELETE FROM members WHERE user_id = ?').bind(user.id).run();
-  const rest = await membersOf(env, p.id);
-  if (!rest.length) {
-    await env.DB.prepare('DELETE FROM projects WHERE id = ?').bind(p.id).run();
-    await deletePrefix(env, `builds/${p.id}/`);
-    await deletePrefix(env, `covers/${p.id}/`);
-    await deletePrefix(env, `videos/${p.id}/`);
-    await deletePrefix(env, `apks/${p.id}/`);
-  } else if (p.owner_id === user.id) {
-    await env.DB.prepare('UPDATE projects SET owner_id = ? WHERE id = ?').bind(rest[0].id, p.id).run();
+  const actions = await env.DB.batch([
+    env.DB.prepare('DELETE FROM upload_tokens WHERE user_id = ? AND project_id = ?').bind(user.id, p.id),
+    env.DB.prepare('DELETE FROM members WHERE user_id = ? AND project_id = ?').bind(user.id, p.id),
+    env.DB.prepare('DELETE FROM projects WHERE id = ? AND NOT EXISTS (SELECT 1 FROM members WHERE project_id = ?)').bind(p.id, p.id),
+    env.DB.prepare('UPDATE projects SET owner_id = (SELECT user_id FROM members WHERE project_id = ? ORDER BY joined_at, user_id LIMIT 1) WHERE id = ? AND owner_id = ?').bind(p.id, p.id, user.id),
+  ]);
+  if (actions[2].meta.changes) {
+    for (const prefix of ['builds','covers','videos','apks']) await deletePrefix(env, `${prefix}/${p.id}/`);
   }
   return null;
 }
 
 export interface SubmissionPatch { title?: unknown; theme?: unknown; onepager?: unknown; apk_url?: unknown; video_url?: unknown }
 
-export async function updateSubmission(env: Env, user: User, patch: SubmissionPatch): Promise<Project | string> {
-  const p = await projectOf(env, user.id);
-  if (!p) return 'Nejdřív založ projekt nebo se přidej do týmu.';
+export async function updateSubmission(env: Env, user: User, patch: SubmissionPatch, id?: string): Promise<Project | string> {
+  const p = await projectOf(env, user.id, id);
+  if (!p) return 'Vyber svou hru v Moje projekty. V MCP zadej project_id z my_project.';
   const block = await editBlock(env, user, 'text');
   if (block) return block;
   const next = {
@@ -257,9 +267,9 @@ export const apkFileUrl = (env: Env, p: Pick<Project, 'apk_key'>) => (p.apk_key 
 
 export type UploadKind = 'build' | 'cover' | MediaKind;
 
-export async function createUploadToken(env: Env, user: User, kind: UploadKind): Promise<{ url: string; expires_at: string } | string> {
-  const p = await projectOf(env, user.id);
-  if (!p) return 'Nejdřív založ projekt nebo se přidej do týmu.';
+export async function createUploadToken(env: Env, user: User, kind: UploadKind, id?: string): Promise<{ url: string; expires_at: string } | string> {
+  const p = await projectOf(env, user.id, id);
+  if (!p) return 'Vyber svou hru v Moje projekty. V MCP zadej project_id z my_project.';
   const block = await editBlock(env, user, 'upload');
   if (block) return block;
   const token = secretToken('up_');
@@ -272,10 +282,11 @@ export async function createUploadToken(env: Env, user: User, kind: UploadKind):
 }
 
 export async function consumeUploadToken(env: Env, token: string, kind: string): Promise<{ project_id: string; user: User } | null> {
-  const row = await env.DB.prepare('SELECT t.project_id, t.expires_at, u.id, u.username, u.name, u.is_admin FROM upload_tokens t JOIN users u ON u.id = t.user_id WHERE t.token_hash = ? AND t.kind = ?')
+  const row = await env.DB.prepare('SELECT t.project_id, t.expires_at, u.id, u.username, u.name, u.is_admin FROM upload_tokens t JOIN users u ON u.id = t.user_id JOIN members m ON m.user_id = t.user_id AND m.project_id = t.project_id WHERE t.token_hash = ? AND t.kind = ?')
     .bind(await sha256(token), kind).first<{ project_id: string; expires_at: number } & User>();
   if (!row || row.expires_at < Date.now()) return null;
-  await env.DB.prepare('DELETE FROM upload_tokens WHERE token_hash = ?').bind(await sha256(token)).run();
+  const used = await env.DB.prepare('DELETE FROM upload_tokens WHERE token_hash = ?').bind(await sha256(token)).run();
+  if (!used.meta.changes) return null;
   return { project_id: row.project_id, user: { id: row.id, username: row.username, name: row.name, is_admin: row.is_admin } };
 }
 
@@ -284,7 +295,7 @@ export interface GalleryItem extends Project { members: string; votable: number 
 export async function gallery(env: Env): Promise<GalleryItem[]> {
   const r = await env.DB.prepare(
     `SELECT p.*, (SELECT GROUP_CONCAT(u.name, ', ') FROM members m JOIN users u ON u.id = m.user_id WHERE m.project_id = p.id) AS members,
-     (p.build_version IS NOT NULL OR p.onepager <> '' OR p.video_key IS NOT NULL OR p.apk_key IS NOT NULL) AS votable
+     (p.build_version IS NOT NULL OR p.onepager <> '' OR p.video_key IS NOT NULL OR p.apk_key IS NOT NULL OR p.apk_url <> '' OR p.video_url <> '') AS votable
      FROM projects p ORDER BY p.title COLLATE NOCASE`,
   ).all<GalleryItem>();
   return r.results;
@@ -302,19 +313,19 @@ export async function myCategoryVotes(env: Env, userId: string): Promise<Partial
 
 export async function castVotes(env: Env, user: User, picks: Record<number, string>, cats: Partial<Record<Category, string>> = {}): Promise<string | null> {
   if ((await getPhase(env)) !== 'hlasovani') return 'Hlasování teď neběží.';
-  const mine = await projectOf(env, user.id);
-  const options = (await gallery(env)).filter((p) => p.votable && p.id !== mine?.id).map((p) => p.id);
+  const mine = new Set((await projectsOf(env, user.id)).map(p => p.id));
+  const options = (await gallery(env)).filter((p) => p.votable && !mine.has(p.id)).map((p) => p.id);
   const need = Math.min(3, options.length);
   if (!need) return 'Zatím není pro co hlasovat.';
   const points = [3, 2, 1].slice(0, need);
   const ids = points.map((pt) => picks[pt]);
   if (ids.some((x) => !x)) return need === 3 ? 'Vyber tři hry: za 3, 2 a 1 bod.' : `Vyber ${need === 1 ? 'hru' : 'dvě hry'} (víc jich v hlasování není).`;
   if (new Set(ids).size !== ids.length) return 'Každý bod musí jít jiné hře.';
-  if (mine && ids.includes(mine.id)) return 'Pro vlastní hru hlasovat nejde.';
+  if (ids.some(id => mine.has(id))) return 'Pro vlastní hru hlasovat nejde.';
   if (ids.some((id) => !options.includes(id))) return 'Některá z vybraných her v hlasování není.';
   const missing = CATEGORIES.filter((c) => !cats[c.id]);
   if (missing.length) return `Vyber hru i v kategorii ${missing.map((c) => c.label.toLowerCase()).join(', ')}.`;
-  if (CATEGORIES.some((c) => !options.includes(cats[c.id]!))) return mine && Object.values(cats).includes(mine.id) ? 'V kategoriích nejde hlasovat pro vlastní hru.' : 'Některá hra v kategoriích v hlasování není.';
+  if (CATEGORIES.some((c) => !options.includes(cats[c.id]!))) return Object.values(cats).some(id => mine.has(id)) ? 'V kategoriích nejde hlasovat pro vlastní hru.' : 'Některá hra v kategoriích v hlasování není.';
   await env.DB.batch([
     env.DB.prepare('DELETE FROM votes WHERE voter_id = ?').bind(user.id),
     env.DB.prepare('DELETE FROM category_votes WHERE voter_id = ?').bind(user.id),
@@ -334,7 +345,10 @@ export async function results(env: Env): Promise<{ rows: Result[]; voters: numbe
   const r = await env.DB.prepare(
     `SELECT p.id, p.title, (SELECT GROUP_CONCAT(u.name, ', ') FROM members m JOIN users u ON u.id = m.user_id WHERE m.project_id = p.id) AS members,
      COALESCE(SUM(v.points), 0) AS points, COALESCE(SUM(v.points = 3), 0) AS firsts, COUNT(v.voter_id) AS voters, ${ELIGIBLE('votes')} AS eligible
-     FROM projects p LEFT JOIN votes v ON v.project_id = p.id GROUP BY p.id`,
+     FROM projects p LEFT JOIN votes v ON v.project_id = p.id
+       AND NOT EXISTS (SELECT 1 FROM members m WHERE m.user_id = v.voter_id AND m.project_id = p.id)
+     WHERE p.build_version IS NOT NULL OR p.onepager <> '' OR p.video_key IS NOT NULL OR p.apk_key IS NOT NULL OR p.apk_url <> '' OR p.video_url <> ''
+     GROUP BY p.id`,
   ).all<Omit<Result, 'avg'>>();
   const rows = r.results.map((x) => ({ ...x, avg: x.eligible ? x.points / x.eligible : 0 }));
   rows.sort((a, b) => b.avg - a.avg || b.points - a.points || b.firsts - a.firsts || a.title.localeCompare(b.title, 'cs'));
@@ -349,7 +363,7 @@ export async function categoryResults(env: Env): Promise<CategoryResult[]> {
   const r = await env.DB.prepare(
     `SELECT cv.category, p.id, p.title, (SELECT GROUP_CONCAT(u.name, ', ') FROM members m JOIN users u ON u.id = m.user_id WHERE m.project_id = p.id) AS members,
      COUNT(*) AS votes, ${ELIGIBLE('category_votes')} AS eligible
-     FROM category_votes cv JOIN projects p ON p.id = cv.project_id GROUP BY cv.category, p.id`,
+     FROM category_votes cv JOIN projects p ON p.id = cv.project_id WHERE NOT EXISTS (SELECT 1 FROM members m WHERE m.user_id = cv.voter_id AND m.project_id = p.id) GROUP BY cv.category, p.id`,
   ).all<{ category: Category; id: string; title: string; members: string; votes: number; eligible: number }>();
   const all = r.results.map((x) => ({ ...x, share: x.eligible ? x.votes / x.eligible : 0 }));
   return CATEGORIES.map((c) => {

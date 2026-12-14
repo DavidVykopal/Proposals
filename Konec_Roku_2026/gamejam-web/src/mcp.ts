@@ -1,6 +1,6 @@
 import { CONTENT } from './content.generated.ts';
 import {
-  apkFileUrl, createProject, createUploadToken, gallery, getPhase, joinTeam, leaveProject, LIMITS, membersOf, PHASES, playUrl, projectOf, THEMES, themeLabel, updateSubmission, videoFileUrl,
+  apkFileUrl, createProject, createUploadToken, gallery, getPhase, joinTeam, leaveProject, LIMITS, membersOf, PHASES, playUrl, projectsOf, THEMES, themeLabel, updateSubmission, videoFileUrl,
   type Project,
 } from './store.ts';
 import { json, sha256, type Env, type User } from './util.ts';
@@ -12,6 +12,7 @@ const DOCS: Record<string, string> = {
   cpi_assets: 'CPI Asset Guide: jak dělat assety a kreativy pro CPI testy.',
 };
 
+const project_id = { type: 'string', description: 'ID z my_project. Při více projektech je povinné.' };
 type Args = Record<string, unknown>;
 interface Tool { name: string; description: string; inputSchema: object; run: (env: Env, user: User, a: Args) => Promise<unknown> }
 
@@ -27,7 +28,7 @@ async function projectView(env: Env, p: Project | null) {
       onepager: p.onepager, apk_url: p.apk_url, video_url: p.video_url,
       apk_file: p.apk_key ? { url: apkFileUrl(env, p), bytes: p.apk_bytes } : null, video_file: p.video_key ? { url: videoFileUrl(env, p), bytes: p.video_bytes } : null,
       build: p.build_version ? { play_url: playUrl(env, p), files: p.build_files, bytes: p.build_bytes, uploaded_at: p.build_at } : null,
-      has_cover: !!p.cover_key, web_url: `${env.PUBLIC_URL}/projekt`,
+      has_cover: !!p.cover_key, web_url: `${env.PUBLIC_URL}/projekt?project=${p.id}`,
     },
     missing,
   };
@@ -87,9 +88,13 @@ const TOOLS: Tool[] = [
   },
   {
     name: 'my_project',
-    description: 'Můj projekt: název, téma, tým a kód týmu, jednostránka, stav buildu a co ještě chybí k odevzdání.',
+    description: 'Všechny moje projekty a jejich ID, název, téma, tým a kód týmu, jednostránka, stav buildu a co ještě chybí k odevzdání.',
     inputSchema: { type: 'object', properties: {} },
-    run: async (env, user) => ({ user: user.name, ...(await projectView(env, await projectOf(env, user.id))) }),
+    run: async (env, user) => {
+      const projects = await projectsOf(env, user.id);
+      const views = await Promise.all(projects.map(p => projectView(env, p)));
+      return { user: user.name, projects: views.map(v => v.project), ...(projects.length <= 1 ? await projectView(env, projects[0] ?? null) : {}) };
+    },
   },
   {
     name: 'create_project',
@@ -112,10 +117,10 @@ const TOOLS: Tool[] = [
   {
     name: 'leave_project',
     description: 'Odejde z projektu. Když odejde poslední člen, projekt i jeho build se smažou. Před voláním se zeptej uživatele.',
-    inputSchema: { type: 'object', properties: { confirm: { type: 'boolean', description: 'Musí být true.' } }, required: ['confirm'] },
+    inputSchema: { type: 'object', properties: { project_id, confirm: { type: 'boolean', description: 'Musí být true.' } }, required: ['confirm'] },
     run: async (env, user, a) => {
       if (a.confirm !== true) return { error: 'Pošli confirm: true, až to uživatel potvrdí.' };
-      const err = await leaveProject(env, user);
+      const err = await leaveProject(env, user, String(a.project_id || ''));
       return err ? { error: err } : { ok: true };
     },
   },
@@ -124,19 +129,19 @@ const TOOLS: Tool[] = [
     description: `Upraví odevzdání: název, téma, jednostránku (Markdown do ${LIMITS.onepager} znaků: co to je, pro koho, jak se hraje, proč v 2027, na co ze strategie navazuje), odkaz na APK nebo video. Posílej jen pole, která měníš.`,
     inputSchema: {
       type: 'object',
-      properties: { title: str('Název hry.'), theme: { type: 'string', enum: THEMES.map((t) => t.id) }, onepager: str('Jednostránka v Markdownu.'), apk_url: str('Odkaz na APK (https).'), video_url: str('Odkaz na video (https).') },
+      properties: { project_id, title: str('Název hry.'), theme: { type: 'string', enum: THEMES.map((t) => t.id) }, onepager: str('Jednostránka v Markdownu.'), apk_url: str('Odkaz na APK (https).'), video_url: str('Odkaz na video (https).') },
     },
     run: async (env, user, a) => {
-      const r = await updateSubmission(env, user, a);
+      const r = await updateSubmission(env, user, a, String(a.project_id || ''));
       return typeof r === 'string' ? { error: r } : projectView(env, r);
     },
   },
   {
     name: 'get_build_upload_url',
     description: 'Vrátí jednorázovou adresu (platí 30 min) pro nahrání web buildu: ZIP obsahu složky <hra>/.nox/web z `nox build web`. Nahraj přes curl -X PUT --data-binary @build.zip "<url>". Platí poslední nahraná verze.',
-    inputSchema: { type: 'object', properties: {} },
-    run: async (env, user) => {
-      const r = await createUploadToken(env, user, 'build');
+    inputSchema: { type: 'object', properties: { project_id } },
+    run: async (env, user, a) => {
+      const r = await createUploadToken(env, user, 'build', String(a.project_id || ''));
       if (typeof r === 'string') return { error: r };
       return { ...r, how: `cd <hra>/.nox/web && zip -qr /tmp/build.zip . && curl -sS -X PUT --data-binary @/tmp/build.zip "${r.url}"`, limit_mb: LIMITS.buildZipMB };
     },
@@ -144,27 +149,27 @@ const TOOLS: Tool[] = [
   {
     name: 'get_cover_upload_url',
     description: 'Vrátí jednorázovou adresu (30 min) pro obrázek do galerie (PNG, JPG, WebP, GIF do 4 MB, ideálně 16:9). Nahraj: curl -X PUT -H "content-type: image/png" --data-binary @cover.png "<url>".',
-    inputSchema: { type: 'object', properties: {} },
-    run: async (env, user) => {
-      const r = await createUploadToken(env, user, 'cover');
+    inputSchema: { type: 'object', properties: { project_id } },
+    run: async (env, user, a) => {
+      const r = await createUploadToken(env, user, 'cover', String(a.project_id || ''));
       return typeof r === 'string' ? { error: r } : r;
     },
   },
   {
     name: 'get_apk_upload_url',
     description: `Vrátí jednorázovou adresu (30 min) pro nahrání Android APK (do ${LIMITS.apkMB} MB). Nahraj: curl -X PUT --data-binary @hra.apk "<url>". Nové APK nahradí staré.`,
-    inputSchema: { type: 'object', properties: {} },
-    run: async (env, user) => {
-      const r = await createUploadToken(env, user, 'apk');
+    inputSchema: { type: 'object', properties: { project_id } },
+    run: async (env, user, a) => {
+      const r = await createUploadToken(env, user, 'apk', String(a.project_id || ''));
       return typeof r === 'string' ? { error: r } : { ...r, how: `curl -sS -X PUT --data-binary @hra.apk "${r.url}"`, limit_mb: LIMITS.apkMB };
     },
   },
   {
     name: 'get_video_upload_url',
     description: `Vrátí jednorázovou adresu (30 min) pro nahrání videa hry: MP4, WebM nebo MOV do ${LIMITS.videoMB} MB (stačí 720p). Nahraj: curl -X PUT --data-binary @video.mp4 "<url>". Nové video nahradí staré.`,
-    inputSchema: { type: 'object', properties: {} },
-    run: async (env, user) => {
-      const r = await createUploadToken(env, user, 'video');
+    inputSchema: { type: 'object', properties: { project_id } },
+    run: async (env, user, a) => {
+      const r = await createUploadToken(env, user, 'video', String(a.project_id || ''));
       return typeof r === 'string' ? { error: r } : { ...r, how: `curl -sS -X PUT --data-binary @video.mp4 "${r.url}"`, limit_mb: LIMITS.videoMB };
     },
   },
@@ -214,7 +219,7 @@ async function dispatch(env: Env, user: User, m: Rpc): Promise<object | null> {
         protocolVersion: String(m.params?.protocolVersion || '2025-06-18'),
         capabilities: { tools: {} },
         serverInfo: { name: 'nox-gamejam', version: '1.0.0' },
-        instructions: 'MCP webu GameJamu NOXGAMES 2026. Začni jam_info, pak my_project. Hra musí běžet v NoxEngine (dokumentace: engine_docs). Odevzdání: update_submission + get_build_upload_url (web) nebo get_apk_upload_url (APK), k tomu get_video_upload_url a get_cover_upload_url.',
+        instructions: 'MCP webu GameJamu NOXGAMES 2026. Začni jam_info, pak my_project. Při více projektech zadej při úpravách a nahrávání project_id. Hra musí běžet v NoxEngine (dokumentace: engine_docs). Odevzdání: update_submission + get_build_upload_url (web) nebo get_apk_upload_url (APK), k tomu get_video_upload_url a get_cover_upload_url.',
       });
     case 'ping':
       return ok({});

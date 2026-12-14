@@ -1,6 +1,6 @@
 # NOXGAMES GameJam 2026: pravidla
 
-> **Stav:** 4. 12. 2026. Výhra a nástroje jsou potvrzené; body označené (ke schválení) ještě potvrdí exekutiva.
+> **Stav:** 14. 12. 2026. Výhra a nástroje jsou potvrzené; body označené (ke schválení) ještě potvrdí exekutiva.
 > **Pro AI agenty:** tento soubor je zdroj pravdy pro web jamu (`gamejam-web/`, stránka Pravidla a MCP nástroj `jam_rules`) i pro prezentaci GameJamu. Při změně upravit všechna tři místa.
 
 ## 1. V kostce
@@ -27,7 +27,7 @@
 ## 3. Účast a týmy
 
 - Každý si na webu jamu založí **vlastní účet** (jméno, heslo a kód jamu, který zazní na ceremonii).
-- **Jednotlivec** si založí vlastní projekt. **Tým** založí jeden člen a ostatní se přidají kódem týmu. Tým má nejvýš 3 lidi, každý člověk patří jen do jednoho týmu.
+- **Jednotlivec** si založí vlastní projekt. **Tým** založí jeden člen a ostatní se přidají kódem týmu. Každá hra má vlastní projekt a tým nejvýš 3 lidí. Můžeš odevzdat více her a být v různých týmech. V sekci Moje projekty přepni na správnou hru před každým nahráním.
 - Účastnit se může kdokoliv z firmy, i lidé mimo vývoj (marketing, UA, operations). Návrh: vývoj a grafika naplno, marketing a UA podle provozu (ke schválení).
 - **Provoz běží dál.** Hotfixy po releasech 4. 12. drží určení lidé (návrh: Milan a Čoud, ke schválení), exekutiva má 10. a 14. 12. porady. Release freeze platí celý jam.
 
@@ -75,11 +75,11 @@ Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **�
 ## 7. Hlasování a výhra
 
 - **Hlasuje celá firma na webu jamu** během večírku 18. 12., po ukázkách. Hlasovat může každý s účtem, i ten, kdo nic neodevzdal.
-- Každý rozdá **3 hlasy: 3 body, 2 body a 1 bod** třem různým hrám. Pro vlastní hru hlasovat nejde.
+- Každý rozdá **3 hlasy: 3 body, 2 body a 1 bod** třem různým hrám. Pro žádnou ze svých her nemůžeš hlasovat, ani v kategoriích. Každý člověk odevzdává jediný hlasovací lístek bez ohledu na počet projektů.
 - **Pořadí je podle průměru**, ne součtu: body hry se vydělí počtem lidí, kteří hlasovali a pro hru hlasovat mohli (tedy bez jejího týmu). Tým tří lidí tak nepřijde o tři hlasy proti jednotlivci a hlasovat pro sebe pořád nejde. Stejně se počítají kategorie (podíl hlasů od oprávněných hlasujících).
 - K tomu každý vybere jednu hru v každé ze **tří kategorií** (Best Concept, Best Gameplay, Best Execution). Může to být i hra, které dal body, jen ne vlastní.
 - Při hlasování mysli na: **zábavu, napojení na strategii 2027, proveditelnost a potenciál pro CPI test**.
-- **Pořadí podle bodů.** Při shodě rozhoduje exekutiva.
+- **Pořadí podle průměru bodů.** Při shodě rozhoduje exekutiva.
 - **Ceny za umístění:** 1. místo **10 tis. Kč**, 2. místo **5 tis. Kč**, 3. místo **3 tis. Kč**. Tým si cenu dělí rovným dílem.
 - **Tři kategorie:** Best Concept, Best Gameplay, Best Execution. Vyhrává hra s největším podílem hlasů od oprávněných hlasujících, při shodě rozhodne exekutiva. Vyhlásíme je na večírku spolu s pořadím.
 - **Cena Jirky (CEO):** hra, která se nejvíc líbí Jirkovi, dostane **lahev slivovice**. Vybírá Jirka, David ji zapíše na web do výsledků.

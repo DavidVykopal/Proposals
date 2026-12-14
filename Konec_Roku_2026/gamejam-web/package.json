@@ -5,7 +5,7 @@
   "scripts": {
     "content": "node scripts/content.mjs",
     "check": "npm run content && tsc --noEmit",
-    "test": "npm run content && node --experimental-strip-types --test src/*.test.ts",
+    "test": "npm run content && node --experimental-strip-types --test tests/*.test.mjs",
     "cf:preview": "npm run content && wrangler dev",
     "cf:deploy": "npm run content && wrangler deploy && npm run cf:deploy:play",
     "cf:deploy:play": "wrangler deploy -c play/wrangler.jsonc",

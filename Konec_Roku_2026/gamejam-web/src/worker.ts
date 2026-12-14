@@ -3,7 +3,7 @@ import { handleMcp } from './mcp.ts';
 import { renderMarkdown } from './md.ts';
 import {
   apkFileUrl, castVotes, CATEGORIES, categoryResults, consumeUploadToken, coverUrl, createProject, editBlock, gallery, getJirkaPrize, getPhase, joinTeam, leaveProject, LIMITS,
-  membersOf, myCategoryVotes, myVotes, PHASES, playUrl, projectById, projectOf, removeMedia, results, setJirkaPrize, setPhase, storeBuild, storeCover, storeMedia, THEMES,
+  membersOf, myCategoryVotes, myVotes, PHASES, playUrl, projectById, projectsOf, projectOf, removeMedia, results, setJirkaPrize, setPhase, storeBuild, storeCover, storeMedia, THEMES,
   themeLabel, updateSubmission, videoFileUrl, type Category, type MediaKind, type Phase, type Project, type UploadKind,
 } from './store.ts';
 import {
@@ -157,7 +157,7 @@ const NAV: { href: string; label: string; auth?: boolean; when?: (c: Ctx) => boo
   { href: '/hry', label: 'Hry', auth: true },
   { href: '/hlasovani', label: 'Hlasování', auth: true, when: (c) => c.phase === 'hlasovani' },
   { href: '/vysledky', label: 'Výsledky', auth: true, when: (c) => c.phase === 'vysledky' },
-  { href: '/projekt', label: 'Můj projekt', auth: true },
+  { href: '/projekt', label: 'Moje projekty', auth: true },
   { href: '/profil', label: 'Profil a MCP', auth: true },
   { href: '/admin', label: 'Admin', auth: true, when: (c) => !!c.user?.is_admin },
 ];
@@ -175,7 +175,7 @@ function page(c: Ctx, title: string, body: string, opts: { status?: number; wide
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=9"></head>
+<link rel="stylesheet" href="/assets/app.css?v=10"></head>
 <body><a class="skip" href="#main">Přeskočit na obsah</a>
 <header class="top"><div class="bar">
 <a class="brand" href="/" aria-label="GameJam 2026, úvod"><img src="/assets/noxgames-logo.png" alt="NOXGAMES" width="120" height="24"><span>GameJam 2026</span></a>
@@ -205,7 +205,7 @@ const flashOf = (c: Ctx) => {
   const err = c.url.searchParams.get('err');
   return err ? { flash: err, flashKind: 'err' as const } : ok ? { flash: ok, flashKind: 'ok' as const } : {};
 };
-const back = (path: string, msg: string, kind: 'ok' | 'err' = 'ok') => redirect(`${path}?${kind}=${encodeURIComponent(msg)}`);
+const back = (path: string, msg: string, kind: 'ok' | 'err' = 'ok') => redirect(`${path}${path.includes('?') ? '&' : '?'}${kind}=${encodeURIComponent(msg)}`);
 
 /* ---------- public pages ---------- */
 
@@ -230,8 +230,8 @@ function home(c: Ctx): Response {
   const phase = PHASES.find((p) => p.id === c.phase)!;
   const login = (next: string) => `/prihlaseni?next=${encodeURIComponent(next)}`;
   const ctaByPhase: Record<Phase, string> = {
-    registrace: c.user ? `<a class="btn" href="/projekt">Můj projekt</a><a class="btn ghost" href="/engine">Jak začít s NoxEngine</a>` : `<a class="btn" href="/registrace">Založit účet</a><a class="btn ghost" href="/prihlaseni">Přihlásit se</a>`,
-    jam: c.user ? `<a class="btn" href="/projekt">Můj projekt</a><a class="btn ghost" href="/hry">Co dělají ostatní</a>` : `<a class="btn" href="/registrace">Založit účet</a><a class="btn ghost" href="/prihlaseni">Přihlásit se</a>`,
+    registrace: c.user ? `<a class="btn" href="/projekt">Moje projekty</a><a class="btn ghost" href="/engine">Jak začít s NoxEngine</a>` : `<a class="btn" href="/registrace">Založit účet</a><a class="btn ghost" href="/prihlaseni">Přihlásit se</a>`,
+    jam: c.user ? `<a class="btn" href="/projekt">Moje projekty</a><a class="btn ghost" href="/hry">Co dělají ostatní</a>` : `<a class="btn" href="/registrace">Založit účet</a><a class="btn ghost" href="/prihlaseni">Přihlásit se</a>`,
     uzavreno: `<a class="btn" href="${c.user ? '/hry' : login('/hry')}">Projít hry</a>`,
     hlasovani: `<a class="btn big" href="${c.user ? '/hlasovani' : login('/hlasovani')}">Hlasovat</a><a class="btn ghost" href="${c.user ? '/hry' : login('/hry')}">Projít hry</a>`,
     vysledky: `<a class="btn big" href="${c.user ? '/vysledky' : login('/vysledky')}">Výsledky</a><a class="btn ghost" href="${c.user ? '/hry' : login('/hry')}">Projít hry</a>`,
@@ -371,14 +371,21 @@ const mb = (b: number) => `${(b / 1024 / 1024).toFixed(1).replace('.', ',')} MB`
 
 async function projectPage(c: Ctx): Promise<Response> {
   const user = c.user!;
-  const p = await projectOf(c.env, user.id);
+  const projects = await projectsOf(c.env, user.id);
+  const selected = c.url.searchParams.get('project');
+  const p = selected ? projects.find(game => game.id === selected) : projects[0];
+  const switcher = `<nav class="project-list" aria-label="Moje hry">
+    ${projects.map(game => `<a class="btn${p?.id === game.id ? '' : ' ghost'}" href="/projekt?project=${game.id}"${p?.id === game.id ? ' aria-current="page"' : ''}>${esc(game.title)}</a>`).join('')}
+    ${projects.length && !await editBlock(c.env, user, 'text') ? '<a class="btn ghost" href="/projekt?project=new">+ Přidat hru</a>' : ''}
+  </nav>`;
   const fl = flashOf(c);
   if (!p) {
     const block = await editBlock(c.env, user, 'text');
     const body = `
 <section class="narrow">
-  <h1>Můj projekt</h1>
-  <p class="lead">Ještě nejsi v žádném projektu. Jdeš sám, nebo s týmem?</p>
+  <h1>Moje projekty</h1>
+  ${switcher}
+  <p class="lead">Každá hra má vlastní tým, kód a odevzdání. Můžeš založit další hru nebo se přidat k týmu.</p>
   ${block ? `<p class="flash err">${esc(block)}</p>` : `
   <div class="choice">
     <form method="post" action="/projekt/zalozit" class="form">
@@ -396,7 +403,7 @@ async function projectPage(c: Ctx): Promise<Response> {
     </form>
   </div>`}
 </section>`;
-    return page(c, 'Můj projekt', body, fl);
+    return page(c, 'Moje projekty', body, fl);
   }
   const members = await membersOf(c.env, p.id);
   const textBlock = await editBlock(c.env, user, 'text');
@@ -411,6 +418,7 @@ async function projectPage(c: Ctx): Promise<Response> {
   ] as const;
   const body = `
 <section class="project">
+  ${switcher}
   <div class="project-head">
     <div>
       <h1>${esc(p.title)}</h1>
@@ -421,7 +429,7 @@ async function projectPage(c: Ctx): Promise<Response> {
   ${textBlock ? `<p class="flash err">${esc(textBlock)}</p>` : user.is_admin && (c.phase === 'uzavreno' || c.phase === 'hlasovani' || c.phase === 'vysledky') ? '<p class="flash ok">Odevzdání je pro ostatní uzavřené, ty jako admin můžeš dál upravovat.</p>' : ''}
 
   <div class="project-grid">
-    <form method="post" action="/projekt/upravit" class="form panel">
+    <form method="post" action="/projekt/upravit?project=${p.id}" class="form panel">
       <h2>Odevzdání</h2>
       <label>Název hry<input name="title" required maxlength="${LIMITS.title}" value="${esc(p.title)}"${dis}></label>
       <label>Téma<select name="theme"${dis}>${themeOptions(p.theme)}</select></label>
@@ -433,7 +441,7 @@ async function projectPage(c: Ctx): Promise<Response> {
     </form>
 
     <div class="stack">
-      <form method="post" action="/projekt/build" enctype="multipart/form-data" class="form panel upload">
+      <form method="post" action="/projekt/build?project=${p.id}" enctype="multipart/form-data" class="form panel upload">
         <h2>Web build</h2>
         ${p.build_version ? `<p>Nahráno ${esc(pragueTime(p.build_at))}, ${p.build_files} souborů, ${mb(p.build_bytes)}. <a href="${playUrl(c.env, p)}" target="_blank" rel="noopener">Zahrát</a></p>` : '<p class="muted">Zatím nic. ZIP obsahu složky <code>moje_hra/.nox/web</code> z <code>nox build web</code>.</p>'}
         ${uploadBlock ? `<p class="hint">${esc(uploadBlock)}</p>` : `<label>ZIP s buildem <span class="hint">hraje se přímo v prohlížeči, do ${LIMITS.buildZipMB} MB, platí poslední verze</span><input type="file" name="file" accept=".zip,application/zip" required></label>
@@ -441,7 +449,7 @@ async function projectPage(c: Ctx): Promise<Response> {
       </form>
       ${mediaPanel(c, p, 'apk', uploadBlock)}
       ${mediaPanel(c, p, 'video', uploadBlock)}
-      <form method="post" action="/projekt/obrazek" enctype="multipart/form-data" class="form panel upload">
+      <form method="post" action="/projekt/obrazek?project=${p.id}" enctype="multipart/form-data" class="form panel upload">
         <h2>Obrázek do galerie</h2>
         ${p.cover_key ? `<img class="cover-preview" src="${coverUrl(c.env, p)}" alt="Náhled hry ${esc(p.title)}">` : '<p class="muted">Screenshot nebo key art, ideálně 16:9.</p>'}
         ${uploadBlock ? '' : `<label>Obrázek <span class="hint">PNG, JPG, WebP nebo GIF do ${LIMITS.coverMB} MB</span><input type="file" name="file" accept="image/png,image/jpeg,image/webp,image/gif" required></label>
@@ -449,15 +457,15 @@ async function projectPage(c: Ctx): Promise<Response> {
       </form>
       <div class="panel">
         <h2>Odevzdání přes agenta</h2>
-        <p class="muted">S MCP jamu z <a href="/profil">profilu</a> zvládne Claude Code vyplnit jednostránku i nahrát build sám: nástroje <code>update_submission</code>, <code>get_build_upload_url</code>, <code>get_apk_upload_url</code> a <code>get_video_upload_url</code>.</p>
+        <p class="muted">Při více hrách použij v MCP <code>project_id</code> pro tuto hru <code>${p.id}</code>. S MCP jamu z <a href="/profil">profilu</a> zvládne Claude Code vyplnit jednostránku i nahrát build sám: nástroje <code>update_submission</code>, <code>get_build_upload_url</code>, <code>get_apk_upload_url</code> a <code>get_video_upload_url</code>.</p>
       </div>
-      <form method="post" action="/projekt/odejit" class="leave" data-confirm="Opravdu odejít z projektu? Pokud jsi poslední člen, projekt i build se smažou.">
+      <form method="post" action="/projekt/odejit?project=${p.id}" class="leave" data-confirm="Opravdu odejít z projektu? Pokud jsi poslední člen, projekt i build se smažou.">
         <button class="link danger" type="submit"${dis}>Odejít z projektu</button>
       </form>
     </div>
   </div>
 </section>`;
-  return page(c, 'Můj projekt', body, { ...fl, wide: true });
+  return page(c, 'Moje projekty', body, { ...fl, wide: true });
 }
 
 const MEDIA: Record<MediaKind, { title: string; empty: string; label: string; accept: string; button: string; limit: number }> = {
@@ -474,44 +482,47 @@ function mediaPanel(c: Ctx, p: Project, kind: MediaKind, uploadBlock: string | n
     ? (kind === 'video' ? `<video class="cover-preview" src="${url}" controls preload="metadata" playsinline></video>` : '') +
       `<p>Nahráno, ${mb(bytes)}. <a href="${url}"${kind === 'video' ? ' target="_blank" rel="noopener"' : ''}>${kind === 'video' ? 'Otevřít' : 'Stáhnout'}</a>${uploadBlock ? '' : ` · <button class="link danger" type="submit" form="rm-${kind}">Smazat</button>`}</p>`
     : `<p class="muted">${m.empty}</p>`;
-  return `<form method="post" action="/projekt/${kind}" enctype="multipart/form-data" class="form panel upload">
+  return `<form method="post" action="/projekt/${kind}?project=${p.id}" enctype="multipart/form-data" class="form panel upload">
         <h2>${m.title}</h2>
         ${current}
         ${uploadBlock ? '' : `<label>${m.label} <span class="hint">do ${m.limit} MB, nové nahrání nahradí staré</span><input type="file" name="file" accept="${m.accept}" required></label>
         <button class="btn ghost" type="submit">${m.button}</button><progress class="up-progress" max="100" value="0" hidden></progress><p class="up-status hint" aria-live="polite"></p>`}
-      </form>${key && !uploadBlock ? `<form id="rm-${kind}" method="post" action="/projekt/${kind}/smazat" hidden></form>` : ''}`;
+      </form>${key && !uploadBlock ? `<form id="rm-${kind}" method="post" action="/projekt/${kind}/smazat?project=${p.id}" hidden></form>` : ''}`;
 }
 
+const projectId = (c: Ctx) => c.url.searchParams.get('project') || undefined;
+const projectUrl = (id?: string) => id ? `/projekt?project=${encodeURIComponent(id)}` : '/projekt';
+
 async function doMedia(c: Ctx, kind: MediaKind): Promise<Response> {
-  const p = await projectOf(c.env, c.user!.id);
-  if (!p) return back('/projekt', 'Nejdřív založ projekt.', 'err');
+  const p = await projectOf(c.env, c.user!.id, projectId(c));
+  if (!p) return back(projectUrl(projectId(c)), 'Vyber svou hru v Moje projekty.', 'err');
   const block = await editBlock(c.env, c.user!, 'upload');
-  if (block) return back('/projekt', block, 'err');
+  if (block) return back(projectUrl(projectId(c)), block, 'err');
   const file = (await c.req.formData()).get('file');
-  if (!file || typeof file === 'string') return back('/projekt', kind === 'video' ? 'Vyber video.' : 'Vyber APK.', 'err');
+  if (!file || typeof file === 'string') return back(projectUrl(projectId(c)), kind === 'video' ? 'Vyber video.' : 'Vyber APK.', 'err');
   const r = await storeMedia(c.env, p.id, kind, file as File, (file as File).size);
-  return typeof r === 'string' ? back('/projekt', r, 'err') : back('/projekt', `${kind === 'video' ? 'Video' : 'APK'} nahráno, ${mb(r.bytes)}.`);
+  return typeof r === 'string' ? back(projectUrl(projectId(c)), r, 'err') : back(projectUrl(projectId(c)), `${kind === 'video' ? 'Video' : 'APK'} nahráno, ${mb(r.bytes)}.`);
 }
 
 async function doRemoveMedia(c: Ctx, kind: MediaKind): Promise<Response> {
-  const p = await projectOf(c.env, c.user!.id);
-  if (!p) return back('/projekt', 'Nejdřív založ projekt.', 'err');
+  const p = await projectOf(c.env, c.user!.id, projectId(c));
+  if (!p) return back(projectUrl(projectId(c)), 'Vyber svou hru v Moje projekty.', 'err');
   const block = await editBlock(c.env, c.user!, 'upload');
-  if (block) return back('/projekt', block, 'err');
+  if (block) return back(projectUrl(projectId(c)), block, 'err');
   await removeMedia(c.env, p.id, kind);
-  return back('/projekt', kind === 'video' ? 'Video smazáno.' : 'APK smazáno.');
+  return back(projectUrl(projectId(c)), kind === 'video' ? 'Video smazáno.' : 'APK smazáno.');
 }
 
 async function doCreate(c: Ctx): Promise<Response> {
   const f = await c.req.formData();
   const r = await createProject(c.env, c.user!, String(f.get('title') || ''), String(f.get('theme') || 'volne'));
-  return typeof r === 'string' ? back('/projekt', r, 'err') : back('/projekt', `Projekt založen. Kód týmu ${r.team_code} pošli kolegům, pokud jdete v týmu.`);
+  return typeof r === 'string' ? back(projectUrl(projectId(c)), r, 'err') : back(projectUrl(r.id), `Projekt založen. Kód týmu ${r.team_code} pošli kolegům, pokud jdete v týmu.`);
 }
 
 async function doJoin(c: Ctx): Promise<Response> {
   const f = await c.req.formData();
   const r = await joinTeam(c.env, c.user!, String(f.get('code') || ''));
-  return typeof r === 'string' ? back('/projekt', r, 'err') : back('/projekt', `Jsi v týmu projektu ${r.title}.`);
+  return typeof r === 'string' ? back(projectUrl(projectId(c)), r, 'err') : back(projectUrl(r.id), `Jsi v týmu projektu ${r.title}.`);
 }
 
 async function doUpdate(c: Ctx): Promise<Response> {
@@ -519,36 +530,36 @@ async function doUpdate(c: Ctx): Promise<Response> {
   const r = await updateSubmission(c.env, c.user!, {
     title: f.get('title') ?? undefined, theme: f.get('theme') ?? undefined, onepager: f.get('onepager') ?? undefined,
     apk_url: f.get('apk_url') ?? undefined, video_url: f.get('video_url') ?? undefined,
-  });
-  return typeof r === 'string' ? back('/projekt', r, 'err') : back('/projekt', 'Uloženo.');
+  }, projectId(c));
+  return typeof r === 'string' ? back(projectUrl(projectId(c)), r, 'err') : back(projectUrl(projectId(c)), 'Uloženo.');
 }
 
 async function doLeave(c: Ctx): Promise<Response> {
-  const err = await leaveProject(c.env, c.user!);
-  return err ? back('/projekt', err, 'err') : back('/projekt', 'Odešel jsi z projektu.');
+  const err = await leaveProject(c.env, c.user!, projectId(c));
+  return err ? back(projectUrl(projectId(c)), err, 'err') : back('/projekt', 'Odešel jsi z projektu.');
 }
 
 async function doBuild(c: Ctx): Promise<Response> {
-  const p = await projectOf(c.env, c.user!.id);
-  if (!p) return back('/projekt', 'Nejdřív založ projekt.', 'err');
+  const p = await projectOf(c.env, c.user!.id, projectId(c));
+  if (!p) return back(projectUrl(projectId(c)), 'Vyber svou hru v Moje projekty.', 'err');
   const block = await editBlock(c.env, c.user!, 'upload');
-  if (block) return back('/projekt', block, 'err');
+  if (block) return back(projectUrl(projectId(c)), block, 'err');
   const file = (await c.req.formData()).get('file');
-  if (!file || typeof file === 'string') return back('/projekt', 'Vyber ZIP s buildem.', 'err');
+  if (!file || typeof file === 'string') return back(projectUrl(projectId(c)), 'Vyber ZIP s buildem.', 'err');
   const r = await storeBuild(c.env, p.id, new Uint8Array(await (file as File).arrayBuffer()));
-  return typeof r === 'string' ? back('/projekt', r, 'err') : back('/projekt', `Build nahrán: ${r.files} souborů, ${mb(r.bytes)}.`);
+  return typeof r === 'string' ? back(projectUrl(projectId(c)), r, 'err') : back(projectUrl(projectId(c)), `Build nahrán: ${r.files} souborů, ${mb(r.bytes)}.`);
 }
 
 async function doCover(c: Ctx): Promise<Response> {
-  const p = await projectOf(c.env, c.user!.id);
-  if (!p) return back('/projekt', 'Nejdřív založ projekt.', 'err');
+  const p = await projectOf(c.env, c.user!.id, projectId(c));
+  if (!p) return back(projectUrl(projectId(c)), 'Vyber svou hru v Moje projekty.', 'err');
   const block = await editBlock(c.env, c.user!, 'upload');
-  if (block) return back('/projekt', block, 'err');
+  if (block) return back(projectUrl(projectId(c)), block, 'err');
   const file = (await c.req.formData()).get('file');
-  if (!file || typeof file === 'string') return back('/projekt', 'Vyber obrázek.', 'err');
+  if (!file || typeof file === 'string') return back(projectUrl(projectId(c)), 'Vyber obrázek.', 'err');
   const f = file as File;
   const err = await storeCover(c.env, p.id, new Uint8Array(await f.arrayBuffer()), f.type);
-  return err ? back('/projekt', err, 'err') : back('/projekt', 'Obrázek nahrán.');
+  return err ? back(projectUrl(projectId(c)), err, 'err') : back(projectUrl(projectId(c)), 'Obrázek nahrán.');
 }
 
 async function upload(req: Request, env: Env, kind: UploadKind, token: string): Promise<Response> {
@@ -625,7 +636,7 @@ async function deleteToken(c: Ctx): Promise<Response> {
 
 async function galleryPage(c: Ctx): Promise<Response> {
   const items = await gallery(c.env);
-  const mine = await projectOf(c.env, c.user!.id);
+  const mine = new Set((await projectsOf(c.env, c.user!.id)).map(p => p.id));
   const voting = c.phase === 'hlasovani';
   const body = `
 <section>
@@ -634,7 +645,7 @@ async function galleryPage(c: Ctx): Promise<Response> {
   ${items.length ? `<ul class="gallery">${items.map((p) => `<li><a href="/hry/${p.id}">
     <div class="thumb">${p.cover_key ? `<img src="${coverUrl(c.env, p)}" alt="" loading="lazy">` : `<span>${esc(p.title.slice(0, 1).toUpperCase())}</span>`}</div>
     <b>${esc(p.title)}</b><span class="muted">${esc(themeLabel(p.theme))} · ${esc(p.members || '')}</span>
-    ${p.build_version ? '<span class="tag">hratelné</span>' : voting && p.votable ? '<span class="tag dim">jen jednostránka</span>' : ''}${mine?.id === p.id ? '<span class="tag mine">tvůj projekt</span>' : ''}</a></li>`).join('')}</ul>`
+    ${p.build_version ? '<span class="tag">hratelné</span>' : voting && p.votable ? '<span class="tag dim">bez webového buildu</span>' : ''}${mine.has(p.id) ? '<span class="tag mine">tvůj projekt</span>' : ''}</a></li>`).join('')}</ul>`
     : `<p class="empty">Zatím tu žádný projekt není. ${c.phase === 'registrace' || c.phase === 'jam' ? '<a href="/projekt">Založ první.</a>' : ''}</p>`}
 </section>`;
   return page(c, 'Hry', body, { wide: true });
@@ -668,17 +679,17 @@ async function votePage(c: Ctx, error = ''): Promise<Response> {
     return page(c, 'Hlasování', `<section class="narrow"><h1>Hlasování</h1><p class="lead">Hlasování se otevře v pátek 18. 12. na večírku, po ukázkách her.</p></section>`, fl);
   }
   const items = (await gallery(c.env)).filter((p) => p.votable);
-  const mine = await projectOf(c.env, c.user!.id);
+  const mine = new Set((await projectsOf(c.env, c.user!.id)).map(p => p.id));
   const votes = await myVotes(c.env, c.user!.id);
   const catVotes = await myCategoryVotes(c.env, c.user!.id);
-  if (!items.some((p) => p.id !== mine?.id)) return page(c, 'Hlasování', `<section class="narrow"><h1>Hlasování</h1><p class="lead">Zatím není pro co hlasovat: žádná jiná hra nemá jednostránku ani build.</p></section>`, fl);
-  const options = items.filter((p) => p.id !== mine?.id);
+  if (!items.some((p) => !mine.has(p.id))) return page(c, 'Hlasování', `<section class="narrow"><h1>Hlasování</h1><p class="lead">Zatím není pro co hlasovat: žádná jiná hra nemá jednostránku, build ani video.</p></section>`, fl);
+  const options = items.filter((p) => !mine.has(p.id));
   const pts = [3, 2, 1].slice(0, Math.min(3, options.length));
   const voted = Object.keys(votes).length > 0;
   const body = `
 <section class="vote-page">
   <h1>Hlasování</h1>
-  <p class="lead">Rozdej ${pts.length === 3 ? '3, 2 a 1 bod třem různým hrám' : pts.length === 2 ? '3 a 2 body dvěma různým hrám' : '3 body jedné hře'}. Myslí se na zábavu, napojení na strategii 2027, proveditelnost a potenciál pro CPI test. Pak vyber vítěze tří kategorií. Pro vlastní hru hlasovat nejde. Pořadí se počítá jako průměr bodů od lidí, kteří pro hru hlasovat mohli, takže tým tří lidí není znevýhodněný proti jednotlivci.</p>
+  <p class="lead">Rozdej ${pts.length === 3 ? '3, 2 a 1 bod třem různým hrám' : pts.length === 2 ? '3 a 2 body dvěma různým hrám' : '3 body jedné hře'}. Myslí se na zábavu, napojení na strategii 2027, proveditelnost a potenciál pro CPI test. Pak vyber vítěze tří kategorií. Všechny hry, na kterých pracuješ, jsou z tvého výběru vyřazené. Pořadí se počítá jako průměr bodů od lidí, kteří pro hru hlasovat mohli, takže tým tří lidí není znevýhodněný proti jednotlivci.</p>
   ${voted && !fl.flash ? '<p class="flash ok">Hlas máš odevzdaný. Do konce hlasování ho můžeš změnit.</p>' : ''}
   <form method="post" action="/hlasovani" class="vote" data-points="${pts.join(',')}">
     <fieldset>
@@ -689,7 +700,7 @@ async function votePage(c: Ctx, error = ''): Promise<Response> {
       </li>`).join('')}</ul>
     </fieldset>
     <fieldset class="cats">
-      <legend><h2>Kategorie</h2><span class="muted">V každé kategorii jedna hra. Může to být i hra, které jsi dal body.</span></legend>
+      <legend><h2>Kategorie</h2><span class="muted">V každé kategorii vyber jednu hru. Rozhoduje podíl hlasů od oprávněných hlasujících. Může to být i hra, které jsi dal body.</span></legend>
       ${CATEGORIES.map((cat) => `<label>${cat.label}<select name="c_${cat.id}" required><option value="">Vyber hru</option>${options.map((p) => `<option value="${p.id}"${catVotes[cat.id] === p.id ? ' selected' : ''}>${esc(p.title)}</option>`).join('')}</select></label>`).join('')}
     </fieldset>
     <div class="vote-bar"><p class="vote-sum" aria-live="polite">Klikni u hry na počet bodů.</p><button class="btn" type="submit">${voted ? 'Změnit hlas' : 'Odevzdat hlas'}</button></div>
@@ -717,17 +728,17 @@ async function resultsTable(c: Ctx, opts: { hero?: boolean } = {}): Promise<stri
   const items = await gallery(c.env);
   const cover = (id: string) => { const g = items.find((x) => x.id === id); return g?.cover_key ? coverUrl(c.env, g) : ''; };
   const same = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+  const rank = (avg: number) => rows.findIndex(row => same(row.avg, avg)) + 1;
   const tied = opts.hero && ranked.length > 1 && same(ranked[1].avg, ranked[0].avg) ? ranked.filter((r) => same(r.avg, ranked[0].avg)) : [];
   if (tied.length) {
     const rest = rows.filter((r) => !tied.some((t) => t.id === r.id));
     return `<div class="winner tie"><p class="winner-label">Shoda na prvním místě · průměr ${avgFmt(tied[0].avg)}</p><ul class="tie-list">${tied.map((t) => `<li><div class="winner-art">${cover(t.id) ? `<img src="${cover(t.id)}" alt="">` : ''}</div><h2><a href="/hry/${t.id}">${esc(t.title)}</a></h2><p class="winner-team">${esc(t.members || '')} · ${t.points} ${ptsWord(t.points)} od ${t.eligible}</p></li>`).join('')}</ul><p class="muted">O vítězi rozhodne exekutiva.</p></div>
-<p class="muted">${votedLine(voters)}</p><ol class="results">${rest.map((r, i) => `<li><span class="rank">${i + tied.length + 1}.</span><a href="/hry/${r.id}"><b>${esc(r.title)}</b><span class="muted">${esc(r.members || '')}</span></a>${scoreCell(r)}</li>`).join('')}</ol>`;
+<p class="muted">${votedLine(voters)}</p><ol class="results">${rest.map((r) => `<li><span class="rank">${rank(r.avg)}.</span><a href="/hry/${r.id}"><b>${esc(r.title)}</b><span class="muted">${esc(r.members || '')}</span></a>${scoreCell(r)}</li>`).join('')}</ol>`;
   }
   const win = opts.hero ? ranked[0] : undefined;
   const hero = win ? `<div class="winner"><div class="winner-art">${cover(win.id) ? `<img src="${cover(win.id)}" alt="">` : ''}</div><div class="winner-text"><p class="winner-label">Vítěz GameJamu 2026</p><h2><a href="/hry/${win.id}">${esc(win.title)}</a></h2><p class="winner-team">${esc(win.members || '')}</p><p class="winner-pts"><b>${avgFmt(win.avg)}</b> bodu průměrně na hlasujícího</p><p class="muted">${win.points} ${ptsWord(win.points)} od ${win.eligible} lidí, kteří pro hru hlasovat mohli.</p></div></div>` : '';
   const list = win ? rows.filter((r) => r.id !== win.id) : rows;
-  const start = win ? 2 : 1;
-  return `${hero}<p class="muted">${votedLine(voters)}</p><ol class="results">${list.map((r, i) => `<li class="${!win && i === 0 && r.points > 0 ? 'win' : ''}"><span class="rank">${i + start}.</span><a href="/hry/${r.id}"><b>${esc(r.title)}</b><span class="muted">${esc(r.members || '')}</span></a>${scoreCell(r)}</li>`).join('')}</ol>`;
+  return `${hero}<p class="muted">${votedLine(voters)}</p><ol class="results">${list.map((r) => `<li class="${!win && rank(r.avg) === 1 && r.points > 0 ? 'win' : ''}"><span class="rank">${rank(r.avg)}.</span><a href="/hry/${r.id}"><b>${esc(r.title)}</b><span class="muted">${esc(r.members || '')}</span></a>${scoreCell(r)}</li>`).join('')}</ol>`;
 }
 
 async function awardsBlock(c: Ctx): Promise<string> {
@@ -763,7 +774,7 @@ async function adminPage(c: Ctx, notice = ''): Promise<Response> {
   <form method="post" action="/admin/faze" class="phases" data-confirm-phase>${PHASES.map((p, i) => { const cur = PHASES.findIndex((x) => x.id === c.phase); return `<button type="submit" name="phase" value="${p.id}" class="phase-btn${i === cur ? ' on' : i === cur + 1 ? ' next' : ''}"${i === cur ? ' aria-pressed="true"' : ''}><em>${i === cur ? 'teď' : i === cur + 1 ? 'další krok' : ''}</em><b>${p.label}</b><span>${p.hint}</span></button>`; }).join('')}</form>
   <p class="muted">Start ${esc(pragueTime(c.env.JAM_START))}, uzávěrka ${esc(pragueTime(c.env.JAM_DEADLINE))} (nahrávání se po ní zavře samo, admini mohou dál). Kód jamu je secret JAM_CODE.</p>
   <div class="admin-grid">
-    <div><h2>Účastníci (${users.results.length})</h2><div class="table"><table><thead><tr><th>Jméno</th><th>Login</th><th>Projekt</th><th><span class="sr">Heslo</span></th></tr></thead><tbody>${users.results.map((u) => `<tr><td>${esc(u.name)}</td><td><code>${esc(u.username)}</code></td><td>${u.pid ? `<a href="/hry/${u.pid}">${esc(u.title)}</a>` : '<span class="muted">bez projektu</span>'}</td><td><form method="post" action="/admin/heslo" data-confirm="Vygenerovat nové heslo pro ${esc(u.username)}? Staré přestane platit a uživatel se odhlásí."><input type="hidden" name="username" value="${esc(u.username)}"><button class="link" type="submit">Nové heslo</button></form></td></tr>`).join('')}</tbody></table></div></div>
+    <div><h2>Účastníci (${new Set(users.results.map(u => u.username)).size})</h2><div class="table"><table><thead><tr><th>Jméno</th><th>Login</th><th>Projekt</th><th><span class="sr">Heslo</span></th></tr></thead><tbody>${users.results.map((u) => `<tr><td>${esc(u.name)}</td><td><code>${esc(u.username)}</code></td><td>${u.pid ? `<a href="/hry/${u.pid}">${esc(u.title)}</a>` : '<span class="muted">bez projektu</span>'}</td><td><form method="post" action="/admin/heslo" data-confirm="Vygenerovat nové heslo pro ${esc(u.username)}? Staré přestane platit a uživatel se odhlásí."><input type="hidden" name="username" value="${esc(u.username)}"><button class="link" type="submit">Nové heslo</button></form></td></tr>`).join('')}</tbody></table></div></div>
     <div><h2>Projekty (${items.length})</h2><div class="table"><table><thead><tr><th>Hra</th><th>Jednostránka</th><th>Build</th><th>APK</th><th>Video</th></tr></thead><tbody>${items.map((p) => `<tr><td><a href="/hry/${p.id}">${esc(p.title)}</a><br><span class="muted">${esc(p.members || '')}</span></td><td>${p.onepager ? 'ano' : '<span class="muted">ne</span>'}</td><td>${p.build_version ? esc(pragueTime(p.build_at)) : '<span class="muted">ne</span>'}</td><td>${p.apk_key ? mb(p.apk_bytes) : p.apk_url ? 'odkaz' : '<span class="muted">ne</span>'}</td><td>${p.video_key ? mb(p.video_bytes) : p.video_url ? 'odkaz' : '<span class="muted">ne</span>'}</td></tr>`).join('')}</tbody></table></div></div>
   </div>
   <h2>Cena Jirky</h2>
