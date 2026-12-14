@@ -1,6 +1,6 @@
 # Propočet k cíli 2027 · kolik co vydělá a jak se dostaneme na potřebný příspěvek
 
-> Stav 14. 12. 2026, podklad pro vedení. Vše v tis. USD příspěvku po UA za rok 2027, kurz 22 Kč/USD. Hra jde rovnou do globálu, v měsíci vydání nevydělává nic, další měsíc polovinu a pak naplno (náběh 1 až 1,5 měsíce). Od každé hry kromě republishe odečítáme náklad vydání 13 tis. (0,29 mil. Kč na rozjezd UA). Stávající hry a remaky jsou z plánu příspěvku, výkony nových her jsou předpoklady, ne data. Model: `propocet/model.js`, tabulky `node propocet/tabulky.js`. Stavebnice pro vlastní plán: dokument „Stavebnice cíle 2027“ v hubu (https://hub.noxgames.com/vedeni?tab=documents&doc=8bfdc587-a2d8-4cb1-91bb-838c25d2e00b).
+> Stav 14. 12. 2026, podklad pro vedení. Vše v tis. USD příspěvku po UA za rok 2027, kurz 22 Kč/USD. Hra jde rovnou do globálu, v měsíci vydání nevydělává nic, další měsíc polovinu a pak naplno (náběh 1 až 1,5 měsíce). Od každé hry kromě republishe odečítáme náklad vydání 13 tis. (0,29 mil. Kč na rozjezd UA). Stávající hry a remaky jsou z plánu příspěvku, výkony nových her jsou předpoklady, ne data. Model: `propocet/model.js`, tabulky `node propocet/tabulky.js`. Kalkulačka pro vlastní plán: dokument „Kalkulačka cílů 2027“ v hubu (https://hub.noxgames.com/vedeni?tab=documents&doc=8bfdc587-a2d8-4cb1-91bb-838c25d2e00b).
 
 ## 1. Shrnutí
 
@@ -70,7 +70,7 @@ Podle měsíce vydání, po odečtení nákladu vydání. Konzervativně / cílo
 | Medián proti potřebě | −294 | −94 | +222 |
 | Špatný rok (P10) / dobrý rok (P90) | −684 / +233 | −540 / +513 | −329 / +944 |
 
-**Jak počítáme šanci** (20 tisíc možných průběhů roku na scénář, stejný model ve stavebnici):
+**Jak počítáme šanci** (20 tisíc možných průběhů roku na scénář, stejný model v kalkulačce):
 
 - **Úroveň studia** neznáme, každý průběh ji vylosuje mezi konzervativní a cílovou a platí pro všechny hry i remaky stejně.
 - **Každá hra** je propadák (čtvrtina průměru), průměr, nebo úspěch (1,75násobek). Nový titul má víc propadáků (50 %) a 15 % šanci na hit.
@@ -136,7 +136,7 @@ Proti rozpočtu po výjezdu (33,31 mil. Kč), mil. Kč ročně. Každá položka
 
 ## 8. Jak si postavit vlastní plán
 
-Ve stavebnici v hubu (uložený HTML dokument „Stavebnice cíle 2027“) se přidávají kroky z ceníku s měsícem a počtem. Hned ukáže výsledek konzervativně i cílově, rozdíl k potřebě a šanci podle stejného modelu. Přepínat jde Red Command, Sector a skluzy a zaškrtnout jednotlivé úspory U1 až U14 nebo celé balíky. Scénáře A, B a C jsou předvyplněné jako výchozí bod. Postup pro tým: vybrat, kolik her jsme schopni opravdu udělat, pak dozaškrtávat úspory, dokud šance nebude aspoň 70 %.
+V kalkulačce v hubu (uložený HTML dokument „Kalkulačka cílů 2027“) se přidávají kroky z ceníku s měsícem a počtem. Hned ukáže výsledek konzervativně i cílově, rozdíl k potřebě a šanci podle stejného modelu. Přepínat jde Red Command, Sector a skluzy a zaškrtnout jednotlivé úspory U1 až U14 nebo celé balíky. Scénáře A, B a C jsou předvyplněné jako výchozí bod. Postup pro tým: vybrat, kolik her jsme schopni opravdu udělat, pak dozaškrtávat úspory, dokud šance nebude aspoň 70 %.
 
 | # | K rozhodnutí | Návrh |
 |---|---|---|
