@@ -5,10 +5,10 @@
 ## 1. Shrnutí
 
 - **Potřebujeme 2,74 mil. USD** příspěvku po UA. Se stávajícími hrami a remaky máme konzervativně 1,75 mil., **na nové hry zbývá cca 1,0 mil.** Pozor: 1,75 je příspěvek her, které už běží, ne náklady. Náklady jsou 1,49 mil. USD stejně jako v rozpočtu.
-- **Tři scénáře, šance na cíl:** A dnešní roadmapa 24 %, B většina her v Q1 43 %, C Q1 a v Q2 navíc 2 reskiny a 2 spinoffy 70 %. **Minimum, na které cílíme, je 68 %** (DJ 14. 12.): splní ho jen C, nebo B s velkým balíkem úspor. Počítáno s Red Command 30 tis. měsíčně, Sectorem 50 tis. od dubna a realistickými skluzy.
+- **Tři scénáře, šance na cíl:** A dnešní roadmapa 24 %, B většina her v Q1 43 %, C Q1 a v Q2 navíc 2 reskiny a 2 spinoffy 70 %. **Minimum, na které cílíme, je 68 %** (DJ 14. 12.): splní ho jen C. B nedosáhne ani se středním balíkem úspor (57 %). Počítáno s Red Command 30 tis. měsíčně, Sectorem 50 tis. od dubna a realistickými skluzy.
 - **Nejvíc rozhoduje kvalita her, ne jejich počet.** Na úrovni MF z léta vychází cíl i s dnešní roadmapou (+0,44 mil.). Konzervativně nevychází ani scénář C (−0,13 mil.).
 - **Každý měsíc dřív je zhruba 12 % výdělku hry v roce 2027.** Reskin vydaný v únoru dá 101 až 215 tis., v červnu 53 až 119 tis.
-- **Úspory jsou druhá páka (kap. 6).** Lehký balík bez zásahu do mezd ušetří 1,63 mil. Kč, střední 3,26 mil. Kč, velký 8,64 mil. Kč. Velký balík platí variabilní složky vedení a rady tří jen z výsledku nad cílem. Šance ve scénáři C tím roste ze 70 na 75, 80 a 94 %.
+- **Úspory jsou druhá páka (kap. 6).** Lehký balík bez zásahu do mezd ušetří 1,63 mil. Kč, střední 3,26 mil. Kč. Šance ve scénáři C tím roste ze 70 na 75 a 80 %. Variabilní složky mezd zůstávají, jsou páka na hodnocení individuálního výkonu.
 - **Jak porovnat udělat a ušetřit:** 1 mil. Kč úspory snižuje potřebu o 45 tis. USD. To je zhruba polovina reskinu vydaného v únoru při konzervativním výkonu.
 
 ## 2. Kolik potřebujeme a proč 2,74, ne 2,46
@@ -112,7 +112,7 @@ Losování má pevný seed, takže stejný plán dá vždy stejné číslo. Rozd
 
 ## 6. Návrhy úspor
 
-Proti rozpočtu po výjezdu (32,85 mil. Kč, položky v kap. 10 rozpočtu), mil. Kč ročně. Každá položka snižuje potřebu o svou částku: 1 mil. Kč je 45 tis. USD. Balíky se sčítají: střední obsahuje lehký, velký obsahuje oba.
+Proti rozpočtu po výjezdu (32,85 mil. Kč, položky v kap. 10 rozpočtu), mil. Kč ročně. Každá položka snižuje potřebu o svou částku: 1 mil. Kč je 45 tis. USD. Balíky se sčítají: střední obsahuje lehký. **Variabilní složky mezd neškrtáme.** Podíly ze zisku se nově vyplácí až od 50 % cíle, variabilní složka je proto hlavní páka vedení, jak ohodnotit individuální výkon během roku (rozhodnuto 14. 12.).
 
 | # | Návrh | Segment | Ušetří | Jak |
 |---|---|---|---|---|
@@ -131,39 +131,35 @@ Proti rozpočtu po výjezdu (32,85 mil. Kč, položky v kap. 10 rozpočtu), mil.
 | U11 | Kanceláře: menší prostor nebo podnájem části | Operations | 0,30 | odhad 20 %, DJ prověří |
 | U12 | Peko a Mirek fix 140 místo 160 tis. | Produkce | 0,48 | jako v rovnici 2027 |
 | U13 | Nové fixy vedení až od dubna | Řízení | 0,37 | Q1 na dnešních fixech, po kontrole |
-| **Velký balík** | **střední + variabilní z výsledku** | | **8,64** | **393 tis. USD** |
-| U14 | Variabilní vedení a rady tří jen z výsledku nad cílem | Řízení, Produkce | 5,38 | vedení 2,86, Peko a Mirek 2,52; podle výjezdu je variabilní v základu nula |
 
 **Šance na cíl podle balíku** (RC 30, Sector 50, realistické skluzy; v závorce medián proti potřebě, tis. USD):
 
-| Scénář | Bez úspor | Lehký | Střední | Velký |
-|---|---|---|---|---|
-| Náklady mil. USD / potřeba | 1,49 / 2,74 | 1,42 / 2,67 | 1,35 / 2,60 | 1,10 / 2,35 |
-| A. Dnešní roadmapa | 24 % (−273) | 30 % (−199) | 37 % (−124) | 63 % (+120) |
-| B. Většina v Q1 | 43 % (−73) | 50 % (+1) | 57 % (+76) | 80 % (+320) |
-| C. Q1 + v Q2 navíc | 70 % (+243) | 75 % (+317) | 80 % (+391) | 94 % (+636) |
+| Scénář | Bez úspor | Lehký | Střední |
+|---|---|---|---|
+| Náklady mil. USD / potřeba | 1,49 / 2,74 | 1,42 / 2,67 | 1,35 / 2,60 |
+| A. Dnešní roadmapa | 24 % (−273) | 30 % (−199) | 37 % (−124) |
+| B. Většina v Q1 | 43 % (−73) | 50 % (+1) | 57 % (+76) |
+| C. Q1 + v Q2 navíc | 70 % (+243) | 75 % (+317) | 80 % (+391) |
 
 - **Lehký balík** se dá schválit hned, nikoho nebolí a dá zhruba tolik jako reskin vydaný v dubnu (77 tis. konzervativně).
 - **Střední balík** vrací náklady k 1,35 mil. USD. U11 je odhad, U12 a U13 patří do bloku A (mzdy).
-- **Velký balík** dává největší rozdíl a nic nestojí, když cíl splníme. Variabilní složky vedení a rady tří přestanou být náklad, který musíme vydělat předem, a vyplatí se z výsledku nad cílem. Vychází z dohody z výjezdu, že variabilní je v základu nula. Rozhoduje Jirka v bloku A.
 - **Na čem nešetřit:** AI kredity, Unity a nástroje a UA na vydání. To jsou páky rychlosti a počtu her.
 
 ## 7. Co z toho plyne
 
-- **Minimum je šance 68 %** (DJ 14. 12.). Splní ho jen C (70 %), nebo B s velkým balíkem úspor (80 %). A ani B se středním balíkem (57 %) nestačí.
+- **Minimum je šance 68 %** (DJ 14. 12.). Splní ho jen C (70 %). A ani B nestačí ani se středním balíkem úspor (37 a 57 %).
 - **Bezpečná cesta je C: 10 her do konce dubna a další 4 do června.** Šance 70 % a v polovině průběhů máme rezervu 0,24 mil. Výš ji zvedne už lehký balík úspor (75 %).
 - **B je podmínka, ne bonus.** Únorová vydání znamenají výrobu od ledna souběžně s ověřením NoxEngine a první hru z jamu (známe ji 18. 12.) vydanou do konce února.
 - **Kvalita je hlavní páka:** posun od konzervativní k cílové úrovni dá víc než 4 hry navíc. Proto kill nebo scale po prvním měsíci a rychlé škálování toho, co funguje.
-- **Úspory jsou druhá páka:** střední balík přidá ke každému scénáři 10 až 14 bodů, velký 24 až 39 bodů.
+- **Úspory jsou druhá páka:** střední balík přidá ke každému scénáři 10 až 14 bodů. Víc z úspor bez zásahu do variabilních složek nevytáhneme, zbytek musí dát hry.
 
 ## 8. Jak si postavit vlastní plán
 
-V kalkulačce v hubu (uložený HTML dokument „Kalkulačka cílů 2027“) se přidávají kroky z ceníku s měsícem a počtem. Hned ukáže výsledek konzervativně i cílově, rozdíl k potřebě a šanci podle stejného modelu. Přepínat jde Red Command, Sector a skluzy a zaškrtnout jednotlivé úspory U1 až U14 nebo celé balíky. Scénáře A, B a C jsou předvyplněné jako výchozí bod. Postup pro tým: vybrat, kolik her jsme schopni opravdu udělat, pak dozaškrtávat úspory, dokud šance nebude aspoň 68 % (minimum), lépe kolem 75 %. Úspory po položkách jsou v rozpočtu, kapitola 10.
+V kalkulačce v hubu (uložený HTML dokument „Kalkulačka cílů 2027“) se přidávají kroky z ceníku s měsícem a počtem. Hned ukáže výsledek konzervativně i cílově, rozdíl k potřebě a šanci podle stejného modelu. Přepínat jde Red Command, Sector a skluzy a zaškrtnout jednotlivé úspory U1 až U13 nebo celé balíky. Scénáře A, B a C jsou předvyplněné jako výchozí bod. Postup pro tým: vybrat, kolik her jsme schopni opravdu udělat, pak dozaškrtávat úspory, dokud šance nebude aspoň 68 % (minimum), lépe kolem 75 %. Úspory po položkách jsou v rozpočtu, kapitola 10.
 
 | # | K rozhodnutí | Návrh |
 |---|---|---|
-| P1 | Kterou skladbu bereme jako plán roku | C jako minimum (70 %); B jen s velkým balíkem úspor |
+| P1 | Kterou skladbu bereme jako plán roku | C jako minimum (70 %); B cíl nesplní ani s úsporami |
 | P2 | S jakým Red Command a Sectorem plánujeme | RC 30, Sector 50 od dubna |
 | P3 | Lehký balík úspor (U1 až U9) | ano, hned (C se dostane na 75 %) |
 | P4 | Střední balík (U10 až U13) | U10 a U11 prověří DJ, U12 a U13 v bloku A |
-| P5 | Variabilní vedení a rady tří jen z výsledku nad cílem (U14) | ano, rozhoduje Jirka v bloku A |

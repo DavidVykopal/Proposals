@@ -99,7 +99,7 @@
       { kind: 'hex2', month: 5, count: 1 }, { kind: 'republish', month: 3, count: 5 }, { kind: 'republish', month: 6, count: 5 }] },
   };
 
-  // Návrhy úspor provozních nákladů, mil. Kč ročně (rozpočet po výjezdu). Balík: 1 lehký, 2 střední, 3 velký.
+  // Návrhy úspor provozních nákladů, mil. Kč ročně (rozpočet po výjezdu). Balík: 1 lehký, 2 střední. Variabilní složky mezd se neškrtají (páka na individuální výkon, rozhodnuto 14. 12.).
   const SAVINGS = [
     { id: 'U1', seg: 'Řízení', pack: 1, kc: 0.18, name: 'Petr kvartálně místo měsíčně', how: '4 × 22 tis. místo 12 × 22 tis.' },
     { id: 'U2', seg: 'Řízení', pack: 1, kc: 0.10, name: 'Konference vedení 2 ročně místo 4', how: '2 × 50 tis.' },
@@ -114,7 +114,6 @@
     { id: 'U11', seg: 'Operations', pack: 2, kc: 0.30, name: 'Kanceláře: menší prostor nebo podnájem části', how: 'odhad 20 %, DJ prověří' },
     { id: 'U12', seg: 'Produkce', pack: 2, kc: 0.48, name: 'Peko a Mirek fix 140 místo 160 tis.', how: 'jako v rovnici 2027' },
     { id: 'U13', seg: 'Řízení', pack: 2, kc: 0.37, name: 'Nové fixy vedení až od dubna', how: 'Q1 na dnešních fixech, po kontrole' },
-    { id: 'U14', seg: 'Řízení a Produkce', pack: 3, kc: 5.38, name: 'Variabilní vedení a rady tří jen z výsledku nad cílem', how: 'vedení 2,86 a Peko s Mirkem 2,52; podle výjezdu je variabilní v základu nula' },
   ];
   const saved = (ids) => SAVINGS.filter((x) => ids.includes(x.id)).reduce((s, x) => s + x.kc, 0) * 1000 / 22; // tis. USD
   const pack = (n) => SAVINGS.filter((x) => x.pack <= n).map((x) => x.id);

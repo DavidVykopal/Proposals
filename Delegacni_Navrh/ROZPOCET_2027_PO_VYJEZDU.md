@@ -23,7 +23,7 @@
 
 - **Mimo celek:** podíly vedení a pool týmu (z výsledku, kap. 3), UA a testování (kap. 7), letní výjezd týmu 0,09 (jen při plnění plánu), železná rezerva (alokace, ne náklad), bonus 2026 vyplácený v roce 2027, holding a struktura.
 - **Minimum a maximum:** po bloku A vyjde u každého segmentu minimum (jen fixy) a maximum (plná variabilní).
-- **Položkový rozpočet ke škrtání** je v kapitole 10: všech 43 položek v jedné tabulce s návrhy úspor U1 až U14.
+- **Položkový rozpočet ke škrtání** je v kapitole 10: všech 43 položek v jedné tabulce s návrhy úspor U1 až U13.
 
 ## 3. Řízení: rozpočet vedení
 
@@ -144,14 +144,14 @@ Beze změny proti 10. 12., **3,49:** tým 2,55 (fix 2,21 a variabilní až 0,33)
 
 ## 10. Položkový rozpočet ke škrtání
 
-Všechny provozní náklady 2027 po položkách, v tis. Kč ročně, mzdy při 100 % plnění. Součet sedí na 32 854 (kap. 2). Sloupec „Návrh úspory“ odkazuje na balíky U1 až U14 z Propočtu k cíli (kap. 6), sloupec „Rozhodnutí“ je prázdný pro poradu: ponechat, snížit na, nebo škrtnout. Každý 1 mil. Kč úspory snižuje potřebný příspěvek o 45 tis. USD.
+Všechny provozní náklady 2027 po položkách, v tis. Kč ročně, mzdy při 100 % plnění. Součet sedí na 32 854 (kap. 2). Sloupec „Návrh úspory“ odkazuje na balíky U1 až U13 z Propočtu k cíli (kap. 6), sloupec „Rozhodnutí“ je prázdný pro poradu: ponechat, snížit na, nebo škrtnout. Každý 1 mil. Kč úspory snižuje potřebný příspěvek o 45 tis. USD.
 
 | # | Segment | Položka | Ročně | Druh | Návrh úspory | Rozhodnutí |
 | --- | --- | --- | --- | --- | --- | --- |
-| R01 | Řízení | Mzda Jirka (fix 160 + variabilní 68) | 2 736 | mzda | U13, U14 | |
-| R02 | Řízení | Mzda David (120 + 65) | 2 220 | mzda | U13, U14 | |
-| R03 | Řízení | Mzda DJ (110 + 55) | 1 980 | mzda | U13, U14 | |
-| R04 | Řízení | Mzda Kuba (105 + 50) | 1 860 | mzda | U13, U14 | |
+| R01 | Řízení | Mzda Jirka (fix 160 + variabilní 68) | 2 736 | mzda | U13 | |
+| R02 | Řízení | Mzda David (120 + 65) | 2 220 | mzda | U13 | |
+| R03 | Řízení | Mzda DJ (110 + 55) | 1 980 | mzda | U13 | |
+| R04 | Řízení | Mzda Kuba (105 + 50) | 1 860 | mzda | U13 | |
 | R05 | Řízení | Petr, facilitace a konzultace | 264 | provoz | U1: −176 (kvartálně) | |
 | R06 | Řízení | Konference vedení | 200 | provoz | U2: −100 (2 ročně) | |
 | R07 | Řízení | Vzdělávání vedení | 200 | provoz | U3: −100 (25 tis. na člověka) | |
@@ -160,7 +160,7 @@ Všechny provozní náklady 2027 po položkách, v tis. Kč ročně, mzdy při 1
 | R10 | Řízení | Porady vedení | 36 | provoz | | |
 | R11 | Řízení | Rezerva 10 % | 85 | rezerva | U9 | |
 | R12 | Produkce | Mzdy týmu Produkce (včetně celého Akima a Hutise) | 6 340 | mzda | konečné | |
-| R13 | Produkce | Mzdy Peko a Mirek (2 × 160 + 105) | 6 360 | mzda | U12: −480, U14 | |
+| R13 | Produkce | Mzdy Peko a Mirek (2 × 160 + 105) | 6 360 | mzda | U12: −480 | |
 | R14 | Produkce | Rezerva na 1 až 2 grafiky | 630 | provoz | U4: −315 (jen první) | |
 | R15 | Produkce | Unity a Odin | 350 | provoz | nešetřit | |
 | R16 | Produkce | AI kredity nad rámec subscription | 323 | provoz | nešetřit | |
@@ -193,6 +193,6 @@ Všechny provozní náklady 2027 po položkách, v tis. Kč ročně, mzdy při 1
 | R43 | Marketing | Rezerva 10 % | 90 | rezerva | U9 | |
 | | | **Celkem** | **32 854** | | | |
 
-- **Po druzích:** mzdy 24 046 (z toho vedení 8 796, Peko a Mirek 6 360), provoz 8 000, rezervy 808. Mzdy jsou tři čtvrtiny nákladů, proto velké úspory jdou jen přes U12 až U14.
+- **Po druzích:** mzdy 24 046 (z toho vedení 8 796, Peko a Mirek 6 360), provoz 8 000, rezervy 808. Mzdy jsou tři čtvrtiny nákladů. Variabilní složky ale neškrtáme: podíly se vyplácí až od 50 % cíle a variabilní je páka na hodnocení individuálního výkonu. U mezd jsou ve hře jen fixy (U12, U13).
 - **Mimo provozní náklady** (neškrtá se tady, ale ovlivňuje cash flow): UA portfolia 29 040, CPI testy 240, vydání nových her 2 920 při deseti (4 060 při scénáři C), republishe 120, letní výjezd 90 (jen při plnění), podíly vedení 4 480 a pool týmu 1 120 (jen z výsledku), bonus 2026.
 - **Jak s tabulkou pracovat:** projít řádek po řádku, do „Rozhodnutí“ zapsat novou částku, součet úspor přepsat do Kalkulačky cílů (sekce Úspory) a podívat se, jak se změní šance.
