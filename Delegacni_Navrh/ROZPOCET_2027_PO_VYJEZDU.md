@@ -1,13 +1,13 @@
 # Rozpočet firmy 2027 po výjezdu 10. 12. · všechny segmenty dohromady
 
-> Rozpočet firmy z 10. 12. (`ROZPOCET_FIRMY_2027.md`) se změnami z výjezdu 10. 12. a z rozhodnutí 12. 12., stav k 14. 12. 2026 včetně připomínek DJ (licence Unity a Odin 350 tis., poznámky ke mzdám). Mění se jen ostatní náklady Řízení, Produkce a Operations a výhled UA na deset her, mzdy a Marketing zůstávají z 10. 12. Ročně v mil. Kč, kurz 22 Kč za USD, mzdy při 100 % plnění. **Mzdy vedení, Peka a Mirka jsou návrh z 10. 12.,** konečné částky přinese Jirka v bloku A další porady (na výjezdu jsme se shodli, že variabilní je v základu nula a platí se za iniciativu, OKR a výsledky navíc).
+> Rozpočet firmy z 10. 12. (`ROZPOCET_FIRMY_2027.md`) se změnami z výjezdu 10. 12. a z rozhodnutí 12. 12., stav k 14. 12. 2026 včetně připomínek DJ (licence Unity a Odin 350 tis., Akimo a Hutis celí v Produkci, poznámky ke mzdám). Mění se jen ostatní náklady Řízení, Produkce a Operations a výhled UA na deset her, mzdy a Marketing zůstávají z 10. 12. Ročně v mil. Kč, kurz 22 Kč za USD, mzdy při 100 % plnění. **Mzdy vedení, Peka a Mirka jsou návrh z 10. 12.,** konečné částky přinese Jirka v bloku A další porady (na výjezdu jsme se shodli, že variabilní je v základu nula a platí se za iniciativu, OKR a výsledky navíc).
 
 ## 1. Shrnutí
 
-- **Provozní náklady firmy 2027: 33,18 mil. Kč (cca 1,51 mil. USD)**, z toho mzdy 24,38 a ostatní náklady 8,80. Bez UA a bez podílů ze zisku. Proti 10. 12. +0,08.
-- **Pozor na záměnu s 1,75:** v Propočtu k cíli je 1,75 mil. USD příspěvek her, které už běží (konzervativně), ne náklady. Náklady jsou v obou dokumentech stejné, 1,51 mil. USD. Potřeba příspěvku = zisk 1,0 + náklady 1,51 + podíly a pool 0,25 = 2,76 mil. USD.
-- **Co se změnilo:** Řízení +0,41 (Petr měsíčně, konference každý kvartál, vzdělávání vedení), Produkce −0,44 (ven playtesty, lokalizace, placené tryouty a testovací zařízení; Unity a Odin 350 místo 468 podle DJ), Operations +0,11 (testovací zařízení od Produkce).
-- **Proti rovnici 2027 je to o cca 6,7 mil. Kč (0,30 mil. USD) víc.** OKR „náklady nejvýš 1,0 mil. USD“ podle výjezdu neplatí, nový strop nastavíme, až budou mzdy.
+- **Provozní náklady firmy 2027: 32,85 mil. Kč (cca 1,49 mil. USD)**, z toho mzdy 24,05 a ostatní náklady 8,80. Bez UA a bez podílů ze zisku. Proti 10. 12. −0,26.
+- **Pozor na záměnu s 1,75:** v Propočtu k cíli je 1,75 mil. USD příspěvek her, které už běží (konzervativně), ne náklady. Náklady jsou v obou dokumentech stejné, 1,49 mil. USD. Potřeba příspěvku = zisk 1,0 + náklady 1,49 + podíly a pool 0,25 = 2,74 mil. USD.
+- **Co se změnilo:** Řízení +0,41 (Petr měsíčně, konference každý kvartál, vzdělávání vedení), Produkce −0,44 (ven playtesty, lokalizace, placené tryouty a testovací zařízení; Unity a Odin 350 místo 468 podle DJ), Operations −0,22 (testovací zařízení od Produkce +0,10; podíl mezd Akima a Hutise −0,33, platí je celé Produkce).
+- **Proti rovnici 2027 je to o cca 6,3 mil. Kč (0,29 mil. USD) víc.** OKR „náklady nejvýš 1,0 mil. USD“ podle výjezdu neplatí, nový strop nastavíme, až budou mzdy.
 - **Z výsledku navíc:** podíly vedení 4,48 a pool týmu 1,12 mil. Kč při splnění 1 mil. USD. Pod 50 % cíle se nevyplácí nic, strop 150 %.
 - **UA a testování:** 30,76 mil. Kč podle Kuby, při deseti hrách do června 32,32 (kap. 7).
 
@@ -17,9 +17,9 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Řízení** | Jirka | 8,80 | 0,93 | 0,08 | **9,73** | 442 tis. | +0,41 |
 | **Produkce** | David | 12,70 | 2,23 | 0,20 | **14,93** | 679 tis. | −0,44 |
-| **Operations** | DJ | 0,33 | 4,70 | 0,43 | **5,03** | 229 tis. | +0,11 |
+| **Operations** | DJ | 0 | 4,70 | 0,43 | **4,70** | 214 tis. | −0,22 |
 | **Marketing** | Kuba | 2,55 | 0,94 | 0,09 | **3,49** | 159 tis. | 0 |
-| **Celkem** |  | **24,38** | **8,80** | **0,80** | **33,18** | **1,51 mil.** | **+0,08** |
+| **Celkem** |  | **24,05** | **8,80** | **0,80** | **32,85** | **1,49 mil.** | **−0,26** |
 
 - **Mimo celek:** podíly vedení a pool týmu (z výsledku, kap. 3), UA a testování (kap. 7), letní výjezd týmu 0,09 (jen při plnění plánu), železná rezerva (alokace, ne náklad), bonus 2026 vyplácený v roce 2027, holding a struktura.
 - **Minimum a maximum:** po bloku A vyjde u každého segmentu minimum (jen fixy) a maximum (plná variabilní).
@@ -85,11 +85,11 @@ Celkem **14,93**: mzdy 12,70 a ostatní 2,23. Položky v tis. Kč ročně:
 
 **Vyřazeno 10. 12.:** playtesty 83, lokalizace 66, placené tryouty 30. Testovací zařízení 100 přešlo do Operations. Externí designéři a AI assety jsou počítané na 5 titulů, na deset chybí cca 0,25 mil. Kč včetně rezervy (není v celku). Detail položek a pravidla čerpání v `ROZPOCET_PRODUKCE_2027.md`.
 
-**Akimo a Hutis (Martin V. a Jakub H.) ve mzdách 12,70:** do Produkce patří jen jejich podíl za Produkci, Akimo 70 % a Hutis 85 %. Zbytek, Akimo 30 % a Hutis 15 %, platí Operations v položce „podíl mezd sdílených lidí“ 0,33. Mzdy týmu 6 340 dodal David jako celý náklad týmu; že v nich nejsou i podíly placené Operations, ověří DJ s Davidem do 19. 12. (N6). Kdyby byly, je to dvojí započtení cca 0,33 mil. Kč a o tolik rozpočet klesne. Peko a Mirek (6 360) jsou samostatný řádek.
+**Akimo a Hutis (Martin V. a Jakub H.) ve mzdách 12,70:** jsou většinově v Produkci, a proto jim Produkce platí celou mzdu včetně role v Operations (rozhodnuto 14. 12.). Mají dvě role, ale jeden plat, celý v mzdách týmu 6 340. Operations je už neplatí, položka „podíl mezd sdílených lidí“ 0,33 z jeho rozpočtu vypadla. Mzdy týmu 6 340 dodal David jako celý náklad týmu. Peko a Mirek (6 360) jsou samostatný řádek.
 
 ## 5. Operations
 
-Celkem **5,03**: kanceláře Divadlo 1,61, externista pro coworking a podklady 0,78, subscriptions a AI 0,55, účetnictví, daně a právo 0,40, podíl mezd sdílených lidí 0,33 (Akimo 30 %, Hutis 15 %), tým a wellbeing 0,25, přechod na Mac včetně AI hubu přes Alza NEO 0,17, vzdělávání a Game Access 0,15, R&D 0,12, **testovací zařízení 0,10 (nově od Produkce)**, provozní software 0,10, banka 0,02, HR a nábor 0,02, rezerva 0,43. Mimo celek letní výjezd 0,09. Mzda DJ je v Řízení. Detail v PDF od DJ.
+Celkem **4,70**: kanceláře Divadlo 1,61, externista pro coworking a podklady 0,78, subscriptions a AI 0,55, účetnictví, daně a právo 0,40, tým a wellbeing 0,25, přechod na Mac včetně AI hubu přes Alza NEO 0,17, vzdělávání a Game Access 0,15, R&D 0,12, **testovací zařízení 0,10 (nově od Produkce)**, provozní software 0,10, banka 0,02, HR a nábor 0,02, rezerva 0,43. Mimo celek letní výjezd 0,09. Mzda DJ je v Řízení, Akima a Hutise platí celé Produkce (dřív zde 0,33). Detail v PDF od DJ.
 
 - **Martin Ambroz:** DJ projde navýšení proti seznamu toho, co převezme. Připomínky do 18. 12.
 - **AI hub (Mac Studio 128 GB)** odpovídá Jirkovu návrhu centrálního serveru Overmind. Zálohy a fyzické zabezpečení doplnit.
@@ -122,12 +122,12 @@ Beze změny proti 10. 12., **3,49:** tým 2,55 (fix 2,21 a variabilní až 0,33)
 | N3 | Další licence Marketingu „k doplnění“ | Marketing | Kuba do 19. 12. |
 | N4 | Rezerva: Marketing počítá 10 % i z mezd | Marketing | sjednotit na ne-mzdové (−0,24) |
 | N5 | Vydání her: Marketing 5 titulů, cíl 10 her do konce června, scénář C 14 | Marketing | 2,92 při deseti, 4,06 při C; Kuba potvrdí cash flow a kalendář |
-| N6 | Akimo 70 % a zbytek Hutise v Produkci: ověřit, že mzdy týmu 6,34 neobsahují podíly, které platí Operations | Operations K4 | DJ a David do 19. 12. |
+| N6 | Akimo a Hutis: část mzdy platila Produkce a část Operations | Operations K4 | **vyřešeno 14. 12.:** celou mzdu platí Produkce, Operations −0,33 |
 | N7 | Seaty pro nové grafiky jsou v Operations i v dočasných seatech Produkce | Produkce, Operations | dočasné seaty Produkce jen pro externisty a B2B |
 | N8 | Konference: Produkce odborné, Operations Game Access, Řízení jedna za kvartál | všechny | **vyřešeno 10. 12.** |
 | N9 | Ceny jamů: Operations 2 × 20 tis., Produkce 2 × 18 tis. a asset packy | Produkce, Operations | sladit na 2 × 20 tis., rozdíl v rezervě |
 | N10 | Mzdy vedení, Peka a Mirka nejsou uzavřené | Řízení, Produkce | Jirka v bloku A |
-| N11 | Provozní náklady 1,51 mil. USD, OKR 1,0 mil. neplatí | celek | nový strop po mzdách |
+| N11 | Provozní náklady 1,49 mil. USD, OKR 1,0 mil. neplatí | celek | nový strop po mzdách |
 | N12 | Bonus 2026 (267 nebo 407 tis.) se vyplácí v 2027 | Řízení | cash flow Q1, v rozpočtu 2027 není |
 | N13 | Overmind server je v Operations jako AI hub, chybí zálohy a zabezpečení | Operations | DJ a Jirka doplní |
 
@@ -144,7 +144,7 @@ Beze změny proti 10. 12., **3,49:** tým 2,55 (fix 2,21 a variabilní až 0,33)
 
 ## 10. Položkový rozpočet ke škrtání
 
-Všechny provozní náklady 2027 po položkách, v tis. Kč ročně, mzdy při 100 % plnění. Součet sedí na 33 184 (kap. 2). Sloupec „Návrh úspory“ odkazuje na balíky U1 až U14 z Propočtu k cíli (kap. 6), sloupec „Rozhodnutí“ je prázdný pro poradu: ponechat, snížit na, nebo škrtnout. Každý 1 mil. Kč úspory snižuje potřebný příspěvek o 45 tis. USD.
+Všechny provozní náklady 2027 po položkách, v tis. Kč ročně, mzdy při 100 % plnění. Součet sedí na 32 854 (kap. 2). Sloupec „Návrh úspory“ odkazuje na balíky U1 až U14 z Propočtu k cíli (kap. 6), sloupec „Rozhodnutí“ je prázdný pro poradu: ponechat, snížit na, nebo škrtnout. Každý 1 mil. Kč úspory snižuje potřebný příspěvek o 45 tis. USD.
 
 | # | Segment | Položka | Ročně | Druh | Návrh úspory | Rozhodnutí |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -159,7 +159,7 @@ Všechny provozní náklady 2027 po položkách, v tis. Kč ročně, mzdy při 1
 | R09 | Řízení | Reprezentace a dárky | 50 | provoz | | |
 | R10 | Řízení | Porady vedení | 36 | provoz | | |
 | R11 | Řízení | Rezerva 10 % | 85 | rezerva | U9 | |
-| R12 | Produkce | Mzdy týmu Produkce | 6 340 | mzda | konečné; N6 | |
+| R12 | Produkce | Mzdy týmu Produkce (včetně celého Akima a Hutise) | 6 340 | mzda | konečné | |
 | R13 | Produkce | Mzdy Peko a Mirek (2 × 160 + 105) | 6 360 | mzda | U12: −480, U14 | |
 | R14 | Produkce | Rezerva na 1 až 2 grafiky | 630 | provoz | U4: −315 (jen první) | |
 | R15 | Produkce | Unity a Odin | 350 | provoz | nešetřit | |
@@ -176,7 +176,7 @@ Všechny provozní náklady 2027 po položkách, v tis. Kč ročně, mzdy při 1
 | R26 | Operations | Externista pro coworking a podklady | 780 | provoz | U10: −480 (bez navýšení) | |
 | R27 | Operations | Subscriptions a AI | 550 | provoz | | |
 | R28 | Operations | Účetnictví, daně a právo | 400 | provoz | | |
-| R29 | Operations | Podíl mezd sdílených lidí (Akimo 30 %, Hutis 15 %) | 330 | mzda | N6 | |
+| R29 | Operations | Podíl mezd Akima a Hutise | 0 | mzda | vyřešeno: platí celé Produkce v R12 (dřív 330) | |
 | R30 | Operations | Tým a wellbeing | 250 | provoz | U8: −30 % | |
 | R31 | Operations | Přechod na Mac a AI hub | 170 | provoz | U7: odložit | |
 | R32 | Operations | Vzdělávání a Game Access | 150 | provoz | | |
@@ -191,8 +191,8 @@ Všechny provozní náklady 2027 po položkách, v tis. Kč ročně, mzdy při 1
 | R41 | Marketing | AppMagic | 190 | provoz | | |
 | R42 | Marketing | AI kredity na kreativy | 130 | provoz | nešetřit | |
 | R43 | Marketing | Rezerva 10 % | 90 | rezerva | U9 | |
-| | | **Celkem** | **33 184** | | | |
+| | | **Celkem** | **32 854** | | | |
 
-- **Po druzích:** mzdy 24 376 (z toho vedení 8 796, Peko a Mirek 6 360), provoz 8 000, rezervy 808. Mzdy jsou tři čtvrtiny nákladů, proto velké úspory jdou jen přes U12 až U14.
+- **Po druzích:** mzdy 24 046 (z toho vedení 8 796, Peko a Mirek 6 360), provoz 8 000, rezervy 808. Mzdy jsou tři čtvrtiny nákladů, proto velké úspory jdou jen přes U12 až U14.
 - **Mimo provozní náklady** (neškrtá se tady, ale ovlivňuje cash flow): UA portfolia 29 040, CPI testy 240, vydání nových her 2 920 při deseti (4 060 při scénáři C), republishe 120, letní výjezd 90 (jen při plnění), podíly vedení 4 480 a pool týmu 1 120 (jen z výsledku), bonus 2026.
 - **Jak s tabulkou pracovat:** projít řádek po řádku, do „Rozhodnutí“ zapsat novou částku, součet úspor přepsat do Kalkulačky cílů (sekce Úspory) a podívat se, jak se změní šance.

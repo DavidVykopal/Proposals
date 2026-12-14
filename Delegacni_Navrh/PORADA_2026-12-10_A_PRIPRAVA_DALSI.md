@@ -1,6 +1,6 @@
 # Zápis z výjezdu 10. 12. a příprava na další poradu · po 14. nebo út 15. 12. 2026
 
-> Jeden dokument: část 1 je zápis z výjezdu ve čtvrtek 10. 12. (Jirka, David, DJ, Kuba; cca 3 h 20 min, Peko a Mirek nebyli), část 2 příprava na další poradu, na konci kroky a otázky včetně těch z minulé přípravy, které jsme nestihli projít. Zdroj: přepisy v `prepisy/`. Přepis nerozlišuje mluvčí, u koho si nejste jistí, opravte. Přepočty označené „propočet“ jsou z rozpočtů a plánu příspěvku z 10. 12., na poradě nezazněly. Aktuální rozpočet je samostatný dokument „Rozpočet firmy 2027 po výjezdu 10. 12.“ ve složce Rozpočty 2027. **Úprava 14. 12.:** soft launch jako samostatnou fázi nemáme, hry vydáváme rovnou do globálu. Potřeba po výjezdu je 2,76 mil. USD a aktuální propočet her a šance na cíl je v dokumentu „Propočet k cíli 2027“; starší přepočty v kapitole 8 zůstávají kvůli záznamu, platí ten nový.
+> Jeden dokument: část 1 je zápis z výjezdu ve čtvrtek 10. 12. (Jirka, David, DJ, Kuba; cca 3 h 20 min, Peko a Mirek nebyli), část 2 příprava na další poradu, na konci kroky a otázky včetně těch z minulé přípravy, které jsme nestihli projít. Zdroj: přepisy v `prepisy/`. Přepis nerozlišuje mluvčí, u koho si nejste jistí, opravte. Přepočty označené „propočet“ jsou z rozpočtů a plánu příspěvku z 10. 12., na poradě nezazněly. Aktuální rozpočet je samostatný dokument „Rozpočet firmy 2027 po výjezdu 10. 12.“ ve složce Rozpočty 2027. **Úprava 14. 12.:** soft launch jako samostatnou fázi nemáme, hry vydáváme rovnou do globálu. Potřeba po výjezdu je 2,74 mil. USD a aktuální propočet her a šance na cíl je v dokumentu „Propočet k cíli 2027“; starší přepočty v kapitole 8 zůstávají kvůli záznamu, platí ten nový.
 
 ## 1. Zápis: v kostce
 
@@ -100,7 +100,7 @@ Mzdy doplníme po bloku A, pak u každého segmentu vyjde minimum (jen fixy) a m
 
 ## 8. Příprava: bloky C a D
 
-**C · Red Command 30 místo 42 tis. USD měsíčně** (propočet z plánu příspěvku; potřeba 2,75 mil. USD počítá s rozpočtem z 10. 12., po výjezdu je 2,76 a stávající hry s remaky dají konzervativně 1 752, viz Propočet k cíli):
+**C · Red Command 30 místo 42 tis. USD měsíčně** (propočet z plánu příspěvku; potřeba 2,75 mil. USD počítá s rozpočtem z 10. 12., po výjezdu je 2,74 a stávající hry s remaky dají konzervativně 1 752, viz Propočet k cíli):
 
 | Konzervativní plán, tis. USD za rok | Příspěvek | Chybí |
 |---|---|---|
@@ -114,7 +114,7 @@ Mzdy doplníme po bloku A, pak u každého segmentu vyjde minimum (jen fixy) a m
 **Deset nových her do konce června** (návrh Davida po výjezdu). Minimum 5 nových titulů nestačí, potřebujeme zhruba dvojnásobek a mít ho hotový do konce Q2. Hry pak vydělávají celou druhou polovinu roku a my v ní připravujeme tituly pro 2028.
 
 - **Složení:** aspoň 3 reskiny, zbytek nové tituly: strategický pilíř a Hexapolis 2. Všechny vydané do 30. 6., rovnou do globálu. Remaky a republish jdou navíc.
-- **Vychází to?** (propočet metodou strategie verze 10: 3 reskiny, 6 nových titulů, Hexapolis 2, k tomu remaky) Nová produkce dá konzervativně cca 0,60 mil. USD, na úrovni MF z léta 1,31 mil. Potřeba je 0,99 mil. Reskin počítáme zhruba za dva nové tituly, každý další výsledek zlepší. **Aktualizace 14. 12.:** tři scénáře se šancí na cíl jsou v Propočtu k cíli. Deset her (scénář B) má šanci 42 %, minimum 68 % splní až scénář C se 14 hrami do června, nebo B s velkým balíkem úspor.
+- **Vychází to?** (propočet metodou strategie verze 10: 3 reskiny, 6 nových titulů, Hexapolis 2, k tomu remaky) Nová produkce dá konzervativně cca 0,60 mil. USD, na úrovni MF z léta 1,31 mil. Potřeba je 0,99 mil. Reskin počítáme zhruba za dva nové tituly, každý další výsledek zlepší. **Aktualizace 14. 12.:** tři scénáře se šancí na cíl jsou v Propočtu k cíli. Deset her (scénář B) má šanci 43 %, minimum 68 % splní až scénář C se 14 hrami do června, nebo B s velkým balíkem úspor.
 - **Nápad: už první reskin MF v NoxEngine,** ne v Unity. Bez NoxEngine tolik her neuděláme, takže ho musíme rozchodit tak jako tak. První reskin ho ověří na naší nejdůležitější hře.
 - **Hlavní tým** mezitím vylepšuje stávající hry a integruje SharedGameBackend. Až se NoxEngine osvědčí, jedeme naplno.
 - **Riziko:** přijdeme o jistotu reskinu v Unity. Pojistka: rozhodnout 31. 1. po krocích 1 a 2, výroba měla v Unity začít až v únoru.

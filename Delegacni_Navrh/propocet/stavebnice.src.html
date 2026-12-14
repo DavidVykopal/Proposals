@@ -142,7 +142,7 @@ select { max-width: 100%; }
   </div>
   <section class="panel method" id="metoda">
     <h2>Jak se počítá šance</h2>
-    <p>Šance je podíl z 20 000 vylosovaných průběhů roku, ve kterých příspěvek dosáhne potřeby: zisk 1 000 + provozní náklady (1 508 bez úspor, tedy 33,18 mil. Kč) + podíly vedení a pool týmu 250 tis. USD. Dokument „Propočet k cíli 2027“ počítá stejným kódem. Jeden průběh:</p>
+    <p>Šance je podíl z 20 000 vylosovaných průběhů roku, ve kterých příspěvek dosáhne potřeby: zisk 1 000 + provozní náklady (1 493 bez úspor, tedy 32,85 mil. Kč) + podíly vedení a pool týmu 250 tis. USD. Dokument „Propočet k cíli 2027“ počítá stejným kódem. Jeden průběh:</p>
     <ol>
       <li><b>Úroveň studia.</b> Vylosuje se číslo mezi 0 (konzervativní úroveň) a 1 (cílová, MF v létě 2026). Platí pro všechny hry i stávající portfolio najednou, dobrý nebo špatný rok se projeví na všem.</li>
       <li><b>Stávající hry a remaky</b> dají příspěvek podle úrovně, náhodně ±10 %. Red Command a Sector jsou pevné podle volby v Předpokladech.</li>
@@ -228,7 +228,7 @@ select { max-width: 100%; }
       box.appendChild(l);
     }
     const sum = P.SAVINGS.filter((x) => picked.includes(x.id)).reduce((t, x) => t + x.kc, 0);
-    $('savesum').textContent = `Vybráno ${kc(sum)} mil. Kč ročně, tedy ${fmt(P.saved(picked))} tis. USD. Provozní náklady ${kc((P.COSTS.rozpocet - P.saved(picked)) / 1000)} mil. USD místo 1,51.`;
+    $('savesum').textContent = `Vybráno ${kc(sum)} mil. Kč ročně, tedy ${fmt(P.saved(picked))} tis. USD. Provozní náklady ${kc((P.COSTS.rozpocet - P.saved(picked)) / 1000)} mil. USD místo 1,49.`;
   }
   function edited() { active = null; presets(); calc(); }
   let timer;
