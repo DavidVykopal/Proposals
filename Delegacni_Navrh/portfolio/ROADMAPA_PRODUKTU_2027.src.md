@@ -6,7 +6,7 @@
 
 - **Peníze z oživení jsou v živých hrách, které padají, ne ve stažených.** Živé hry (hlavně merge) mají proti svému nejlepšímu roku o cca 270 tis. USD nižší příspěvek. Vrátit čtvrtinu až polovinu dá **68 až 137 tis. USD ročně**, z toho Merge Truck a Robot Merge Master 36 až 72.
 - **Stažené hry vydělají málo:** 8, které stojí za obnovu, dají dohromady 4 až 7 tis. ročně. Jejich hodnota je stránka v obchodě s historií, ne výnos.
-- **Propočet vychází jen se správným cílem republishe.** Počítá s 10 republishi za 105 až 211 tis. To sedí, když vlny míří na upadající živé hry a Puppet, ne na stažené hry.
+- **Spinoffy a remaky dají v roce 2027 realisticky cca 150 tis. USD navíc** (pesimisticky 60, optimisticky 350). Propočet jsme podle portfolia opravili: republish dá 0,25 až 0,5 tis. měsíčně na hru místo 1,5 až 3, protože upgrade merge her už je v základu. Šance scénáře C tím klesla ze 70 na 61 %, minimum 68 % splní jen se zredukovaným rozpočtem (74 %).
 - **Puppet je skrytá rezerva:** 4 hry mají přes 110 tis. aktivních zařízení měsíčně a skoro nulové tržby (3,5 tis. za rok). Remake s monetizací může dát 12 až 25 tis. ročně.
 - **Portfolio je přerostlé:** z 97 her dělá peníze 6 her jádra (826 tis. příspěvku za 12 měsíců). 32 her navrhujeme nechat u ledu, jako první k vyřazení The Auditor a Goblins & Gears.
 
@@ -25,6 +25,18 @@
 | **Nové tituly** | 5 až 10, plánujeme 5 | hry jako z GameJamu: větší twisty, jiné idle a strategické gameplaye | CPI test, pak hratelný build; kill nebo scale po prvním měsíci | od II | 6 |
 | **Spinoffy** | Hexapolis 2 + 2 | Hexapolis 2, nový merge formát, tankový arena battler (kap. 3) | CPI test; merge formát A/B proti staré hře | Hex 2 výroba v Q1 | Hex 2 + 2 |
 | **Republish a remaky** | Tanks Arena, Age of Tanks, vlny oživení | stejná hra v NoxEngine, malé úpravy (kap. 4 a 5) | podle potenciálu z portfolia | Tanks Arena do 14. 2., vlny III a VI | 10 |
+
+**Kolik dají spinoffy a remaky** (navíc proti základu propočtu, tis. USD příspěvku v roce 2027, termíny scénáře C):
+
+| Část | Pesimisticky | Realisticky | Optimisticky |
+|---|---|---|---|
+| Hexapolis 2 (květen) | 15 | 52 | 130 |
+| 2 spinoffy (duben a červen) | 40 | 78 | 182 |
+| 10 republishů (březen a červen) | 6 | 18 | 35 |
+| **Celkem** | **cca 60** | **cca 150** | **cca 350** |
+
+- Pesimisticky Hexapolis 2 ubírá hráče dnešnímu Hexapolisu a spinoffy vydělávají jako slabý nový titul. Když nevyjde nový merge formát, přijde navíc základ propočtu o cca 40 tis. (počítá s růstem merge her od května).
+- Republish sám dá málo, jeho smysl je jedna technologie a live ops na celém portfoliu. Peníze v oživení jsou v upgradu merge her, který už propočet počítá v základu.
 
 - **Nové tituly:** počítáme s 5, každý navíc je bonus. Když se něco povede výrazně líp nebo trefíme hodně nízké CPI, dobří lidé na tom budou dělat víc, ale nemůžeme na to spoléhat. Proto potřebujeme vlastní tituly, i kdyby byly nenápadné.
 - **Reskiny** vychází z CPI testů témat, nic dalšího k rozhodnutí.

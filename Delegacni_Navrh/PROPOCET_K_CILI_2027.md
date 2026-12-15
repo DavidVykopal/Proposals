@@ -1,14 +1,14 @@
 # Propočet k cíli 2027 · kolik co vydělá a jak se dostaneme na potřebný příspěvek
 
-> Stav 14. 12. 2026, podklad pro vedení. Vše v tis. USD příspěvku po UA za rok 2027, kurz 22 Kč/USD. Hra jde rovnou do globálu, v měsíci vydání nevydělává nic, další měsíc polovinu a pak naplno (náběh 1 až 1,5 měsíce). Od každé hry kromě republishe odečítáme náklad vydání 13 tis. (0,29 mil. Kč na rozjezd UA). Stávající hry a remaky jsou z plánu příspěvku, výkony nových her jsou předpoklady, ne data. Model: `propocet/model.js`, tabulky `node propocet/tabulky.js`. Kalkulačka pro vlastní plán: dokument „Kalkulačka cílů 2027“ v hubu (https://hub.noxgames.com/vedeni?tab=documents&doc=8bfdc587-a2d8-4cb1-91bb-838c25d2e00b).
+> Stav 15. 12. 2026 (republish podle portfolia her), podklad pro vedení. Vše v tis. USD příspěvku po UA za rok 2027, kurz 22 Kč/USD. Hra jde rovnou do globálu, v měsíci vydání nevydělává nic, další měsíc polovinu a pak naplno (náběh 1 až 1,5 měsíce). Od každé hry kromě republishe odečítáme náklad vydání 13 tis. (0,29 mil. Kč na rozjezd UA). Stávající hry a remaky jsou z plánu příspěvku, výkony nových her jsou předpoklady, ne data. Model: `propocet/model.js`, tabulky `node propocet/tabulky.js`. Kalkulačka pro vlastní plán: dokument „Kalkulačka cílů 2027“ v hubu (https://hub.noxgames.com/vedeni?tab=documents&doc=8bfdc587-a2d8-4cb1-91bb-838c25d2e00b).
 
 ## 1. Shrnutí
 
 - **Potřebujeme 2,74 mil. USD** příspěvku po UA. Se stávajícími hrami a remaky máme konzervativně 1,75 mil., **na nové hry zbývá cca 1,0 mil.** Pozor: 1,75 je příspěvek her, které už běží, ne náklady. Náklady jsou 1,49 mil. USD stejně jako v rozpočtu.
-- **Tři scénáře, šance na cíl:** A dnešní roadmapa 24 %, B většina her v Q1 43 %, C Q1 a v Q2 navíc 2 reskiny a 2 spinoffy 70 %. **Minimum, na které cílíme, je 68 %** (DJ 14. 12.): splní ho jen C. B nedosáhne ani se zredukovaným rozpočtem (57 %). Počítáno s Red Command 30 tis. měsíčně, Sectorem 50 tis. od dubna a realistickými skluzy.
-- **Nejvíc rozhoduje kvalita her, ne jejich počet.** Na úrovni MF z léta vychází cíl i s dnešní roadmapou (+0,44 mil.). Konzervativně nevychází ani scénář C (−0,13 mil.).
+- **Tři scénáře, šance na cíl:** A dnešní roadmapa 22 %, B většina her v Q1 37 %, C Q1 a v Q2 navíc 2 reskiny a 2 spinoffy 61 %. **Minimum, na které cílíme, je 68 %** (DJ 14. 12.): splní ho jen C se zredukovaným rozpočtem (74 %). B nedosáhne ani se zredukovaným rozpočtem (50 %). Počítáno s Red Command 30 tis. měsíčně, Sectorem 50 tis. od dubna a realistickými skluzy.
+- **Nejvíc rozhoduje kvalita her, ne jejich počet.** Na úrovni MF z léta vychází cíl i s dnešní roadmapou (+0,39 mil.). Konzervativně nevychází ani scénář C (−0,21 mil.).
 - **Každý měsíc dřív je zhruba 12 % výdělku hry v roce 2027.** Reskin vydaný v únoru dá 101 až 215 tis., v červnu 53 až 119 tis.
-- **Úspory jsou druhá páka (kap. 6).** Zredukovaný rozpočet ze 14. 12. ušetří 3,10 mil. Kč (29,75 místo 32,85) a šance ve scénáři C roste ze 70 na 80 %. Variabilní složky mezd zůstávají, jsou páka na hodnocení individuálního výkonu.
+- **Úspory jsou druhá páka (kap. 6).** Zredukovaný rozpočet ze 14. 12. ušetří 3,10 mil. Kč (29,75 místo 32,85) a šance ve scénáři C roste z 61 na 74 %. Variabilní složky mezd zůstávají, jsou páka na hodnocení individuálního výkonu.
 - **Jak porovnat udělat a ušetřit:** 1 mil. Kč úspory snižuje potřebu o 45 tis. USD. To je zhruba polovina reskinu vydaného v únoru při konzervativním výkonu.
 
 ## 2. Kolik potřebujeme a proč 2,74, ne 2,46
@@ -47,10 +47,10 @@ Podle měsíce vydání, po odečtení nákladu vydání. Konzervativně / cílo
 | **Hexapolis 2** | 10 / 22 | 82 / 196 | 72 / 174 | 62 / 152 | 52 / 130 | 42 / 108 | 32 / 86 | 12 / 42 |
 | **Spinoff** (Hex idle, MF) | 8 / 16 | 63 / 139 | 55 / 123 | 47 / 107 | 39 / 91 | 31 / 75 | 23 / 59 | 7 / 27 |
 | **Nový titul** | 6 / 15 | 44 / 130 | 38 / 115 | 32 / 100 | 26 / 85 | 20 / 70 | 14 / 55 | 2 / 25 |
-| **Republish staré hry** | 1,5 / 3 | 14 / 29 | 13 / 26 | 11 / 23 | 10 / 20 | 8 / 17 | 7 / 14 | 4 / 8 |
+| **Republish staré hry** | 0,25 / 0,5 | 2,4 / 4,8 | 2,1 / 4,3 | 1,9 / 3,8 | 1,6 / 3,3 | 1,4 / 2,8 | 1,1 / 2,3 | 0,6 / 1,3 |
 
 - **Konzervativně je jeden reskin zhruba dva nové tituly** nebo 1,5 spinoffu. Nový titul je ale jediná cesta k hitu: v modelu má 15 % šanci vydělávat 3,6násobek průměru.
-- **Republish vydělá málo,** jeho smysl je jednotná technologie, live ops a kampaně na celém portfoliu. Pět republishů v březnu dá 65 až 130 tis.
+- **Republish vydělá málo,** jeho smysl je jednotná technologie, live ops a kampaně na celém portfoliu. Pět republishů v březnu dá 11 až 21 tis. Upgrade merge her novým formátem už je v základu (řádek Remaky AoT a merge her), sem patří jen to, co je navíc.
 - Hry vydané v druhé polovině roku vydělávají hlavně v roce 2028.
 
 ## 5. Tři scénáře
@@ -63,12 +63,12 @@ Podle měsíce vydání, po odečtení nákladu vydání. Konzervativně / cílo
 | Spinoffy | | | IV, VI |
 | Republish | 5 v červenci | 5 v březnu | 5 v březnu, 5 v červnu |
 | **Her bez republishů** | **10** | **10** | **14** |
-| Nové hry konzervativně / cílově | 475 / 1 214 | 605 / 1 497 | 866 / 2 071 |
-| Rozdíl k cíli konzervativně | −516 | −386 | −125 |
-| Rozdíl k cíli na cílové úrovni | +444 | +727 | +1 301 |
-| **Šance na cíl** | **24 %** | **43 %** | **70 %** |
-| Medián proti potřebě | −273 | −73 | +243 |
-| Špatný rok (P10) / dobrý rok (P90) | −663 / +254 | −519 / +534 | −308 / +965 |
+| Nové hry konzervativně / cílově | 447 / 1 157 | 552 / 1 390 | 779 / 1 896 |
+| Rozdíl k cíli konzervativně | −544 | −439 | −212 |
+| Rozdíl k cíli na cílové úrovni | +387 | +620 | +1 126 |
+| **Šance na cíl** | **22 %** | **37 %** | **61 %** |
+| Medián proti potřebě | −302 | −140 | +137 |
+| Špatný rok (P10) / dobrý rok (P90) | −682 / +215 | −571 / +451 | −385 / +832 |
 
 ### Jak počítáme šanci
 
@@ -92,23 +92,36 @@ Losování má pevný seed, takže stejný plán dá vždy stejné číslo. Rozd
 | Nový titul | 6 / 15 | strategie verze 10 (nové hry mají nižší úspěšnost) |
 | Hexapolis 2 | 10 / 22 | odhad: mezi novým titulem a dnešním Hexem (16 až 22 tis. měsíčně) |
 | Spinoff | 8 / 16 | odhad: menší hra na ověřeném základu, mezi reskinem a novým titulem |
-| Republish | 1,5 / 3 | odhad z dnešních výnosů starých her, bez nákladu vydání |
+| Republish | 0,25 / 0,5 | portfolio her (Produktová roadmapa 2027, kap. 5): čtvrtina až polovina propadu proti nejlepšímu roku u her mimo merge, Puppet a obnovené hry; merge upgrade je v základu |
 | Náklad vydání | 13 tis. USD | 0,29 mil. Kč na rozjezd UA podle rozpočtu Marketingu |
 | Rozptyl výsledků a skluzy | viz výše | odborný odhad vedení, ne data. Do konce března je nahradíme skutečností z prvních vydání |
 | Potřeba | 2 743 | zisk 1 000 + náklady 1 493 (32,85 mil. Kč) + podíly a pool 250 |
 
 
+**Kolik dá pilíř spinoffů a remaků** (navíc proti základu, tis. USD příspěvku v roce 2027, termíny scénáře C):
+
+| Část | Pesimisticky | Realisticky | Optimisticky |
+|---|---|---|---|
+| Hexapolis 2 (květen) | 15 | 52 | 130 |
+| 2 spinoffy (duben a červen) | 40 | 78 | 182 |
+| 10 republishů (březen a červen) | 6 | 18 | 35 |
+| **Celkem** | **cca 60** | **cca 150** | **cca 350** |
+
+- **Pesimisticky:** Hexapolis 2 ubírá hráče Hexapolisu (čistý přínos 5 tis. měsíčně), spinoffy vydělávají jako slabý nový titul (6 tis. měsíčně), všechno o měsíc později. Když nevyjde ani nový merge formát, přijde základ navíc o cca 40 tis. (řádek Remaky AoT a merge her počítá s růstem merge her od května).
+- **Realisticky** jsou konzervativní hodnoty z ceníku, **optimisticky** cílová úroveň. Maximum, které považujeme za reálné, je tedy cca 0,35 mil. USD; dřívější předpoklad propočtu byl 0,24 až 0,52.
+- **Proč republish klesl:** portfolio (Produktová roadmapa 2027, kap. 5) ukazuje, že upgrade merge her novým formátem už je v základu propočtu. Navíc mohou dát hlavně ostatní upadající hry, Puppet a obnovené stažené hry: 0,25 až 0,5 tis. měsíčně na hru místo dřívějších 1,5 až 3.
+
 **Jak se šance mění** (A / B / C, v %):
 
 | Varianta | A | B | C |
 |---|---|---|---|
-| Základ: RC 30, Sector 50, realistické skluzy | 24 | 43 | 70 |
-| Red Command zpět na 42 tis. | 37 | 57 | 80 |
-| Sector jen 30 tis. | 12 | 26 | 52 |
-| Malé skluzy (60 % včas, NoxEngine riziko 15 %) | 32 | 50 | 77 |
-| Náklady 1,2 mil. jako v rovnici | 52 | 71 | 89 |
-| Celé na konzervativní úrovni | 0 | 1 | 8 |
-| Celé na cílové úrovni | 66 | 87 | 98 |
+| Základ: RC 30, Sector 50, realistické skluzy | 22 | 37 | 61 |
+| Red Command zpět na 42 tis. | 34 | 50 | 74 |
+| Sector jen 30 tis. | 10 | 22 | 44 |
+| Malé skluzy (60 % včas, NoxEngine riziko 15 %) | 28 | 44 | 70 |
+| Náklady 1,2 mil. jako v rovnici | 49 | 65 | 84 |
+| Celé na konzervativní úrovni | 0 | 0 | 4 |
+| Celé na cílové úrovni | 62 | 81 | 96 |
 
 ## 6. Hlavní a zredukovaný rozpočet
 
@@ -127,9 +140,9 @@ Rozpočet má od 14. 12. dvě verze, obě po položkách v dokumentu „Rozpoče
 | Scénář | Hlavní | Zredukovaný | Zredukovaný + fixy z bloku A |
 |---|---|---|---|
 | Náklady mil. USD / potřeba | 1,49 / 2,74 | 1,35 / 2,60 | 1,31 / 2,56 |
-| A. Dnešní roadmapa | 24 % (−273) | 37 % (−132) | 40 % (−93) |
-| B. Většina v Q1 | 43 % (−73) | 57 % (+68) | 60 % (+107) |
-| C. Q1 + v Q2 navíc | 70 % (+243) | 80 % (+384) | 83 % (+423) |
+| A. Dnešní roadmapa | 22 % (−302) | 33 % (−161) | 37 % (−122) |
+| B. Většina v Q1 | 37 % (−140) | 50 % (+1) | 54 % (+40) |
+| C. Q1 + v Q2 navíc | 61 % (+137) | 74 % (+278) | 77 % (+317) |
 
 - **Fixy z bloku A** jsou navíc 0,85 mil. Kč: Peko a Mirek fix 140 místo 160 tis. (0,48) a nové fixy vedení až od dubna (0,37). Rozhoduje Jirka.
 - **K dořešení:** rozsah asistence Petra (pevná cena), Unity a Odin dopočítat podle potřebného počtu licencí, potvrdit zrušení externisty pro coworking (0,78, největší položka úspory), co obsahuje provozní software.
@@ -137,11 +150,11 @@ Rozpočet má od 14. 12. dvě verze, obě po položkách v dokumentu „Rozpoče
 
 ## 7. Co z toho plyne
 
-- **Minimum je šance 68 %** (DJ 14. 12.). Splní ho jen C (70 %, se zredukovaným rozpočtem 80 %). A ani B nestačí ani se zredukovaným rozpočtem (37 a 57 %).
-- **Bezpečná cesta je C: 10 her do konce dubna a další 4 do června.** Šance 70 % a v polovině průběhů máme rezervu 0,24 mil. Zredukovaný rozpočet ji zvedne na 80 %.
+- **Minimum je šance 68 %** (DJ 14. 12.). Splní ho jen C se zredukovaným rozpočtem (74 %), s hlavním rozpočtem má C 61 %. A ani B nestačí ani se zredukovaným rozpočtem (33 a 50 %). **Zredukovaný rozpočet je proto podmínka, ne volba.**
+- **Bezpečná cesta je C: 10 her do konce dubna a další 4 do června.** Šance 61 % a v polovině průběhů máme rezervu 0,14 mil. Zredukovaný rozpočet ji zvedne na 74 %, s fixy z bloku A na 77 %.
 - **B je podmínka, ne bonus.** Únorová vydání znamenají výrobu od ledna souběžně s ověřením NoxEngine a první hru z jamu (známe ji 18. 12.) vydanou do konce února.
 - **Kvalita je hlavní páka:** posun od konzervativní k cílové úrovni dá víc než 4 hry navíc. Proto kill nebo scale po prvním měsíci a rychlé škálování toho, co funguje.
-- **Úspory jsou druhá páka:** zredukovaný rozpočet přidá ke každému scénáři 10 až 14 bodů. Víc bez zásahu do variabilních složek nevytáhneme, zbytek musí dát hry.
+- **Úspory jsou druhá páka:** zredukovaný rozpočet přidá ke každému scénáři 11 až 13 bodů. Víc bez zásahu do variabilních složek nevytáhneme, zbytek musí dát hry.
 
 ## 8. Jak si postavit vlastní plán
 
@@ -149,7 +162,7 @@ V kalkulačce v hubu (uložený HTML dokument „Kalkulačka cílů 2027“) se 
 
 | # | K rozhodnutí | Návrh |
 |---|---|---|
-| P1 | Kterou skladbu bereme jako plán roku | C jako minimum (70 %); B cíl nesplní ani s úsporami |
+| P1 | Kterou skladbu bereme jako plán roku | C jako minimum; minimum 68 % splní jen se zredukovaným rozpočtem (74 %), s hlavním 61 % |
 | P2 | S jakým Red Command a Sectorem plánujeme | RC 30, Sector 50 od dubna |
-| P3 | Zredukovaný rozpočet (úspora 3,10 mil. Kč) | ano, s dořešením R05, R15, R26, R35 a R37 (C se dostane na 80 %) |
+| P3 | Zredukovaný rozpočet (úspora 3,10 mil. Kč) | ano, s dořešením R05, R15, R26, R35 a R37 (C se dostane na 74 %, bez něj nesplníme minimum) |
 | P4 | Fixy z bloku A (Peko a Mirek 140, nové fixy vedení od dubna) | rozhoduje Jirka v bloku A |

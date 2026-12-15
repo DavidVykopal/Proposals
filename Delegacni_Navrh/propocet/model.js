@@ -32,7 +32,7 @@
     novy: { name: 'Nový titul', kons: 6, cil: 15, launch: 13 },
     hex2: { name: 'Hexapolis 2', kons: 10, cil: 22, launch: 13 },
     spinoff: { name: 'Spinoff (Hex idle, MF)', kons: 8, cil: 16, launch: 13 },
-    republish: { name: 'Republish staré hry', kons: 1.5, cil: 3, launch: 0 },
+    republish: { name: 'Republish staré hry', kons: 0.25, cil: 0.5, launch: 0 },
   };
 
   const months = (launch) => (launch >= 12 ? 0 : 0.5 + (12 - launch - 1)); // výdělečné měsíce v roce 2027

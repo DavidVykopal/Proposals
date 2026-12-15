@@ -23,7 +23,7 @@
 
 - **Mimo celek:** podíly vedení a pool týmu (z výsledku, kap. 3), UA a testování (kap. 7), letní výjezd týmu 0,09 (jen při plnění plánu), železná rezerva (alokace, ne náklad), bonus 2026 vyplácený v roce 2027, holding a struktura.
 - **Minimum a maximum:** po bloku A vyjde u každého segmentu minimum (jen fixy) a maximum (plná variabilní).
-- **Zredukovaný rozpočet** (rozhodnutí po řádcích 14. 12.): 29,75 mil. Kč, cca 1,35 mil. USD, o 3,10 mil. Kč méně. Šance ve scénáři C roste ze 70 na 80 %. Obě verze po položkách jsou v kapitole 10.
+- **Zredukovaný rozpočet** (rozhodnutí po řádcích 14. 12.): 29,75 mil. Kč, cca 1,35 mil. USD, o 3,10 mil. Kč méně. Šance ve scénáři C roste z 61 na 74 % a teprve tím splní minimum 68 %. Obě verze po položkách jsou v kapitole 10.
 
 ## 3. Řízení: rozpočet vedení
 
@@ -155,7 +155,7 @@ Dvě verze provozních nákladů 2027 v tis. Kč ročně, mzdy při 100 % plněn
 | **Celkem** | **32 854** | **29 750** | **3 104** |
 | **v mil. USD** | **1,49** | **1,35** | **141 tis.** |
 
-- **Potřebný příspěvek:** hlavní 2,74 mil. USD, zredukovaný 2,60. Šance na cíl (A / B / C): hlavní 24 / 43 / 70 %, zredukovaný 37 / 57 / 80 %, zredukovaný s fixy z bloku A (Peko a Mirek 140, nové fixy vedení od dubna, dalších 0,85 mil. Kč) 40 / 60 / 83 %. Detail v Propočtu k cíli, kap. 6.
+- **Potřebný příspěvek:** hlavní 2,74 mil. USD, zredukovaný 2,60. Šance na cíl (A / B / C): hlavní 22 / 37 / 61 %, zredukovaný 33 / 50 / 74 %, zredukovaný s fixy z bloku A (Peko a Mirek 140, nové fixy vedení od dubna, dalších 0,85 mil. Kč) 37 / 54 / 77 %. Minimum 68 % splní jen scénář C se zredukovaným rozpočtem. Detail v Propočtu k cíli, kap. 6.
 - **K dořešení na poradě:** R05 (rozsah asistence Petra), R15 (Unity a Odin dopočítat), R26 (externista, potvrdit zrušení), R35 (co je provozní software), R37 (potvrdit, že „vyhledávání“ je nábor).
 
 | # | Segment | Položka | Hlavní | Zredukovaný | Poznámka |
