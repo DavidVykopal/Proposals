@@ -4,7 +4,7 @@
 
 ## 1. Hlavní zjištění
 
-- **Peníze z oživení jsou v živých hrách, které padají, ne ve stažených.** 16 živých her (hlavně merge) mělo v nejlepším roce o cca 270 tis. USD vyšší příspěvek než teď. Vrátit čtvrtinu až polovinu dá **68 až 137 tis. USD ročně**, z toho Merge Truck a Robot Merge Master 36 až 72.
+- **Peníze z oživení jsou v živých hrách, které padají, ne ve stažených.** Živé hry (hlavně merge) mají proti svému nejlepšímu roku o cca 270 tis. USD nižší příspěvek. Vrátit čtvrtinu až polovinu dá **68 až 137 tis. USD ročně**, z toho Merge Truck a Robot Merge Master 36 až 72.
 - **Stažené hry vydělají málo:** 8, které stojí za obnovu, dají dohromady 4 až 7 tis. ročně. Jejich hodnota je stránka v obchodě s historií, ne výnos.
 - **Propočet vychází jen se správným cílem republishe.** Počítá s 10 republishi za 105 až 211 tis. To sedí, když vlny míří na upadající živé hry a Puppet, ne na stažené hry.
 - **Puppet je skrytá rezerva:** 4 hry mají přes 110 tis. aktivních zařízení měsíčně a skoro nulové tržby (3,5 tis. za rok). Remake s monetizací může dát 12 až 25 tis. ročně.
@@ -14,7 +14,7 @@
 
 - **Čtyři pilíře na rok 2027:** reskiny 3 až 5, nové tituly 5 až 10 (plánujeme s 5), spinoffy (Hexapolis 2, nový merge formát, tankový arena battler podle Draft Showdown od Voodoo) a republish a remaky (Tanks Arena, Age of Tanks a oživení portfolia).
 - **Portfolio na Google Play:** 97 her na čtyřech účtech (HIA 18, Master Play 12, NOXGAMES 66, ARCADE IDLE Casual Games 1).
-- **Oživení:** 16 her k upgradu, 8 k obnově, 4 Puppet hry jako samostatný projekt, 18 stažených her, jejichž stránku v obchodě použijeme pro nové tituly a spinoffy, 32 u ledu.
+- **Oživení:** 22 živých her převedeme na NoxEngine (upgrade), 8 k obnově, 4 Puppet hry jako samostatný projekt, 18 stažených her, jejichž stránku v obchodě použijeme pro nové tituly a spinoffy, 32 u ledu.
 - **Všechny oživené hry dostanou nové intro cinematiky.** Draft Showdown je v backlogu CPI testů jako CPI-46 s pěti tématy.
 
 ## 2. Pilíře
@@ -44,6 +44,7 @@
 
 - **Pipeline vydávání.** Když se ověří (NoxEngine krok 1 na Merge Spaceship, krok 2 remake), vydávání bude poloautomatické: build, store listing, kreativy a ASO. Teprve pak má smysl obnovovat portfolio ve vlnách.
 - **CPI testy na hratelné hře.** Lidi z reklamy pošleme do skutečné hry na zhruba hodinu a měříme chování v první hodině: dokončený tutoriál, délku a počet sessions, návrat druhý den a první monetizační signály. Nejnižší CPI není cíl: levné téma může přivést hráče s nízkým LTV, jiné téma s vyšším CPI může mít lepší poměr (porada 14. 12.).
+- **Jedna technologie pro celé portfolio.** Každá hra, která v portfoliu zůstane, přejde na NoxEngine, minimálně remake a drobné úpravy. Kategorie „nechat běžet bez investice“ proto nemáme: hra buď přejde na NoxEngine, nebo jde k ledu.
 - **Republish do NoxEngine bez velkého překopu:** nanejvýš přidat feature, monetizační placement a upravit ekonomiku.
 - **Migrace save dat (ověřit).** Když je republish update stejného package, data zůstávají v zařízení a nový build musí umět přečíst starý formát (Unity PlayerPrefs nebo save soubor). Když jde o nový package, poslední update staré hry nahraje save na SharedGameBackend (Nox ID) a nová hra si ho stáhne. Důležité u Tanks Arena a Age of Tanks, u merge her méně.
 - **Nové intro cinematiky pro všechny oživené hry.** Lepší první dojem a zároveň materiál pro kreativy a store video. Vyrábět jako sadu jedním postupem (AI video a vlastní střih), cca 15 až 30 s na hru.

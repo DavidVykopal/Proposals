@@ -4,7 +4,7 @@
 
 ## 1. Hlavní zjištění
 
-- **Peníze z oživení jsou v živých hrách, které padají, ne ve stažených.** 16 živých her (hlavně merge) mělo v nejlepším roce o cca 270 tis. USD vyšší příspěvek než teď. Vrátit čtvrtinu až polovinu dá **68 až 137 tis. USD ročně**, z toho Merge Truck a Robot Merge Master 36 až 72.
+- **Peníze z oživení jsou v živých hrách, které padají, ne ve stažených.** Živé hry (hlavně merge) mají proti svému nejlepšímu roku o cca 270 tis. USD nižší příspěvek. Vrátit čtvrtinu až polovinu dá **68 až 137 tis. USD ročně**, z toho Merge Truck a Robot Merge Master 36 až 72.
 - **Stažené hry vydělají málo:** 8, které stojí za obnovu, dají dohromady 4 až 7 tis. ročně. Jejich hodnota je stránka v obchodě s historií, ne výnos.
 - **Propočet vychází jen se správným cílem republishe.** Počítá s 10 republishi za 105 až 211 tis. To sedí, když vlny míří na upadající živé hry a Puppet, ne na stažené hry.
 - **Puppet je skrytá rezerva:** 4 hry mají přes 110 tis. aktivních zařízení měsíčně a skoro nulové tržby (3,5 tis. za rok). Remake s monetizací může dát 12 až 25 tis. ročně.
@@ -14,7 +14,7 @@
 
 - **Čtyři pilíře na rok 2027:** reskiny 3 až 5, nové tituly 5 až 10 (plánujeme s 5), spinoffy (Hexapolis 2, nový merge formát, tankový arena battler podle Draft Showdown od Voodoo) a republish a remaky (Tanks Arena, Age of Tanks a oživení portfolia).
 - **Portfolio na Google Play:** 97 her na čtyřech účtech (HIA 18, Master Play 12, NOXGAMES 66, ARCADE IDLE Casual Games 1).
-- **Oživení:** 16 her k upgradu, 8 k obnově, 4 Puppet hry jako samostatný projekt, 18 stažených her, jejichž stránku v obchodě použijeme pro nové tituly a spinoffy, 32 u ledu.
+- **Oživení:** 22 živých her převedeme na NoxEngine (upgrade), 8 k obnově, 4 Puppet hry jako samostatný projekt, 18 stažených her, jejichž stránku v obchodě použijeme pro nové tituly a spinoffy, 32 u ledu.
 - **Všechny oživené hry dostanou nové intro cinematiky.** Draft Showdown je v backlogu CPI testů jako CPI-46 s pěti tématy.
 
 ## 2. Pilíře
@@ -44,6 +44,7 @@
 
 - **Pipeline vydávání.** Když se ověří (NoxEngine krok 1 na Merge Spaceship, krok 2 remake), vydávání bude poloautomatické: build, store listing, kreativy a ASO. Teprve pak má smysl obnovovat portfolio ve vlnách.
 - **CPI testy na hratelné hře.** Lidi z reklamy pošleme do skutečné hry na zhruba hodinu a měříme chování v první hodině: dokončený tutoriál, délku a počet sessions, návrat druhý den a první monetizační signály. Nejnižší CPI není cíl: levné téma může přivést hráče s nízkým LTV, jiné téma s vyšším CPI může mít lepší poměr (porada 14. 12.).
+- **Jedna technologie pro celé portfolio.** Každá hra, která v portfoliu zůstane, přejde na NoxEngine, minimálně remake a drobné úpravy. Kategorie „nechat běžet bez investice“ proto nemáme: hra buď přejde na NoxEngine, nebo jde k ledu.
 - **Republish do NoxEngine bez velkého překopu:** nanejvýš přidat feature, monetizační placement a upravit ekonomiku.
 - **Migrace save dat (ověřit).** Když je republish update stejného package, data zůstávají v zařízení a nový build musí umět přečíst starý formát (Unity PlayerPrefs nebo save soubor). Když jde o nový package, poslední update staré hry nahraje save na SharedGameBackend (Nox ID) a nová hra si ho stáhne. Důležité u Tanks Arena a Age of Tanks, u merge her méně.
 - **Nové intro cinematiky pro všechny oživené hry.** Lepší první dojem a zároveň materiál pro kreativy a store video. Vyrábět jako sadu jedním postupem (AI video a vlastní střih), cca 15 až 30 s na hru.
@@ -55,11 +56,10 @@ Každou z 97 her jsme zařadili do jedné z osmi skupin podle toho, co s ní v r
 | Skupina | Her | Co s nimi uděláme | Příklady | Vydělávají dnes za rok | Navíc za rok po oživení |
 |---|---|---|---|---|---|
 | **jádro** | 6 | Hry, které nesou firmu. Mají vlastní plán, oživení se jich netýká. | Mecha Fortress, Sector, Hexapolis, Tanks Arena, Age of Tanks, Car Race | 826 |  |
-| **upgrade** | 16 | Živé hry, které proti nejlepšímu roku hodně spadly. Vydáme je znovu v NoxEngine; merge hry dostanou nový merge formát jako update stejné aplikace. | Merge Truck, Robot Merge Master, Merge Neon Car, Assassin Hero, Shadow Deck | 187 | 68 až 137 |
+| **upgrade** | 22 | Živé hry, které v portfoliu zůstávají. Všechny převedeme na NoxEngine (remake a drobné úpravy), merge hry dostanou nový merge formát jako update stejné aplikace. Peníze navíc dají hlavně ty, které proti nejlepšímu roku spadly. | Merge Truck, Robot Merge Master, Merge Neon Car, Assassin Hero, Star Marines | 215 | 68 až 137 |
 | **Puppet** | 4 | Puppet hry: hodně hráčů, skoro žádné tržby. Samostatný projekt, remake s reklamami a nákupy. | Puppet Soccer, Puppet Soccer: Champs League, Puppet Ice Hockey | 3,5 | 12 až 25 (odhad níže) |
-| **obnovit** | 8 | Stažené hry, které kdysi vydělaly přes 1 tis. USD. Vrátíme je do obchodu dávkově, až bude hotová pipeline. | Tank Games: Merge Warzone, Johnny Spider, War Hex | 1,0 | 4 až 7 |
+| **obnovit** | 8 | Stažené hry, které kdysi vydělaly přes 1 tis. USD. Vrátíme je do obchodu dávkově v NoxEngine, až bude hotová pipeline. | Tank Games: Merge Warzone, Johnny Spider, War Hex | 1,0 | 4 až 7 |
 | **stránka pro nový titul** | 18 | Stažené hry, které nikdy moc nevydělaly. Hru nevracíme, ale její stránku v obchodě použijeme pro nový titul nebo spinoff. | Tank Survivor, Terra Hex, Merge Jewels | 0,5 |  |
-| **nechat běžet** | 6 | Malé živé hry. Nic do nich neinvestujeme, jen je necháme běžet. | Star Marines, Space Hex, Robot Squad | 28 |  |
 | **u ledu** | 32 | Hry, které nevracíme: pozastavené Googlem (riziko pro celý účet), casino, staré hry z let 2015 až 2018. Jako první vyřadit The Auditor a Goblins & Gears. | Banana and Cat Memes, Sunny Slots, Puppet Tennis | 0,3 |  |
 | **test, koncept** | 7 | Interní testy a nedokončené koncepty, neřešíme. | NoxHub, Voldemort, HexaFort | 0 |  |
 | **Celkem** | **97** | | | **1046** | **72 až 144 bez Puppet** |
@@ -151,25 +151,25 @@ Sloupce: stav na Google Play (v závorce počet policy issues), MAD = aktivní z
 | Merge Master Tanks: Tank wars | živá (1 policy) | 181 tis. | 163 / 134 / 107 | 51 / 41 | upgrade | 3 až 5 | merge spinoff |
 | Age of Tanks Warriors: TD War | živá | 40 tis. | 285 / 129 / 84 | 84 / 60 | jádro |  | remake v plánu |
 | Robot Merge Master: Car Games | živá (1 policy) | 232 tis. | 284 / 139 / 74 | 68 / 19 | upgrade | 12 až 25 | merge spinoff |
-| Star Marines: War Invasion TD | živá (1 policy) | 669 | 0 / 47 / 66 | 4,1 / 19 | nechat běžet |  | běží s UA |
+| Star Marines: War Invasion TD | živá (1 policy) | 669 | 0 / 47 / 66 | 4,1 / 19 | upgrade |  | běží s UA; remake do NoxEngine |
 | Merge Neon Car: Idle Car Merge | živá | 74 tis. | 86 / 51 / 33 | 46 / 15 | upgrade | 8 až 15 | merge spinoff |
 | Merge Cute Animals: Pets Games | živá | 26 tis. | 61 / 47 / 29 | 29 / 14 | upgrade | 4 až 7 | merge spinoff |
 | Shadow Deck: Magic Heroes CCG | živá | 1,9 tis. | 47 / 36 / 26 | 30 / 17 | upgrade | 3 až 7 |  |
 | Merge AirPlane: Plane Merger | živá | 26 tis. | 56 / 33 / 22 | 22 / 9,1 | upgrade | 3 až 6 | merge spinoff |
 | Age of Robots: Superhero Wars | živá (1 policy) | 9,2 tis. | 0,9 / 64 / 8,5 | 10 / 4,1 | upgrade | 2 až 3 | rodina Age of |
 | Puppet Soccer - Football | živá | 64 tis. | 9,4 / 3,4 / 2,3 | 9,4 / 1,7 | Puppet |  | AIR, ANR 1,33 % |
-| Space Hex: War Merge Shooter | živá (2 policy) | 154 | 0 / 16 / 5,0 | 1,6 / 3,6 | nechat běžet |  |  |
+| Space Hex: War Merge Shooter | živá (2 policy) | 154 | 0 / 16 / 5,0 | 1,6 / 3,6 | upgrade |  |  |
 | Merge Muscle Car: Cars Merger | živá | 4,2 tis. | 13 / 13 / 2,2 | 5,8 / 2,2 | upgrade | 1 až 2 | merge spinoff |
 | Mage Legends: Wizard Archer | živá | 670 | 15 / 4,5 / 2,0 | 15 / 2,0 | upgrade | 3 až 7 |  |
 | Assassin Hero: Infinity Blade | živá | 949 | 24 / 3,4 / 1,9 | 16 / 1,9 | upgrade | 4 až 7 |  |
 | Puppet Ice Hockey: Pond Head | živá | 9,2 tis. | 0 / 0,0 / 0,2 | 0,0 / 0,2 | Puppet |  | AIR |
-| Gear War: Idle Tank Hero Fight | živá | 312 | 0 / 0,9 / 0,7 | 0 / 0,7 | nechat běžet |  |  |
+| Gear War: Idle Tank Hero Fight | živá | 312 | 0 / 0,9 / 0,7 | 0 / 0,7 | upgrade |  |  |
 | Merge Tanks: Fortress Defense | živá | 1,4 tis. | 6,4 / 6,2 / 0,4 | 3,7 / 0,1 | upgrade | 1 až 2 | ANR 4,67 %, opravit |
 | Age of Duck Warriors: War Game | živá (2 policy) | 488 | 11 / 1,2 / 0,3 | 0,8 / 0,3 | upgrade | < 1 | rodina Age of |
 | Puppet Soccer 2: Football Games | živá (2 policy) | 2,8 tis. | 0 / 0,6 / 0,3 | 0 / 0,3 | Puppet |  | crash 2,18 % |
 | Duck Warriors: Merge War Games | živá (1 policy) | 219 | 0 / 3,5 / 0,1 | 0 / 0,1 | upgrade |  | merge spinoff |
-| Capybara Cube Blast 3D Puzzle | živá | 138 |  |  | nechat běžet |  | vydáno 2026 |
-| MeowCup Field Hockey offline | živá | 37 |  |  | nechat běžet |  | vydáno 2026 |
+| Capybara Cube Blast 3D Puzzle | živá | 138 |  |  | upgrade |  | vydáno 2026 |
+| MeowCup Field Hockey offline | živá | 37 |  |  | upgrade |  | vydáno 2026 |
 | **V testu (4)** | | | | | | | |
 | NoxHub | v testu | 3 |  |  | test, koncept |  | interní |
 | HexaFort | v testu | 0 |  |  | test, koncept |  | test |
@@ -221,7 +221,7 @@ Sloupce: stav na Google Play (v závorce počet policy issues), MAD = aktivní z
 | Hra | Stav | MAD | Tržby 24 / 25 / 12 m | Příspěvek nejlépe / 12 m | Skupina | Potenciál ročně | Poznámka |
 |---|---|---|---|---|---|---|---|
 | **Živé (1)** | | | | | | | |
-| Robot Squad: Tower Defense TD | živá | 0 | 0 / 0,2 / 23 | 0,2 / 5,1 | nechat běžet |  | experimentální reskin MF do robotů; UA od dubna, pozastaveno 5. 11.; MAD chybí v exportu |
+| Robot Squad: Tower Defense TD | živá | 0 | 0 / 0,2 / 23 | 0,2 / 5,1 | upgrade |  | experimentální reskin MF do robotů; UA od dubna, pozastaveno 5. 11.; MAD chybí v exportu |
 
 - **Robot Squad: Tower Defense TD** na vlastním účtu ARCADE IDLE Casual Games je experimentální reskin Mecha Fortress do robotů. UA od dubna 2026 (Google Ads a Facebook, Richi), kampaň pozastavena 5. 11. Za 12 měsíců 23 tis. USD tržeb, 18 tis. UA, příspěvek 5 tis. Je to první datový bod pro pilíř reskinů: reskin MF s vlastním UA se zaplatil, ale bez velkého zisku.
 
