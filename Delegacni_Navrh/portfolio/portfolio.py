@@ -160,7 +160,13 @@ for acc, games in GAMES.items():
     out += [f'### {acc} ({len(games)} ' + ('hra' if len(games) == 1 else 'hry' if len(games) < 5 else 'her') + ')', '',
             '| Hra | Stav | MAD | Tržby 24 / 25 / 12 m | Příspěvek nejlépe / 12 m | Skupina | Potenciál ročně | Poznámka |',
             '|---|---|---|---|---|---|---|---|']
-    for (n, pkg, st, pol, mad, acq, key, grp, note) in sorted(games, key=lambda g: -max((CF.get(g[6]) or (0,)*6)[4], g[4] / 10)):
+    ORDER = 'PTURSD'
+    HEAD = {'P': 'Živé', 'T': 'V testu', 'U': 'Nezveřejněné', 'R': 'Odstraněné Googlem', 'S': 'Pozastavené Googlem', 'D': 'Koncepty'}
+    last = None
+    for (n, pkg, st, pol, mad, acq, key, grp, note) in sorted(games, key=lambda g: (ORDER.index(g[2]), -max((CF.get(g[6]) or (0,)*6)[4], g[4] / 10))):
+        if st != last:
+            out.append(f'| **{HEAD[st]} ({sum(1 for g in games if g[2] == st)})** | | | | | | | |')
+            last = st
         cf = CF.get(key)
         p = pot(cf, grp)
         s = ST[st] + (f' ({pol} policy)' if pol else '')
