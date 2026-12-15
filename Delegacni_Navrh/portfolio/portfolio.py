@@ -31,7 +31,7 @@ CF = {
  'Space Hex': (0,0,15822,1648,4980,3576), 'Duck Warriors': (0,0,3468,-602,125,125), 'Gear War': (0,0,944,-2644,684,684),
  'Clash': (0,0,729,204,559,314), 'Puppet Soccer 2': (0,0,563,-1348,288,288), 'Underbite': (0,0,379,-2375,61,61),
  'Goblins': (0,0,182,-437,5,5), 'Age of Zombie': (0,0,1227,570,533,430), 'Puppet Cards Manager': (0,0,73,73,295,295),
- 'Puppet Hockey': (0,0,7,7,233,233),
+ 'Puppet Hockey': (0,0,7,7,233,233), 'Robot Squad': (0,0,200,200,23304,5141),
 }
 # skupiny: J jádro, U upgrade živé hry, P Puppet, O obnovit, Z záznam pro nový titul, B běží bez investice, L u ledu, T test/koncept/partner
 G = {'J':'jádro','U':'upgrade','P':'Puppet','O':'obnovit','Z':'záznam pro nový titul','B':'nechat běžet','L':'u ledu','T':'test, koncept'}
@@ -60,10 +60,10 @@ GAMES = {
 ],
 'Master Play': [
  ('Car Race: 3D Racing Cars Games','car.race.master','P',0,205000,154000,'Car Race','J','v plánu příspěvku'),
- ('The Auditor: Rogue Deckbuilder','com.mojimancer.roguelike.dungeon.deckbuilder.auditor','T',1,29,80,None,'T','partnerský titul? ověřit'),
+ ('The Auditor: Rogue Deckbuilder','com.mojimancer.roguelike.dungeon.deckbuilder.auditor','T',1,29,80,None,'L','experiment, první návrh k vyřazení'),
  ('Clash of Cultures: TD Mayhem','rise.of.clash.cultures.empire.fights','R',4,13,11,'Clash','Z',''),
  ('Merge Truck: Monster Truck','com.noxgames.merge.truck','P',1,244000,219000,'Merge Truck','U','merge spinoff, největší propad'),
- ('Goblins & Gears: Tower Defense','td.mecha.goblins.fortress.war.battle','U',0,1,2,'Goblins','Z',''),
+ ('Goblins & Gears: Tower Defense','td.mecha.goblins.fortress.war.battle','U',0,1,2,'Goblins','L','experiment, první návrh k vyřazení'),
  ('Underbite: Rat Rumble Idle War','rat.war.battle.wheel.fight.arena','R',5,15,21,'Underbite','Z',''),
  ('Blossom Sorting: Flower Puzzle','(koncept)','D',0,0,0,None,'T',''),
  ('Sunny Slots Casino','com.noxplay.slot.machines.sunny','R',0,91,25,None,'L','casino, nevracet'),
@@ -139,6 +139,9 @@ GAMES = {
  ('Wild West Hero: Cowboy RPG','com.noxgames.wild.west.hero.gunfighter.cowboy','R',0,14,13,'Wild West','Z',''),
  ('Zombie Hero','(koncept)','D',0,0,0,None,'T',''),
  ('Puppet Tennis','air.com.noxgames.PuppetTennis','R',2,5,6,None,'L','2018'),
+],
+'Mimo exporty účtů (účet ověřit)': [
+ ('Robot Squad: Tower Defense TD','robot.squad.heroes.tower.defense.battle.td','P',0,0,0,'Robot Squad','B','UA od dubna 2026, pozastaveno 5. 11.; MAD neznáme'),
 ],
 }
 

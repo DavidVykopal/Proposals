@@ -4,11 +4,11 @@
 | upgrade | 16 | 187 | 68 až 137 |
 | Puppet | 4 | 3,5 |  |
 | obnovit | 8 | 1,0 | 4 až 7 |
-| záznam pro nový titul | 19 | 0,5 |  |
-| nechat běžet | 5 | 23 |  |
-| u ledu | 30 | 0,3 |  |
-| test, koncept | 8 | 0 |  |
-| **Celkem** | **96** | **1041** | **72 až 144** |
+| záznam pro nový titul | 18 | 0,5 |  |
+| nechat běžet | 6 | 28 |  |
+| u ledu | 32 | 0,3 |  |
+| test, koncept | 7 | 0 |  |
+| **Celkem** | **97** | **1046** | **72 až 144** |
 
 <!--SPLIT-->
 
@@ -44,10 +44,10 @@
 | Clash of Cultures: TD Mayhem | odstraněná Googlem (4 policy) | 13 | 0 / 0,7 / 0,6 | 0,2 / 0,3 | záznam pro nový titul |  |  |
 | Underbite: Rat Rumble Idle War | odstraněná Googlem (5 policy) | 15 | 0 / 0,4 / 0,1 | 0 / 0,1 | záznam pro nový titul |  |  |
 | Sunny Slots Casino | odstraněná Googlem | 91 |  |  | u ledu |  | casino, nevracet |
-| Goblins & Gears: Tower Defense | nezveřejněná | 1 | 0 / 0,2 / 0,0 | 0 / 0,0 | záznam pro nový titul |  |  |
+| Goblins & Gears: Tower Defense | nezveřejněná | 1 | 0 / 0,2 / 0,0 | 0 / 0,0 | u ledu |  | experiment, první návrh k vyřazení |
 | Card Crushers: Deck PvP Battle | odstraněná Googlem (2 policy) | 18 | 0,0 / 0,0 / 0,0 | 0,0 / 0,0 | záznam pro nový titul |  |  |
 | Puppet Soccer Zoo - Football | odstraněná Googlem (2 policy) | 31 |  |  | u ledu |  |  |
-| The Auditor: Rogue Deckbuilder | v testu (1 policy) | 29 |  |  | test, koncept |  | partnerský titul? ověřit |
+| The Auditor: Rogue Deckbuilder | v testu (1 policy) | 29 |  |  | u ledu |  | experiment, první návrh k vyřazení |
 | Spinner Slots Fidget Casino | nezveřejněná | 15 |  |  | u ledu |  | casino, nevracet |
 | Puppet Football Fighters - PvP | odstraněná Googlem (2 policy) | 4 |  |  | u ledu |  |  |
 | Blossom Sorting: Flower Puzzle | koncept | 0 |  |  | test, koncept |  |  |
@@ -122,3 +122,9 @@
 | Tiny Totem Tap | nezveřejněná | 0 |  |  | u ledu |  | 2016 |
 | Voldemort | v testu | 0 |  |  | test, koncept |  | interní test |
 | Zombie Hero | koncept | 0 |  |  | test, koncept |  |  |
+
+### Mimo exporty účtů (účet ověřit) (1 her)
+
+| Hra | Stav | MAD | Tržby 24 / 25 / 12 m | Příspěvek nejlépe / 12 m | Skupina | Potenciál ročně | Poznámka |
+|---|---|---|---|---|---|---|---|
+| Robot Squad: Tower Defense TD | živá | 0 | 0 / 0,2 / 23 | 0,2 / 5,1 | nechat běžet |  | UA od dubna 2026, pozastaveno 5. 11.; MAD neznáme |

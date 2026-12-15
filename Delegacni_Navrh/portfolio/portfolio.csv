@@ -22,10 +22,10 @@ Master Play,Merge Truck: Monster Truck,com.noxgames.merge.truck,živá,1,244000,
 Master Play,Clash of Cultures: TD Mayhem,rise.of.clash.cultures.empire.fights,odstraněná Googlem,4,13,11,0,0,729,204,559,314,záznam pro nový titul,0,0,
 Master Play,Underbite: Rat Rumble Idle War,rat.war.battle.wheel.fight.arena,odstraněná Googlem,5,15,21,0,0,379,-2375,61,61,záznam pro nový titul,0,0,
 Master Play,Sunny Slots Casino,com.noxplay.slot.machines.sunny,odstraněná Googlem,0,91,25,,,,,,,u ledu,0,0,"casino, nevracet"
-Master Play,Goblins & Gears: Tower Defense,td.mecha.goblins.fortress.war.battle,nezveřejněná,0,1,2,0,0,182,-437,5,5,záznam pro nový titul,0,0,
+Master Play,Goblins & Gears: Tower Defense,td.mecha.goblins.fortress.war.battle,nezveřejněná,0,1,2,0,0,182,-437,5,5,u ledu,0,0,"experiment, první návrh k vyřazení"
 Master Play,Card Crushers: Deck PvP Battle,com.noxplay.card.crushers.ccg,odstraněná Googlem,2,18,16,18,18,24,24,4,4,záznam pro nový titul,0,0,
 Master Play,Puppet Soccer Zoo - Football,com.noxplay.PuppetSoccerZoo,odstraněná Googlem,2,31,13,,,,,,,u ledu,0,0,
-Master Play,The Auditor: Rogue Deckbuilder,com.mojimancer.roguelike.dungeon.deckbuilder.auditor,v testu,1,29,80,,,,,,,"test, koncept",0,0,partnerský titul? ověřit
+Master Play,The Auditor: Rogue Deckbuilder,com.mojimancer.roguelike.dungeon.deckbuilder.auditor,v testu,1,29,80,,,,,,,u ledu,0,0,"experiment, první návrh k vyřazení"
 Master Play,Spinner Slots Fidget Casino,com.noxplay.slot.machines.spinner,nezveřejněná,0,15,6,,,,,,,u ledu,0,0,"casino, nevracet"
 Master Play,Puppet Football Fighters - PvP,com.noxplay.PuppetFootballFighters,odstraněná Googlem,2,4,10,,,,,,,u ledu,0,0,
 Master Play,Blossom Sorting: Flower Puzzle,(koncept),koncept,0,0,0,,,,,,,"test, koncept",0,0,
@@ -95,3 +95,4 @@ NOXGAMES,Tiny Drift,com.NOXGAMES.TinyDrift,nezveřejněná,0,0,0,,,,,,,u ledu,0,
 NOXGAMES,Tiny Totem Tap,air.com.noxgames.tinytotems,nezveřejněná,0,0,0,,,,,,,u ledu,0,0,2016
 NOXGAMES,Voldemort,com.temp.voldemort,v testu,0,0,0,,,,,,,"test, koncept",0,0,interní test
 NOXGAMES,Zombie Hero,(koncept),koncept,0,0,0,,,,,,,"test, koncept",0,0,
+Mimo exporty účtů (účet ověřit),Robot Squad: Tower Defense TD,robot.squad.heroes.tower.defense.battle.td,živá,0,0,0,0,0,200,200,23304,5141,nechat běžet,0,0,"UA od dubna 2026, pozastaveno 5. 11.; MAD neznáme"
