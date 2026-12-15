@@ -39,38 +39,38 @@ ST = {'P':'živá','U':'nezveřejněná','R':'odstraněná Googlem','S':'pozasta
 # (název, package, stav, policy, MAD 30 d, akvizice 30 d, klíč CF, skupina, poznámka)
 GAMES = {
 'HIA (Hyper Idle Arcade Games)': [
- ('Agent Hero: Action Hitmaster','com.noxgames.hitman.hero.arpg','U',0,10,8,'Agent Hero','Z',''),
- ('Banana and Cat Memes: My Cat','banana.cat.memes','S',0,257,40,'Banana','L','pozastavená, nevracet (riziko pro účet)'),
- ('Cute Animals: Pet Doctor','com.noxgames.merge.cute.animals','U',0,585,776,'Pet Doctor','O','stále 585 MAD'),
- ('Dark Deck Dragon Loot Cards','com.noxgames.DarkDeckDragonCard','R',0,17,10,None,'Z',''),
- ('Little Sugar Hero: Idle Tower','little.sugar.hero','U',2,0,0,'Little Sugar','Z',''),
- ('Merge Airplane 2: Plane Merger','com.noxgames.merge.air.planes.airline.money','P',0,3070,2600,'Airplane 2','U','merge spinoff'),
- ('Merge Animals Zoo: Safari Park','com.noxgames.merge.puppet.soccer','U',2,215,165,'Animals Zoo','O',''),
- ('Merge Cyber Car: Highway Racer','com.noxgames.merge.cyber.cars','R',0,276,119,'Cyber Car','Z',''),
- ('Merge Fluffy Animals: Egg pets','com.noxgames.merge.pizza','P',0,5880,4340,'Fluffy','U','merge spinoff'),
- ('Merge Jewels: Gems Merger Game','com.noxgames.merge.jewels','R',4,15,35,'Jewels','Z',''),
- ('Merge Shark: Idle Shark Games','com.noxgames.merge.shark.collect.clicker.fun','R',0,63,51,'Shark','Z',''),
+ ('Agent Hero: Action Hitmaster','com.noxgames.hitman.hero.arpg','U',0,10,8,'Agent Hero','Z','nikdy neuspěla; nová hra ve stylu MF'),
+ ('Banana and Cat Memes: My Cat','banana.cat.memes','S',0,257,40,'Banana','L','zavřená Googlem, nic nedělat'),
+ ('Cute Animals: Pet Doctor','com.noxgames.merge.cute.animals','U',0,585,776,'Pet Doctor','Z','idle arcade z koupeného asset packu; jednoduchý spinoff nanovo, PoC idle arcade na jejích vizuálech'),
+ ('Dark Deck Dragon Loot Cards','com.noxgames.DarkDeckDragonCard','R',0,17,10,None,'O','naše první karetní hra'),
+ ('Little Sugar Hero: Idle Tower','little.sugar.hero','U',2,0,0,'Little Sugar','Z','koncept Idle Archer (věž uprostřed), nikdy neuspěla'),
+ ('Merge Airplane 2: Plane Merger','com.noxgames.merge.air.planes.airline.money','P',0,3070,2600,'Airplane 2','U','**první hra NoxEngine v produkci**'),
+ ('Merge Animals Zoo: Safari Park','com.noxgames.merge.puppet.soccer','U',2,215,165,'Animals Zoo','O','merge se zvířátky, sedí na nový formát'),
+ ('Merge Cyber Car: Highway Racer','com.noxgames.merge.cyber.cars','R',0,276,119,'Cyber Car','O',''),
+ ('Merge Fluffy Animals: Egg pets','com.noxgames.merge.pizza','P',0,5880,4340,'Fluffy','U',''),
+ ('Merge Jewels: Gems Merger Game','com.noxgames.merge.jewels','R',4,15,35,'Jewels','O',''),
+ ('Merge Shark: Idle Shark Games','com.noxgames.merge.shark.collect.clicker.fun','R',0,63,51,'Shark','O',''),
  ('Merge Spaceship: Starfield','com.noxgames.merge.scifi.space.ships','R',2,109,78,'Spaceship','O','NoxEngine krok 1'),
- ('Monster Defense: Merge & Fight','toilet.defense.tower','R',2,111,107,'Monster Defense','O',''),
- ('Nox Air Hockey: Ice Cup','com.NOXGAMES.NoxAirHockey','P',1,1,8,None,'L',''),
- ('Puppet Football Clicker','com.Noxgames.PuppetFootballClicker','R',1,1,2,None,'L',''),
- ('Superhero Stickman: Stick Hero','com.noxgames.stickman.superhero.rpg','U',2,345,150,'Stickman','Z',''),
- ('Tank Games: Merge Warzone Army','toilet.merge.master','U',2,329,104,'Tank Games Warzone','O',''),
- ('Zombie City Defense','com.noxgames.merge.apocalypse','U',2,47,53,'Zombie City','Z',''),
+ ('Monster Defense: Merge & Fight','toilet.defense.tower','R',2,111,107,'Monster Defense','O','Skibidi Merge Master, obnovit na hotové šabloně'),
+ ('Nox Air Hockey: Ice Cup','com.NOXGAMES.NoxAirHockey','P',1,1,8,None,'L','formát nedává smysl'),
+ ('Puppet Football Clicker','com.Noxgames.PuppetFootballClicker','R',1,1,2,None,'Z','nápad: merge s běhajícími fotbalisty'),
+ ('Superhero Stickman: Stick Hero','com.noxgames.stickman.superhero.rpg','U',2,345,150,'Stickman','Z','Archero styl z původního Magera; reskin MF do nového tématu'),
+ ('Tank Games: Merge Warzone Army','toilet.merge.master','U',2,329,104,'Tank Games Warzone','O','nový merge formát, nebo Merge Master podle konceptu hry (ověřit)'),
+ ('Zombie City Defense','com.noxgames.merge.apocalypse','U',2,47,53,'Zombie City','Z','experiment; libovolná hotová šablona v zombie tématu'),
 ],
 'Master Play': [
- ('Car Race: 3D Racing Cars Games','car.race.master','P',0,205000,154000,'Car Race','J','v plánu příspěvku'),
- ('The Auditor: Rogue Deckbuilder','com.mojimancer.roguelike.dungeon.deckbuilder.auditor','T',1,29,80,None,'L','experiment, první návrh k vyřazení'),
- ('Clash of Cultures: TD Mayhem','rise.of.clash.cultures.empire.fights','R',4,13,11,'Clash','Z',''),
- ('Merge Truck: Monster Truck','com.noxgames.merge.truck','P',1,244000,219000,'Merge Truck','U','merge spinoff, největší propad'),
- ('Goblins & Gears: Tower Defense','td.mecha.goblins.fortress.war.battle','U',0,1,2,'Goblins','L','experiment, první návrh k vyřazení'),
- ('Underbite: Rat Rumble Idle War','rat.war.battle.wheel.fight.arena','R',5,15,21,'Underbite','Z',''),
- ('Blossom Sorting: Flower Puzzle','(koncept)','D',0,0,0,None,'T',''),
- ('Sunny Slots Casino','com.noxplay.slot.machines.sunny','R',0,91,25,None,'L','casino, nevracet'),
- ('Spinner Slots Fidget Casino','com.noxplay.slot.machines.spinner','U',0,15,6,None,'L','casino, nevracet'),
- ('Puppet Football Fighters - PvP','com.noxplay.PuppetFootballFighters','R',2,4,10,None,'L',''),
- ('Puppet Soccer Zoo - Football','com.noxplay.PuppetSoccerZoo','R',2,31,13,None,'L',''),
- ('Card Crushers: Deck PvP Battle','com.noxplay.card.crushers.ccg','R',2,18,16,'Card Crushers','Z',''),
+ ('Car Race: 3D Racing Cars Games','car.race.master','P',0,205000,154000,'Car Race','J','remake v NoxEngine, šablona Car Race'),
+ ('The Auditor: Rogue Deckbuilder','com.mojimancer.roguelike.dungeon.deckbuilder.auditor','T',1,29,80,None,'L','experiment; jen když se konceptu někdo ujme'),
+ ('Clash of Cultures: TD Mayhem','rise.of.clash.cultures.empire.fights','R',4,13,11,'Clash','O','předělaný Age of Tanks; po remaku AoT znovu'),
+ ('Merge Truck: Monster Truck','com.noxgames.merge.truck','P',1,244000,219000,'Merge Truck','U','největší propad'),
+ ('Goblins & Gears: Tower Defense','td.mecha.goblins.fortress.war.battle','U',0,1,2,'Goblins','O','MF s nedoladěným tématem; remake a doladit téma'),
+ ('Underbite: Rat Rumble Idle War','rat.war.battle.wheel.fight.arena','R',5,15,21,'Underbite','Z','zatím nerozhodnuto'),
+ ('Blossom Sorting: Flower Puzzle','(koncept)','D',0,0,0,None,'L','puzzle neřešíme'),
+ ('Sunny Slots Casino','com.noxplay.slot.machines.sunny','R',0,91,25,None,'L','sloty nechceme'),
+ ('Spinner Slots Fidget Casino','com.noxplay.slot.machines.spinner','U',0,15,6,None,'L','sloty nechceme'),
+ ('Puppet Football Fighters - PvP','com.noxplay.PuppetFootballFighters','R',2,4,10,None,'L','mrtvý koncept'),
+ ('Puppet Soccer Zoo - Football','com.noxplay.PuppetSoccerZoo','R',2,31,13,None,'P','obnovit'),
+ ('Card Crushers: Deck PvP Battle','com.noxplay.card.crushers.ccg','R',2,18,16,'Card Crushers','O','karetní hra, obnovit spolu se Shadow Deck a Dark Deck'),
 ],
 'NOXGAMES': [
  ('2048 Epic Story','com.noxgames.epicstory','U',0,0,0,None,'L','2020'),
@@ -141,8 +141,31 @@ GAMES = {
  ('Puppet Tennis','air.com.noxgames.PuppetTennis','R',2,5,6,None,'L','2018'),
 ],
 'ARCADE IDLE Casual Games': [
- ('Robot Squad: Tower Defense TD','robot.squad.heroes.tower.defense.battle.td','P',0,0,0,'Robot Squad','U','experimentální reskin MF do robotů; UA od dubna, pozastaveno 5. 11.; MAD chybí v exportu'),
+ ('Robot Squad: Tower Defense TD','robot.squad.heroes.tower.defense.battle.td','P',0,0,0,'Robot Squad','U','experimentální reskin MF do robotů, předělat do NoxEngine na šabloně Sector; MAD chybí v exportu'),
 ],
+}
+
+# Šablona v NoxEngine, na které hru oživíme (rozhodnutí Davida 15. 12. pro HIA, Master Play a ARCADE; NOXGAMES zatím ne)
+TPL = {
+ 'MF': ('Mecha Fortress / Sector (TD)', 'hotová se Sectorem'),
+ 'MERGE': ('Nový merge formát', 'vzniká, první hra Merge Airplane 2'),
+ 'MM': ('Merge Master (dvě armády)', 'hotová v NoxEngine'),
+ 'AGE': ('Age of (TD)', 'z remaku Age of Tanks'),
+ 'IDLE': ('Idle arcade', 'proof of concept na vizuálech Pet Doctor, inspirace Kingshot'),
+ 'CARD': ('Karetní hra', 'připravit (card game template)'),
+ 'CAR': ('Car Race (závody)', 'připravit (Car Race template)'),
+ 'PUP': ('Puppet Soccer', 'připravit (Puppet Soccer template)'),
+ 'ANY': ('Libovolná hotová šablona', 'podle tématu'),
+}
+SAB = {
+ 'Agent Hero: Action Hitmaster':'MF', 'Cute Animals: Pet Doctor':'IDLE', 'Dark Deck Dragon Loot Cards':'CARD',
+ 'Little Sugar Hero: Idle Tower':'MF', 'Merge Airplane 2: Plane Merger':'MERGE', 'Merge Animals Zoo: Safari Park':'MERGE',
+ 'Merge Cyber Car: Highway Racer':'MERGE', 'Merge Fluffy Animals: Egg pets':'MERGE', 'Merge Jewels: Gems Merger Game':'MERGE',
+ 'Merge Shark: Idle Shark Games':'MERGE', 'Merge Spaceship: Starfield':'MERGE', 'Monster Defense: Merge & Fight':'MM',
+ 'Puppet Football Clicker':'MERGE', 'Superhero Stickman: Stick Hero':'MF', 'Tank Games: Merge Warzone Army':'MERGE',
+ 'Zombie City Defense':'ANY', 'Car Race: 3D Racing Cars Games':'CAR', 'Clash of Cultures: TD Mayhem':'AGE',
+ 'Merge Truck: Monster Truck':'MERGE', 'Goblins & Gears: Tower Defense':'MF', 'Puppet Soccer Zoo - Football':'PUP',
+ 'Card Crushers: Deck PvP Battle':'CARD', 'Robot Squad: Tower Defense TD':'MF', 'Shadow Deck: Magic Heroes CCG':'CARD',
 }
 
 def pot(cf, grp):
@@ -158,7 +181,7 @@ out, rows = [], []
 tot = {}
 for acc, games in GAMES.items():
     out += [f'### {acc} ({len(games)} ' + ('hra' if len(games) == 1 else 'hry' if len(games) < 5 else 'her') + ')', '',
-            '| Hra | Stav | MAD | Tržby 24 / 25 / 12 m | Příspěvek nejlépe / 12 m | Skupina | Potenciál ročně | Poznámka |',
+            '| Hra | Stav | MAD | Tržby 24 / 25 / 12 m | Příspěvek nejlépe / 12 m | Skupina | Potenciál ročně | Šablona a poznámka |',
             '|---|---|---|---|---|---|---|---|']
     ORDER = 'PTURSD'
     HEAD = {'P': 'Živé', 'T': 'V testu', 'U': 'Nezveřejněné', 'R': 'Odstraněné Googlem', 'S': 'Pozastavené Googlem', 'D': 'Koncepty'}
@@ -173,7 +196,9 @@ for acc, games in GAMES.items():
         tr = ' / '.join(k(x) for x in (cf[0], cf[2], cf[4])) if cf else ''
         pr = (k(max(cf[1], cf[3])) + ' / ' + k(cf[5])) if cf else ''
         pt = (f'{p[0]:.0f} až {p[1]:.0f}' if p[1] >= 1 else ('< 1' if p[1] > 0 else '')).replace('.', ',')
-        out.append(f'| {n} | {s} | {num(mad)} | {tr} | {pr} | {G[grp]} | {pt} | {note} |')
+        tpl = TPL[SAB[n]][0] if n in SAB else ''
+        cell = ('**' + tpl + '**' + ('; ' + note if note else '')) if tpl else note
+        out.append(f'| {n} | {s} | {num(mad)} | {tr} | {pr} | {G[grp]} | {pt} | {cell} |')
         rows.append([acc, n, pkg, ST[st], pol, mad, acq] + (list(cf) if cf else ['']*6) + [G[grp], round(p[0], 1), round(p[1], 1), note])
         t = tot.setdefault(grp, [0, 0, 0, 0]); t[0] += 1; t[1] += p[0]; t[2] += p[1]; t[3] += (cf[5] if cf else 0)
     out.append('')
@@ -181,9 +206,9 @@ WHAT = {
  'J': ('Hry, které nesou firmu. Mají vlastní plán, oživení se jich netýká.', 'Mecha Fortress, Sector, Hexapolis, Tanks Arena, Age of Tanks, Car Race'),
  'U': ('Živé hry, které v portfoliu zůstávají. Všechny převedeme na NoxEngine (remake a drobné úpravy), merge hry dostanou nový merge formát jako update stejné aplikace. Peníze navíc dají hlavně ty, které proti nejlepšímu roku spadly.', 'Merge Truck, Robot Merge Master, Merge Neon Car, Assassin Hero, Star Marines'),
  'P': ('Puppet hry: hodně hráčů, skoro žádné tržby. Samostatný projekt, remake s reklamami a nákupy.', 'Puppet Soccer, Puppet Soccer: Champs League, Puppet Ice Hockey'),
- 'O': ('Stažené hry, které kdysi vydělaly přes 1 tis. USD. Vrátíme je do obchodu dávkově v NoxEngine, až bude hotová pipeline.', 'Tank Games: Merge Warzone, Johnny Spider, War Hex'),
- 'Z': ('Stažené hry, které nikdy moc nevydělaly. Hru nevracíme, ale její stránku v obchodě použijeme pro nový titul nebo spinoff.', 'Tank Survivor, Terra Hex, Merge Jewels'),
- 'L': ('Hry, které nevracíme: pozastavené Googlem (riziko pro celý účet), casino, staré hry z let 2015 až 2018. Jako první vyřadit The Auditor a Goblins & Gears.', 'Banana and Cat Memes, Sunny Slots, Puppet Tennis'),
+ 'O': ('Stažené hry, které vrátíme ve stejném žánru na šabloně v NoxEngine, dávkově, až bude hotová pipeline.', 'Merge Animals Zoo, Dark Deck, Tank Games: Merge Warzone'),
+ 'Z': ('Stažené nebo nezveřejněné hry, na jejichž stránce v obchodě uděláme jinou hru: nový titul nebo spinoff na hotové šabloně.', 'Agent Hero, Superhero Stickman, Cute Animals: Pet Doctor'),
+ 'L': ('Hry, které nevracíme: zavřené nebo pozastavené Googlem (riziko pro celý účet), sloty, puzzle, staré hry z let 2015 až 2018 a koncepty, kterých se nikdo neujal (The Auditor).', 'Banana and Cat Memes, Nox Air Hockey, Sunny Slots'),
  'T': ('Interní testy a nedokončené koncepty, neřešíme.', 'NoxHub, Voldemort, HexaFort'),
 }
 summary = ['| Skupina | Her | Co s nimi uděláme | Příklady | Vydělávají dnes za rok | Navíc za rok po oživení |', '|---|---|---|---|---|---|']
@@ -192,7 +217,11 @@ for g in 'JUPOZLT':
     pt = '12 až 25 (odhad níže)' if g == 'P' else (f'{t[1]:.0f} až {t[2]:.0f}' if t[2] >= 1 else '')
     summary.append(f'| **{G[g]}** | {t[0]} | {WHAT[g][0]} | {WHAT[g][1]} | {k(t[3])} | {pt} |')
 summary.append(f'| **Celkem** | **{sum(t[0] for t in tot.values())}** | | | **{k(sum(t[3] for t in tot.values()))}** | **{sum(t[1] for t in tot.values()):.0f} až {sum(t[2] for t in tot.values()):.0f} bez Puppet** |')
-open(os.path.join(HERE, 'portfolio_tabulky.md'), 'w').write('\n'.join(summary) + '\n\n<!--SPLIT-->\n\n' + '\n'.join(out))
+tpl_rows = ['| Šablona v NoxEngine | Stav | Her | Hry |', '|---|---|---|---|']
+for kk, (nm, st_) in TPL.items():
+    gs = [n for n, t in SAB.items() if t == kk]
+    tpl_rows.append(f'| **{nm}** | {st_} | {len(gs)} | {", ".join(gs)} |')
+open(os.path.join(HERE, 'portfolio_tabulky.md'), 'w').write('\n'.join(summary) + '\n\n<!--SPLIT-->\n\n' + '\n'.join(out) + '\n\n<!--SPLIT-->\n\n' + '\n'.join(tpl_rows))
 with open(os.path.join(HERE, 'portfolio.csv'), 'w', newline='') as f:
     w = csv.writer(f); w.writerow(['ucet','hra','package','stav','policy','mad_30d','akvizice_30d','trzby_2024','prispevek_2024','trzby_2025','prispevek_2025','trzby_12m','prispevek_12m','skupina','potencial_kons_tis','potencial_cil_tis','poznamka'])
     w.writerows(rows)

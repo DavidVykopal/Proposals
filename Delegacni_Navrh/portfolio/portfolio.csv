@@ -1,34 +1,34 @@
 ucet,hra,package,stav,policy,mad_30d,akvizice_30d,trzby_2024,prispevek_2024,trzby_2025,prispevek_2025,trzby_12m,prispevek_12m,skupina,potencial_kons_tis,potencial_cil_tis,poznamka
-HIA (Hyper Idle Arcade Games),Merge Fluffy Animals: Egg pets,com.noxgames.merge.pizza,živá,0,5880,4340,14165,9432,12703,7798,3639,3639,upgrade,1.4,2.9,merge spinoff
-HIA (Hyper Idle Arcade Games),Merge Airplane 2: Plane Merger,com.noxgames.merge.air.planes.airline.money,živá,0,3070,2600,4441,3482,7028,3518,2508,2508,upgrade,0.3,0.5,merge spinoff
-HIA (Hyper Idle Arcade Games),Nox Air Hockey: Ice Cup,com.NOXGAMES.NoxAirHockey,živá,1,1,8,,,,,,,u ledu,0,0,
-HIA (Hyper Idle Arcade Games),Merge Animals Zoo: Safari Park,com.noxgames.merge.puppet.soccer,nezveřejněná,2,215,165,1984,1984,1237,1237,283,283,obnovit,0.4,0.9,
-HIA (Hyper Idle Arcade Games),Cute Animals: Pet Doctor,com.noxgames.merge.cute.animals,nezveřejněná,0,585,776,1039,1039,131,131,31,31,obnovit,0.3,0.5,stále 585 MAD
-HIA (Hyper Idle Arcade Games),Superhero Stickman: Stick Hero,com.noxgames.stickman.superhero.rpg,nezveřejněná,2,345,150,677,677,522,522,46,46,stránka pro nový titul,0,0,
-HIA (Hyper Idle Arcade Games),Tank Games: Merge Warzone Army,toilet.merge.master,nezveřejněná,2,329,104,8521,3299,181,181,25,25,obnovit,0.8,1.6,
-HIA (Hyper Idle Arcade Games),Zombie City Defense,com.noxgames.merge.apocalypse,nezveřejněná,2,47,53,76,76,56,56,7,7,stránka pro nový titul,0,0,
-HIA (Hyper Idle Arcade Games),Agent Hero: Action Hitmaster,com.noxgames.hitman.hero.arpg,nezveřejněná,0,10,8,20,20,5,5,0,0,stránka pro nový titul,0,0,
-HIA (Hyper Idle Arcade Games),Little Sugar Hero: Idle Tower,little.sugar.hero,nezveřejněná,2,0,0,29,29,1,1,0,0,stránka pro nový titul,0,0,
-HIA (Hyper Idle Arcade Games),Merge Jewels: Gems Merger Game,com.noxgames.merge.jewels,odstraněná Googlem,4,15,35,201,201,147,147,70,70,stránka pro nový titul,0,0,
-HIA (Hyper Idle Arcade Games),Merge Cyber Car: Highway Racer,com.noxgames.merge.cyber.cars,odstraněná Googlem,0,276,119,1193,750,22,22,4,4,stránka pro nový titul,0,0,
-HIA (Hyper Idle Arcade Games),Monster Defense: Merge & Fight,toilet.defense.tower,odstraněná Googlem,2,111,107,2370,2185,42,42,19,19,obnovit,0.5,1.1,
+HIA (Hyper Idle Arcade Games),Merge Fluffy Animals: Egg pets,com.noxgames.merge.pizza,živá,0,5880,4340,14165,9432,12703,7798,3639,3639,upgrade,1.4,2.9,
+HIA (Hyper Idle Arcade Games),Merge Airplane 2: Plane Merger,com.noxgames.merge.air.planes.airline.money,živá,0,3070,2600,4441,3482,7028,3518,2508,2508,upgrade,0.3,0.5,**první hra NoxEngine v produkci**
+HIA (Hyper Idle Arcade Games),Nox Air Hockey: Ice Cup,com.NOXGAMES.NoxAirHockey,živá,1,1,8,,,,,,,u ledu,0,0,formát nedává smysl
+HIA (Hyper Idle Arcade Games),Merge Animals Zoo: Safari Park,com.noxgames.merge.puppet.soccer,nezveřejněná,2,215,165,1984,1984,1237,1237,283,283,obnovit,0.4,0.9,"merge se zvířátky, sedí na nový formát"
+HIA (Hyper Idle Arcade Games),Cute Animals: Pet Doctor,com.noxgames.merge.cute.animals,nezveřejněná,0,585,776,1039,1039,131,131,31,31,stránka pro nový titul,0,0,"idle arcade z koupeného asset packu; jednoduchý spinoff nanovo, PoC idle arcade na jejích vizuálech"
+HIA (Hyper Idle Arcade Games),Superhero Stickman: Stick Hero,com.noxgames.stickman.superhero.rpg,nezveřejněná,2,345,150,677,677,522,522,46,46,stránka pro nový titul,0,0,Archero styl z původního Magera; reskin MF do nového tématu
+HIA (Hyper Idle Arcade Games),Tank Games: Merge Warzone Army,toilet.merge.master,nezveřejněná,2,329,104,8521,3299,181,181,25,25,obnovit,0.8,1.6,"nový merge formát, nebo Merge Master podle konceptu hry (ověřit)"
+HIA (Hyper Idle Arcade Games),Zombie City Defense,com.noxgames.merge.apocalypse,nezveřejněná,2,47,53,76,76,56,56,7,7,stránka pro nový titul,0,0,experiment; libovolná hotová šablona v zombie tématu
+HIA (Hyper Idle Arcade Games),Agent Hero: Action Hitmaster,com.noxgames.hitman.hero.arpg,nezveřejněná,0,10,8,20,20,5,5,0,0,stránka pro nový titul,0,0,nikdy neuspěla; nová hra ve stylu MF
+HIA (Hyper Idle Arcade Games),Little Sugar Hero: Idle Tower,little.sugar.hero,nezveřejněná,2,0,0,29,29,1,1,0,0,stránka pro nový titul,0,0,"koncept Idle Archer (věž uprostřed), nikdy neuspěla"
+HIA (Hyper Idle Arcade Games),Merge Jewels: Gems Merger Game,com.noxgames.merge.jewels,odstraněná Googlem,4,15,35,201,201,147,147,70,70,obnovit,0.0,0.1,
+HIA (Hyper Idle Arcade Games),Merge Cyber Car: Highway Racer,com.noxgames.merge.cyber.cars,odstraněná Googlem,0,276,119,1193,750,22,22,4,4,obnovit,0.2,0.4,
+HIA (Hyper Idle Arcade Games),Monster Defense: Merge & Fight,toilet.defense.tower,odstraněná Googlem,2,111,107,2370,2185,42,42,19,19,obnovit,0.5,1.1,"Skibidi Merge Master, obnovit na hotové šabloně"
 HIA (Hyper Idle Arcade Games),Merge Spaceship: Starfield,com.noxgames.merge.scifi.space.ships,odstraněná Googlem,2,109,78,56,55,5,5,2,2,obnovit,0.0,0.0,NoxEngine krok 1
-HIA (Hyper Idle Arcade Games),Merge Shark: Idle Shark Games,com.noxgames.merge.shark.collect.clicker.fun,odstraněná Googlem,0,63,51,206,206,6,6,2,2,stránka pro nový titul,0,0,
-HIA (Hyper Idle Arcade Games),Dark Deck Dragon Loot Cards,com.noxgames.DarkDeckDragonCard,odstraněná Googlem,0,17,10,,,,,,,stránka pro nový titul,0,0,
-HIA (Hyper Idle Arcade Games),Puppet Football Clicker,com.Noxgames.PuppetFootballClicker,odstraněná Googlem,1,1,2,,,,,,,u ledu,0,0,
-HIA (Hyper Idle Arcade Games),Banana and Cat Memes: My Cat,banana.cat.memes,pozastavená Googlem,0,257,40,268,268,17,17,4,4,u ledu,0,0,"pozastavená, nevracet (riziko pro účet)"
-Master Play,Car Race: 3D Racing Cars Games,car.race.master,živá,0,205000,154000,95662,46806,147507,69812,189414,89710,jádro,0,0,v plánu příspěvku
-Master Play,Merge Truck: Monster Truck,com.noxgames.merge.truck,živá,1,244000,219000,226370,149238,150830,81277,91561,54698,upgrade,23.6,47.3,"merge spinoff, největší propad"
-Master Play,The Auditor: Rogue Deckbuilder,com.mojimancer.roguelike.dungeon.deckbuilder.auditor,v testu,1,29,80,,,,,,,u ledu,0,0,"experiment, první návrh k vyřazení"
-Master Play,Goblins & Gears: Tower Defense,td.mecha.goblins.fortress.war.battle,nezveřejněná,0,1,2,0,0,182,-437,5,5,u ledu,0,0,"experiment, první návrh k vyřazení"
-Master Play,Spinner Slots Fidget Casino,com.noxplay.slot.machines.spinner,nezveřejněná,0,15,6,,,,,,,u ledu,0,0,"casino, nevracet"
-Master Play,Clash of Cultures: TD Mayhem,rise.of.clash.cultures.empire.fights,odstraněná Googlem,4,13,11,0,0,729,204,559,314,stránka pro nový titul,0,0,
-Master Play,Underbite: Rat Rumble Idle War,rat.war.battle.wheel.fight.arena,odstraněná Googlem,5,15,21,0,0,379,-2375,61,61,stránka pro nový titul,0,0,
-Master Play,Sunny Slots Casino,com.noxplay.slot.machines.sunny,odstraněná Googlem,0,91,25,,,,,,,u ledu,0,0,"casino, nevracet"
-Master Play,Card Crushers: Deck PvP Battle,com.noxplay.card.crushers.ccg,odstraněná Googlem,2,18,16,18,18,24,24,4,4,stránka pro nový titul,0,0,
-Master Play,Puppet Soccer Zoo - Football,com.noxplay.PuppetSoccerZoo,odstraněná Googlem,2,31,13,,,,,,,u ledu,0,0,
-Master Play,Puppet Football Fighters - PvP,com.noxplay.PuppetFootballFighters,odstraněná Googlem,2,4,10,,,,,,,u ledu,0,0,
-Master Play,Blossom Sorting: Flower Puzzle,(koncept),koncept,0,0,0,,,,,,,"test, koncept",0,0,
+HIA (Hyper Idle Arcade Games),Merge Shark: Idle Shark Games,com.noxgames.merge.shark.collect.clicker.fun,odstraněná Googlem,0,63,51,206,206,6,6,2,2,obnovit,0.1,0.1,
+HIA (Hyper Idle Arcade Games),Dark Deck Dragon Loot Cards,com.noxgames.DarkDeckDragonCard,odstraněná Googlem,0,17,10,,,,,,,obnovit,0,0,naše první karetní hra
+HIA (Hyper Idle Arcade Games),Puppet Football Clicker,com.Noxgames.PuppetFootballClicker,odstraněná Googlem,1,1,2,,,,,,,stránka pro nový titul,0,0,nápad: merge s běhajícími fotbalisty
+HIA (Hyper Idle Arcade Games),Banana and Cat Memes: My Cat,banana.cat.memes,pozastavená Googlem,0,257,40,268,268,17,17,4,4,u ledu,0,0,"zavřená Googlem, nic nedělat"
+Master Play,Car Race: 3D Racing Cars Games,car.race.master,živá,0,205000,154000,95662,46806,147507,69812,189414,89710,jádro,0,0,"remake v NoxEngine, šablona Car Race"
+Master Play,Merge Truck: Monster Truck,com.noxgames.merge.truck,živá,1,244000,219000,226370,149238,150830,81277,91561,54698,upgrade,23.6,47.3,největší propad
+Master Play,The Auditor: Rogue Deckbuilder,com.mojimancer.roguelike.dungeon.deckbuilder.auditor,v testu,1,29,80,,,,,,,u ledu,0,0,experiment; jen když se konceptu někdo ujme
+Master Play,Goblins & Gears: Tower Defense,td.mecha.goblins.fortress.war.battle,nezveřejněná,0,1,2,0,0,182,-437,5,5,obnovit,0.0,0.0,MF s nedoladěným tématem; remake a doladit téma
+Master Play,Spinner Slots Fidget Casino,com.noxplay.slot.machines.spinner,nezveřejněná,0,15,6,,,,,,,u ledu,0,0,sloty nechceme
+Master Play,Clash of Cultures: TD Mayhem,rise.of.clash.cultures.empire.fights,odstraněná Googlem,4,13,11,0,0,729,204,559,314,obnovit,0.0,0.0,předělaný Age of Tanks; po remaku AoT znovu
+Master Play,Underbite: Rat Rumble Idle War,rat.war.battle.wheel.fight.arena,odstraněná Googlem,5,15,21,0,0,379,-2375,61,61,stránka pro nový titul,0,0,zatím nerozhodnuto
+Master Play,Sunny Slots Casino,com.noxplay.slot.machines.sunny,odstraněná Googlem,0,91,25,,,,,,,u ledu,0,0,sloty nechceme
+Master Play,Card Crushers: Deck PvP Battle,com.noxplay.card.crushers.ccg,odstraněná Googlem,2,18,16,18,18,24,24,4,4,obnovit,0.0,0.0,"karetní hra, obnovit spolu se Shadow Deck a Dark Deck"
+Master Play,Puppet Soccer Zoo - Football,com.noxplay.PuppetSoccerZoo,odstraněná Googlem,2,31,13,,,,,,,Puppet,0,0,obnovit
+Master Play,Puppet Football Fighters - PvP,com.noxplay.PuppetFootballFighters,odstraněná Googlem,2,4,10,,,,,,,u ledu,0,0,mrtvý koncept
+Master Play,Blossom Sorting: Flower Puzzle,(koncept),koncept,0,0,0,,,,,,,u ledu,0,0,puzzle neřešíme
 NOXGAMES,Mecha Fortress: Tower Defense,mech.fortress.tower.defense.hero.war,živá,0,20700,16500,0,0,204483,22947,1261585,394112,jádro,0,0,
 NOXGAMES,Hexapolis: Civilization Wars,com.noxgames.hex.polis.civilization.empire,živá,0,33000,34000,986951,264452,568535,307315,340077,214036,jádro,0,0,Hexapolis 2 = spinoff
 NOXGAMES,Sector Defense: Roguelike TD,sector.tower.defense.roguelike.alien.survival,živá,0,70000,46400,0,0,0,0,175819,3531,jádro,0,0,
@@ -95,4 +95,4 @@ NOXGAMES,Mad Puppet Racing - Big Nox Hill,air.com.noxgames.MadPuppetRacing,pozas
 NOXGAMES,Summer Slots - Casino Machines,com.noxgames.slot.machines.lucky,pozastavená Googlem,0,0,0,,,,,,,u ledu,0,0,"pozastavená, casino"
 NOXGAMES,Merge Viking Weapons,(koncept),koncept,0,0,0,,,,,,,"test, koncept",0,0,
 NOXGAMES,Zombie Hero,(koncept),koncept,0,0,0,,,,,,,"test, koncept",0,0,
-ARCADE IDLE Casual Games,Robot Squad: Tower Defense TD,robot.squad.heroes.tower.defense.battle.td,živá,0,0,0,0,0,200,200,23304,5141,upgrade,0.0,0.0,"experimentální reskin MF do robotů; UA od dubna, pozastaveno 5. 11.; MAD chybí v exportu"
+ARCADE IDLE Casual Games,Robot Squad: Tower Defense TD,robot.squad.heroes.tower.defense.battle.td,živá,0,0,0,0,0,200,200,23304,5141,upgrade,0.0,0.0,"experimentální reskin MF do robotů, předělat do NoxEngine na šabloně Sector; MAD chybí v exportu"
