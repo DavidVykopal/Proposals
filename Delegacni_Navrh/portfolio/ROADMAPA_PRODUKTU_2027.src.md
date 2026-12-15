@@ -5,16 +5,16 @@
 ## 1. Hlavní zjištění
 
 - **Peníze z oživení jsou v živých hrách, které padají, ne ve stažených.** Živé hry (hlavně merge) mají proti svému nejlepšímu roku o cca 270 tis. USD nižší příspěvek. Vrátit čtvrtinu až polovinu dá **68 až 137 tis. USD ročně**, z toho Merge Truck a Robot Merge Master 36 až 72.
-- **Stažené hry vydělají málo:** 14, které obnovíme, dají podle historie dohromady 4 až 7 tis. ročně. Jejich hodnota je stránka v obchodě s historií, ne výnos.
+- **Stažené hry vydělají málo:** 13, které obnovíme, dají podle historie dohromady 4 až 7 tis. ročně. Jejich hodnota je stránka v obchodě s historií, ne výnos.
 - **Spinoffy a remaky dají v roce 2027 realisticky cca 150 tis. USD navíc** (pesimisticky 60, optimisticky 350). Propočet jsme podle portfolia opravili: republish dá 0,25 až 0,5 tis. měsíčně na hru místo 1,5 až 3, protože upgrade merge her už je v základu. Šance scénáře C tím klesla ze 70 na 61 %, minimum 68 % splní jen se zredukovaným rozpočtem (74 %).
 - **Puppet je skrytá rezerva:** 4 hry mají přes 110 tis. aktivních zařízení měsíčně a skoro nulové tržby (3,5 tis. za rok). Remake s monetizací může dát 12 až 25 tis. ročně.
-- **Portfolio je přerostlé:** z 97 her dělá peníze 6 her jádra (826 tis. příspěvku za 12 měsíců). 30 her necháme u ledu.
+- **Portfolio je přerostlé:** z 97 her dělá peníze 6 her jádra (826 tis. příspěvku za 12 měsíců). 31 her necháme u ledu.
 
 **Shrnutí:**
 
 - **Čtyři pilíře na rok 2027:** reskiny 3 až 5, nové tituly 5 až 10 (plánujeme s 5), spinoffy (Hexapolis 2, nový merge formát, tankový arena battler podle Draft Showdown od Voodoo) a republish a remaky (Tanks Arena, Age of Tanks a oživení portfolia).
 - **Portfolio na Google Play:** 97 her na čtyřech účtech (HIA 18, Master Play 12, NOXGAMES 66, ARCADE IDLE Casual Games 1).
-- **Oživení:** 22 živých her převedeme na NoxEngine (upgrade), 14 stažených obnovíme, 5 Puppet her jako samostatný projekt, na stránkách 14 dalších stažených her uděláme nové tituly, 30 u ledu. Účty HIA, Master Play a ARCADE jsou rozhodnuté po hrách (David 15. 12.), NOXGAMES projdeme zvlášť.
+- **Oživení:** 21 živých her převedeme na NoxEngine (upgrade), 13 stažených obnovíme, 5 Puppet her jako samostatný projekt, na stránkách 15 dalších her uděláme nové tituly nebo experimenty, 31 u ledu. Účty HIA, Master Play a ARCADE jsou rozhodnuté po hrách (David 15. 12.), NOXGAMES projdeme zvlášť.
 - **Všechny oživené hry dostanou nové intro cinematiky.** Draft Showdown je v backlogu CPI testů jako CPI-46 s pěti tématy.
 
 ## 2. Pilíře
@@ -68,7 +68,7 @@ Každou z 97 her jsme zařadili do jedné z osmi skupin podle toho, co s ní v r
 
 <!--SOUHRN-->
 
-**Šablony v NoxEngine.** Každou hru, kterou oživíme, postavíme na jedné šabloně. Tabulka ukazuje, kolik her která šablona odemkne. Hry z účtů HIA, Master Play a ARCADE jsou zařazené podle rozhodnutí Davida z 15. 12., z účtu NOXGAMES zatím jen Shadow Deck. Nové šablony k přípravě: karetní hra, Car Race, Puppet Soccer a proof of concept idle arcade.
+**Šablony v NoxEngine.** Každou hru, kterou oživíme, postavíme na jedné šabloně. Tabulka ukazuje, kolik her která šablona odemkne. Hry z účtů HIA, Master Play a ARCADE jsou zařazené podle rozhodnutí Davida z 15. 12., z účtu NOXGAMES zatím jen Shadow Deck a Gear War. Gear War a Underbite (hry s koly) necháváme jako volný prostor pro budoucí experimenty. Nové šablony k přípravě: karetní hra, Car Race, Puppet Soccer a proof of concept idle arcade.
 
 <!--SABLONY-->
 
@@ -109,7 +109,7 @@ Sloupce: stav na Google Play (v závorce počet policy issues), MAD = aktivní z
 | R1 | Počty v pilířích | reskiny 3 až 5, nové tituly plán 5, Hexapolis 2 + 2 spinoffy, republish ve vlnách III a VI |
 | R2 | Pilot nového merge formátu | Merge Neon Car, po ověření Merge Truck a Robot Merge Master |
 | R3 | Puppet jako samostatný projekt | ano: nejdřív policy a reklamy u Champs League, remake po ověření pipeline |
-| R4 | Seznam u ledu (30 her) | potvrdit; hry zavřené Googlem a sloty nevracet nikdy, The Auditor jen když se konceptu někdo ujme |
+| R4 | Seznam u ledu (31 her) | potvrdit; hry zavřené Googlem a sloty nevracet nikdy, The Auditor jen když se konceptu někdo ujme |
 | R5 | Intro cinematiky pro oživené hry | ano, jako sada; kdo a rozpočet určí Produkce |
 | R6 | Migrace save dat | technické ověření na Tanks Arena do konce ledna |
 | R7 | Měření první hodiny hraní v CPI testech | ano od prvního testu s hratelným buildem (Draft Showdown) |

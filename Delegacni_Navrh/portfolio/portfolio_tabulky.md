@@ -1,13 +1,13 @@
 | Skupina | Her | Co s nimi uděláme | Příklady | Vydělávají dnes za rok | Navíc za rok po oživení |
 |---|---|---|---|---|---|
 | **jádro** | 6 | Hry, které nesou firmu. Mají vlastní plán, oživení se jich netýká. | Mecha Fortress, Sector, Hexapolis, Tanks Arena, Age of Tanks, Car Race | 826 |  |
-| **upgrade** | 22 | Živé hry, které v portfoliu zůstávají. Všechny převedeme na NoxEngine (remake a drobné úpravy), merge hry dostanou nový merge formát jako update stejné aplikace. Peníze navíc dají hlavně ty, které proti nejlepšímu roku spadly. | Merge Truck, Robot Merge Master, Merge Neon Car, Assassin Hero, Star Marines | 215 | 68 až 137 |
+| **upgrade** | 21 | Živé hry, které v portfoliu zůstávají. Všechny převedeme na NoxEngine (remake a drobné úpravy), merge hry dostanou nový merge formát jako update stejné aplikace. Peníze navíc dají hlavně ty, které proti nejlepšímu roku spadly. | Merge Truck, Robot Merge Master, Merge Neon Car, Assassin Hero, Star Marines | 214 | 68 až 137 |
 | **Puppet** | 5 | Puppet hry: hodně hráčů, skoro žádné tržby. Samostatný projekt, remake s reklamami a nákupy. | Puppet Soccer, Puppet Soccer: Champs League, Puppet Ice Hockey | 3,5 | 12 až 25 (odhad níže) |
-| **obnovit** | 14 | Stažené hry, které vrátíme ve stejném žánru na šabloně v NoxEngine, dávkově, až bude hotová pipeline. | Merge Animals Zoo, Dark Deck, Tank Games: Merge Warzone | 1,3 | 4 až 7 |
-| **stránka pro nový titul** | 14 | Stažené nebo nezveřejněné hry, na jejichž stránce v obchodě uděláme jinou hru: nový titul nebo spinoff na hotové šabloně. | Agent Hero, Superhero Stickman, Cute Animals: Pet Doctor | 0,1 |  |
-| **u ledu** | 30 | Hry, které nevracíme: zavřené nebo pozastavené Googlem (riziko pro celý účet), sloty, puzzle, staré hry z let 2015 až 2018 a koncepty, kterých se nikdo neujal (The Auditor). | Banana and Cat Memes, Nox Air Hockey, Sunny Slots | 0,3 |  |
+| **obnovit** | 13 | Stažené hry, které vrátíme ve stejném žánru na šabloně v NoxEngine, dávkově, až bude hotová pipeline. | Merge Animals Zoo, Dark Deck, Clash of Cultures | 1,3 | 3 až 5 |
+| **stránka pro nový titul** | 15 | Stažené nebo nezveřejněné hry, na jejichž stránce v obchodě uděláme jinou hru: nový titul nebo spinoff na hotové šabloně. | Agent Hero, Superhero Stickman, Cute Animals: Pet Doctor, Underbite | 0,8 |  |
+| **u ledu** | 31 | Hry, které nevracíme: zavřené nebo pozastavené Googlem (riziko pro celý účet), sloty, puzzle, staré hry z let 2015 až 2018 a koncepty, kterých se nikdo neujal (The Auditor). | Banana and Cat Memes, Nox Air Hockey, Sunny Slots | 0,3 |  |
 | **test, koncept** | 6 | Interní testy a nedokončené koncepty, neřešíme. | NoxHub, Voldemort, HexaFort | 0 |  |
-| **Celkem** | **97** | | | **1046** | **72 až 144 bez Puppet** |
+| **Celkem** | **97** | | | **1046** | **71 až 142 bez Puppet** |
 
 <!--SPLIT-->
 
@@ -22,8 +22,8 @@
 | **Nezveřejněné (7)** | | | | | | | |
 | Merge Animals Zoo: Safari Park | nezveřejněná (2 policy) | 215 | 2,0 / 1,2 / 0,3 | 2,0 / 0,3 | obnovit | < 1 | **Nový merge formát**; merge se zvířátky, sedí na nový formát |
 | Cute Animals: Pet Doctor | nezveřejněná | 585 | 1,0 / 0,1 / 0,0 | 1,0 / 0,0 | stránka pro nový titul |  | **Idle arcade**; idle arcade z koupeného asset packu; jednoduchý spinoff nanovo, PoC idle arcade na jejích vizuálech |
-| Superhero Stickman: Stick Hero | nezveřejněná (2 policy) | 345 | 0,7 / 0,5 / 0,0 | 0,7 / 0,0 | stránka pro nový titul |  | **Mecha Fortress / Sector (TD)**; Archero styl z původního Magera; reskin MF do nového tématu |
-| Tank Games: Merge Warzone Army | nezveřejněná (2 policy) | 329 | 8,5 / 0,2 / 0,0 | 3,3 / 0,0 | obnovit | 1 až 2 | **Nový merge formát**; nový merge formát, nebo Merge Master podle konceptu hry (ověřit) |
+| Superhero Stickman: Stick Hero | nezveřejněná (2 policy) | 345 | 0,7 / 0,5 / 0,0 | 0,7 / 0,0 | stránka pro nový titul |  | **Mecha Fortress / Sector (TD)**; Archero styl z původního Magera; téma předěláme do stylu MF gameplaye |
+| Tank Games: Merge Warzone Army | nezveřejněná (2 policy) | 329 | 8,5 / 0,2 / 0,0 | 3,3 / 0,0 | u ledu |  | Merge Master s tanky (dvě armády), skibidi téma; necháme u ledu |
 | Zombie City Defense | nezveřejněná (2 policy) | 47 | 0,1 / 0,1 / 0,0 | 0,1 / 0,0 | stránka pro nový titul |  | **Libovolná hotová šablona**; experiment; libovolná hotová šablona v zombie tématu |
 | Agent Hero: Action Hitmaster | nezveřejněná | 10 | 0,0 / 0,0 / 0 | 0,0 / 0 | stránka pro nový titul |  | **Mecha Fortress / Sector (TD)**; nikdy neuspěla; nová hra ve stylu MF |
 | Little Sugar Hero: Idle Tower | nezveřejněná (2 policy) | 0 | 0,0 / 0,0 / 0 | 0,0 / 0 | stránka pro nový titul |  | **Mecha Fortress / Sector (TD)**; koncept Idle Archer (věž uprostřed), nikdy neuspěla |
@@ -51,8 +51,8 @@
 | Goblins & Gears: Tower Defense | nezveřejněná | 1 | 0 / 0,2 / 0,0 | 0 / 0,0 | obnovit |  | **Mecha Fortress / Sector (TD)**; MF s nedoladěným tématem; remake a doladit téma |
 | Spinner Slots Fidget Casino | nezveřejněná | 15 |  |  | u ledu |  | sloty nechceme |
 | **Odstraněné Googlem (6)** | | | | | | | |
-| Clash of Cultures: TD Mayhem | odstraněná Googlem (4 policy) | 13 | 0 / 0,7 / 0,6 | 0,2 / 0,3 | obnovit |  | **Age of (TD)**; předělaný Age of Tanks; po remaku AoT znovu |
-| Underbite: Rat Rumble Idle War | odstraněná Googlem (5 policy) | 15 | 0 / 0,4 / 0,1 | 0 / 0,1 | stránka pro nový titul |  | zatím nerozhodnuto |
+| Clash of Cultures: TD Mayhem | odstraněná Googlem (4 policy) | 13 | 0 / 0,7 / 0,6 | 0,2 / 0,3 | obnovit |  | **Age of (TD)**; předělaný Age of Tanks; přes NoxEngine, hra zůstane stejná |
+| Underbite: Rat Rumble Idle War | odstraněná Googlem (5 policy) | 15 | 0 / 0,4 / 0,1 | 0 / 0,1 | stránka pro nový titul |  | koncept s koly se neosvědčil; stránka jako volný prostor pro budoucí experimenty |
 | Sunny Slots Casino | odstraněná Googlem | 91 |  |  | u ledu |  | sloty nechceme |
 | Card Crushers: Deck PvP Battle | odstraněná Googlem (2 policy) | 18 | 0,0 / 0,0 / 0,0 | 0,0 / 0,0 | obnovit | < 1 | **Karetní hra**; karetní hra, obnovit spolu se Shadow Deck a Dark Deck |
 | Puppet Soccer Zoo - Football | odstraněná Googlem (2 policy) | 31 |  |  | Puppet |  | **Puppet Soccer**; obnovit |
@@ -84,7 +84,7 @@
 | Mage Legends: Wizard Archer | živá | 670 | 15 / 4,5 / 2,0 | 15 / 2,0 | upgrade | 3 až 7 |  |
 | Assassin Hero: Infinity Blade | živá | 949 | 24 / 3,4 / 1,9 | 16 / 1,9 | upgrade | 4 až 7 |  |
 | Puppet Ice Hockey: Pond Head | živá | 9,2 tis. | 0 / 0,0 / 0,2 | 0,0 / 0,2 | Puppet |  | AIR |
-| Gear War: Idle Tank Hero Fight | živá | 312 | 0 / 0,9 / 0,7 | 0 / 0,7 | upgrade |  |  |
+| Gear War: Idle Tank Hero Fight | živá | 312 | 0 / 0,9 / 0,7 | 0 / 0,7 | stránka pro nový titul |  | gear koncept jako Underbite; stránka jako volný prostor pro budoucí experimenty |
 | Merge Tanks: Fortress Defense | živá | 1,4 tis. | 6,4 / 6,2 / 0,4 | 3,7 / 0,1 | upgrade | 1 až 2 | ANR 4,67 %, opravit |
 | Age of Duck Warriors: War Game | živá (2 policy) | 488 | 11 / 1,2 / 0,3 | 0,8 / 0,3 | upgrade | < 1 | rodina Age of |
 | Puppet Soccer 2: Football Games | živá (2 policy) | 2,8 tis. | 0 / 0,6 / 0,3 | 0 / 0,3 | Puppet |  | crash 2,18 % |
@@ -150,7 +150,7 @@
 | Šablona v NoxEngine | Stav | Her | Hry |
 |---|---|---|---|
 | **Mecha Fortress / Sector (TD)** | hotová se Sectorem | 5 | Agent Hero: Action Hitmaster, Little Sugar Hero: Idle Tower, Superhero Stickman: Stick Hero, Goblins & Gears: Tower Defense, Robot Squad: Tower Defense TD |
-| **Nový merge formát** | vzniká, první hra Merge Airplane 2 | 10 | Merge Airplane 2: Plane Merger, Merge Animals Zoo: Safari Park, Merge Cyber Car: Highway Racer, Merge Fluffy Animals: Egg pets, Merge Jewels: Gems Merger Game, Merge Shark: Idle Shark Games, Merge Spaceship: Starfield, Puppet Football Clicker, Tank Games: Merge Warzone Army, Merge Truck: Monster Truck |
+| **Nový merge formát** | vzniká, první hra Merge Airplane 2 | 9 | Merge Airplane 2: Plane Merger, Merge Animals Zoo: Safari Park, Merge Cyber Car: Highway Racer, Merge Fluffy Animals: Egg pets, Merge Jewels: Gems Merger Game, Merge Shark: Idle Shark Games, Merge Spaceship: Starfield, Puppet Football Clicker, Merge Truck: Monster Truck |
 | **Merge Master (dvě armády)** | hotová v NoxEngine | 1 | Monster Defense: Merge & Fight |
 | **Age of (TD)** | z remaku Age of Tanks | 1 | Clash of Cultures: TD Mayhem |
 | **Idle arcade** | proof of concept na vizuálech Pet Doctor, inspirace Kingshot | 1 | Cute Animals: Pet Doctor |
