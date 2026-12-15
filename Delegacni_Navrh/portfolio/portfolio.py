@@ -157,7 +157,7 @@ num = lambda x: '0' if not x else ((f'{x/1000:.0f}' if x >= 10000 else f'{x/1000
 out, rows = [], []
 tot = {}
 for acc, games in GAMES.items():
-    out += [f'### {acc} ({len(games)} her)', '',
+    out += [f'### {acc} ({len(games)} ' + ('hra' if len(games) == 1 else 'hry' if len(games) < 5 else 'her') + ')', '',
             '| Hra | Stav | MAD | Tržby 24 / 25 / 12 m | Příspěvek nejlépe / 12 m | Skupina | Potenciál ročně | Poznámka |',
             '|---|---|---|---|---|---|---|---|']
     for (n, pkg, st, pol, mad, acq, key, grp, note) in sorted(games, key=lambda g: -max((CF.get(g[6]) or (0,)*6)[4], g[4] / 10)):

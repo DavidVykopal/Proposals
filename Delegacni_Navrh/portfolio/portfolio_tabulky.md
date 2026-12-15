@@ -123,7 +123,7 @@
 | Voldemort | v testu | 0 |  |  | test, koncept |  | interní test |
 | Zombie Hero | koncept | 0 |  |  | test, koncept |  |  |
 
-### ARCADE IDLE Casual Games (1 her)
+### ARCADE IDLE Casual Games (1 hra)
 
 | Hra | Stav | MAD | Tržby 24 / 25 / 12 m | Příspěvek nejlépe / 12 m | Skupina | Potenciál ročně | Poznámka |
 |---|---|---|---|---|---|---|---|
