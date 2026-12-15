@@ -33,8 +33,8 @@ CF = {
  'Goblins': (0,0,182,-437,5,5), 'Age of Zombie': (0,0,1227,570,533,430), 'Puppet Cards Manager': (0,0,73,73,295,295),
  'Puppet Hockey': (0,0,7,7,233,233), 'Robot Squad': (0,0,200,200,23304,5141),
 }
-# skupiny: J jádro, U upgrade živé hry, P Puppet, O obnovit, Z záznam pro nový titul, B běží bez investice, L u ledu, T test/koncept/partner
-G = {'J':'jádro','U':'upgrade','P':'Puppet','O':'obnovit','Z':'záznam pro nový titul','B':'nechat běžet','L':'u ledu','T':'test, koncept'}
+# skupiny: J jádro, U upgrade živé hry, P Puppet, O obnovit, Z stránka pro nový titul, B běží bez investice, L u ledu, T test/koncept/partner
+G = {'J':'jádro','U':'upgrade','P':'Puppet','O':'obnovit','Z':'stránka pro nový titul','B':'nechat běžet','L':'u ledu','T':'test, koncept'}
 ST = {'P':'živá','U':'nezveřejněná','R':'odstraněná Googlem','S':'pozastavená Googlem','T':'v testu','D':'koncept'}
 # (název, package, stav, policy, MAD 30 d, akvizice 30 d, klíč CF, skupina, poznámka)
 GAMES = {
@@ -89,7 +89,7 @@ GAMES = {
  ('Flappy Footballer-Hand Puppets','com.noxgames.FlappyFootballer','U',0,0,0,None,'L','2015'),
  ('Gear War: Idle Tank Hero Fight','gear.war.hero.tank.merge.fight.arena','P',0,312,332,'Gear War','B',''),
  ('Hex Get 10','com.NOXGAMES.HexGet10','U',0,1,0,None,'L','2018'),
- ('Hex Polis (starý)','com.noxgames.hex.civ.strategy','U',0,4,27,'Hex Polis','Z','záznam pro Hex spinoff'),
+ ('Hex Polis (starý)','com.noxgames.hex.civ.strategy','U',0,4,27,'Hex Polis','Z','stránka pro Hex spinoff'),
  ('HexaFort','com.noxgames.hex.test','T',0,0,0,None,'T','test'),
  ('Hexapolis: Civilization Wars','com.noxgames.hex.polis.civilization.empire','P',0,33000,34000,'Hexapolis','J','Hexapolis 2 = spinoff'),
  ('Hockey Runner-Ice Puppets','com.NOXGAMES.HockeyRunner','U',0,0,0,None,'L','2016'),
@@ -129,9 +129,9 @@ GAMES = {
  ('Star Marines: War Invasion TD','space.galaxy.invasion.iron.machines.war','P',1,669,449,'Star Marines','B','běží s UA'),
  ('Summer Slots - Casino Machines','com.noxgames.slot.machines.lucky','S',0,0,0,None,'L','pozastavená, casino'),
  ('Summoner Storm: Tower Conquest','summoner.storm.wizard.kingdoms','R',0,17,27,'Summoner','Z',''),
- ('Tank Survivor: Battle Arena io','tank.survivor.shooting.battle.arena','R',4,16,1,'Tank Survivor','Z','záznam pro tankový arena battler'),
+ ('Tank Survivor: Battle Arena io','tank.survivor.shooting.battle.arena','R',4,16,1,'Tank Survivor','Z','stránka pro tankový arena battler'),
  ('Tanks Arena io: Craft & Combat','com.noxgames.tank.arena.cartoon.pvp','P',0,39600,40100,'Tanks Arena','J','remake v plánu'),
- ('Terra Hex','com.noxgames.terra.hex','R',0,3,6,None,'Z','záznam pro Hex spinoff'),
+ ('Terra Hex','com.noxgames.terra.hex','R',0,3,6,None,'Z','stránka pro Hex spinoff'),
  ('Tiny Drift','com.NOXGAMES.TinyDrift','U',0,0,0,None,'L','2018'),
  ('Tiny Totem Tap','air.com.noxgames.tinytotems','U',0,0,0,None,'L','2016'),
  ('Voldemort','com.temp.voldemort','T',0,0,0,None,'T','interní test'),
@@ -177,11 +177,22 @@ for acc, games in GAMES.items():
         rows.append([acc, n, pkg, ST[st], pol, mad, acq] + (list(cf) if cf else ['']*6) + [G[grp], round(p[0], 1), round(p[1], 1), note])
         t = tot.setdefault(grp, [0, 0, 0, 0]); t[0] += 1; t[1] += p[0]; t[2] += p[1]; t[3] += (cf[5] if cf else 0)
     out.append('')
-summary = ['| Skupina | Her | Příspěvek 12 m, tis. USD | Potenciál navíc ročně, tis. USD |', '|---|---|---|---|']
+WHAT = {
+ 'J': ('Hry, které nesou firmu. Mají vlastní plán, oživení se jich netýká.', 'Mecha Fortress, Sector, Hexapolis, Tanks Arena, Age of Tanks, Car Race'),
+ 'U': ('Živé hry, které proti nejlepšímu roku hodně spadly. Vydáme je znovu v NoxEngine; merge hry dostanou nový merge formát jako update stejné aplikace.', 'Merge Truck, Robot Merge Master, Merge Neon Car, Assassin Hero, Shadow Deck'),
+ 'P': ('Puppet hry: hodně hráčů, skoro žádné tržby. Samostatný projekt, remake s reklamami a nákupy.', 'Puppet Soccer, Puppet Soccer: Champs League, Puppet Ice Hockey'),
+ 'O': ('Stažené hry, které kdysi vydělaly přes 1 tis. USD. Vrátíme je do obchodu dávkově, až bude hotová pipeline.', 'Tank Games: Merge Warzone, Johnny Spider, War Hex'),
+ 'Z': ('Stažené hry, které nikdy moc nevydělaly. Hru nevracíme, ale její stránku v obchodě použijeme pro nový titul nebo spinoff.', 'Tank Survivor, Terra Hex, Merge Jewels'),
+ 'B': ('Malé živé hry. Nic do nich neinvestujeme, jen je necháme běžet.', 'Star Marines, Space Hex, Robot Squad'),
+ 'L': ('Hry, které nevracíme: pozastavené Googlem (riziko pro celý účet), casino, staré hry z let 2015 až 2018. Jako první vyřadit The Auditor a Goblins & Gears.', 'Banana and Cat Memes, Sunny Slots, Puppet Tennis'),
+ 'T': ('Interní testy a nedokončené koncepty, neřešíme.', 'NoxHub, Voldemort, HexaFort'),
+}
+summary = ['| Skupina | Her | Co s nimi uděláme | Příklady | Vydělávají dnes za rok | Navíc za rok po oživení |', '|---|---|---|---|---|---|']
 for g in 'JUPOZBLT':
     t = tot.get(g, [0, 0, 0, 0])
-    summary.append(f'| {G[g]} | {t[0]} | {k(t[3])} | ' + (f'{t[1]:.0f} až {t[2]:.0f}' if t[2] >= 1 else '') + ' |')
-summary.append(f'| **Celkem** | **{sum(t[0] for t in tot.values())}** | **{k(sum(t[3] for t in tot.values()))}** | **{sum(t[1] for t in tot.values()):.0f} až {sum(t[2] for t in tot.values()):.0f}** |')
+    pt = '12 až 25 (odhad níže)' if g == 'P' else (f'{t[1]:.0f} až {t[2]:.0f}' if t[2] >= 1 else '')
+    summary.append(f'| **{G[g]}** | {t[0]} | {WHAT[g][0]} | {WHAT[g][1]} | {k(t[3])} | {pt} |')
+summary.append(f'| **Celkem** | **{sum(t[0] for t in tot.values())}** | | | **{k(sum(t[3] for t in tot.values()))}** | **{sum(t[1] for t in tot.values()):.0f} až {sum(t[2] for t in tot.values()):.0f} bez Puppet** |')
 open(os.path.join(HERE, 'portfolio_tabulky.md'), 'w').write('\n'.join(summary) + '\n\n<!--SPLIT-->\n\n' + '\n'.join(out))
 with open(os.path.join(HERE, 'portfolio.csv'), 'w', newline='') as f:
     w = csv.writer(f); w.writerow(['ucet','hra','package','stav','policy','mad_30d','akvizice_30d','trzby_2024','prispevek_2024','trzby_2025','prispevek_2025','trzby_12m','prispevek_12m','skupina','potencial_kons_tis','potencial_cil_tis','poznamka'])

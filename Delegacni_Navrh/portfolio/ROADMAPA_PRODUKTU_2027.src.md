@@ -5,16 +5,16 @@
 ## 1. Hlavní zjištění
 
 - **Peníze z oživení jsou v živých hrách, které padají, ne ve stažených.** 16 živých her (hlavně merge) mělo v nejlepším roce o cca 270 tis. USD vyšší příspěvek než teď. Vrátit čtvrtinu až polovinu dá **68 až 137 tis. USD ročně**, z toho Merge Truck a Robot Merge Master 36 až 72.
-- **Stažené hry vydělají málo:** 8, které stojí za obnovu, dají dohromady 4 až 7 tis. ročně. Jejich hodnota je store záznam s historií, ne výnos.
+- **Stažené hry vydělají málo:** 8, které stojí za obnovu, dají dohromady 4 až 7 tis. ročně. Jejich hodnota je stránka v obchodě s historií, ne výnos.
 - **Propočet vychází jen se správným cílem republishe.** Počítá s 10 republishi za 105 až 211 tis. To sedí, když vlny míří na upadající živé hry a Puppet, ne na stažené hry.
 - **Puppet je skrytá rezerva:** 4 hry mají přes 110 tis. aktivních zařízení měsíčně a skoro nulové tržby (3,5 tis. za rok). Remake s monetizací může dát 12 až 25 tis. ročně.
-- **Portfolio je přerostlé:** z 97 záznamů dělá peníze 6 her jádra (826 tis. příspěvku za 12 měsíců). 32 her navrhujeme nechat u ledu, jako první k vyřazení The Auditor a Goblins & Gears.
+- **Portfolio je přerostlé:** z 97 her dělá peníze 6 her jádra (826 tis. příspěvku za 12 měsíců). 32 her navrhujeme nechat u ledu, jako první k vyřazení The Auditor a Goblins & Gears.
 
 **Shrnutí:**
 
 - **Čtyři pilíře na rok 2027:** reskiny 3 až 5, nové tituly 5 až 10 (plánujeme s 5), spinoffy (Hexapolis 2, nový merge formát, tankový arena battler podle Draft Showdown od Voodoo) a republish a remaky (Tanks Arena, Age of Tanks a oživení portfolia).
 - **Portfolio na Google Play:** 97 her na čtyřech účtech (HIA 18, Master Play 12, NOXGAMES 66, ARCADE IDLE Casual Games 1).
-- **Oživení:** 16 her k upgradu, 8 k obnově, 4 Puppet hry jako samostatný projekt, 18 záznamů pro nové tituly a spinoffy, 32 u ledu.
+- **Oživení:** 16 her k upgradu, 8 k obnově, 4 Puppet hry jako samostatný projekt, 18 stažených her, jejichž stránku v obchodě použijeme pro nové tituly a spinoffy, 32 u ledu.
 - **Všechny oživené hry dostanou nové intro cinematiky.** Draft Showdown je v backlogu CPI testů jako CPI-46 s pěti tématy.
 
 ## 2. Pilíře
@@ -31,13 +31,13 @@
 
 ## 3. Spinoffy
 
-| Spinoff | Co | Store záznam | Další krok |
+| Spinoff | Co | Stránka v obchodě | Další krok |
 |---|---|---|---|
-| **Hexapolis 2** | modernizace mety a úprava gameplaye, ne nová hra; město (City V2) | nový záznam, nebo převzít starý Hex Polis či Terra Hex | výroba začátkem roku, vydání v květnu |
-| **Nový merge formát** (Jirkův návrh) | méně aktivního mergování na gridu, víc tlačítek a stavění, inspirace moderními merge hrami | update stejného záznamu staré merge hry | pilot na jedné hře jako A/B, pak ostatní |
-| **Tankový arena battler** (podle Draft Showdown od Voodoo) | top-down aréna, mezi koly draft schopností 1 ze 3, vizuál Tanks Arena | nový záznam (Tank Survivor má 4 policy issues) | CPI test CPI-46 |
+| **Hexapolis 2** | modernizace mety a úprava gameplaye, ne nová hra; město (City V2) | nová stránka, nebo převzít starou od Hex Polis či Terra Hex | výroba začátkem roku, vydání v květnu |
+| **Nový merge formát** (Jirkův návrh) | méně aktivního mergování na gridu, víc tlačítek a stavění, inspirace moderními merge hrami | update stejné aplikace staré merge hry | pilot na jedné hře jako A/B, pak ostatní |
+| **Tankový arena battler** (podle Draft Showdown od Voodoo) | top-down aréna, mezi koly draft schopností 1 ze 3, vizuál Tanks Arena | nová stránka (Tank Survivor má 4 policy issues) | CPI test CPI-46 |
 
-- **Merge formát má dvojí využití.** Nejdřív nahradí staré merge hry, pokud bude mít lepší čísla: update ve stejném záznamu zachová instalace, hodnocení a pozice v obchodě. Pak s ním obsadíme nová témata. Kandidáti podle potenciálu: Merge Truck, Robot Merge Master, Merge Neon Car, Merge Cute Animals, Merge AirPlane, Merge Master Tanks. **Návrh pilotu: Merge Neon Car** (propad o dvě třetiny, střední riziko), po ověření Merge Truck a Robot Merge Master.
+- **Merge formát má dvojí využití.** Nejdřív nahradí staré merge hry, pokud bude mít lepší čísla: update stejné aplikace zachová instalace, hodnocení a pozice v obchodě. Pak s ním obsadíme nová témata. Kandidáti podle potenciálu: Merge Truck, Robot Merge Master, Merge Neon Car, Merge Cute Animals, Merge AirPlane, Merge Master Tanks. **Návrh pilotu: Merge Neon Car** (propad o dvě třetiny, střední riziko), po ověření Merge Truck a Robot Merge Master.
 - **Draft Showdown v CPI testu (CPI-46):** vycházíme z Draft Showdown od Voodoo, název testu je stejný. Témata: D1 kreslené tanky (vizuál Tanks Arena, baseline), D2 doodle WarCraft, D3 roztomilá zvířátka a kapybary (Capybara Go ukazuje široké casual publikum), D4 anime a chibi hrdinové (nejsilnější téma skill-choice akcí v US a Asii), D5 ninjové a samurajové. D3 až D5 jsou návrh podle trhu, ne data. Téma, které vyhraje v testu Tank Survivor (CPI-38), přidat jako D6.
 
 ## 4. Napříč pilíři: výroba a měření
@@ -48,22 +48,15 @@
 - **Migrace save dat (ověřit).** Když je republish update stejného package, data zůstávají v zařízení a nový build musí umět přečíst starý formát (Unity PlayerPrefs nebo save soubor). Když jde o nový package, poslední update staré hry nahraje save na SharedGameBackend (Nox ID) a nová hra si ho stáhne. Důležité u Tanks Arena a Age of Tanks, u merge her méně.
 - **Nové intro cinematiky pro všechny oživené hry.** Lepší první dojem a zároveň materiál pro kreativy a store video. Vyrábět jako sadu jedním postupem (AI video a vlastní střih), cca 15 až 30 s na hru.
 
-## 5. Oživení portfolia: co s kterou skupinou
+## 5. Oživení portfolia: co uděláme s kterou hrou
+
+Každou z 97 her jsme zařadili do jedné z osmi skupin podle toho, co s ní v roce 2027 uděláme. Částky jsou v tis. USD. „Vydělávají dnes“ je příspěvek po UA za posledních 12 měsíců, tedy tržby z reklam a nákupů minus to, co jsme zaplatili za reklamu. „Navíc po oživení“ je odhad, o kolik víc dají ročně, když skupinu oživíme. Počítáme, že se vrátí čtvrtina až polovina toho, o kolik hra proti svému nejlepšímu roku spadla. U jádra a ostatních skupin bez oživení odhad nedáváme.
 
 <!--SOUHRN-->
 
-| Skupina | Co s ní | Pravidlo |
-|---|---|---|
-| **jádro** | vlastní roadmapy, v plánu příspěvku | Mecha, Sector, Hexapolis, Tanks Arena, Age of Tanks, Car Race |
-| **upgrade** | republish v NoxEngine, u merge her nový merge formát ve stejném záznamu | živá hra, která proti nejlepšímu roku výrazně padá |
-| **Puppet** | samostatný projekt: remake v NoxEngine (dnes Adobe AIR) s monetizací | viz níže |
-| **obnovit** | dávkově přes pipeline, nejdřív opravit policy issues | stažená nebo nezveřejněná hra s historií nad 1 tis. USD příspěvku |
-| **záznam pro nový titul** | záznam s historií použít pro nový titul nebo spinoff ve stejném žánru | historie pod 1 tis. USD, záznam ale existuje |
-| **nechat běžet** | bez investice, sledovat | malé živé hry; Star Marines běží s UA |
-| **u ledu** | nevracet; první návrh k vyřazení The Auditor a Goblins & Gears (experimenty, které nikdy nefungovaly) | pozastavené Googlem (riziko pro celý účet), casino, hry z let 2015 až 2018 na AIR, staré Puppet varianty |
-| **test, koncept** | ignorovat | interní buildy a koncepty |
+- **Co z toho plyne:** skoro všechno, co oživení může přinést (68 až 137 tis. ročně), je ve skupině upgrade, tedy v živých hrách, které padají. Stažené hry ve skupině obnovit dají dohromady jen 4 až 7 tis. Puppet je samostatný odhad níže.
 
-**Kde jsou peníze** (potenciál navíc ročně = čtvrtina až polovina rozdílu mezi nejlepším příspěvkem 2024 nebo 2025 a posledními 12 měsíci):
+**Hry s největším potenciálem** (navíc za rok po oživení, tis. USD):
 
 | Hra | Účet | Příspěvek nejlépe / 12 m | Potenciál ročně | Cesta |
 |---|---|---|---|---|

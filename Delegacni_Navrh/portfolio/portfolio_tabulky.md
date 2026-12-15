@@ -1,14 +1,14 @@
-| Skupina | Her | Příspěvek 12 m, tis. USD | Potenciál navíc ročně, tis. USD |
-|---|---|---|---|
-| jádro | 6 | 826 |  |
-| upgrade | 16 | 187 | 68 až 137 |
-| Puppet | 4 | 3,5 |  |
-| obnovit | 8 | 1,0 | 4 až 7 |
-| záznam pro nový titul | 18 | 0,5 |  |
-| nechat běžet | 6 | 28 |  |
-| u ledu | 32 | 0,3 |  |
-| test, koncept | 7 | 0 |  |
-| **Celkem** | **97** | **1046** | **72 až 144** |
+| Skupina | Her | Co s nimi uděláme | Příklady | Vydělávají dnes za rok | Navíc za rok po oživení |
+|---|---|---|---|---|---|
+| **jádro** | 6 | Hry, které nesou firmu. Mají vlastní plán, oživení se jich netýká. | Mecha Fortress, Sector, Hexapolis, Tanks Arena, Age of Tanks, Car Race | 826 |  |
+| **upgrade** | 16 | Živé hry, které proti nejlepšímu roku hodně spadly. Vydáme je znovu v NoxEngine; merge hry dostanou nový merge formát jako update stejné aplikace. | Merge Truck, Robot Merge Master, Merge Neon Car, Assassin Hero, Shadow Deck | 187 | 68 až 137 |
+| **Puppet** | 4 | Puppet hry: hodně hráčů, skoro žádné tržby. Samostatný projekt, remake s reklamami a nákupy. | Puppet Soccer, Puppet Soccer: Champs League, Puppet Ice Hockey | 3,5 | 12 až 25 (odhad níže) |
+| **obnovit** | 8 | Stažené hry, které kdysi vydělaly přes 1 tis. USD. Vrátíme je do obchodu dávkově, až bude hotová pipeline. | Tank Games: Merge Warzone, Johnny Spider, War Hex | 1,0 | 4 až 7 |
+| **stránka pro nový titul** | 18 | Stažené hry, které nikdy moc nevydělaly. Hru nevracíme, ale její stránku v obchodě použijeme pro nový titul nebo spinoff. | Tank Survivor, Terra Hex, Merge Jewels | 0,5 |  |
+| **nechat běžet** | 6 | Malé živé hry. Nic do nich neinvestujeme, jen je necháme běžet. | Star Marines, Space Hex, Robot Squad | 28 |  |
+| **u ledu** | 32 | Hry, které nevracíme: pozastavené Googlem (riziko pro celý účet), casino, staré hry z let 2015 až 2018. Jako první vyřadit The Auditor a Goblins & Gears. | Banana and Cat Memes, Sunny Slots, Puppet Tennis | 0,3 |  |
+| **test, koncept** | 7 | Interní testy a nedokončené koncepty, neřešíme. | NoxHub, Voldemort, HexaFort | 0 |  |
+| **Celkem** | **97** | | | **1046** | **72 až 144 bez Puppet** |
 
 <!--SPLIT-->
 
@@ -23,18 +23,18 @@
 | **Nezveřejněné (7)** | | | | | | | |
 | Merge Animals Zoo: Safari Park | nezveřejněná (2 policy) | 215 | 2,0 / 1,2 / 0,3 | 2,0 / 0,3 | obnovit | < 1 |  |
 | Cute Animals: Pet Doctor | nezveřejněná | 585 | 1,0 / 0,1 / 0,0 | 1,0 / 0,0 | obnovit | < 1 | stále 585 MAD |
-| Superhero Stickman: Stick Hero | nezveřejněná (2 policy) | 345 | 0,7 / 0,5 / 0,0 | 0,7 / 0,0 | záznam pro nový titul |  |  |
+| Superhero Stickman: Stick Hero | nezveřejněná (2 policy) | 345 | 0,7 / 0,5 / 0,0 | 0,7 / 0,0 | stránka pro nový titul |  |  |
 | Tank Games: Merge Warzone Army | nezveřejněná (2 policy) | 329 | 8,5 / 0,2 / 0,0 | 3,3 / 0,0 | obnovit | 1 až 2 |  |
-| Zombie City Defense | nezveřejněná (2 policy) | 47 | 0,1 / 0,1 / 0,0 | 0,1 / 0,0 | záznam pro nový titul |  |  |
-| Agent Hero: Action Hitmaster | nezveřejněná | 10 | 0,0 / 0,0 / 0 | 0,0 / 0 | záznam pro nový titul |  |  |
-| Little Sugar Hero: Idle Tower | nezveřejněná (2 policy) | 0 | 0,0 / 0,0 / 0 | 0,0 / 0 | záznam pro nový titul |  |  |
+| Zombie City Defense | nezveřejněná (2 policy) | 47 | 0,1 / 0,1 / 0,0 | 0,1 / 0,0 | stránka pro nový titul |  |  |
+| Agent Hero: Action Hitmaster | nezveřejněná | 10 | 0,0 / 0,0 / 0 | 0,0 / 0 | stránka pro nový titul |  |  |
+| Little Sugar Hero: Idle Tower | nezveřejněná (2 policy) | 0 | 0,0 / 0,0 / 0 | 0,0 / 0 | stránka pro nový titul |  |  |
 | **Odstraněné Googlem (7)** | | | | | | | |
-| Merge Jewels: Gems Merger Game | odstraněná Googlem (4 policy) | 15 | 0,2 / 0,1 / 0,1 | 0,2 / 0,1 | záznam pro nový titul |  |  |
-| Merge Cyber Car: Highway Racer | odstraněná Googlem | 276 | 1,2 / 0,0 / 0,0 | 0,8 / 0,0 | záznam pro nový titul |  |  |
+| Merge Jewels: Gems Merger Game | odstraněná Googlem (4 policy) | 15 | 0,2 / 0,1 / 0,1 | 0,2 / 0,1 | stránka pro nový titul |  |  |
+| Merge Cyber Car: Highway Racer | odstraněná Googlem | 276 | 1,2 / 0,0 / 0,0 | 0,8 / 0,0 | stránka pro nový titul |  |  |
 | Monster Defense: Merge & Fight | odstraněná Googlem (2 policy) | 111 | 2,4 / 0,0 / 0,0 | 2,2 / 0,0 | obnovit | 1 až 1 |  |
 | Merge Spaceship: Starfield | odstraněná Googlem (2 policy) | 109 | 0,1 / 0,0 / 0,0 | 0,1 / 0,0 | obnovit | < 1 | NoxEngine krok 1 |
-| Merge Shark: Idle Shark Games | odstraněná Googlem | 63 | 0,2 / 0,0 / 0,0 | 0,2 / 0,0 | záznam pro nový titul |  |  |
-| Dark Deck Dragon Loot Cards | odstraněná Googlem | 17 |  |  | záznam pro nový titul |  |  |
+| Merge Shark: Idle Shark Games | odstraněná Googlem | 63 | 0,2 / 0,0 / 0,0 | 0,2 / 0,0 | stránka pro nový titul |  |  |
+| Dark Deck Dragon Loot Cards | odstraněná Googlem | 17 |  |  | stránka pro nový titul |  |  |
 | Puppet Football Clicker | odstraněná Googlem (1 policy) | 1 |  |  | u ledu |  |  |
 | **Pozastavené Googlem (1)** | | | | | | | |
 | Banana and Cat Memes: My Cat | pozastavená Googlem | 257 | 0,3 / 0,0 / 0,0 | 0,3 / 0,0 | u ledu |  | pozastavená, nevracet (riziko pro účet) |
@@ -52,10 +52,10 @@
 | Goblins & Gears: Tower Defense | nezveřejněná | 1 | 0 / 0,2 / 0,0 | 0 / 0,0 | u ledu |  | experiment, první návrh k vyřazení |
 | Spinner Slots Fidget Casino | nezveřejněná | 15 |  |  | u ledu |  | casino, nevracet |
 | **Odstraněné Googlem (6)** | | | | | | | |
-| Clash of Cultures: TD Mayhem | odstraněná Googlem (4 policy) | 13 | 0 / 0,7 / 0,6 | 0,2 / 0,3 | záznam pro nový titul |  |  |
-| Underbite: Rat Rumble Idle War | odstraněná Googlem (5 policy) | 15 | 0 / 0,4 / 0,1 | 0 / 0,1 | záznam pro nový titul |  |  |
+| Clash of Cultures: TD Mayhem | odstraněná Googlem (4 policy) | 13 | 0 / 0,7 / 0,6 | 0,2 / 0,3 | stránka pro nový titul |  |  |
+| Underbite: Rat Rumble Idle War | odstraněná Googlem (5 policy) | 15 | 0 / 0,4 / 0,1 | 0 / 0,1 | stránka pro nový titul |  |  |
 | Sunny Slots Casino | odstraněná Googlem | 91 |  |  | u ledu |  | casino, nevracet |
-| Card Crushers: Deck PvP Battle | odstraněná Googlem (2 policy) | 18 | 0,0 / 0,0 / 0,0 | 0,0 / 0,0 | záznam pro nový titul |  |  |
+| Card Crushers: Deck PvP Battle | odstraněná Googlem (2 policy) | 18 | 0,0 / 0,0 / 0,0 | 0,0 / 0,0 | stránka pro nový titul |  |  |
 | Puppet Soccer Zoo - Football | odstraněná Googlem (2 policy) | 31 |  |  | u ledu |  |  |
 | Puppet Football Fighters - PvP | odstraněná Googlem (2 policy) | 4 |  |  | u ledu |  |  |
 | **Koncepty (1)** | | | | | | | |
@@ -101,7 +101,7 @@
 | Puppet Soccer: Champs League | nezveřejněná (2 policy) | 36 tis. | 1,1 / 1,4 / 1,2 | 1,4 / 1,2 | Puppet |  | 36 tis. MAD i bez zveřejnění |
 | Puppet Soccer Football 2015 | nezveřejněná | 205 |  |  | u ledu |  | AIR, Spil |
 | Mad Puppet Racing - Big Up Hill | nezveřejněná | 12 |  |  | u ledu |  | AIR |
-| Hex Polis (starý) | nezveřejněná | 4 | 0,0 / 0 / 0 | 0,0 / 0 | záznam pro nový titul |  | záznam pro Hex spinoff |
+| Hex Polis (starý) | nezveřejněná | 4 | 0,0 / 0 / 0 | 0,0 / 0 | stránka pro nový titul |  | stránka pro Hex spinoff |
 | Hex Get 10 | nezveřejněná | 1 |  |  | u ledu |  | 2018 |
 | 2048 Epic Story | nezveřejněná | 0 |  |  | u ledu |  | 2020 |
 | Craft 10 | nezveřejněná | 0 |  |  | u ledu |  | 2018 |
@@ -119,15 +119,15 @@
 | War Hex: Army men & tactics | odstraněná Googlem (4 policy) | 74 | 2,7 / 0,9 / 0,2 | 2,7 / 0,2 | obnovit | 1 až 1 |  |
 | Slot Machines: Wild Casino HD | odstraněná Googlem (2 policy) | 263 |  |  | u ledu |  | casino |
 | Johnny Spider: Shooter Games | odstraněná Googlem (2 policy) | 238 | 4,3 / 0,0 / 0,0 | 3,2 / 0,0 | obnovit | 1 až 2 |  |
-| Family Adventure Idle Survival | odstraněná Googlem (5 policy) | 63 | 0,2 / 0,0 / 0 | 0,0 / 0 | záznam pro nový titul |  |  |
-| Merge Burger: Tycoon Merger | odstraněná Googlem | 32 | 0,0 / 0 / 0 | 0,0 / 0 | záznam pro nový titul |  |  |
+| Family Adventure Idle Survival | odstraněná Googlem (5 policy) | 63 | 0,2 / 0,0 / 0 | 0,0 / 0 | stránka pro nový titul |  |  |
+| Merge Burger: Tycoon Merger | odstraněná Googlem | 32 | 0,0 / 0 / 0 | 0,0 / 0 | stránka pro nový titul |  |  |
 | Puppet Soccer: Manager | odstraněná Googlem (1 policy) | 26 |  |  | u ledu |  |  |
-| Wild West Hero: Cowboy RPG | odstraněná Googlem | 14 | 0,0 / 0,0 / 0,0 | 0,0 / 0,0 | záznam pro nový titul |  |  |
-| Summoner Storm: Tower Conquest | odstraněná Googlem | 17 | 0,0 / 0 / 0 | 0,0 / 0 | záznam pro nový titul |  |  |
-| Tank Survivor: Battle Arena io | odstraněná Googlem (4 policy) | 16 | 0,1 / 0,0 / 0,0 | 0,0 / 0,0 | záznam pro nový titul |  | záznam pro tankový arena battler |
+| Wild West Hero: Cowboy RPG | odstraněná Googlem | 14 | 0,0 / 0,0 / 0,0 | 0,0 / 0,0 | stránka pro nový titul |  |  |
+| Summoner Storm: Tower Conquest | odstraněná Googlem | 17 | 0,0 / 0 / 0 | 0,0 / 0 | stránka pro nový titul |  |  |
+| Tank Survivor: Battle Arena io | odstraněná Googlem (4 policy) | 16 | 0,1 / 0,0 / 0,0 | 0,0 / 0,0 | stránka pro nový titul |  | stránka pro tankový arena battler |
 | Jerk Striker: Crazy Ball Kicks | odstraněná Googlem | 6 |  |  | u ledu |  |  |
 | Puppet Tennis | odstraněná Googlem (2 policy) | 5 |  |  | u ledu |  | 2018 |
-| Terra Hex | odstraněná Googlem | 3 |  |  | záznam pro nový titul |  | záznam pro Hex spinoff |
+| Terra Hex | odstraněná Googlem | 3 |  |  | stránka pro nový titul |  | stránka pro Hex spinoff |
 | Cookie Hero: Gingerbread Man | odstraněná Googlem | 2 | 0,0 / 0 / 0 | 0,0 / 0 | u ledu |  | + koncept |
 | Fantasy Finger Football | odstraněná Googlem (2 policy) | 1 |  |  | u ledu |  |  |
 | Puppet Soccer Clash | odstraněná Googlem | 0 |  |  | u ledu |  |  |
