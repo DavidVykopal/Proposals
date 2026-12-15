@@ -50,7 +50,7 @@
 | **Nový merge formát** (Jirkův návrh) | méně aktivního mergování na gridu, víc tlačítek a stavění, inspirace moderními merge hrami | update stejné aplikace staré merge hry | pilot na Merge Airplane 2, pak ostatní |
 | **Tankový arena battler** (podle Draft Showdown od Voodoo) | top-down aréna, mezi koly draft schopností 1 ze 3, vizuál Tanks Arena | nová stránka (Tank Survivor má 4 policy issues) | CPI test CPI-46 |
 
-- **Merge formát má dvojí využití.** Nejdřív nahradí staré merge hry, pokud bude mít lepší čísla: update stejné aplikace zachová instalace, hodnocení a pozice v obchodě. Pak s ním obsadíme nová témata. Kandidáti podle potenciálu: Merge Truck, Robot Merge Master, Merge Neon Car, Merge Cute Animals, Merge AirPlane. Merge Master Tanks a Duck Warriors mají vlastní hotovou šablonu Merge Master. **Pilot: Merge Airplane 2**, první hra NoxEngine v produkci. Po ověření Merge Truck, Robot Merge Master a Merge Neon Car (kap. 6).
+- **Merge formát má dvojí využití.** Nejdřív nahradí staré merge hry, pokud bude mít lepší čísla: update stejné aplikace zachová instalace, hodnocení a pozice v obchodě. Pak s ním obsadíme nová témata. Kandidáti podle potenciálu: Merge Truck, Merge Neon Car, Merge Cute Animals, Merge AirPlane. Robot Merge Master, Merge Master Tanks a Duck Warriors půjdou na hotovou šablonu Merge Master. **Pilot: Merge Airplane 2**, první hra NoxEngine v produkci. Po ověření Merge Truck a Merge Neon Car (kap. 6).
 - **Draft Showdown v CPI testu (CPI-46):** vycházíme z Draft Showdown od Voodoo, název testu je stejný. Témata: D1 kreslené tanky (vizuál Tanks Arena, baseline), D2 doodle WarCraft, D3 roztomilá zvířátka a kapybary (Capybara Go ukazuje široké casual publikum), D4 anime a chibi hrdinové (nejsilnější téma skill-choice akcí v US a Asii), D5 ninjové a samurajové. D3 až D5 jsou návrh podle trhu, ne data. Téma, které vyhraje v testu Tank Survivor (CPI-38), přidat jako D6.
 
 ## 4. Napříč pilíři: výroba a měření
@@ -79,7 +79,7 @@ Každou z 95 her jsme zařadili do jedné z osmi skupin podle toho, co s ní v r
 | Hra | Účet | Příspěvek nejlépe / 12 m | Potenciál ročně | Cesta |
 |---|---|---|---|---|
 | Merge Truck: Monster Truck | Master Play | 149 / 55 | 24 až 47 | merge formát |
-| Robot Merge Master: Car Games | NOXGAMES | 68 / 19 | 12 až 25 | merge formát |
+| Robot Merge Master: Car Games | NOXGAMES | 68 / 19 | 12 až 25 | šablona Merge Master |
 | Merge Neon Car: Idle Car Merge | NOXGAMES | 46 / 15 | 8 až 15 | merge formát |
 | Puppet (7 her) | NOXGAMES, Master Play | 9,4 / 3,5 | 12 až 25 | šablona Puppet Soccer s monetizací |
 | Merge Cute Animals: Pets Games | NOXGAMES | 29 / 14 | 4 až 7 | merge formát |
@@ -101,8 +101,8 @@ Pořadí podle toho, kde jsou peníze a co je hotové. Nejdřív hry na hotovýc
 | Vlna | Kdy | Co vydáme | Proč teď |
 |---|---|---|---|
 | **0** | prosinec až leden | Merge Airplane 2 (první hra NoxEngine v produkci, pilot nového merge formátu), Merge Spaceship (NoxEngine krok 1), remake Tanks Arena (do 14. 2.) | ověří engine, pipeline i merge formát; Tanks Arena má pevný termín |
-| **1** | únor až březen | **Age of:** Age of Tanks, Age of Robots, Age of Duck, Age of Zombie, Clash of Cultures. **Merge Master:** Merge Master Tanks, Duck Warriors, Monster Defense. **Merge formát po pilotu:** Merge Truck, Robot Merge Master, Merge Neon Car. **Tank Survivor** jako nový titul podle CPI testu | hotové šablony a největší potenciál (merge hry 36 až 72 tis. jen Truck a Robot) |
-| **2** | duben až červen | **Zbytek merge her:** Merge Cute Animals, Merge AirPlane, Merge Fluffy, Merge Muscle Car, Merge Animals Zoo, Merge Cyber Car, Merge Jewels, Merge Shark, Merge Burger. **Šablona MF:** Mage Legends, Assassin Hero, Robot Squad, Goblins & Gears, Superhero Stickman, Agent Hero, Little Sugar Hero, Wild West Hero. **Dál:** Space Hex, Merge Tanks: Fortress Defense, Puppet Soccer a Champs League (když bude šablona) | hotové šablony, menší hry; MF reskiny s tématem z CPI testů se počítají do pilíře reskinů |
+| **1** | únor až březen | **Age of:** Age of Tanks, Age of Robots, Age of Duck, Age of Zombie, Clash of Cultures. **Merge Master:** Merge Master Tanks, Robot Merge Master, Duck Warriors, Monster Defense. **Merge formát po pilotu:** Merge Truck, Merge Neon Car. **Tank Survivor** jako nový titul podle CPI testu | hotové šablony a největší potenciál (merge hry 36 až 72 tis. jen Truck a Robot) |
+| **2** | duben až červen | **Zbytek merge her:** Merge Cute Animals, Merge AirPlane, Merge Fluffy, Merge Muscle Car, Merge Animals Zoo, Merge Cyber Car, Merge Jewels, Merge Shark, Merge Burger. **Šablona MF:** Star Marines (s původním artem), Mage Legends, Assassin Hero, Robot Squad, Goblins & Gears, Superhero Stickman, Agent Hero, Little Sugar Hero, Wild West Hero. **Dál:** Space Hex, Merge Tanks: Fortress Defense, Puppet Soccer a Champs League (když bude šablona) | hotové šablony, menší hry; MF reskiny s tématem z CPI testů se počítají do pilíře reskinů |
 | **3** | od července | **Karetní:** Shadow Deck, Dark Deck, Card Crushers. **Puppet:** Puppet Ice Hockey, Puppet Soccer 2, Puppet Soccer Zoo, Puppet Soccer 2015, Puppet Tennis. **Idle arcade:** Cute Animals: Pet Doctor, Family Adventure. **Dál:** Car Race, Summoner Storm, War Hex, Zombie City Defense | nové šablony, které se chystají v Q1 a Q2 |
 
 - **Šablony připraví David v Q1:** idle arcade (proof of concept), karetní hra, Car Race, Puppet Soccer a Summoner Storm. Hotové jsou Mecha Fortress / Sector, Merge Master a Age of; nový merge formát vzniká na Merge Airplane 2.
