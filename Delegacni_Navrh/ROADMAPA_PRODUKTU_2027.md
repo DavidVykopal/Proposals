@@ -13,7 +13,7 @@
 **Shrnutí:**
 
 - **Čtyři pilíře na rok 2027:** reskiny 3 až 5, nové tituly 5 až 10 (plánujeme s 5), spinoffy (Hexapolis 2, nový merge formát, tankový arena battler podle Draft Showdown od Voodoo) a republish a remaky (Tanks Arena, Age of Tanks a oživení portfolia).
-- **Portfolio na Google Play:** 96 her na třech účtech (HIA 18, Master Play 12, NOXGAMES 66) a Robot Squad, který v exportech účtů chybí (kap. 6).
+- **Portfolio na Google Play:** 97 her na čtyřech účtech (HIA 18, Master Play 12, NOXGAMES 66, ARCADE IDLE Casual Games 1).
 - **Oživení:** 16 her k upgradu, 8 k obnově, 4 Puppet hry jako samostatný projekt, 18 záznamů pro nové tituly a spinoffy, 32 u ledu.
 - **Všechny oživené hry dostanou nové intro cinematiky.** Draft Showdown je v backlogu CPI testů jako CPI-46 s pěti tématy.
 
@@ -208,13 +208,13 @@ Sloupce: stav na Google Play (v závorce počet policy issues), MAD = aktivní z
 | Voldemort | v testu | 0 |  |  | test, koncept |  | interní test |
 | Zombie Hero | koncept | 0 |  |  | test, koncept |  |  |
 
-### Mimo exporty účtů (účet ověřit) (1 her)
+### ARCADE IDLE Casual Games (1 her)
 
 | Hra | Stav | MAD | Tržby 24 / 25 / 12 m | Příspěvek nejlépe / 12 m | Skupina | Potenciál ročně | Poznámka |
 |---|---|---|---|---|---|---|---|
-| Robot Squad: Tower Defense TD | živá | 0 | 0 / 0,2 / 23 | 0,2 / 5,1 | nechat běžet |  | UA od dubna 2026, pozastaveno 5. 11.; MAD neznáme |
+| Robot Squad: Tower Defense TD | živá | 0 | 0 / 0,2 / 23 | 0,2 / 5,1 | nechat běžet |  | experimentální reskin MF do robotů; UA od dubna, pozastaveno 5. 11.; MAD chybí v exportu |
 
-- **Robot Squad: Tower Defense TD** (`robot.squad.heroes.tower.defense.battle.td`) v exportech tří účtů chybí, i když běží na Androidu. Podle hubu měl UA od dubna 2026 (Google Ads a Facebook, Richi), kampaň pozastavena 5. 11. Za 12 měsíců 23 tis. USD tržeb, 18 tis. UA, příspěvek 5 tis. Na kterém účtu je, ověří Marketing.
+- **Robot Squad: Tower Defense TD** na vlastním účtu ARCADE IDLE Casual Games je experimentální reskin Mecha Fortress do robotů. UA od dubna 2026 (Google Ads a Facebook, Richi), kampaň pozastavena 5. 11. Za 12 měsíců 23 tis. USD tržeb, 18 tis. UA, příspěvek 5 tis. Je to první datový bod pro pilíř reskinů: reskin MF s vlastním UA se zaplatil, ale bez velkého zisku.
 
 ## 7. K rozhodnutí
 

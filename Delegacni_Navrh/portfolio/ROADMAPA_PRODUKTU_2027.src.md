@@ -13,7 +13,7 @@
 **Shrnutí:**
 
 - **Čtyři pilíře na rok 2027:** reskiny 3 až 5, nové tituly 5 až 10 (plánujeme s 5), spinoffy (Hexapolis 2, nový merge formát, tankový arena battler podle Draft Showdown od Voodoo) a republish a remaky (Tanks Arena, Age of Tanks a oživení portfolia).
-- **Portfolio na Google Play:** 96 her na třech účtech (HIA 18, Master Play 12, NOXGAMES 66) a Robot Squad, který v exportech účtů chybí (kap. 6).
+- **Portfolio na Google Play:** 97 her na čtyřech účtech (HIA 18, Master Play 12, NOXGAMES 66, ARCADE IDLE Casual Games 1).
 - **Oživení:** 16 her k upgradu, 8 k obnově, 4 Puppet hry jako samostatný projekt, 18 záznamů pro nové tituly a spinoffy, 32 u ledu.
 - **Všechny oživené hry dostanou nové intro cinematiky.** Draft Showdown je v backlogu CPI testů jako CPI-46 s pěti tématy.
 
@@ -89,7 +89,7 @@ Sloupce: stav na Google Play (v závorce počet policy issues), MAD = aktivní z
 
 <!--UCTY-->
 
-- **Robot Squad: Tower Defense TD** (`robot.squad.heroes.tower.defense.battle.td`) v exportech tří účtů chybí, i když běží na Androidu. Podle hubu měl UA od dubna 2026 (Google Ads a Facebook, Richi), kampaň pozastavena 5. 11. Za 12 měsíců 23 tis. USD tržeb, 18 tis. UA, příspěvek 5 tis. Na kterém účtu je, ověří Marketing.
+- **Robot Squad: Tower Defense TD** na vlastním účtu ARCADE IDLE Casual Games je experimentální reskin Mecha Fortress do robotů. UA od dubna 2026 (Google Ads a Facebook, Richi), kampaň pozastavena 5. 11. Za 12 měsíců 23 tis. USD tržeb, 18 tis. UA, příspěvek 5 tis. Je to první datový bod pro pilíř reskinů: reskin MF s vlastním UA se zaplatil, ale bez velkého zisku.
 
 ## 7. K rozhodnutí
 

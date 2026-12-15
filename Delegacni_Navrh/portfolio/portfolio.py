@@ -140,8 +140,8 @@ GAMES = {
  ('Zombie Hero','(koncept)','D',0,0,0,None,'T',''),
  ('Puppet Tennis','air.com.noxgames.PuppetTennis','R',2,5,6,None,'L','2018'),
 ],
-'Mimo exporty účtů (účet ověřit)': [
- ('Robot Squad: Tower Defense TD','robot.squad.heroes.tower.defense.battle.td','P',0,0,0,'Robot Squad','B','UA od dubna 2026, pozastaveno 5. 11.; MAD neznáme'),
+'ARCADE IDLE Casual Games': [
+ ('Robot Squad: Tower Defense TD','robot.squad.heroes.tower.defense.battle.td','P',0,0,0,'Robot Squad','B','experimentální reskin MF do robotů; UA od dubna, pozastaveno 5. 11.; MAD chybí v exportu'),
 ],
 }
 

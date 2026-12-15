@@ -123,8 +123,8 @@
 | Voldemort | v testu | 0 |  |  | test, koncept |  | interní test |
 | Zombie Hero | koncept | 0 |  |  | test, koncept |  |  |
 
-### Mimo exporty účtů (účet ověřit) (1 her)
+### ARCADE IDLE Casual Games (1 her)
 
 | Hra | Stav | MAD | Tržby 24 / 25 / 12 m | Příspěvek nejlépe / 12 m | Skupina | Potenciál ročně | Poznámka |
 |---|---|---|---|---|---|---|---|
-| Robot Squad: Tower Defense TD | živá | 0 | 0 / 0,2 / 23 | 0,2 / 5,1 | nechat běžet |  | UA od dubna 2026, pozastaveno 5. 11.; MAD neznáme |
+| Robot Squad: Tower Defense TD | živá | 0 | 0 / 0,2 / 23 | 0,2 / 5,1 | nechat běžet |  | experimentální reskin MF do robotů; UA od dubna, pozastaveno 5. 11.; MAD chybí v exportu |
