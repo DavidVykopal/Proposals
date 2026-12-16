@@ -87,6 +87,11 @@
 .slide.active .yr-slice { animation: yr-pz-in 0.7s var(--ease) both; animation-delay: calc(var(--i) * 0.12s); transform-origin: 300px 300px; }
 @keyframes yr-pz-in { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: none; } }
 .yr-pz-leg { display: grid; gap: 22px; }
+.yr-pz-goal { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.yr-pz-goal b { display: block; font: 900 76px/1 Montserrat, sans-serif; color: var(--cyan); letter-spacing: -0.02em; }
+.yr-pz-goal span { display: block; margin-top: 8px; font-size: 26px; color: var(--muted); }
+.yr-jam { grid-auto-rows: 620px; }
+.yr-jam .yr-fig img { object-position: center 45%; }
 .yr-pz-leg .r { display: grid; grid-template-columns: 26px 1fr; column-gap: 20px; align-items: baseline; font-size: 26px; line-height: 1.35; color: var(--muted); }
 .yr-pz-leg .r i { width: 26px; height: 26px; border-radius: 7px; background: var(--k); transform: translateY(4px); }
 .yr-pz-leg .r b { color: #fff; font: 800 32px Montserrat, sans-serif; display: block; }
@@ -341,13 +346,13 @@
     <div class="row"><span class="l">A</span><b>Rok v&nbsp;číslech</b><span><span class="who jirka">Jirka</span> <span class="who martin">DJ</span></span><span class="t">12 min</span></div>
     <div class="row"><span class="l">B</span><b>Hry a releasy 2026</b><span><span class="who david">David</span></span><span class="t">8 min</span></div>
     <div class="row"><span class="l">C</span><b>Co jsme postavili</b><span><span class="who david">David</span></span><span class="t">5 min</span></div>
-    <div class="row"><span class="l">D</span><b>Tým</b><span><span class="who david">David</span></span><span class="t">5 min</span></div>
+    <div class="row"><span class="l">D</span><b>Tým</b><span><span class="who david">David</span></span><span class="t">6 min</span></div>
     <div class="row"><span class="l">E</span><b>Review roku</b><span><span class="who david">David</span></span><span class="t">4 min</span></div>
     <div class="row"><span class="l">F</span><b>Směr 2027: co musíme udělat a proč</b><span><span class="who david">David</span> <span class="who jirka">Jirka</span></span><span class="t">10 min</span></div>
     <div class="row"><span class="l">G</span><b>Bonus 2026 a odměny 2027</b><span><span class="who jirka">Jirka</span></span><span class="t">5 min</span></div>
     <div class="row"><span class="l">H</span><b>A pak: hry z&nbsp;GameJamu</b><span><span class="who team">Všichni</span></span><span class="t"></span></div>
   </div>
-  <aside class="notes">Zhruba 49 minut (A 12, B 8, C 5, D 5, E 4, F 10, G 5). Kdo mluví ke které části, je návrh, potvrdí se do čtvrtka 17. 12. večer. Po prezentaci hned navazuje představení her z&nbsp;jamu.</aside>
+  <aside class="notes">Zhruba 50 minut (A 12, B 8, C 5, D 6, E 4, F 10, G 5). Kdo mluví ke které části, je návrh, potvrdí se do čtvrtka 17. 12. večer. Po prezentaci hned navazuje představení her z&nbsp;jamu.</aside>
 </section>
 
 <!-- 3 -->
@@ -719,6 +724,18 @@
   <aside class="notes">Den přednášek 8. 12. byl dlouhý, AI přednáška dala zabrat i&nbsp;Rudovi. Peko jel jako porotce na Pixel. GameJam ukážeme na konci, až budou hry.</aside>
 </section>
 
+<section class="slide" data-part="D" data-who="david">
+  <h2>GameJam: moje hry na NoxEngine</h2>
+  <div class="photos yr-jam">
+    <figure class="yr-fig" style="--w:3"><img src="jam-crowns.jpg" alt="Crowns of Ash, hromadná bitva"><figcaption>Crowns of Ash<small>středověká strategie, bitvy armád</small></figcaption></figure>
+    <figure class="yr-fig" style="--w:3"><img src="jam-dustfall.jpg" alt="DUSTFALL, boj s&nbsp;rojem"><figcaption>DUSTFALL<small>extraction shooter v&nbsp;kaňonu</small></figcaption></figure>
+    <figure class="yr-fig" style="--w:3"><img src="jam-voidhaul.jpg" alt="VOIDHAUL, boj s&nbsp;bandity nad Saturnem"><figcaption>VOIDHAUL<small>loď z&nbsp;modulů nad Saturnem</small></figcaption></figure>
+    <figure class="yr-fig" style="--w:3"><img src="jam-blocks.jpg" alt="VOIDHAUL BLOCKS, loď z&nbsp;bloků v&nbsp;boji"><figcaption>VOIDHAUL: BLOCKS<small>loď z&nbsp;bloků, která roste z&nbsp;trosek</small></figcaption></figure>
+  </div>
+  <aside class="notes">Moje hry z&nbsp;GameJamu, všechny v&nbsp;NoxEngine: Crowns of Ash, DUSTFALL, VOIDHAUL a&nbsp;varianta VOIDHAUL: BLOCKS. Snímky jsou přímo z&nbsp;gameplay záznamů z&nbsp;půlky jamu (15. 12.). Hry ostatních ukážeme na konci, až budou představovat.</aside>
+</section>
+
+
 
 <!-- 17 -->
 <section class="slide" data-part="D" data-who="david">
@@ -875,6 +892,7 @@
   <div class="yr-pz">
     <svg class="yr-pizza" viewBox="0 0 600 600" role="img" aria-label="Pizza zisku 2027: Red Command, Sector Defense a starší portfolio po pětině, nová produkce dvě pětiny"><g stroke="#001a33" stroke-width="7" stroke-linejoin="round"><g class="yr-slice" style="--i:0"><path d="M300.0 300.0 L300.0 50.0 A250 250 0 0 1 537.8 222.7 Z" fill="#9ccaff"/><path d="M300.0 300.0 L300.0 76.0 A224 224 0 0 1 513.0 230.8 Z" fill="#5fa8ff"/><circle cx="359.5" cy="116.8" r="10" class="yr-pz-dot"/><circle cx="455.8" cy="186.8" r="10" class="yr-pz-dot"/><circle cx="339.5" cy="245.6" r="10" class="yr-pz-dot"/><text x="382.3" y="186.7" class="yr-pz-l">20 %</text></g><g class="yr-slice" style="--i:1"><path d="M300.0 300.0 L537.8 222.7 A250 250 0 0 1 446.9 502.3 Z" fill="#7fb2ee"/><path d="M300.0 300.0 L513.0 230.8 A224 224 0 0 1 431.7 481.2 Z" fill="#3d82d9"/><circle cx="492.6" cy="300.0" r="10" class="yr-pz-dot"/><circle cx="455.8" cy="413.2" r="10" class="yr-pz-dot"/><circle cx="363.9" cy="320.8" r="10" class="yr-pz-dot"/><text x="433.1" y="343.3" class="yr-pz-l">20 %</text></g><g class="yr-slice" style="--i:2"><path d="M300.0 300.0 L446.9 502.3 A250 250 0 0 1 153.1 502.3 Z" fill="#5f95cf"/><path d="M300.0 300.0 L431.7 481.2 A224 224 0 0 1 168.3 481.2 Z" fill="#2a64a8"/><circle cx="359.5" cy="483.2" r="10" class="yr-pz-dot"/><circle cx="240.5" cy="483.2" r="10" class="yr-pz-dot"/><circle cx="300.0" cy="367.2" r="10" class="yr-pz-dot"/><text x="300.0" y="440.0" class="yr-pz-l">20 %</text></g><g class="yr-slice" style="--i:3"><path d="M279.1 293.2 L132.1 495.5 A250 250 0 0 1 279.1 43.2 Z" fill="#9ff0ff"/><path d="M279.1 293.2 L147.4 474.4 A224 224 0 0 1 279.1 69.2 Z" fill="#00d2ff"/><circle cx="109.1" cy="383.9" r="10" class="yr-pz-dot"/><circle cx="95.9" cy="233.7" r="10" class="yr-pz-dot"/><circle cx="194.9" cy="119.9" r="10" class="yr-pz-dot"/><text x="175.9" y="259.9" class="yr-pz-l yr-pz-big">40 %</text></g></g></svg>
     <div class="yr-pz-leg">
+      <div class="yr-pz-goal"><b>1 mil. USD</b><span>cíl zisku roku 2027, zhruba 22 mil. Kč</span></div>
       <div class="r" style="--k:#5fa8ff"><i></i><span><b>Red Command</b>pětina</span></div>
       <div class="r" style="--k:#3d82d9"><i></i><span><b>Sector Defense</b>pětina, když ho dotáhneme k&nbsp;zisku</span></div>
       <div class="r" style="--k:#2a64a8"><i></i><span><b>Starší portfolio</b>pětina, Mecha Fortress, Hexapolis, Tank Arena a&nbsp;další</span></div>
@@ -882,7 +900,7 @@
       <div class="lesson">Když se některé z&nbsp;dnešních her nebude dařit, <b>musí nové hry přinést i&nbsp;její díl.</b></div>
     </div>
   </div>
-  <aside class="notes">Plán: tři pětiny musí dát hry, které už máme, dvě pětiny nová produkce. Počítáme i&nbsp;s&nbsp;horší variantou: když Red Command nebo Sector dají méně, podíl nových her roste až ke dvěma třetinám. Proto potřebujeme víc pokusů, ne jednu velkou sázku. Pizza je rozdělení plánu, ne předpověď. Absolutní čísla jen po schválení vedením.</aside>
+  <aside class="notes">Plán: tři pětiny musí dát hry, které už máme, dvě pětiny nová produkce. Počítáme i&nbsp;s&nbsp;horší variantou: když Red Command nebo Sector dají méně, podíl nových her roste až ke dvěma třetinám. Proto potřebujeme víc pokusů, ne jednu velkou sázku. Pizza je rozdělení plánu, ne předpověď. Cíl roku je zisk 1 milion dolarů, zhruba 22 milionů korun.</aside>
 </section>
 
 <!-- 22 bonus 2026 -->
