@@ -41,7 +41,7 @@ Vedení tvoří 4 lidé: Jirka (CEO) a vedoucí segmentů David, DJ a Kuba. Segm
 
 - **Při 50 % plnění** klesne variabilní složka na polovinu a mzdy vedení na 7,37. Jen fixy: 5,94. „Plnění“ tady znamená, kolik variabilní složky se přizná podle OKR a osobních cílů. U podílů znamená 50 % roční zisk firmy proti cíli 1 mil. USD.
 - **Jirkova „dnes“** (cca 100 tis. měsíčně) je mzda 16,1 a platby za ochrannou známku a licenci 83,5 s DPH, bez DPH 69 (podle Jirky 16. 12.). Podle DJ v ní je i umoření dalších faktur, dohromady cca 160 tis.; přesný rozpad potvrdí Jirka v bloku A.
-- **Podíly:** vedení 14 % (Jirka 5 %, David, DJ a Kuba po 3 %), Peko a Mirek po 3 % jako rada tří; celkem 20 % z výsledku. Po 16. 12. k potvrzení, viz mechanismus níže.
+- **Podíly:** vedení 14 % (Jirka 5 %, David, DJ a Kuba po 3 %), Peko a Mirek po 3 % jako rada tří; celkem 20 % z výsledku. Podíly zůstávají všem šesti beze změny (potvrzeno 16. 12.).
 
 **Mechanismus odměn vedení (16. 12., částky zatím nejsou):**
 
@@ -50,7 +50,7 @@ Vedení tvoří 4 lidé: Jirka (CEO) a vedoucí segmentů David, DJ a Kuba. Segm
 - **Peko a Mirek mají místo toho statutární odměnu v rozpočtu.** Výši stanoví Jirka jako majitel. Nemohou se podílet na rozdělení zisku.
 - **Variabilní složka by měla být navázaná na to, co člověk ovlivní** (podle Jirky 16. 12.). Je nenároková, ale OKR a cíle se stanoví předem a při jejich splnění se vyplácí bez dalšího rozhodování.
 - **Dekret na 1 stranu A4** popíše celý mechanismus včetně roční revize výše odměn. Návrh je v Datovém skladu.
-- **K potvrzení:** zda Jirkovo rozdělení zisku nahrazuje jeho podíl 5 % a statutární odměna podíly Peka a Mirka po 3 %. Pokud ano, klesnou podíly z výsledku ze 4,48 na 2,02 mil. Kč (David, DJ, Kuba po 3 %). Statutární odměna pak přibude do provozních nákladů.
+- **Podíly zůstávají beze změny (16. 12.):** Jirka má podíl 5 % a k tomu rozdělení zisku, Peko a Mirek podíl po 3 % a k tomu statutární odměnu. Podíly z výsledku dál 4,48 mil. Kč, statutární odměna přibude do provozních nákladů, až bude známá částka.
 
 **Fungování vedení** (tis. Kč ročně):
 

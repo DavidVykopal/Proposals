@@ -9,7 +9,7 @@
 | Fix podle role | všichni | u CEO rada majitelů, u ostatních CEO | provozní rozpočet |
 | Variabilní složka | všichni | stejně jako fix | provozní rozpočet, jako maximum |
 | Statutární odměna | Peko, Mirek | Jirka jako majitel, schvaluje valná hromada | provozní rozpočet |
-| Podíl z výsledku | David, DJ, Kuba | rada majitelů | po uzávěrce roku, mimo provozní rozpočet |
+| Podíl z výsledku | všichni | rada majitelů | po uzávěrce roku, mimo provozní rozpočet |
 | Rozdělení zisku | majitelé (Jirka) | valná hromada | ze zisku po zdanění, mimo rozpočet |
 
 ## 2. Fix a variabilní složka
@@ -22,7 +22,7 @@
 ## 3. Statutární odměna a podíl z výsledku
 
 - **Statutární odměna** se platí za výkon funkce jednatele a odpovědnost s ní spojenou. Sjedná se ve smlouvě o výkonu funkce, kterou schvaluje valná hromada.
-- **Podíl z výsledku** se počítá z ročního zisku firmy proti cíli 1 mil. USD. Pod 50 % cíle se nevyplácí nic, nad 150 % zůstává zisk ve firmě. Vyplácí se jednou ročně po uzávěrce.
+- **Podíl z výsledku** se počítá z ročního zisku firmy proti cíli 1 mil. USD. Pod 50 % cíle se nevyplácí nic, nad 150 % zůstává zisk ve firmě. Vyplácí se jednou ročně po uzávěrce. Rozdělení zisku a statutární odměna jsou navíc k podílu, nenahrazují ho.
 - **„50 % plnění“ v tomto dekretu vždy znamená roční zisk firmy proti cíli**, ne měsíční zisk ani OKR.
 
 ## 4. Revize
@@ -34,11 +34,11 @@
 
 | Osoba | Role | Fix měsíčně | Variabilní max. | Statutární odměna | Podíl |
 | --- | --- | --- | --- | --- | --- |
-| Jirka | CEO |  |  | | rozdělení zisku |
-| David | Produkce |  |  | | |
-| DJ | Operations |  |  | | |
-| Kuba | Marketing |  |  | | |
-| Peko |  |  |  |  | |
-| Mirek |  |  |  |  | |
+| Jirka | CEO |  |  | | 5 % a rozdělení zisku |
+| David | Produkce |  |  | | 3 % |
+| DJ | Operations |  |  | | 3 % |
+| Kuba | Marketing |  |  | | 3 % |
+| Peko |  |  |  |  | 3 % |
+| Mirek |  |  |  |  | 3 % |
 
 Schváleno dne ............ · Za majitele ............ · CEO ............
