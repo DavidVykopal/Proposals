@@ -4,22 +4,25 @@
 
 ## 1. Shrnutí
 
-- **Tři patra:** board (CEO a exekutiva), vedení produkce (CTO, Art Director a produktový ředitel) a tým. Nikdo pod boardem nemá za roli víc než nejnižší maximum exekutivy (155).
-- **Art Director a CTO mají stejnou cenu role:** fix 100 a variabilní až 40.
+- **Tři patra:** board (CEO a exekutiva), vedení produkce (CTO, Art Director a produktový ředitel) a tým. Nikdo pod boardem nemá za roli víc než nejnižší maximum exekutivy (157,5).
+- **Board má variabilní 50 % fixu.** CEO má nejvíc (max 195) a k tomu podíl 5 % a rozdělení zisku.
+- **Vedení produkce má jednu cenu role:** fix 100 a variabilní až 40 pro CTO, Art Directora i produktového ředitele.
 - **Peko má víc než Mirek:** odměna spoluzakladatele 40 proti 30, celkem 180.
 - **Mirek si vybere ze dvou možností:** A, CTO (max 170), nebo B, senior developer a CTO bude Čoud (max 140). Jistých 130 v obou.
-- **Náklad je v obou možnostech skoro stejný:** A 13,72 a B 13,74 mil. Kč ročně za board, spoluzakladatele a Čouda. Je to o 2,7 mil. Kč méně než rozpočet po výjezdu (16,45).
+- **Náklad je v obou možnostech skoro stejný:** A 13,87 a B 13,89 mil. Kč ročně za board, spoluzakladatele a Čouda. Je to o 2,6 mil. Kč méně než rozpočet po výjezdu (16,45).
 
 ## 2. Board
 
 | Kdo | Fix | Variabilní | Max | Navíc |
 | --- | --- | --- | --- | --- |
-| Jirka, CEO | 130 | 50 | 180 | podíl 5 % a rozdělení zisku |
-| David, CPO, produktový ředitel a sekretář vedení | 120 | 65 | 185 | podíl 3 % |
+| Jirka, CEO | 130 | 65 | 195 | podíl 5 % a rozdělení zisku |
+| David, CPO, produktový ředitel a sekretář vedení | 120 | 60 | 180 | podíl 3 % |
 | DJ, Operations a finance | 110 | 55 | 165 | podíl 3 % |
-| Kuba, Marketing a UA | 105 | 50 | 155 | podíl 3 % |
+| Kuba, Marketing a UA | 105 | 52,5 | 157,5 | podíl 3 % |
 
-- **David má skoro nejvíc,** protože drží tři role najednou (CPO, produktový ředitel ve vedení produkce a sekretář vedení) a má nejvíc lidí pod sebou.
+- **Variabilní je u všech na boardu polovina fixu.**
+- **Jirka má nejvíc:** 195 a podíl 5 %, při splnění cíle 1 mil. USD cca 92 tis. měsíčně, a k tomu si jako majitel určí rozdělení zisku.
+- **David má hned za ním nejvíc,** protože drží tři role najednou (CPO, produktový ředitel ve vedení produkce a sekretář vedení) a má nejvíc lidí pod sebou.
 
 ## 3. Vedení produkce a spoluzakladatelé
 
@@ -40,15 +43,14 @@
 | Varianta | Jirka | Peko | Mirek | Čoud | Ročně mil. Kč | Proti rozpočtu |
 | --- | --- | --- | --- | --- | --- | --- |
 | Rozpočet po výjezdu | 228 | 265 | 265 | 108 | 16,45 | 0 |
-| Návrh Jirky | 180 | 170 | 160 | 108 | 13,48 | −2,98 |
-| Protinávrh Davida | 180 | 190 | 190 | 108 | 14,08 | −2,38 |
-| Doporučení A, Mirek CTO | 180 | 180 | 170 | 108 | 13,72 | −2,74 |
-| Doporučení B, Čoud CTO | 180 | 180 | 140 | 140 | 13,74 | −2,71 |
+| Návrh Jirky | 195 | 170 | 160 | 108 | 13,63 | −2,83 |
+| Protinávrh Davida | 195 | 190 | 190 | 108 | 14,23 | −2,23 |
+| Doporučení A, Mirek CTO | 195 | 180 | 170 | 108 | 13,87 | −2,59 |
+| Doporučení B, Čoud CTO | 195 | 180 | 140 | 140 | 13,89 | −2,56 |
 
-- **Ročně** je součet za Jirku, Peka, Mirka, Čouda a exekutivu (David, DJ, Kuba 505 tis. měsíčně), vždy při 100 % plnění.
+- **Ročně** je součet za Jirku, Peka, Mirka, Čouda a exekutivu (David, DJ, Kuba 502,5 tis. měsíčně; v rozpočtu 505), vždy při 100 % plnění. Ve všech řádcích platí pravidlo variabilní 50 % fixu.
 
 ## 5. K rozhodnutí
 
-- **Peko:** variabilní 40 jako CTO (max 180), nebo 50 jako exekutiva (max 190).
 - **Mirek:** volba A nebo B, obě s plným úvazkem.
 - **Odměna spoluzakladatele:** Peko 40, Mirek 30, stanoví Jirka jako majitel ve smlouvě o výkonu funkce.

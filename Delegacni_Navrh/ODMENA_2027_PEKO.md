@@ -14,7 +14,7 @@
 
 - **Dnes:** 187 tis. měsíčně a firma k tomu platí DPH.
 - **Při splnění cíle s podílem:** 180 a 56, tedy cca 236 tis. měsíčně.
-- **Art Director a CTO mají stejnou cenu role** (100 a variabilní 40). Odměna spoluzakladatele je u Peka vyšší než u Mirka (40 proti 30).
+- **Vedení produkce má jednu cenu role** (100 a variabilní 40): Art Director, CTO i produktový ředitel. Odměna spoluzakladatele je u Peka vyšší než u Mirka (40 proti 30).
 
 ## 2. Co se od role čeká
 

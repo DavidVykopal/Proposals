@@ -15,13 +15,13 @@ from render import PRINT_CSS  # noqa: E402
 
 # name, role, level, dnes, studio (model 2027: fix, max), rec (fix, var, cofounder), market (lo, hi), note
 PEOPLE = [
-    ("Jirka", "CEO", "Rada majitelů", 85, None, (130, 50, 0), (150, 250), "5 % podíl a rozdělení zisku navíc; dnes 16,1 mzda + 69 TM a licence bez DPH"),
+    ("Jirka", "CEO", "Rada majitelů", 85, None, (130, 65, 0), (150, 250), "5 % podíl a rozdělení zisku navíc; dnes 16,1 mzda + 69 TM a licence bez DPH"),
     ("Peko", "Art Director, spoluzakladatel", "Vedení produkce", 187, None, (100, 40, 40), (90, 150), "3 % podíl navíc; dnes 187 jeho částka, firma k ní platí DPH"),
     ("Mirek", "Senior developer, spoluzakladatel (var. B)", "Spoluzakladatel", 110, None, (80, 10, 50), (80, 120), "3 % podíl navíc; 30 za spoluzakladatele + 20 dorovnání; ve var. A CTO 100 + 40 + 30"),
     ("Čoud", "CTO (var. B), mimo board", "Vedení produkce", 82.5, (98.2, 108.0), (100, 40, 0), (110, 180), "bez podílu, podíl z poolu týmu 5 % poměrem k platu; ve var. A zůstává senior (108)"),
-    ("David", "CPO: produktový ředitel a sekretář vedení", "Exekutiva", 111, None, (120, 65, 0), (120, 200), "3 % podíl navíc; nejvíc lidí pod sebou"),
+    ("David", "CPO: produktový ředitel a sekretář vedení", "Exekutiva", 111, None, (120, 60, 0), (120, 200), "3 % podíl navíc; nejvíc lidí pod sebou"),
     ("DJ", "Operations a finance", "Exekutiva", 80, None, (110, 55, 0), (110, 180), "3 % podíl navíc"),
-    ("Kuba", "Marketing a UA", "Exekutiva", 82, None, (105, 50, 0), (100, 170), "3 % podíl navíc"),
+    ("Kuba", "Marketing a UA", "Exekutiva", 82, None, (105, 52.5, 0), (100, 170), "3 % podíl navíc"),
     ("Milan", "Programátor, senior", "Tým", 71.4, (85.0, 93.5), (85, 8.5, 0), (80, 120), "dohoda 85 od 1. 1."),
     ("Aldy", "Game designer, project lead Sector", "Tým", 73.4, (85.0, 97.8), (85, 12.8, 0), (65, 100), ""),
     ("Karlík", "Game designer, project lead Red Command", "Tým", 49.1, (78.6, 90.4), (78.6, 11.8, 0), (65, 100), "narovnání ve dvou krocích"),
@@ -35,13 +35,14 @@ PEOPLE = [
 ]
 # Variants for the leadership block (max per month): Jirka's proposal, David's counter, recommendation.
 VARIANTS = {
-    "Jirka": {"Jirka": (130, 50, 0), "Peko": (120, 50, 0), "Mirek": (110, 50, 0), "Čoud": (98.2, 9.8, 0)},
-    "David": {"Jirka": (130, 50, 0), "Peko": (100, 50, 40), "Mirek": (110, 50, 30), "Čoud": (98.2, 9.8, 0)},
-    "Doporučení A: Mirek CTO": {"Jirka": (130, 50, 0), "Peko": (100, 40, 40), "Mirek": (100, 40, 30), "Čoud": (98.2, 9.8, 0)},
-    "Doporučení B: Čoud CTO": {"Jirka": (130, 50, 0), "Peko": (100, 40, 40), "Mirek": (80, 10, 50), "Čoud": (100, 40, 0)},
+    "Jirka": {"Jirka": (130, 65, 0), "Peko": (120, 50, 0), "Mirek": (110, 50, 0), "Čoud": (98.2, 9.8, 0)},
+    "David": {"Jirka": (130, 65, 0), "Peko": (100, 50, 40), "Mirek": (110, 50, 30), "Čoud": (98.2, 9.8, 0)},
+    "Doporučení A: Mirek CTO": {"Jirka": (130, 65, 0), "Peko": (100, 40, 40), "Mirek": (100, 40, 30), "Čoud": (98.2, 9.8, 0)},
+    "Doporučení B: Čoud CTO": {"Jirka": (130, 65, 0), "Peko": (100, 40, 40), "Mirek": (80, 10, 50), "Čoud": (100, 40, 0)},
 }
 BUDGET = {"Jirka": 228, "Peko": 265, "Mirek": 265, "Čoud": 108}  # rozpočet po výjezdu (návrh 10. 12.)
-EXEC = 185 + 165 + 155  # David, DJ, Kuba max, stejné ve všech variantách
+EXEC = 180 + 165 + 157.5  # David, DJ, Kuba max: variabilní = 50 % fixu (16. 12.)
+EXEC_BUDGET = 185 + 165 + 155  # v rozpočtu po výjezdu
 
 def f1(x, d=1):
     t = f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
@@ -93,9 +94,9 @@ def table():
 def variants():
     out = ['<table><thead><tr><th>Varianta</th><th>Jirka</th><th>Peko</th><th>Mirek</th><th>Čoud</th>'
            '<th>Vedení + spoluzakl. + Čoud měsíčně</th><th>Ročně mil. Kč</th><th>Proti rozpočtu</th></tr></thead><tbody>']
-    base = (sum(BUDGET.values()) + EXEC) * 12 / 1000
+    base = (sum(BUDGET.values()) + EXEC_BUDGET) * 12 / 1000
     out.append(f"<tr><td>Rozpočet po výjezdu</td>" + "".join(f"<td>{f1(BUDGET[k])}</td>" for k in BUDGET)
-               + f"<td>{f1(sum(BUDGET.values()) + EXEC)}</td><td>{f1(base, 2)}</td><td>0</td></tr>")
+               + f"<td>{f1(sum(BUDGET.values()) + EXEC_BUDGET)}</td><td>{f1(base, 2)}</td><td>0</td></tr>")
     for k, v in VARIANTS.items():
         m = sum(mx(r) for r in v.values()) + EXEC
         y = m * 12 / 1000
@@ -107,17 +108,17 @@ def variants():
 
 SECTIONS = [
     ("Shrnutí", """<ul>
-<li><b>Tři patra:</b> board (CEO 180 a exekutiva 155 až 185), vedení produkce (CTO a Art Director, role 100 + 40) a tým (44 až 98). Nikdo pod boardem nemá za roli víc než nejnižší maximum exekutivy (155).</li>
-<li><b>Proč má David skoro nejvíc:</b> drží tři role najednou, CPO, produktový ředitel ve vedení produkce a sekretář vedení, a má nejvíc lidí pod sebou.</li>
-<li><b>Peko:</b> Art Director 100 + 40 a 40 za spoluzakladatele, max 180, jistých 140. Dnes 187 a firma k tomu platí DPH. S podílem 3 % při splnění cíle cca 236.</li>
-<li><b>Mirek si vybere:</b> A, CTO 100 + 40 a 30 za spoluzakladatele (max 170), nebo B, senior developer 80 + 10, 30 za spoluzakladatele a 20 dorovnání (max 140). Jistých 130 v obou, dnes cca 110. Peko má za spoluzakladatele víc (40), jak chce Jirka.</li>
-<li><b>Čoud jako CTO (varianta B):</b> ve vedení produkce, ne na boardu, 100 + 40. Podíl nemá, dostane ho z poolu týmu 5 % poměrem k platu.</li>
-<li><b>Náklad:</b> obě doporučené varianty vychází skoro stejně, A 13,72 a B 13,74 mil. Kč ročně, o 2,7 míň než rozpočet po výjezdu.</li>
-<li><b>Podíly na zisku nejsou v číslech:</b> Jirka 5 % (cca 92 tis. měsíčně při splnění cíle), exekutiva a spoluzakladatelé po 3 % (cca 56 tis.).</li>
+<li><b>Board má variabilní 50 % fixu:</b> CEO 130 + 65 (max 195), David 120 + 60, DJ 110 + 55, Kuba 105 + 52,5. Jirka má nejvíc a k tomu podíl 5 % a rozdělení zisku.</li>
+<li><b>Vedení produkce má jednu cenu role, 100 + 40:</b> CTO, Art Director i produktový ředitel. David drží produktového ředitele v rámci své role ve vedení.</li>
+<li><b>Peko:</b> Art Director 100 + 40 a 40 za spoluzakladatele, max 180, jistých 140. Dnes 187 a firma k tomu platí DPH.</li>
+<li><b>Mirek si vybere:</b> A, CTO 100 + 40 a 30 za spoluzakladatele (max 170), nebo B, senior developer 80 + 10, 30 za spoluzakladatele a 20 dorovnání (max 140). Jistých 130 v obou.</li>
+<li><b>Čoud jako CTO (varianta B):</b> 100 + 40, bez vlastního podílu, podíl z poolu týmu 5 % poměrem k platu.</li>
+<li><b>Nikdo pod boardem nemá za roli víc než nejnižší maximum exekutivy</b> (Kuba 157,5).</li>
+<li><b>Náklad:</b> A 13,87 a B 13,89 mil. Kč ročně za board, spoluzakladatele a Čouda, o 2,6 míň než rozpočet po výjezdu.</li>
 </ul>"""),
     ("Kaskáda při 100 % plnění", chart() + '<p class="small">Tis. Kč měsíčně. Sloupec = doporučení, šedé pásmo = orientační trh pro roli v Brně, červená čárka = dnešní odměna.</p>'),
     ("Varianty pro vedení a spoluzakladatele", variants() + """<ul>
-<li><b>Jirka:</b> CEO 130 + 50, Peko 120 + 50, Mirek 110 + 50, Čoud zůstává senior podle modelu (108).</li>
+<li><b>Jirka:</b> CEO 130 + 65 (pravidlo 50 % fixu), Peko 120 + 50, Mirek 110 + 50, Čoud zůstává senior podle modelu (108).</li>
 <li><b>David:</b> Peko 100 + 50 + 40, Mirek CTO 110 + 50 + 30.</li>
 <li><b>Doporučení A:</b> Peko 100 + 40 + 40, Mirek CTO 100 + 40 + 30, Čoud senior podle modelu.</li>
 <li><b>Doporučení B:</b> Peko 100 + 40 + 40, Mirek senior developer 80 + 10 + 30 + 20, Čoud CTO 100 + 40.</li>
@@ -130,7 +131,6 @@ SECTIONS = [
 <li><b>Pásma v kaskádě jsou můj odhad</b> pro malé studio v Brně z těchto zdrojů, ne průzkum. Brno počítám zhruba o 10 až 15 % pod Prahou.</li>
 </ul>"""),
     ("K rozhodnutí", """<ul>
-<li>Peko: variabilní 40 jako CTO, nebo 50 jako exekutiva (max 180, nebo 190).</li>
 <li>Mirek: volba mezi A a B, obě s plným úvazkem.</li>
 </ul>"""),
 ]
