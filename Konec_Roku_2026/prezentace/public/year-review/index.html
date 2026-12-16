@@ -284,7 +284,11 @@
 .yr-dj .cap { margin-top: 6px; font-size: 19px; color: var(--faint); }
 
 /* 22 bonus 2026 */
-.yr-bn { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 44px; height: 470px; }
+.yr-bn { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 36px; height: 470px; }
+.yr-cond { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 28px; position: relative; }
+.yr-cond div { padding: 20px 26px; border-radius: 16px; background: rgba(0, 210, 255, 0.08); border: 1px solid rgba(0, 210, 255, 0.3); font-size: 20px; line-height: 1.38; color: var(--muted); }
+.yr-cond b { display: block; margin-bottom: 6px; font: 800 24px/1.2 Montserrat, sans-serif; color: #fff; }
+.yr-cond b span { color: var(--cyan); }
 .yr-bn > article { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 34px 40px 32px; display: flex; flex-direction: column; box-sizing: border-box; min-height: 0; }
 .yr-bn h3 { margin: 0; font: 800 40px/1.1 Montserrat, sans-serif; }
 .yr-bn .hero { margin-top: 14px; font: 900 96px/0.95 Montserrat, sans-serif; letter-spacing: -0.03em; color: var(--cyan); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -390,7 +394,7 @@
     <div class="r"><span>Hexapolis</span><div class="bar"><i class="grow-x" style="--i:2;width:30.1%"></i></div><b>$347k</b></div>
     <div class="r"><span>Sector Defense <small class="muted">(od 30. 9.)</small></span><div class="bar"><i class="grow-x" style="--i:3;width:18.1%"></i></div><b>$208k</b></div>
     <div class="r"><span>Tank Arena</span><div class="bar"><i class="grow-x" style="--i:4;width:11.2%"></i></div><b>$129k</b></div>
-    <div class="r"><span>ostatní tituly</span><div class="bar"><i class="rc grow-x" style="--i:5;width:65.9%"></i></div><b>$758k</b></div>
+    <div class="r"><span>ostatní tituly</span><div class="bar"><i class="rc grow-x" style="--i:5;width:65.6%"></i></div><b>$754k</b></div>
   </div>
   <p class="sub" style="margin-top:46px">Nové portfolio (Mecha Fortress, Red Command, Hexapolis, Sector Defense) dělá <b class="cyan">73&nbsp;%</b> revenue roku a <b class="cyan">82&nbsp;%</b> v&nbsp;Q4.</p>
   <aside class="notes">Revenue 1. 1. až 13. 12. Mecha Fortress je pořád největší, i&nbsp;když je od Q3 v&nbsp;údržbě. V&nbsp;Q4 se poměr otočil: Red Command dělá 34&nbsp;% a Sector Defense 30&nbsp;% revenue. Ostatní je víc než sto starších titulů, každý malý, a&nbsp;příjmy mimo hry.</aside>
@@ -536,7 +540,7 @@
   <div class="yr-shade"></div>
   <h2>Red Command: hra roku pro naše cashflow</h2>
   <div class="body">
-    <div class="num hero-n cyan">$676k</div>
+    <div class="num hero-n cyan">$680k</div>
     <p class="note" style="color:var(--muted)">náš podíl na revenue 2026, od květnového launche</p>
     <ul>
         <li>vývoj zhruba <b>$100k</b>, <b>splacený v&nbsp;srpnu</b></li>
@@ -886,9 +890,13 @@
       </div>
     </article>
   </div>
-  <div class="lesson"><b>Proč ve dvou částech:</b> na letošním bonusu si vyzkoušíme, jak bude fungovat podíl na výsledku v&nbsp;roce 2027.</div>
+  <div class="yr-cond">
+    <div><b>Jen od <span>50&nbsp;%</span> cíle</b>Podíl na výsledku se od roku 2027 vyplácí, jen když firma splní aspoň polovinu cíle zisku. Pod tím se nevyplácí nic.</div>
+    <div><b>Se zpožděním, z&nbsp;peněz na účtu</b>Peníze za hry chodí na účet v&nbsp;průměru 39 dní po konci měsíce. Vyplácíme až z&nbsp;toho, co reálně přišlo, proto ve dvou částech.</div>
+    <div><b>Ve firmě v&nbsp;den výplaty</b>Výplatu dostane, kdo je v&nbsp;den výplaty ve firmě. Kdo odejde před zářím, druhou polovinu už nedostane.</div>
+  </div>
   <p class="note">Zisk roku = odhad celého roku 2026 z&nbsp;cashflow projekce po umoření ztráty 2024 a 2025. Externisté se nepočítají.</p>
-  <aside class="notes">Tým dostane 5 procent ze zisku roku 2026. Podle odhadu celého roku je zisk po umoření ztráty asi 303 tisíc dolarů, pool týmu je zhruba 350 tisíc korun pro 10 lidí (přesně 346 003 Kč). Dělí se podle měsíční odměny a&nbsp;měsíců ve firmě: kdo tu byl celý rok, dostane asi 0,65 své měsíční odměny, kdo přišel v&nbsp;polovině roku, polovinu. V&nbsp;lednu uzavřeme rok a&nbsp;částku potvrdíme, vyplácíme polovinu v&nbsp;březnu a&nbsp;polovinu v&nbsp;září, tedy zhruba 175 a 175 tisíc. Čísla jsou z&nbsp;NoxHub → Bonusy → Bonus 2026 k&nbsp;16. 12. (Adj. EBITDA 443k trend celého roku minus ztráta 140k). K&nbsp;potvrzení s&nbsp;Jirkou: podmínka pro 2. výplatu (být v&nbsp;září ve firmě?) v&nbsp;hubu nastavená není; částka se pohne podle skutečného prosince. Bez potvrzení slide neukazovat.</aside>
+  <aside class="notes">Tým dostane 5 procent ze zisku roku 2026. Podle odhadu celého roku je zisk po umoření ztráty asi 303 tisíc dolarů, pool týmu je zhruba 350 tisíc korun pro 10 lidí (přesně 346 003 Kč). Dělí se podle měsíční odměny a&nbsp;měsíců ve firmě: kdo tu byl celý rok, dostane asi 0,65 své měsíční odměny, kdo přišel v&nbsp;polovině roku, polovinu. V&nbsp;lednu uzavřeme rok a&nbsp;částku potvrdíme, vyplácíme polovinu v&nbsp;březnu a&nbsp;polovinu v&nbsp;září, tedy zhruba 175 a 175 tisíc. Čísla jsou z&nbsp;NoxHub → Bonusy → Bonus 2026 k&nbsp;16. 12. (Adj. EBITDA 443k trend celého roku minus ztráta 140k). Tři pravidla dole jsou stejná jako u&nbsp;podílu na výsledku 2027, na letošním bonusu si je vyzkoušíme: vyplácí se jen od 50&nbsp;% cíle zisku, se zpožděním až z&nbsp;peněz, které reálně přišly na účet (v&nbsp;průměru 39 dní po konci měsíce, viz slide DJ), a&nbsp;jen tomu, kdo je v&nbsp;den výplaty ve firmě. Částka se ještě pohne podle skutečného prosince.</aside>
 </section>
 
 <!-- 23 rewards 2027 -->
