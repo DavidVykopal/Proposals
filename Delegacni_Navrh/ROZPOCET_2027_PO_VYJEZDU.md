@@ -49,6 +49,17 @@ Vedení tvoří 4 lidé: Jirka (CEO) a vedoucí segmentů David, DJ a Kuba. Segm
 - **Jirka bere hodnotu navíc jako rozdělení zisku.** To je mimo provozní rozpočet a rozhoduje o něm valná hromada po uzávěrce.
 - **Peko a Mirek mají místo toho statutární odměnu v rozpočtu.** Výši stanoví Jirka jako majitel. Nemohou se podílet na rozdělení zisku.
 - **Variabilní složka by měla být navázaná na to, co člověk ovlivní** (podle Jirky 16. 12.). Je nenároková, ale OKR a cíle se stanoví předem a při jejich splnění se vyplácí bez dalšího rozhodování.
+- **Stav jednání 16. 12. (tis. Kč měsíčně, ještě neuzavřené):**
+
+| | Fix | Variabilní max. | Navíc za spoluzakladatele | Celkem max. | Podíl |
+| --- | --- | --- | --- | --- | --- |
+| Jirka (CEO), návrh Jirky | 130 | 50 | 0 | 180 | 5 % |
+| Peko, návrh Jirky | 120 | 50 | 0 | 170 | 3 % |
+| Mirek, návrh Jirky | 110 | 50 | 0 | 160 | 3 % |
+| Peko, protinávrh Davida | 100 | 50 | 40 | 190 | 3 % |
+| Mirek, protinávrh Davida | 110 | 50 | 30 | 190 | 3 % |
+
+- **Protinávrh Davida:** mzda za roli má odpovídat roli, proto Mirek (CTO) výš než Peko (Art Director). Částka navíc za pozici spoluzakladatele se platí zvlášť (Peko 40, Mirek 30, přesná čísla se doladí). Ročně Peko a Mirek dohromady 3,96 mil. Kč podle Jirky, 4,56 podle Davida, v rozpočtu je zatím 6,36. CEO 2,16 proti 2,74 v rozpočtu. Rozpočet se přepočítá, až budou čísla uzavřená.
 - **Dekret na 1 stranu A4** popíše celý mechanismus včetně roční revize výše odměn. Návrh je v Datovém skladu.
 - **Podíly zůstávají beze změny (16. 12.):** Jirka má podíl 5 % a k tomu rozdělení zisku, Peko a Mirek podíl po 3 % a k tomu statutární odměnu. Podíly z výsledku dál 4,48 mil. Kč, statutární odměna přibude do provozních nákladů, až bude známá částka.
 
