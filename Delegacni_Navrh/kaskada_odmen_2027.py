@@ -16,9 +16,9 @@ from render import PRINT_CSS  # noqa: E402
 # name, role, level, dnes, studio (model 2027: fix, max), rec (fix, var, cofounder), market (lo, hi), note
 PEOPLE = [
     ("Jirka", "CEO", "Rada majitelů", 85, None, (130, 50, 0), (150, 250), "5 % podíl a rozdělení zisku navíc; dnes 16,1 mzda + 69 TM a licence bez DPH"),
-    ("Peko", "Art Director, spoluzakladatel", "Vedení produkce", 155, None, (100, 40, 40), (90, 150), "3 % podíl navíc; dnes 187 s DPH, tedy cca 155 bez DPH"),
-    ("Mirek", "Senior developer, spoluzakladatel (var. B)", "Spoluzakladatel", 110, None, (80, 10, 40), (80, 120), "3 % podíl navíc; dnes cca 146 h × 758 Kč"),
-    ("Čoud", "CTO (var. B), mimo board", "Vedení produkce", 82.5, (98.2, 108.0), (100, 40, 0), (110, 180), "po revizi za 6 měsíců až 110 + 40, stále pod exekutivou"),
+    ("Peko", "Art Director, spoluzakladatel", "Vedení produkce", 187, None, (100, 40, 40), (90, 150), "3 % podíl navíc; dnes 187 jeho částka, firma k ní platí DPH"),
+    ("Mirek", "Senior developer, spoluzakladatel (var. B)", "Spoluzakladatel", 110, None, (80, 10, 50), (80, 120), "3 % podíl navíc; 30 za spoluzakladatele + 20 dorovnání; ve var. A CTO 100 + 40 + 30"),
+    ("Čoud", "CTO (var. B), mimo board", "Vedení produkce", 82.5, (98.2, 108.0), (100, 40, 0), (110, 180), "bez podílu, podíl z poolu týmu 5 % poměrem k platu; ve var. A zůstává senior (108)"),
     ("David", "CPO: produktový ředitel a sekretář vedení", "Exekutiva", 111, None, (120, 65, 0), (120, 200), "3 % podíl navíc; nejvíc lidí pod sebou"),
     ("DJ", "Operations a finance", "Exekutiva", 80, None, (110, 55, 0), (110, 180), "3 % podíl navíc"),
     ("Kuba", "Marketing a UA", "Exekutiva", 82, None, (105, 50, 0), (100, 170), "3 % podíl navíc"),
@@ -37,7 +37,8 @@ PEOPLE = [
 VARIANTS = {
     "Jirka": {"Jirka": (130, 50, 0), "Peko": (120, 50, 0), "Mirek": (110, 50, 0), "Čoud": (98.2, 9.8, 0)},
     "David": {"Jirka": (130, 50, 0), "Peko": (100, 50, 40), "Mirek": (110, 50, 30), "Čoud": (98.2, 9.8, 0)},
-    "Doporučení": {"Jirka": (130, 50, 0), "Peko": (100, 40, 40), "Mirek": (80, 10, 40), "Čoud": (100, 40, 0)},
+    "Doporučení A: Mirek CTO": {"Jirka": (130, 50, 0), "Peko": (100, 40, 40), "Mirek": (100, 40, 30), "Čoud": (98.2, 9.8, 0)},
+    "Doporučení B: Čoud CTO": {"Jirka": (130, 50, 0), "Peko": (100, 40, 40), "Mirek": (80, 10, 50), "Čoud": (100, 40, 0)},
 }
 BUDGET = {"Jirka": 228, "Peko": 265, "Mirek": 265, "Čoud": 108}  # rozpočet po výjezdu (návrh 10. 12.)
 EXEC = 185 + 165 + 155  # David, DJ, Kuba max, stejné ve všech variantách
@@ -50,7 +51,7 @@ mx = lambda r: sum(r)
 
 def chart():
     rows = sorted(PEOPLE, key=lambda p: -mx(p[5]))
-    W, L, R, RH = 1000, 175, 40, 30
+    W, L, R, RH = 1000, 175, 40, 26
     scale = (W - L - R) / 260
     H = 40 + RH * len(rows)
     x = lambda v: L + v * scale
@@ -106,19 +107,20 @@ def variants():
 
 SECTIONS = [
     ("Shrnutí", """<ul>
-<li><b>Tři patra nad týmem:</b> board (CEO 180 a exekutiva 155 až 185), pod ním vedení produkce (CTO a Art Director, role 100 + 40) a tým (44 až 98). Nikdo z vedení produkce ani z týmu nemá za roli víc než nejnižší maximum exekutivy (155).</li>
+<li><b>Tři patra:</b> board (CEO 180 a exekutiva 155 až 185), vedení produkce (CTO a Art Director, role 100 + 40) a tým (44 až 98). Nikdo pod boardem nemá za roli víc než nejnižší maximum exekutivy (155).</li>
 <li><b>Proč má David skoro nejvíc:</b> drží tři role najednou, CPO, produktový ředitel ve vedení produkce a sekretář vedení, a má nejvíc lidí pod sebou.</li>
-<li><b>Čoud jako CTO nesedí na boardu,</b> je ve vedení produkce s Art Directorem a produktovým ředitelem. Proto 100 + 40 (max 140) a po revizi za 6 měsíců nejvýš 110 + 40, stále pod exekutivou.</li>
-<li><b>Art Director a CTO mají stejnou cenu role (100 + 40).</b> Peko k tomu dostává 40 za spoluzakladatele, max 180 (jistých 140, dnes cca 155 bez DPH). Tvůj protinávrh měl variabilní 50 jako exekutiva.</li>
-<li><b>Mirek ve variantě B:</b> senior developer 80 + 10 a stejných 40 za spoluzakladatele jako Peko, jistých 120 (dnes 110). Dorovnání rozdílu proti CTO přes vyšší částku za spoluzakladatele (60 až 100) by dalo Mirkovi víc než Pekovi za stejné postavení.</li>
-<li><b>Náklad:</b> doporučení vychází na 13,62 mil. Kč ročně za vedení, spoluzakladatele a Čouda, o 2,83 míň než rozpočet po výjezdu.</li>
+<li><b>Peko:</b> Art Director 100 + 40 a 40 za spoluzakladatele, max 180, jistých 140. Dnes 187 a firma k tomu platí DPH. S podílem 3 % při splnění cíle cca 236.</li>
+<li><b>Mirek si vybere:</b> A, CTO 100 + 40 a 30 za spoluzakladatele (max 170), nebo B, senior developer 80 + 10, 30 za spoluzakladatele a 20 dorovnání (max 140). Jistých 130 v obou, dnes cca 110. Peko má za spoluzakladatele víc (40), jak chce Jirka.</li>
+<li><b>Čoud jako CTO (varianta B):</b> ve vedení produkce, ne na boardu, 100 + 40. Podíl nemá, dostane ho z poolu týmu 5 % poměrem k platu.</li>
+<li><b>Náklad:</b> obě doporučené varianty vychází skoro stejně, A 13,72 a B 13,74 mil. Kč ročně, o 2,7 míň než rozpočet po výjezdu.</li>
 <li><b>Podíly na zisku nejsou v číslech:</b> Jirka 5 % (cca 92 tis. měsíčně při splnění cíle), exekutiva a spoluzakladatelé po 3 % (cca 56 tis.).</li>
 </ul>"""),
     ("Kaskáda při 100 % plnění", chart() + '<p class="small">Tis. Kč měsíčně. Sloupec = doporučení, šedé pásmo = orientační trh pro roli v Brně, červená čárka = dnešní odměna.</p>'),
     ("Varianty pro vedení a spoluzakladatele", variants() + """<ul>
 <li><b>Jirka:</b> CEO 130 + 50, Peko 120 + 50, Mirek 110 + 50, Čoud zůstává senior podle modelu (108).</li>
 <li><b>David:</b> Peko 100 + 50 + 40, Mirek CTO 110 + 50 + 30.</li>
-<li><b>Doporučení:</b> Peko 100 + 40 + 40, Mirek senior developer 80 + 10 + 40, Čoud CTO 100 + 40.</li>
+<li><b>Doporučení A:</b> Peko 100 + 40 + 40, Mirek CTO 100 + 40 + 30, Čoud senior podle modelu.</li>
+<li><b>Doporučení B:</b> Peko 100 + 40 + 40, Mirek senior developer 80 + 10 + 30 + 20, Čoud CTO 100 + 40.</li>
 </ul>"""),
     ("Celá firma po lidech", table()),
     ("Jak čtu trh", """<ul>
@@ -128,12 +130,8 @@ SECTIONS = [
 <li><b>Pásma v kaskádě jsou můj odhad</b> pro malé studio v Brně z těchto zdrojů, ne průzkum. Brno počítám zhruba o 10 až 15 % pod Prahou.</li>
 </ul>"""),
     ("K rozhodnutí", """<ul>
-<li>Mirek: varianta A (zůstává CTO) nebo B (senior developer, CTO Čoud).</li>
-<li>Odměna spoluzakladatele: stejná pro oba (40), nebo dorovnání Mirkova rozdílu.</li>
-<li>Čoud jako CTO: 100 + 40 a revize za 6 měsíců; podíl ze zisku ano nebo ne (není na boardu).</li>
-<li>Peko: role 100 + 40 jako CTO, nebo 100 + 50 jako exekutiva.</li>
-<li>Tomáš: potvrdit 37,8 a cíl 40 + 3,8.</li>
-<li>Peko dnes: 187 s DPH (171 h × 1 090 Kč), nebo 245 (průměr faktur včetně jiných plnění).</li>
+<li>Peko: variabilní 40 jako CTO, nebo 50 jako exekutiva (max 180, nebo 190).</li>
+<li>Mirek: volba mezi A a B, obě s plným úvazkem.</li>
 </ul>"""),
 ]
 
