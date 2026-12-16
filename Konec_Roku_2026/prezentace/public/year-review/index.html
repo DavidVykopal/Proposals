@@ -115,6 +115,15 @@
 
 /* 16 photos */
 .yr-photos4 { grid-auto-rows: 310px; }
+.yr-fig { position: relative; grid-column: span var(--w, 6); margin: 0; min-height: 0; }
+.yr-fig img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; border: 1px solid var(--line); }
+.yr-fig figcaption { position: absolute; left: 16px; bottom: 16px; padding: 8px 16px; border-radius: 10px; background: rgba(0, 20, 40, 0.8); font: 700 22px/1.25 Inter, sans-serif; color: #fff; }
+.yr-fig figcaption small { display: block; font-weight: 500; font-size: 17px; color: var(--muted); }
+.yr-tall { grid-auto-rows: 640px; }
+.yr-video { position: relative; display: block; width: 1140px; margin: 36px auto 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
+.yr-video img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.yr-video::after { content: ''; position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: rgba(0, 20, 40, 0.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l10 6-10 6z' fill='%23ffffff'/%3E%3C/svg%3E") center / 70px no-repeat; border: 3px solid var(--cyan); }
+.yr-video span { position: absolute; left: 20px; bottom: 20px; padding: 8px 16px; border-radius: 10px; background: rgba(0, 20, 40, 0.8); font: 600 20px Inter, sans-serif; color: #fff; }
 
 /* 18a year review: what got done, by area */
 .yr-done { margin-top: 60px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px; }
@@ -332,13 +341,13 @@
     <div class="row"><span class="l">A</span><b>Rok v&nbsp;číslech</b><span><span class="who jirka">Jirka</span> <span class="who martin">DJ</span></span><span class="t">12 min</span></div>
     <div class="row"><span class="l">B</span><b>Hry a releasy 2026</b><span><span class="who david">David</span></span><span class="t">8 min</span></div>
     <div class="row"><span class="l">C</span><b>Co jsme postavili</b><span><span class="who david">David</span></span><span class="t">5 min</span></div>
-    <div class="row"><span class="l">D</span><b>Tým</b><span><span class="who david">David</span></span><span class="t">3 min</span></div>
+    <div class="row"><span class="l">D</span><b>Tým</b><span><span class="who david">David</span></span><span class="t">6 min</span></div>
     <div class="row"><span class="l">E</span><b>Review roku</b><span><span class="who david">David</span></span><span class="t">4 min</span></div>
     <div class="row"><span class="l">F</span><b>Směr 2027: co musíme udělat a proč</b><span><span class="who david">David</span> <span class="who jirka">Jirka</span></span><span class="t">10 min</span></div>
     <div class="row"><span class="l">G</span><b>Bonus 2026 a odměny 2027</b><span><span class="who jirka">Jirka</span></span><span class="t">5 min</span></div>
     <div class="row"><span class="l">H</span><b>A pak: hry z&nbsp;GameJamu</b><span><span class="who team">Všichni</span></span><span class="t"></span></div>
   </div>
-  <aside class="notes">Zhruba 47 minut (A 12, B 8, C 5, D 3, E 4, F 10, G 5). Kdo mluví ke které části, je návrh, potvrdí se do čtvrtka 17. 12. večer. Po prezentaci hned navazuje představení her z&nbsp;jamu.</aside>
+  <aside class="notes">Zhruba 50 minut (A 12, B 8, C 5, D 6, E 4, F 10, G 5). Kdo mluví ke které části, je návrh, potvrdí se do čtvrtka 17. 12. večer. Po prezentaci hned navazuje představení her z&nbsp;jamu.</aside>
 </section>
 
 <!-- 3 -->
@@ -696,6 +705,33 @@
   </div>
   <aside class="notes">Nová kancelář, motokáry, minigolf, konference, grilovačka. Nově v&nbsp;týmu letos: Milan (Unity vývoj), David C. (grafika) a&nbsp;Tomáš (testování a&nbsp;komunity). Doplnit, jestli někdo chybí.</aside>
 </section>
+
+<section class="slide" data-part="D" data-who="david">
+  <h2>Spartan, motokáry a&nbsp;šerm</h2>
+  <div class="photos yr-photos4">
+    <figure class="yr-fig"><img src="spartan.jpg" alt="Tým na Spartan Race" style="object-position:center 60%"><figcaption>Spartan Race<small>10. 10.</small></figcaption></figure>
+    <figure class="yr-fig"><img src="karts-race.jpg" alt="Firemní motokáry na trati"><figcaption>Firemní motokáry</figcaption></figure>
+    <figure class="yr-fig"><img src="karts-thumb.jpg" alt="Palec nahoru z&nbsp;motokáry" style="object-position:center 30%"></figure>
+    <figure class="yr-fig"><img src="serm.jpg" alt="Šermování v&nbsp;parku" style="object-position:center 35%"><figcaption>Šermování</figcaption></figure>
+  </div>
+  <aside class="notes">Spartan Race 10. 10., firemní motokáry a&nbsp;šermování v&nbsp;parku. Na dalším slidu je video ze Spartanu.</aside>
+</section>
+
+<section class="slide" data-part="D" data-who="david">
+  <h2>Spartan na videu</h2>
+  <a class="yr-video" href="https://www.youtube.com/watch?v=nPMHXm1BRxk" target="_blank" rel="noopener"><img src="spartan-video.jpg" alt="Video ze Spartan Race"><span>youtube.com/watch?v=nPMHXm1BRxk</span></a>
+  <aside class="notes">Kliknutím se video otevře na YouTube v&nbsp;novém panelu. Pustit krátký kus, pak zpátky do prezentace.</aside>
+</section>
+
+<section class="slide" data-part="D" data-who="david">
+  <h2>Přednášky a&nbsp;výlety</h2>
+  <div class="photos yr-tall">
+    <figure class="yr-fig" style="--w:4"><img src="ai-prednaska.jpg" alt="Den přednášek, AI přednáška" style="object-position:center 40%"><figcaption>Den přednášek<small>8. 12., AI unaví i&nbsp;nejlepší</small></figcaption></figure>
+    <figure class="yr-fig" style="--w:8"><img src="peko-pixel.jpg" alt="Peko na cestě na Pixel" style="object-position:center 40%"><figcaption>Peko jako porotce na Pixelu<small>22. 11., Bratislava</small></figcaption></figure>
+  </div>
+  <aside class="notes">Den přednášek 8. 12. byl dlouhý, AI přednáška dala zabrat i&nbsp;Rudovi. Peko jel jako porotce na Pixel. GameJam ukážeme na konci, až budou hry.</aside>
+</section>
+
 
 <!-- 17 -->
 <section class="slide" data-part="D" data-who="david">
