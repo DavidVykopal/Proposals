@@ -1,6 +1,6 @@
 # Rozpočet firmy 2027 po výjezdu 10. 12. · všechny segmenty dohromady
 
-> Rozpočet firmy z 10. 12. (`ROZPOCET_FIRMY_2027.md`) se změnami z výjezdu 10. 12. a z rozhodnutí 12. 12., stav k 14. 12. 2026 včetně připomínek DJ (licence Unity a Odin 350 tis., Akimo a Hutis celí v Produkci, poznámky ke mzdám). Mění se jen ostatní náklady Řízení, Produkce a Operations a výhled UA na deset her, mzdy a Marketing zůstávají z 10. 12. Ročně v mil. Kč, kurz 22 Kč za USD, mzdy při 100 % plnění. **Mzdy vedení, Peka a Mirka jsou návrh z 10. 12.,** konečné částky přinese Jirka v bloku A další porady (na výjezdu jsme se shodli, že variabilní je v základu nula a platí se za iniciativu, OKR a výsledky navíc).
+> Rozpočet firmy z 10. 12. (`ROZPOCET_FIRMY_2027.md`) se změnami z výjezdu 10. 12. a z rozhodnutí 12. 12., stav k 14. 12. 2026 včetně připomínek DJ (licence Unity a Odin 350 tis., Akimo a Hutis celí v Produkci, poznámky ke mzdám). Mění se jen ostatní náklady Řízení, Produkce a Operations a výhled UA na deset her, mzdy a Marketing zůstávají z 10. 12. Ročně v mil. Kč, kurz 22 Kč za USD, mzdy při 100 % plnění. **Mzdy vedení, Peka a Mirka jsou návrh z 10. 12.,** konečné částky přinese Jirka v bloku A další porady. Mechanismus odměn z 16. 12. je v kap. 3 a v návrhu dekretu o odměňování vedení (1 strana A4).
 
 ## 1. Shrnutí
 
@@ -39,9 +39,18 @@ Vedení tvoří 4 lidé: Jirka (CEO) a vedoucí segmentů David, DJ a Kuba. Segm
 | Kuba (Marketing) | 82 | 105 | 50 | 155 | 1,86 | 3 % |
 | **Celkem** | **373** | **495** | **238** | **733** | **8,80** | **14 %** |
 
-- **Při 50 % plnění** klesne variabilní složka na polovinu a mzdy vedení na 7,37. Jen fixy: 5,94.
-- **Jirkova „dnes“** (cca 100 tis. měsíčně) je mzda 16,1 a platby za ochrannou známku a licenci 83,5. Podle DJ v ní je i umoření dalších faktur, dohromady cca 160 tis.; přesný rozpad potvrdí Jirka v bloku A.
-- **Podíly:** vedení 14 % (Jirka 5 %, David, DJ a Kuba po 3 %), Peko a Mirek po 3 % jako rada tří; celkem 20 % z výsledku.
+- **Při 50 % plnění** klesne variabilní složka na polovinu a mzdy vedení na 7,37. Jen fixy: 5,94. „Plnění“ tady znamená, kolik variabilní složky se přizná podle OKR a osobních cílů. U podílů znamená 50 % roční zisk firmy proti cíli 1 mil. USD.
+- **Jirkova „dnes“** (cca 100 tis. měsíčně) je mzda 16,1 a platby za ochrannou známku a licenci 83,5 s DPH, bez DPH 69 (podle Jirky 16. 12.). Podle DJ v ní je i umoření dalších faktur, dohromady cca 160 tis.; přesný rozpad potvrdí Jirka v bloku A.
+- **Podíly:** vedení 14 % (Jirka 5 %, David, DJ a Kuba po 3 %), Peko a Mirek po 3 % jako rada tří; celkem 20 % z výsledku. Po 16. 12. k potvrzení, viz mechanismus níže.
+
+**Mechanismus odměn vedení (16. 12., částky zatím nejsou):**
+
+- **Mzda podle role a hodnocení pro všechny.** Peko a Mirek dostanou běžné ohodnocení podle role a budou hodnoceni jako ostatní. Totéž platí pro pozici CEO, jejíž mzdu nastaví rada majitelů.
+- **Jirka bere hodnotu navíc jako rozdělení zisku.** To je mimo provozní rozpočet a rozhoduje o něm valná hromada po uzávěrce.
+- **Peko a Mirek mají místo toho statutární odměnu v rozpočtu.** Výši stanoví Jirka jako majitel. Nemohou se podílet na rozdělení zisku.
+- **Variabilní složka by měla být navázaná na to, co člověk ovlivní** (podle Jirky 16. 12.). Je nenároková, ale OKR a cíle se stanoví předem a při jejich splnění se vyplácí bez dalšího rozhodování.
+- **Dekret na 1 stranu A4** popíše celý mechanismus včetně roční revize výše odměn. Návrh je v Datovém skladu.
+- **K potvrzení:** zda Jirkovo rozdělení zisku nahrazuje jeho podíl 5 % a statutární odměna podíly Peka a Mirka po 3 %. Pokud ano, klesnou podíly z výsledku ze 4,48 na 2,02 mil. Kč (David, DJ, Kuba po 3 %). Statutární odměna pak přibude do provozních nákladů.
 
 **Fungování vedení** (tis. Kč ročně):
 
@@ -126,7 +135,7 @@ Beze změny proti 10. 12., **3,49:** tým 2,55 (fix 2,21 a variabilní až 0,33)
 | N7 | Seaty pro nové grafiky jsou v Operations i v dočasných seatech Produkce | Produkce, Operations | dočasné seaty Produkce jen pro externisty a B2B |
 | N8 | Konference: Produkce odborné, Operations Game Access, Řízení jedna za kvartál | všechny | **vyřešeno 10. 12.** |
 | N9 | Ceny jamů: Operations 2 × 20 tis., Produkce 2 × 18 tis. a asset packy | Produkce, Operations | sladit na 2 × 20 tis., rozdíl v rezervě |
-| N10 | Mzdy vedení, Peka a Mirka nejsou uzavřené | Řízení, Produkce | Jirka v bloku A |
+| N10 | Mzdy vedení, Peka a Mirka nejsou uzavřené | Řízení, Produkce | mechanismus 16. 12. (kap. 3), částky Jirka a rada majitelů v bloku A |
 | N11 | Provozní náklady 1,49 mil. USD, OKR 1,0 mil. neplatí | celek | nový strop po mzdách |
 | N12 | Bonus 2026 (267 nebo 407 tis.) se vyplácí v 2027 | Řízení | cash flow Q1, v rozpočtu 2027 není |
 | N13 | Overmind server je v Operations jako AI hub, chybí zálohy a zabezpečení | Operations | DJ a Jirka doplní |
@@ -141,6 +150,7 @@ Beze změny proti 10. 12., **3,49:** tým 2,55 (fix 2,21 a variabilní až 0,33)
 | D4 | Rezerva na grafiky | jeden od začátku, druhý až po kontrole koncem března |
 | D5 | UA na vydání nových her | 2,92 na deset her (4,06 při scénáři C) a 0,12 na republishe, uvolňovat po vydáních |
 | D6 | Termíny | finální návrhy do 19. 12., schválení do 15. 1., evidence v hubu od ledna, čtvrtletní kontrola, první koncem března |
+| D7 | Dekret o odměňování vedení | schválit mechanismus, doplnit částky do přílohy, revize jednou ročně v prosinci |
 
 ## 10. Hlavní a zredukovaný rozpočet po položkách
 
@@ -160,7 +170,7 @@ Dvě verze provozních nákladů 2027 v tis. Kč ročně, mzdy při 100 % plněn
 
 | # | Segment | Položka | Hlavní | Zredukovaný | Poznámka |
 | --- | --- | --- | --- | --- | --- |
-| R01 | Řízení | Mzda Jirka (fix 160 + variabilní 68) | 2 736 | 2 736 | mzdy vedení si nastaví vedení v bloku A |
+| R01 | Řízení | Mzda Jirka (fix 160 + variabilní 68) | 2 736 | 2 736 | mzdu CEO nastaví rada majitelů; hodnota navíc rozdělením zisku mimo rozpočet |
 | R02 | Řízení | Mzda David (120 + 65) | 2 220 | 2 220 |  |
 | R03 | Řízení | Mzda DJ (110 + 55) | 1 980 | 1 980 |  |
 | R04 | Řízení | Mzda Kuba (105 + 50) | 1 860 | 1 860 |  |
@@ -172,7 +182,7 @@ Dvě verze provozních nákladů 2027 v tis. Kč ročně, mzdy při 100 % plněn
 | R10 | Řízení | Porady vedení | 36 | 0 | škrtnout, takové náklady nemáme |
 | R11 | Řízení | Rezerva | 85 | 26 | 5 % z ne-mzdových |
 | R12 | Produkce | Mzdy týmu Produkce (včetně celého Akima a Hutise) | 6 340 | 6 340 | konečné |
-| R13 | Produkce | Mzdy Peko a Mirek (2 × 160 + 105) | 6 360 | 6 360 | po potvrzení Jirkou |
+| R13 | Produkce | Mzdy Peko a Mirek (2 × 160 + 105) | 6 360 | 6 360 | mzda podle role a statutární odměna, výši stanoví Jirka jako majitel |
 | R14 | Produkce | Rezerva na 1 až 2 grafiky | 630 | 0 | zrušit; grafika navíc až z lepšího výsledku, když nestíháme |
 | R15 | Produkce | Unity a Odin | 350 | 175 | **předběžně** na polovinu, dopočítat podle potřebného počtu licencí a hráčů |
 | R16 | Produkce | AI kredity nad rámec subscription | 323 | 323 |  |
