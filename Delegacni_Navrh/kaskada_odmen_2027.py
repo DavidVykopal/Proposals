@@ -150,5 +150,5 @@ run = subprocess.run(["/Applications/Google Chrome.app/Contents/MacOS/Google Chr
                       "--no-pdf-header-footer", f"--print-to-pdf={pdf}", out.as_uri()], capture_output=True)
 if not pdf.exists() or b"%%EOF" not in pdf.read_bytes()[-64:]:
     sys.exit(f"PDF export failed: {run.stderr.decode()[-500:]}")
-shutil.copy(pdf, Path.home() / "Downloads" / pdf.name)
+shutil.copy(pdf, Path.home() / "Downloads" / "Odmeny_vedeni_2027" / "01-kaskada-odmen-2027.pdf")
 print(pdf)
