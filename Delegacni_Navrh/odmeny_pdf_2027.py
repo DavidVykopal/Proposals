@@ -27,7 +27,7 @@ P = {
     "Čoud B": dict(role="CTO, vedení produkce", fix=100, var=40, cof=0, dor=0, share=None, dnes=82.5),
     "Čoud A": dict(role="Senior programátor", fix=98.2, var=9.8, cof=0, dor=0, share=None, dnes=82.5),
 }
-TEAM_FIX = [85, 85, 78.6, 79.4, 77.8, 77.6, 64.5, 54.1, 41.6, 40]  # tým bez Čouda (Milan až Tomáš)
+TEAM_FIX = [85, 85, 78.6, 92, 77.8, 77.6, 64.5, 54.1, 41.6, 40]  # tým bez Čouda (Milan až Tomáš)
 SCEN = [  # název, plnění variabilní, zisk proti cíli (pod 0,5 se podíl nevyplácí, strop 1,5)
     ("Jen jistota", 0.0, 0.0),
     ("Slabý rok", 0.5, 0.4),
