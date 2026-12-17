@@ -22,7 +22,7 @@
 ## 3. Odměna spoluzakladatele a podíl z výsledku
 
 - **Odměna spoluzakladatele** se platí za postavení spoluzakladatele a odpovědnost s ním spojenou, ne za práci. Formu výplaty (statutární odměna ve smlouvě o výkonu funkce, nebo jinak) ověří účetní.
-- **Podíl z výsledku** se počítá z ročního zisku firmy proti cíli 1 mil. USD. Pod 50 % cíle se nevyplácí nic, nad 150 % zůstává zisk ve firmě. Vyplácí se jednou ročně po uzávěrce. Rozdělení zisku a odměna spoluzakladatele jsou navíc k podílu, nenahrazují ho.
+- **Podíl z výsledku** se počítá z ročního zisku firmy proti cíli 1 mil. USD. Pod 50 % cíle se nevyplácí nic, nad 150 % zůstává zisk ve firmě. Vedení se tím vzdává dřívějšího nárokového bonusu 3 % z jakéhokoli zisku, proto je to riziko promítnuté do fixu a odměny spoluzakladatele. Vyplácí se jednou ročně po uzávěrce. Rozdělení zisku a odměna spoluzakladatele jsou navíc k podílu, nenahrazují ho.
 - **„50 % plnění“ v tomto dekretu vždy znamená roční zisk firmy proti cíli**, ne měsíční zisk ani OKR.
 
 ## 4. Revize

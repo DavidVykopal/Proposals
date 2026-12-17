@@ -138,7 +138,8 @@ REVIEW = """<ul>
 <li><b>Odměnu spoluzakladatele</b> stanoví Jirka jako majitel. Forma výplaty (statutární odměna, nebo jinak) se ověří s účetní.</li></ul>"""
 
 
-WHY_NOTE = ('<li><b>Variabilní složka neplatí výkon firmy.</b> Hodnotí cíle role, které člověk sám ovlivní. Na výkon firmy je bonus, tedy podíl na výsledku 3 %.</li>'
+WHY_NOTE = ('<li><b>Bonus 3 % už není nárokový.</b> Dřív se vyplácel z jakéhokoli zisku, nově až od 50 % cíle 1 mil. USD. Tohle riziko je proto promítnuté do odměn: vyšší jistá část a odměna spoluzakladatele.</li>'
+            '<li><b>Variabilní složka neplatí výkon firmy.</b> Hodnotí cíle role, které člověk sám ovlivní. Na výkon firmy je bonus, tedy podíl na výsledku 3 %.</li>'
             '<li><b>Proto je návrh upravený tak, aby seděl do role</b>, a doplněný o odměnu spoluzakladatele, která to, co role nepokryje, doplácí.</li>')
 
 
@@ -200,6 +201,7 @@ def ceo():
     return "Odměny 2027 · souhrn pro CEO", "board, vedení produkce a spoluzakladatelé", [
         ("Shrnutí", hero([("195", "CEO max měsíčně, k tomu 5 % a rozdělení zisku"), ("50 %", "variabilní boardu z fixu"),
                           ("100 + 40", "jedna cena role ve vedení produkce"), (f"{kc(cost(B, SCEN[3]), 1)}", "mil. Kč ročně při cíli, varianta B, vč. podílů")]) + """<ul>
+<li><b>Vedení se vzdává nárokového bonusu 3 % ze zisku.</b> Dřív se vyplácel z jakéhokoli zisku, nově až od 50 % cíle 1 mil. USD. Tohle riziko je proto promítnuté do odměn: vyšší jistá část a odměna spoluzakladatele.</li>
 <li><b>Tři patra:</b> board (CEO a exekutiva), vedení produkce (CTO, Art Director, produktový ředitel) a tým. Nikdo pod boardem nemá za roli víc než nejnižší maximum exekutivy (157,5).</li>
 <li><b>Jirka má nejvíc:</b> 130 + 65 a podíl 5 %, k tomu si jako majitel určí rozdělení zisku. David hned za ním drží tři role (CPO, produktový ředitel, sekretář vedení) a má nejvíc lidí pod sebou.</li>
 <li><b>Peko má víc než Mirek:</b> odměna spoluzakladatele 40 proti 30.</li>
@@ -212,7 +214,7 @@ def ceo():
         ("Náklad firmy podle scénáře", ctab + '<ul><li><b>Včetně podílů</b> board, spoluzakladatelé a Čoud. Pool týmu (5 %) je mimo, kromě Čoudova dílu.</li>'
          '<li><b>Rozpočet po výjezdu</b> počítá 16,45 mil. Kč na mzdy těchto lidí bez podílů. Bez podílů vychází varianta A 13,87 a B 13,89.</li></ul>'),
         ("K rozhodnutí", """<ul>
-<li><b>Pravidla:</b> variabilní boardu 50 % fixu, vedení produkce 100 + 40, odměna spoluzakladatele Peko 40 a Mirek 30.</li>
+<li><b>Pravidla:</b> bonus 3 % už není nárokový a vyplácí se od 50 % cíle, variabilní boardu 50 % fixu, vedení produkce 100 + 40, odměna spoluzakladatele Peko 40 a Mirek 30.</li>
 <li><b>Čoud:</b> nabídka CTO dřív, než Mirek dostane variantu B.</li>
 <li><b>Forma výplaty</b> u Peka a Mirka: hrubá mzda, nebo fakturace; ověřit s účetní i formu odměny spoluzakladatele.</li></ul>"""),
     ]
