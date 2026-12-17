@@ -812,8 +812,9 @@ async function doVote(c: Ctx): Promise<Response> {
 
 const avgFmt = (n: number) => n.toFixed(2).replace('.', ',');
 const ptsWord = (n: number) => (n === 1 ? 'bod' : n >= 2 && n <= 4 ? 'body' : 'bodů');
-const votedLine = (voters: number) => `${voters === 1 ? 'Hlasoval 1 člověk' : voters >= 2 && voters <= 4 ? `Hlasovali ${voters} lidé` : `Hlasovalo ${voters} lidí`}. Pořadí je podle průměru bodů od lidí, kteří pro hru hlasovat mohli (bez jejího týmu).`;
-const scoreCell = (r: { avg: number; points: number; eligible: number }) => `<span class="score"><b>${avgFmt(r.avg)}</b> Ø<small>${r.points} ${ptsWord(r.points)} od ${r.eligible}</small></span>`;
+const votedLine = (voters: number) => `${voters === 1 ? 'Hlasoval 1 člověk' : voters >= 2 && voters <= 4 ? `Hlasovali ${voters} lidé` : `Hlasovalo ${voters} lidí`}. Pořadí je podle průměru bodů od lidí, kteří pro hru hlasovat mohli (bez jejího týmu), při shodě rozhoduje celkové hodnocení ze 100.`;
+const ratingNote = (rating: number) => (rating > 0 ? `, hodnocení ${avg1(rating)} ze 100` : '');
+const scoreCell = (r: { avg: number; points: number; eligible: number; rating: number }) => `<span class="score"><b>${avgFmt(r.avg)}</b> Ø<small>${r.points} ${ptsWord(r.points)} od ${r.eligible}${ratingNote(r.rating)}</small></span>`;
 
 async function resultsTable(c: Ctx, opts: { hero?: boolean } = {}): Promise<string> {
   const { rows, voters } = await results(c.env);
@@ -822,17 +823,19 @@ async function resultsTable(c: Ctx, opts: { hero?: boolean } = {}): Promise<stri
   const items = await gallery(c.env);
   const cover = (id: string) => { const g = items.find((x) => x.id === id); return g?.cover_key ? coverUrl(c.env, g) : ''; };
   const same = (a: number, b: number) => Math.abs(a - b) < 1e-9;
-  const rank = (avg: number) => rows.findIndex(row => same(row.avg, avg)) + 1;
-  const tied = opts.hero && ranked.length > 1 && same(ranked[1].avg, ranked[0].avg) ? ranked.filter((r) => same(r.avg, ranked[0].avg)) : [];
+  // average points first, the overall rating breaks ties; equal in both = shared rank
+  const level = (a: { avg: number; rating: number }, b: { avg: number; rating: number }) => same(a.avg, b.avg) && same(a.rating, b.rating);
+  const rank = (r: { avg: number; rating: number }) => rows.findIndex((row) => level(row, r)) + 1;
+  const tied = opts.hero && ranked.length > 1 && level(ranked[1], ranked[0]) ? ranked.filter((r) => level(r, ranked[0])) : [];
   if (tied.length) {
     const rest = rows.filter((r) => !tied.some((t) => t.id === r.id));
-    return `<div class="winner tie"><p class="winner-label">Shoda na prvním místě · průměr ${avgFmt(tied[0].avg)}</p><ul class="tie-list">${tied.map((t) => `<li><div class="winner-art">${cover(t.id) ? `<img src="${cover(t.id)}" alt="">` : ''}</div><h2><a href="/hry/${t.id}">${esc(t.title)}</a></h2><p class="winner-team">${esc(t.members || '')} · ${t.points} ${ptsWord(t.points)} od ${t.eligible}</p></li>`).join('')}</ul><p class="muted">O vítězi rozhodne exekutiva.</p></div>
-<p class="muted">${votedLine(voters)}</p><ol class="results">${rest.map((r) => `<li><span class="rank">${rank(r.avg)}.</span><a href="/hry/${r.id}"><b>${esc(r.title)}</b><span class="muted">${esc(r.members || '')}</span></a>${scoreCell(r)}</li>`).join('')}</ol>`;
+    return `<div class="winner tie"><p class="winner-label">Shoda na prvním místě · průměr ${avgFmt(tied[0].avg)}</p><ul class="tie-list">${tied.map((t) => `<li><div class="winner-art">${cover(t.id) ? `<img src="${cover(t.id)}" alt="">` : ''}</div><h2><a href="/hry/${t.id}">${esc(t.title)}</a></h2><p class="winner-team">${esc(t.members || '')} · ${t.points} ${ptsWord(t.points)} od ${t.eligible}${ratingNote(t.rating)}</p></li>`).join('')}</ul><p class="muted">Shoda i v celkovém hodnocení, o vítězi rozhodne exekutiva.</p></div>
+<p class="muted">${votedLine(voters)}</p><ol class="results">${rest.map((r) => `<li><span class="rank">${rank(r)}.</span><a href="/hry/${r.id}"><b>${esc(r.title)}</b><span class="muted">${esc(r.members || '')}</span></a>${scoreCell(r)}</li>`).join('')}</ol>`;
   }
   const win = opts.hero ? ranked[0] : undefined;
-  const hero = win ? `<div class="winner"><div class="winner-art">${cover(win.id) ? `<img src="${cover(win.id)}" alt="">` : ''}</div><div class="winner-text"><p class="winner-label">Vítěz GameJamu 2026</p><h2><a href="/hry/${win.id}">${esc(win.title)}</a></h2><p class="winner-team">${esc(win.members || '')}</p><p class="winner-pts"><b>${avgFmt(win.avg)}</b> bodu průměrně na hlasujícího</p><p class="muted">${win.points} ${ptsWord(win.points)} od ${win.eligible} lidí, kteří pro hru hlasovat mohli.</p></div></div>` : '';
+  const hero = win ? `<div class="winner"><div class="winner-art">${cover(win.id) ? `<img src="${cover(win.id)}" alt="">` : ''}</div><div class="winner-text"><p class="winner-label">Vítěz GameJamu 2026</p><h2><a href="/hry/${win.id}">${esc(win.title)}</a></h2><p class="winner-team">${esc(win.members || '')}</p><p class="winner-pts"><b>${avgFmt(win.avg)}</b> bodu průměrně na hlasujícího</p><p class="muted">${win.points} ${ptsWord(win.points)} od ${win.eligible} lidí, kteří pro hru hlasovat mohli${ratingNote(win.rating)}.</p></div></div>` : '';
   const list = win ? rows.filter((r) => r.id !== win.id) : rows;
-  return `${hero}<p class="muted">${votedLine(voters)}</p><ol class="results">${list.map((r) => `<li class="${!win && rank(r.avg) === 1 && r.points > 0 ? 'win' : ''}"><span class="rank">${rank(r.avg)}.</span><a href="/hry/${r.id}"><b>${esc(r.title)}</b><span class="muted">${esc(r.members || '')}</span></a>${scoreCell(r)}</li>`).join('')}</ol>`;
+  return `${hero}<p class="muted">${votedLine(voters)}</p><ol class="results">${list.map((r) => `<li class="${!win && rank(r) === 1 && r.points > 0 ? 'win' : ''}"><span class="rank">${rank(r)}.</span><a href="/hry/${r.id}"><b>${esc(r.title)}</b><span class="muted">${esc(r.members || '')}</span></a>${scoreCell(r)}</li>`).join('')}</ol>`;
 }
 
 async function awardsBlock(c: Ctx): Promise<string> {
@@ -841,7 +844,7 @@ async function awardsBlock(c: Ctx): Promise<string> {
   const cell = (label: string, body: string) => `<div class="award"><p class="award-label">${label}</p>${body}</div>`;
   const game = (id: string, title: string, members: string, extra = '') => `<h3><a href="/hry/${id}">${esc(title)}</a></h3><p class="muted">${esc(members || '')}${extra}</p>`;
   const catCells = cats.map((cat) => cell(cat.label, cat.leaders.length
-    ? cat.leaders.map((l) => game(l.id, l.title, l.members, ` · ${plural(l.votes, 'hlas', 'hlasy', 'hlasů')} z ${l.eligible} možných (${Math.round(l.share * 100)} %)`)).join('') + (cat.leaders.length > 1 ? '<p class="hint">Shoda, rozhodne exekutiva.</p>' : '')
+    ? cat.leaders.map((l) => game(l.id, l.title, l.members, ` · ${plural(l.votes, 'hlas', 'hlasy', 'hlasů')} z ${l.eligible} možných (${Math.round(l.share * 100)} %)`)).join('') + (cat.leaders.length > 1 ? '<p class="hint">Shoda i v celkovém hodnocení, rozhodne exekutiva.</p>' : '')
     : '<p class="muted">Zatím bez hlasů.</p>'));
   const jirkaCell = cell('Cena Jirky · lahev slivovice', jirka ? game(jirka.id, jirka.title, (await membersOf(c.env, jirka.id)).map((m) => m.name).join(', ')) : '<p class="muted">Jirka ještě nevybral.</p>');
   return `<h2>Kategorie a cena Jirky</h2><div class="awards">${catCells.join('')}${jirkaCell}</div>`;
@@ -850,7 +853,7 @@ async function awardsBlock(c: Ctx): Promise<string> {
 async function resultsPage(c: Ctx): Promise<Response> {
   if (c.phase !== 'vysledky' && !c.user?.is_admin) return page(c, 'Výsledky', '<section class="narrow"><h1>Výsledky</h1><p class="lead">Výsledky vyhlásíme na večírku 18. 12.</p></section>');
   const banner = c.phase !== 'vysledky' ? '<p class="flash err" role="status">Průběžné výsledky, vidí je jen admin. Nepromítat, dokud nepřepneš fázi na Výsledky.</p>' : '';
-  return page(c, 'Výsledky', `<section class="results-page">${banner}<h1>Výsledky</h1><p class="lead">Při shodě bodů rozhoduje exekutiva.</p>${await resultsTable(c, { hero: true })}${await awardsBlock(c)}${await ratingBlock(c)}</section>`, { wide: true });
+  return page(c, 'Výsledky', `<section class="results-page">${banner}<h1>Výsledky</h1><p class="lead">Při shodě bodů rozhoduje celkové hodnocení v 10 kategoriích.</p>${await resultsTable(c, { hero: true })}${await awardsBlock(c)}${await ratingBlock(c)}</section>`, { wide: true });
 }
 
 const avg1 = (n: number) => n.toFixed(1).replace('.', ',');

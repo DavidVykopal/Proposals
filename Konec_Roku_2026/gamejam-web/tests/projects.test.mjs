@@ -201,3 +201,24 @@ test('chunked uploads up to 1 GB: web build streams out of a ZIP, files land per
   assert.ok(form.includes('name="build_url"') && form.includes('name="deck_url"'))
   store.LIMITS.partMB=50
 })
+
+test('ties in points and categories go to the overall rating',async()=>{
+  for(const id of ['O1','O2','V1','V2'])db.prepare("INSERT INTO users (id,name,username,pw) VALUES (?,?,?,'')").run(id,id,id)
+  db.exec("INSERT INTO projects(id,title,team_code,owner_id,onepager) VALUES ('t1','Aaa tie','TIE001','O1','x'),('t2','Zzz tie','TIE002','O2','x'); INSERT INTO members(user_id,project_id) VALUES ('O1','t1'),('O2','t2')")
+  db.exec("INSERT INTO votes(voter_id,project_id,points) VALUES ('V1','t1',3),('V1','t2',2),('V2','t1',2),('V2','t2',3)")
+  db.exec("DELETE FROM category_votes; INSERT INTO category_votes(voter_id,category,project_id) VALUES ('V1','vizual','t1'),('V2','vizual','t2')")
+  const rate=(v,p,n)=>{for(const c of store.RATING_CATS)db.prepare('INSERT INTO ratings(voter_id,project_id,category,score) VALUES (?,?,?,?)').run(v,p,c.id,n)}
+  const order=async()=>(await store.results(env)).rows.filter(r=>r.id==='t1'||r.id==='t2')
+  let [first,second]=await order()
+  assert.equal(first.avg,second.avg)
+  assert.equal(first.id,'t1') // no ratings yet: falls back to the old order
+  rate('V1','t1',6); rate('V1','t2',8)
+  ;[first,second]=await order()
+  assert.equal(first.id,'t2'); assert.equal(first.rating,80); assert.equal(second.rating,60)
+  const viz=(await store.categoryResults(env)).find(c=>c.category==='vizual')
+  assert.deepEqual(viz.leaders.map(l=>l.id),['t2'])
+  rate('V2','t1',10) // t1 now 80 on average, equal again
+  const tied=(await store.categoryResults(env)).find(c=>c.category==='vizual')
+  assert.equal(tied.leaders.length,2)
+  db.exec("DELETE FROM votes WHERE voter_id IN ('V1','V2'); DELETE FROM category_votes WHERE voter_id IN ('V1','V2'); DELETE FROM ratings WHERE voter_id IN ('V1','V2')")
+})

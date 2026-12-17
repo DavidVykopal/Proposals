@@ -548,7 +548,18 @@ export async function castVotes(env: Env, user: User, picks: Record<number, stri
   return null;
 }
 
-export interface Result { id: string; title: string; members: string; points: number; firsts: number; voters: number; eligible: number; avg: number }
+export interface Result { id: string; title: string; members: string; points: number; firsts: number; voters: number; eligible: number; avg: number; rating: number }
+
+/** Overall rating per game (sum of the 10 category averages, 0 to 100, own team excluded). Breaks ties in points and categories. */
+export async function ratingTotals(env: Env): Promise<Map<string, number>> {
+  const r = await env.DB.prepare(
+    `SELECT r.project_id, r.category, AVG(r.score) AS avg FROM ratings r
+     WHERE NOT EXISTS (SELECT 1 FROM members m WHERE m.user_id = r.voter_id AND m.project_id = r.project_id) GROUP BY r.project_id, r.category`,
+  ).all<{ project_id: string; category: string; avg: number }>();
+  const out = new Map<string, number>();
+  for (const x of r.results) if (RATING_CATS.some((c) => c.id === x.category)) out.set(x.project_id, (out.get(x.project_id) || 0) + x.avg);
+  return out;
+}
 
 /** Voters who cast a ballot and are not on the game's team: the people who could vote for it. */
 const ELIGIBLE = (table: string) => `(SELECT COUNT(DISTINCT x.voter_id) FROM ${table} x WHERE x.voter_id NOT IN (SELECT mm.user_id FROM members mm WHERE mm.project_id = p.id))`;
@@ -562,27 +573,31 @@ export async function results(env: Env): Promise<{ rows: Result[]; voters: numbe
        AND NOT EXISTS (SELECT 1 FROM members m WHERE m.user_id = v.voter_id AND m.project_id = p.id)
      WHERE ${HAS_ENTRY()}
      GROUP BY p.id`,
-  ).all<Omit<Result, 'avg'>>();
-  const rows = r.results.map((x) => ({ ...x, avg: x.eligible ? x.points / x.eligible : 0 }));
-  rows.sort((a, b) => b.avg - a.avg || b.points - a.points || b.firsts - a.firsts || a.title.localeCompare(b.title, 'cs'));
+  ).all<Omit<Result, 'avg' | 'rating'>>();
+  const ratings = await ratingTotals(env);
+  const rows = r.results.map((x) => ({ ...x, avg: x.eligible ? x.points / x.eligible : 0, rating: ratings.get(x.id) || 0 }));
+  rows.sort((a, b) => b.avg - a.avg || b.rating - a.rating || b.points - a.points || b.firsts - a.firsts || a.title.localeCompare(b.title, 'cs'));
   const v = await env.DB.prepare('SELECT COUNT(DISTINCT voter_id) AS n FROM votes').first<{ n: number }>();
   return { rows, voters: v?.n || 0 };
 }
 
-export interface CategoryResult { category: Category; label: string; leaders: { id: string; title: string; members: string; votes: number; eligible: number; share: number }[]; total: number }
+export interface CategoryResult { category: Category; label: string; leaders: { id: string; title: string; members: string; votes: number; eligible: number; share: number; rating: number }[]; total: number }
 
-/** Winner(s) per category by share of votes from eligible voters (same fairness rule as the points), ties listed together. */
+/** Winner(s) per category by share of votes from eligible voters (same fairness rule as the points), then overall rating; full ties listed together. */
 export async function categoryResults(env: Env): Promise<CategoryResult[]> {
   const r = await env.DB.prepare(
     `SELECT cv.category, p.id, p.title, (SELECT GROUP_CONCAT(u.name, ', ') FROM members m JOIN users u ON u.id = m.user_id WHERE m.project_id = p.id) AS members,
      COUNT(*) AS votes, ${ELIGIBLE('category_votes')} AS eligible
      FROM category_votes cv JOIN projects p ON p.id = cv.project_id WHERE NOT EXISTS (SELECT 1 FROM members m WHERE m.user_id = cv.voter_id AND m.project_id = p.id) GROUP BY cv.category, p.id`,
   ).all<{ category: Category; id: string; title: string; members: string; votes: number; eligible: number }>();
-  const all = r.results.map((x) => ({ ...x, share: x.eligible ? x.votes / x.eligible : 0 }));
+  const ratings = await ratingTotals(env);
+  const all = r.results.map((x) => ({ ...x, share: x.eligible ? x.votes / x.eligible : 0, rating: ratings.get(x.id) || 0 }));
+  const eq = (a: number, b: number) => Math.abs(a - b) < 1e-9;
   return CATEGORIES.map((c) => {
-    const rows = all.filter((x) => x.category === c.id).sort((a, b) => b.share - a.share || b.votes - a.votes);
-    const top = rows[0]?.share || 0;
-    return { category: c.id, label: c.label, leaders: rows.filter((x) => top > 0 && Math.abs(x.share - top) < 1e-9), total: rows.reduce((n, x) => n + x.votes, 0) };
+    const rows = all.filter((x) => x.category === c.id).sort((a, b) => b.share - a.share || b.rating - a.rating || b.votes - a.votes);
+    const top = rows[0];
+    // equal share goes to the better overall rating; only an equal rating too stays a tie
+    return { category: c.id, label: c.label, leaders: top && top.share > 0 ? rows.filter((x) => eq(x.share, top.share) && eq(x.rating, top.rating)) : [], total: rows.reduce((n, x) => n + x.votes, 0) };
   });
 }
 

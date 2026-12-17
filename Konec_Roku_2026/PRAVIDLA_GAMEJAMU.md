@@ -80,10 +80,10 @@ Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **p
 - **Pořadí je podle průměru**, ne součtu: body hry se vydělí počtem lidí, kteří hlasovali a pro hru hlasovat mohli (tedy bez jejího týmu). Tým tří lidí tak nepřijde o tři hlasy proti jednotlivci a hlasovat pro sebe pořád nejde. Stejně se počítají kategorie (podíl hlasů od oprávněných hlasujících).
 - K tomu každý vybere jednu hru v každé ze **tří kategorií** (Best Concept, Best Gameplay, Best Execution). Může to být i hra, které dal body, jen ne vlastní.
 - Při hlasování mysli na: **zábavu, napojení na strategii 2027, proveditelnost a potenciál pro CPI test**.
-- **Hodnocení v deseti kategoriích (bez odměn):** na stránce každé hry ji můžeš ohodnotit 1 (nejhorší) až 10 (nejlepší) v kategoriích Vizuál, Hratelnost, Obchodní příležitost, Nápad, Zábava, Provedení, Napojení na strategii 2027, Srozumitelnost, Znovuhratelnost a Prezentace. Součet dá skóre 10 až 100, průměr od všech hodnotitelů (bez týmu hry) tvoří žebříček všech her. Ukážeme ho ve výsledcích, na ceny nemá vliv.
-- **Pořadí podle průměru bodů.** Při shodě rozhoduje exekutiva.
+- **Hodnocení v deseti kategoriích (bez odměn):** na stránce každé hry ji můžeš ohodnotit 1 (nejhorší) až 10 (nejlepší) v kategoriích Vizuál, Hratelnost, Obchodní příležitost, Nápad, Zábava, Provedení, Napojení na strategii 2027, Srozumitelnost, Znovuhratelnost a Prezentace. Součet dá skóre 10 až 100, průměr od všech hodnotitelů (bez týmu hry) tvoří žebříček všech her. Ukážeme ho ve výsledcích a rozhoduje při shodě v pořadí i v kategoriích.
+- **Pořadí podle průměru bodů.** Při shodě rozhoduje celkové hodnocení v deseti kategoriích (skóre ze 100). Až kdyby se shodovalo i to, rozhodne exekutiva.
 - **Ceny za umístění:** 1. místo **10 tis. Kč**, 2. místo **5 tis. Kč**, 3. místo **3 tis. Kč**. Tým si cenu dělí rovným dílem.
-- **Tři kategorie:** Best Concept, Best Gameplay, Best Execution. Vyhrává hra s největším podílem hlasů od oprávněných hlasujících, při shodě rozhodne exekutiva. Vyhlásíme je na večírku spolu s pořadím.
+- **Tři kategorie:** Best Concept, Best Gameplay, Best Execution. Vyhrává hra s největším podílem hlasů od oprávněných hlasujících, při shodě ta s lepším celkovým hodnocením, při shodě i v něm exekutiva. Vyhlásíme je na večírku spolu s pořadím.
 - **Cena Jirky (CEO):** hra, která se nejvíc líbí Jirkovi, dostane **lahev slivovice**. Vybírá Jirka, David ji zapíše na web do výsledků.
 - Nejlepší hry dostanou v lednu slot v CPI pipeline včetně kreativ a o jejich pokračování rozhodne exekutiva.
 - **Představení každé hry trvá 3 až 5 minut**, formou, jakou chceš: slovně, obrázky, slidy, video. Pak mají všichni 2 až 3 hodiny na hraní a hlasování, potom je vyhodnocení.
