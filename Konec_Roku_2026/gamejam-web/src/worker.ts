@@ -42,6 +42,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
   switch (path) {
     case '/': return home(c);
     case '/pravidla': return docPage(c, 'rules', 'Pravidla');
+    case '/odevzdani': return docPage(c, 'submit', 'Jak odevzdat');
     case '/engine': return enginePage(c);
     case '/registrace': return post ? register(c) : registerPage(c);
     case '/prihlaseni': return post ? login(c) : loginPage(c);
@@ -154,6 +155,7 @@ async function logout(c: Ctx): Promise<Response> {
 
 const NAV: { href: string; label: string; auth?: boolean; when?: (c: Ctx) => boolean }[] = [
   { href: '/pravidla', label: 'Pravidla' },
+  { href: '/odevzdani', label: 'Jak odevzdat' },
   { href: '/engine', label: 'Engine' },
   { href: '/hry', label: 'Hry', auth: true },
   { href: '/hlasovani', label: 'Hlasování', auth: true, when: (c) => c.phase === 'hlasovani' },
@@ -256,7 +258,7 @@ function home(c: Ctx): Response {
     <li><b>Založ projekt</b> nebo se přidej do týmu kódem od kolegy.</li>
     <li><b>Rozjeď NoxEngine</b> podle <a href="/engine/quickstart">rychlého startu</a> a připoj ho do Claude Code přes MCP.</li>
     <li><b>Připoj i MCP jamu</b> z <a href="/profil">profilu</a>. Agent pak umí číst pravidla, dokumentaci a odevzdávat.</li>
-    <li><b>Odevzdej do pá 18. 12. 9:00:</b> web build, desktop build, APK nebo odkaz na hostovanou verzi (soubory do 1 GB), jednostránku, obrázek do galerie, ideálně video a prezentaci.</li>
+    <li><b>Odevzdej do pá 18. 12. 9:00:</b> web build, desktop build, APK nebo odkaz na hostovanou verzi (soubory do 1 GB), jednostránku, obrázek do galerie, ideálně video a prezentaci. Postup je v <a href="/odevzdani">Jak odevzdat</a>.</li>
   </ol>
 </section>`;
   const body = `
@@ -433,6 +435,7 @@ async function projectPage(c: Ctx): Promise<Response> {
   <div class="project-grid">
     <form method="post" action="/projekt/upravit?project=${p.id}" class="form panel">
       <h2>Odevzdání</h2>
+      <p class="muted">Formáty, vlastní web s prezentací, co dělat, když se hra seká: <a href="/odevzdani">Jak odevzdat</a>.</p>
       <label>Název hry<input name="title" required maxlength="${LIMITS.title}" value="${esc(p.title)}"${dis}></label>
       <label>Téma<select name="theme"${dis}>${themeOptions(p.theme)}</select></label>
       <label>Jednostránka <span class="hint">Markdown: co to je, pro koho, jak se hraje, proč v 2027, na co ze strategie navazuje, co je nové</span>
@@ -653,7 +656,7 @@ async function profilePage(c: Ctx, fresh: string | null = null): Promise<Respons
   ${tokens.results.length ? `<div class="table"><table><thead><tr><th>Token</th><th>Vytvořen</th><th>Naposledy použit</th><th><span class="sr">Akce</span></th></tr></thead><tbody>${tokens.results.map((t) => `<tr><td><code>${esc(t.hint)}…</code></td><td>${esc(pragueTime(t.created_at))}</td><td>${esc(pragueTime(t.last_used_at)) || 'zatím ne'}</td><td><form method="post" action="/profil/token/smazat" data-confirm="Zrušit tenhle token? Agent, který ho používá, ztratí přístup."><input type="hidden" name="id" value="${esc(t.token_hash)}"><button class="link danger" type="submit">Zrušit</button></form></td></tr>`).join('')}</tbody></table></div>` : ''}
   <h2>Co agent umí</h2>
   <dl class="tools">
-    <div><dt><code>jam_info</code>, <code>jam_rules</code>, <code>jam_themes</code></dt><dd>stav jamu, pravidla, témata</dd></div>
+    <div><dt><code>jam_info</code>, <code>jam_rules</code>, <code>jam_submit_guide</code>, <code>jam_themes</code></dt><dd>stav jamu, pravidla, návod k odevzdání, témata</dd></div>
     <div><dt><code>engine_docs</code></dt><dd>rychlý start, Engine Guide, Agent Guide, CPI Asset Guide</dd></div>
     <div><dt><code>my_project</code>, <code>create_project</code>, <code>join_team</code></dt><dd>projekt, tým, co ještě chybí</dd></div>
     <div><dt><code>update_submission</code></dt><dd>název, téma, jednostránka, odkazy na hostovanou hru, APK, video a prezentaci</dd></div>
@@ -708,7 +711,7 @@ async function gamePage(c: Ctx, id: string, error = ''): Promise<Response> {
   const actions = [
     play ? `<button class="btn small ghost" type="button" data-fullscreen="player">Celá obrazovka</button>${link(play, 'Nové okno')}` : '',
     p.build_url ? link(p.build_url, 'Hrát (hostovaná verze)') : '',
-    p.desktop_key ? link(mediaUrl(c.env, p.desktop_key), 'Stáhnout desktop build', true) : '',
+    p.desktop_key ? `${link(mediaUrl(c.env, p.desktop_key), 'Stáhnout desktop build', true)} <a href="/odevzdani#jak-pustit-desktop-build">Jak ho pustit</a>` : '',
     p.apk_key ? link(mediaUrl(c.env, p.apk_key), 'Stáhnout APK', true) : p.apk_url ? link(p.apk_url, 'APK') : '',
     !p.video_key && p.video_url ? link(p.video_url, 'Video') : '',
     p.deck_key ? link(mediaUrl(c.env, p.deck_key), 'Prezentace', !p.deck_key.endsWith('.pdf')) : p.deck_url ? link(p.deck_url, 'Prezentace') : '',

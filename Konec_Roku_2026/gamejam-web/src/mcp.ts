@@ -79,7 +79,7 @@ const TOOLS: Tool[] = [
         voting: 'pá 18. 12. na vánočním večírku, každý rozdá 3, 2 a 1 bod třem různým hrám, ne vlastní',
         rating: `navíc hodnocení 1 až 10 v deseti kategoriích (${RATING_CATS.map((c) => c.label).join(', ')}), součet 10 až 100, žebříček všech her bez odměn`,
         uploads: `soubory do ${LIMITS.uploadMB / 1024} GB (web build, desktop build, APK, video, prezentace); nad ${LIMITS.directMB} MB po částech, návod vrátí get_*_upload_url`,
-        web: env.PUBLIC_URL, rules_tool: 'jam_rules', docs_tool: 'engine_docs',
+        web: env.PUBLIC_URL, rules_tool: 'jam_rules', submit_guide_tool: 'jam_submit_guide', docs_tool: 'engine_docs',
       };
     },
   },
@@ -88,6 +88,12 @@ const TOOLS: Tool[] = [
     description: 'Celá pravidla GameJamu v Markdownu (nebo jedna sekce podle části nadpisu).',
     inputSchema: { type: 'object', properties: { section: str('Volitelně část nadpisu, např. "Témata", "Odevzdání", "Hlasování".') } },
     run: async (_env, _u, a) => section(CONTENT.rules || '', a.section ? String(a.section) : undefined),
+  },
+  {
+    name: 'jam_submit_guide',
+    description: 'Návod k odevzdání: co a v jakém formátu nahrát, vlastní web s prezentací na Cloudflare, co dělat, když se web build seká, cloud buildy, Nox Player, spuštění desktop buildu.',
+    inputSchema: { type: 'object', properties: { section: str('Volitelně část nadpisu, např. "seká", "Cloudflare", "Nox Player".') } },
+    run: async (_env, _u, a) => section(CONTENT.submit || '', a.section ? String(a.section) : undefined),
   },
   {
     name: 'jam_themes',

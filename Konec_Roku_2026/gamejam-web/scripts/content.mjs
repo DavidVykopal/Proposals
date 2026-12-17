@@ -9,6 +9,7 @@ const engine = process.env.NOXENGINE_DIR || join(root, '../../../REPO/NoxEngine'
 const docs = {
   rules: join(root, '../PRAVIDLA_GAMEJAMU.md'),
   quickstart: join(root, 'content/ENGINE_QUICKSTART.md'),
+  submit: join(root, 'content/ODEVZDANI.md'),
   guide: join(engine, 'docs/guides/NOXENGINE_GUIDE.md'),
   agent_guide: join(engine, 'docs/AGENT_GUIDE.md'),
   cpi_assets: join(engine, 'docs/guides/CPI_ASSET_GUIDE.md'),
