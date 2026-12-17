@@ -558,6 +558,7 @@ async function doUpdate(c: Ctx): Promise<Response> {
   const r = await updateSubmission(c.env, c.user!, {
     title: f.get('title') ?? undefined, theme: f.get('theme') ?? undefined, onepager: f.get('onepager') ?? undefined,
     apk_url: f.get('apk_url') ?? undefined, video_url: f.get('video_url') ?? undefined,
+    build_url: f.get('build_url') ?? undefined, deck_url: f.get('deck_url') ?? undefined,
   }, projectId(c));
   return typeof r === 'string' ? back(projectUrl(projectId(c)), r, 'err') : back(projectUrl(projectId(c)), 'Uloženo.');
 }
