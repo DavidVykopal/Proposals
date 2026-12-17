@@ -726,7 +726,7 @@ async function gamePage(c: Ctx, id: string, error = ''): Promise<Response> {
     <div class="game-actions">${actions}</div>
   </div>
   ${c.phase === 'hlasovani' ? `<p class="game-vote top"><a class="btn small" href="/hlasovani">Dát body v hlasování</a>${mine ? '' : '<a class="btn small ghost" href="#hodnoceni">Ohodnotit hru</a>'}</p>` : ''}
-  ${play ? `<div class="player" id="player" data-src="${play}" data-title="Hra ${esc(p.title)}"><iframe src="${play}" title="Hra ${esc(p.title)}" allow="fullscreen; autoplay; gamepad"></iframe></div>` : p.cover_key ? `<img class="cover" src="${coverUrl(c.env, p)}" alt="Náhled hry ${esc(p.title)}">` : p.video_key ? '' : `<p class="empty">${hasPlayable(p) ? 'Hra nemá web build, zahraj si ji přes tlačítka nahoře.' : 'Hra zatím nemá hratelnou verzi.'}</p>`}
+  ${play ? `<div class="player" id="player" data-src="${play}" data-title="Hra ${esc(p.title)}"${p.cover_key ? ` style="background-image:url('${coverUrl(c.env, p)}')"` : ''}><button class="player-start" type="button" data-play><span>Spustit hru</span><small>web build ${mb(p.build_bytes)}, načte se až po kliknutí</small></button><noscript><a class="btn" href="${play}" target="_blank" rel="noopener">Spustit hru</a></noscript></div>` : p.cover_key ? `<img class="cover" src="${coverUrl(c.env, p)}" alt="Náhled hry ${esc(p.title)}">` : p.video_key ? '' : `<p class="empty">${hasPlayable(p) ? 'Hra nemá web build, zahraj si ji přes tlačítka nahoře.' : 'Hra zatím nemá hratelnou verzi.'}</p>`}
   ${p.video_key ? `<video class="game-video" src="${mediaUrl(c.env, p.video_key)}" controls preload="metadata" playsinline${p.cover_key ? ` poster="${coverUrl(c.env, p)}"` : ''}></video>` : ''}
   <div class="doc onepager">${one}</div>
   ${rating}
