@@ -138,6 +138,10 @@ REVIEW = """<ul>
 <li><b>Odměnu spoluzakladatele</b> stanoví Jirka jako majitel. Forma výplaty (statutární odměna, nebo jinak) se ověří s účetní.</li></ul>"""
 
 
+WHY_NOTE = ('<li><b>Variabilní složka neplatí výkon firmy.</b> Hodnotí cíle role, které člověk sám ovlivní. Na výkon firmy je bonus, tedy podíl na výsledku 3 %.</li>'
+            '<li><b>Proto je návrh upravený tak, aby seděl do role</b>, a doplněný o odměnu spoluzakladatele, která to, co role nepokryje, doplácí.</li>')
+
+
 def peko():
     p = P["Peko"]
     return "Návrh odměny 2027 · Peko", "Art Director a spoluzakladatel", [
@@ -147,6 +151,9 @@ def peko():
 <li><b>Podíl na výsledku:</b> když se firmě daří, roste i odměna. Při splnění cíle je roční výdělek proti dnešku vyšší.</li>
 <li><b>Jasná role:</b> co se od Art Directora čeká, je sepsané a hodnotí se podle cílů stanovených předem.</li>
 <li><b>Vedení produkce má jednu cenu role</b> (100 a variabilní 40): Art Director, CTO i produktový ředitel. Odměna spoluzakladatele je u Peka vyšší než u Mirka (40 proti 30).</li></ul>"""),
+        ("Proč ne 120 a variabilní 50", """<ul>
+<li><b>O domluvě vím:</b> 120 fix a variabilní až 50. Takto nastavené to ale neodpovídá roli. Art Director má ve vedení produkce stejnou cenu role jako CTO a produktový ředitel, 100 a variabilní 40.</li>""" + WHY_NOTE + """
+<li><b>Ve výsledku Peko nedostane míň:</b> jistých 140 proti 120 a max 180 proti 170, k tomu podíl 3 %.</li></ul>"""),
         ("Kolik si vydělá ve scénářích", scen_chart(["Peko"]) + scen_table(["Peko"]) + SCEN_NOTE + "<p class=\"small\">Dnes 187 tis. měsíčně, firma k tomu platí DPH.</p>"),
         ("Z čeho je odměna", comp_table(["Peko"])),
         ("Co se od role čeká", """<ul>
@@ -167,6 +174,9 @@ def mirek():
 <li><b>A, CTO:</b> extra odpovědnost za techniku a lidi, proto variabilní až 40.</li>
 <li><b>B, senior developer:</b> klid soustředit se na práci, kterou mu nastaví CTO. Techniku vede Čoud. Dorovnání 20 drží jistý příjem stejný jako v A.</li>
 <li><b>Obě možnosti počítají s plným úvazkem</b> a se stejnou odměnou spoluzakladatele (30).</li></ul>"""),
+        ("Proč ne 110 a variabilní 50", """<ul>
+<li><b>O domluvě vím:</b> 110 fix a variabilní až 50. Takto nastavené to ale neodpovídá roli. CTO má ve vedení produkce stejnou cenu role jako Art Director a produktový ředitel, 100 a variabilní 40.</li>""" + WHY_NOTE + """
+<li><b>Ve výsledku Mirek nedostane míň:</b> jistých 130 proti 110 v obou možnostech. Max je ve variantě A 170 proti 160, k tomu podíl 3 %.</li></ul>"""),
         ("Kolik si vydělá ve scénářích", scen_chart(["Mirek A", "Mirek B"]) + scen_table(["Mirek A", "Mirek B"]) + SCEN_NOTE),
         ("Z čeho je odměna", comp_table(["Mirek A", "Mirek B"])),
         ("Co se čeká ve variantě A, CTO", "<p>Počítá se s tím, že roli opravdu dělá:</p>" + EXPECT_CTO),
