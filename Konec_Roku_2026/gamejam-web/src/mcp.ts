@@ -23,7 +23,7 @@ const UPLOADS: { kind: Exclude<UploadKind, 'cover'>; what: string; file: string;
   { kind: 'build', what: 'web build, ZIP obsahu složky <hra>/.nox/web z `nox build web` (hraje se v prohlížeči)', file: '/tmp/build.zip', small: (u) => `cd <hra>/.nox/web && zip -qr /tmp/build.zip . && curl -sS -X PUT --data-binary @/tmp/build.zip "${u}"` },
   { kind: 'desktop', what: 'desktop build (Windows nebo Mac) jako ZIP ke stažení', file: 'hra-desktop.zip', small: (u) => `curl -sS -X PUT --data-binary @hra-desktop.zip "${u}"` },
   { kind: 'apk', what: 'Android APK', file: 'hra.apk', small: (u) => `curl -sS -X PUT --data-binary @hra.apk "${u}"` },
-  { kind: 'video', what: 'video hry, MP4, WebM nebo MOV', file: 'video.mp4', small: (u) => `curl -sS -X PUT --data-binary @video.mp4 "${u}?name=video.mp4"` },
+  { kind: 'video', what: 'video hry, MP4, WebM nebo MOV; na výšku 9:16 (1080 × 1920) pro mobilní hry, na šířku 16:9 (1920 × 1080) pro PC a web, stačí 720p', file: 'video.mp4', small: (u) => `curl -sS -X PUT --data-binary @video.mp4 "${u}?name=video.mp4"` },
   { kind: 'deck', what: 'prezentace, PDF, PPTX nebo Keynote (u PPTX a Keynote pošli ?name=soubor.pptx)', file: 'pitch.pdf', small: (u) => `curl -sS -X PUT --data-binary @pitch.pdf "${u}?name=pitch.pdf"` },
 ];
 
@@ -168,7 +168,7 @@ const TOOLS: Tool[] = [
   })),
   {
     name: 'get_cover_upload_url',
-    description: 'Vrátí jednorázovou adresu pro obrázek do galerie (PNG, JPG, WebP, GIF do 4 MB, ideálně 16:9). Nahraj: curl -X PUT -H "content-type: image/png" --data-binary @cover.png "<url>".',
+    description: 'Vrátí jednorázovou adresu pro obrázek do galerie (PNG, JPG, WebP, GIF do 4 MB; na šířku 16:9, ideálně 1920 × 1080, aspoň 1280 × 720, hlavní motiv uprostřed, jiný poměr se ořízne). Nahraj: curl -X PUT -H "content-type: image/png" --data-binary @cover.png "<url>".',
     inputSchema: { type: 'object', properties: { project_id } },
     run: async (env, user, a) => {
       const r = await createUploadToken(env, user, 'cover', String(a.project_id || ''));

@@ -66,9 +66,9 @@ Na webu jamu (nebo přes MCP, kapitola 8) u svého projektu vyplníš:
 | Název hry a téma | ano | téma z tabulky v kapitole 5 |
 | Jednostránka | ano | Markdown, stačí 10 až 20 řádků |
 | Hratelný build | ano | aspoň jedno z: **web build** (ZIP složky `.nox/web` z `nox build web`, web ho rozbalí a hra jde hrát v prohlížeči), **desktop build** (ZIP pro Windows nebo Mac ke stažení), **APK** pro Android, nebo **odkaz** na hostovanou verzi či streamovanou session. Každý soubor do **1 GB** |
-| Video | doporučené | nahrané MP4, WebM nebo MOV do 1 GB, přehraje se na stránce hry; nebo odkaz třeba na YouTube |
-| Prezentace | volitelné | slidy k představení hry: nahrané PDF, PPTX nebo Keynote do 1 GB, nebo odkaz třeba na Google Slides |
-| Obrázek nebo screenshot | doporučené | náhled v galerii |
+| Video | doporučené | nahrané MP4, WebM nebo MOV do 1 GB, přehraje se na stránce hry; nebo odkaz třeba na YouTube. Mobilní hra na výšku **9:16** (1080 × 1920), PC a web na šířku **16:9** (1920 × 1080), stačí 720p |
+| Prezentace | volitelné | slidy k představení hry: nahrané PDF, PPTX nebo Keynote do 1 GB, nebo odkaz třeba na Google Slides; slidy 16:9 |
+| Obrázek nebo screenshot | doporučené | náhled v galerii a ve výsledcích: na šířku **16:9**, ideálně 1920 × 1080 (aspoň 1280 × 720), hlavní motiv uprostřed, jiný poměr se ořízne |
 | Pitch video | doporučené | ideálně krátké video udělané v Remotion: co je to za hru, pro koho a proč ji hrát; odkaz vlož do jednostránky |
 
 Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **čt 17. 12. 18:00**. Velké soubory web nahrává po částech sám, stačí nechat stránku otevřenou. Máš víc her? Každá má vlastní odevzdání, v Moje projekty nejdřív přepni na správnou hru.

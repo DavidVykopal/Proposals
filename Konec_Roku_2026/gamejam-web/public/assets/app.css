@@ -421,3 +421,4 @@ pre { position: relative; }
 .rating-board .total b { font: 800 18px var(--head); color: var(--amber); }
 .rate-list .tag, h2 .tag { position: static; }
 .game-vote.top { display: flex; flex-wrap: wrap; gap: 10px; }
+video.cover-preview { object-fit: contain; background: #000; }

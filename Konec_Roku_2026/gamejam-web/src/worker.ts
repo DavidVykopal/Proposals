@@ -176,7 +176,7 @@ function page(c: Ctx, title: string, body: string, opts: { status?: number; wide
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=11"></head>
+<link rel="stylesheet" href="/assets/app.css?v=12"></head>
 <body><a class="skip" href="#main">Přeskočit na obsah</a>
 <header class="top"><div class="bar">
 <a class="brand" href="/" aria-label="GameJam 2026, úvod"><img src="/assets/noxgames-logo.png" alt="NOXGAMES" width="120" height="24"><span>GameJam 2026</span></a>
@@ -453,8 +453,8 @@ async function projectPage(c: Ctx): Promise<Response> {
       ${filePanel(c, p, 'deck', uploadBlock)}
       <form method="post" action="/projekt/obrazek?project=${p.id}" enctype="multipart/form-data" class="form panel upload">
         <h2>Obrázek do galerie</h2>
-        ${p.cover_key ? `<img class="cover-preview" src="${coverUrl(c.env, p)}" alt="Náhled hry ${esc(p.title)}">` : '<p class="muted">Screenshot nebo key art, ideálně 16:9.</p>'}
-        ${uploadBlock ? '' : `<label>Obrázek <span class="hint">PNG, JPG, WebP nebo GIF do ${LIMITS.coverMB} MB</span><input type="file" name="file" accept="image/png,image/jpeg,image/webp,image/gif" required></label>
+        ${p.cover_key ? `<img class="cover-preview" src="${coverUrl(c.env, p)}" alt="Náhled hry ${esc(p.title)}">` : '<p class="muted">Screenshot nebo key art do galerie a výsledků.</p>'}
+        ${uploadBlock ? '' : `<label>Obrázek <span class="hint">na šířku 16:9, ideálně 1920 × 1080 (aspoň 1280 × 720), hlavní motiv uprostřed, jiný poměr se ořízne. PNG, JPG, WebP nebo GIF do ${LIMITS.coverMB} MB</span><input type="file" name="file" accept="image/png,image/jpeg,image/webp,image/gif" required></label>
         <button class="btn ghost" type="submit">Nahrát obrázek</button><progress class="up-progress" max="100" value="0" hidden></progress><p class="up-status hint" aria-live="polite"></p>`}
       </form>
       <div class="panel">
@@ -472,12 +472,12 @@ async function projectPage(c: Ctx): Promise<Response> {
 
 const GB = `${LIMITS.uploadMB / 1024} GB`;
 type PanelKind = 'build' | MediaKind;
-const PANELS: Record<PanelKind, { title: string; empty: string; label: string; accept: string; button: string; done: string }> = {
+const PANELS: Record<PanelKind, { title: string; empty: string; label: string; accept: string; button: string; done: string; ratio?: string }> = {
   build: { title: 'Web build', empty: 'Zatím nic. ZIP obsahu složky <code>moje_hra/.nox/web</code> z <code>nox build web</code>. Hraje se přímo v prohlížeči na webu jamu.', label: 'ZIP s web buildem', accept: '.zip,application/zip', button: 'Nahrát build', done: 'Build nahrán' },
   desktop: { title: 'Desktop build', empty: 'Build pro Windows nebo Mac zabalený do ZIPu ke stažení. Hodí se, když web build nejde nebo je hra velká.', label: 'ZIP s desktop buildem', accept: '.zip,application/zip', button: 'Nahrát desktop build', done: 'Desktop build nahrán' },
   apk: { title: 'APK pro Android', empty: 'Hratelná verze pro telefon. Hodí se, když hra potřebuje dotyk nebo výkon, nebo když web build nejde.', label: 'Soubor APK', accept: '.apk,application/vnd.android.package-archive', button: 'Nahrát APK', done: 'APK nahráno' },
-  video: { title: 'Video', empty: 'Gameplay nebo pitch video, třeba z Remotion. Přehraje se na stránce hry.', label: 'Video MP4, WebM nebo MOV', accept: 'video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v', button: 'Nahrát video', done: 'Video nahráno' },
-  deck: { title: 'Prezentace', empty: 'Slidy k představení hry: PDF se otevře v prohlížeči, PPTX nebo Keynote se stáhne.', label: 'PDF, PPTX nebo Keynote', accept: '.pdf,.pptx,.key,.zip,application/pdf', button: 'Nahrát prezentaci', done: 'Prezentace nahrána' },
+  video: { title: 'Video', empty: 'Gameplay nebo pitch video, třeba z Remotion. Přehraje se na stránce hry.', label: 'Video MP4, WebM nebo MOV', accept: 'video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v', button: 'Nahrát video', done: 'Video nahráno', ratio: 'na výšku 9:16 (1080 × 1920) pro mobilní hry, na šířku 16:9 (1920 × 1080) pro PC a web, stačí 720p, ' },
+  deck: { title: 'Prezentace', empty: 'Slidy k představení hry: PDF se otevře v prohlížeči, PPTX nebo Keynote se stáhne.', label: 'PDF, PPTX nebo Keynote', accept: '.pdf,.pptx,.key,.zip,application/pdf', button: 'Nahrát prezentaci', done: 'Prezentace nahrána', ratio: 'slidy 16:9, ' },
 };
 
 function filePanel(c: Ctx, p: Project, kind: PanelKind, uploadBlock: string | null): string {
@@ -498,7 +498,7 @@ function filePanel(c: Ctx, p: Project, kind: PanelKind, uploadBlock: string | nu
   return `<form method="post" action="/projekt/${action}?project=${p.id}" enctype="multipart/form-data" class="form panel upload" data-kind="${kind}" data-project="${p.id}" data-done="${m.done}">
         <h2>${m.title}</h2>
         ${current}
-        ${uploadBlock ? (kind === 'build' ? `<p class="hint">${esc(uploadBlock)}</p>` : '') : `<label>${m.label} <span class="hint">do ${GB}, nové nahrání nahradí staré</span><input type="file" name="file" accept="${m.accept}" required></label>
+        ${uploadBlock ? (kind === 'build' ? `<p class="hint">${esc(uploadBlock)}</p>` : '') : `<label>${m.label} <span class="hint">${m.ratio || ''}do ${GB}, nové nahrání nahradí staré</span><input type="file" name="file" accept="${m.accept}" required></label>
         <button class="btn${kind === 'build' ? '' : ' ghost'}" type="submit">${m.button}</button><progress class="up-progress" max="100" value="0" hidden></progress><p class="up-status hint" aria-live="polite"></p>`}
       </form>${rm}`;
 }
