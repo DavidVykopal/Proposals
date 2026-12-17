@@ -17,7 +17,7 @@ from render import PRINT_CSS  # noqa: E402
 PEOPLE = [
     ("Jirka", "CEO", "Rada majitelů", 85, None, (130, 65, 0), (150, 250), "5 % podíl a rozdělení zisku navíc; dnes 16,1 mzda + 69 TM a licence bez DPH"),
     ("Peko", "Art Director, spoluzakladatel", "Vedení produkce", 187, None, (100, 40, 40), (90, 150), "3 % podíl navíc; dnes 187 jeho částka, firma k ní platí DPH"),
-    ("Mirek", "Senior developer, spoluzakladatel (var. B)", "Spoluzakladatel", 110, None, (80, 10, 70), (80, 120), "3 % podíl navíc; 50 za spoluzakladatele + 20 dorovnání; ve var. A CTO 100 + 40 + 50"),
+    ("Mirek", "Senior developer, spoluzakladatel (var. B)", "Spoluzakladatel", 110, None, (80, 10, 70), (80, 120), "3 % podíl navíc; odměna spoluzakladatele včetně dorovnání 20 (před snížením 50 + 20); ve var. A CTO"),
     ("Čoud", "CTO (var. B), mimo board", "Vedení produkce", 82.5, (98.2, 108.0), (100, 40, 0), (110, 180), "bez podílu, podíl z poolu týmu 5 % poměrem k platu; ve var. A zůstává senior (108)"),
     ("David", "CPO: produktový ředitel a sekretář vedení", "Exekutiva", 111, None, (120, 60, 0), (120, 200), "3 % podíl navíc; nejvíc lidí pod sebou"),
     ("DJ", "Operations a finance", "Exekutiva", 80, None, (110, 55, 0), (110, 180), "3 % podíl navíc"),
@@ -41,8 +41,40 @@ VARIANTS = {
     "Doporučení B: Čoud CTO": {"Jirka": (130, 65, 0), "Peko": (100, 40, 40), "Mirek": (80, 10, 70), "Čoud": (100, 40, 0)},
 }
 BUDGET = {"Jirka": 228, "Peko": 265, "Mirek": 265, "Čoud": 108}  # rozpočet po výjezdu (návrh 10. 12.)
-EXEC = 180 + 165 + 157.5  # David, DJ, Kuba max: variabilní = 50 % fixu (16. 12.)
 EXEC_BUDGET = 185 + 165 + 155  # v rozpočtu po výjezdu
+# Potřebný příspěvek (Rozpočet po výjezdu, kap. 1): zisk 1,0 + provozní náklady + podíly a pool, mil. USD při kurzu 22.
+PROVOZ_BUDGET = 32.85   # mil. Kč, hlavní rozpočet po výjezdu, mzdy při 100 % plnění, tým beze změny
+KURZ_BUDGET = 22.0
+SHARES_KC = 5.60        # podíly vedení 4,48 + pool týmu 1,12 mil. Kč při cíli
+TARGET_USD = 2.50       # cílový potřebný příspěvek (David 17. 12.)
+SCALED = {"Jirka", "Peko", "Mirek", "Čoud", "David", "DJ", "Kuba"}  # vedení, spoluzakladatelé a Čoud jako CTO; tým beze změny
+ORIG = {p[0]: p[5] for p in PEOPLE}
+ORIG_VARIANTS = {k: dict(v) for k, v in VARIANTS.items()}
+SCALE_KEYS = ("Doporučení A: Mirek CTO", "Doporučení B: Čoud CTO")
+half = lambda v: round(v * 2) / 2
+
+
+def scaled(rec, k):
+    return tuple(half(v * k) for v in rec)
+
+
+def need_usd(k, variant):
+    v = {n: (scaled(r, k) if not (variant.startswith("Doporučení A") and n == "Čoud") else r) for n, r in ORIG_VARIANTS[variant].items()}
+    exe = sum(sum(scaled(ORIG[n], k)) for n in ("David", "DJ", "Kuba"))
+    block = (sum(sum(r) for r in v.values()) + exe) * 12 / 1000
+    budget = (sum(BUDGET.values()) + EXEC_BUDGET) * 12 / 1000
+    return 1.0 + (PROVOZ_BUDGET - budget + block) / KURZ_BUDGET + SHARES_KC / KURZ_BUDGET
+
+
+K = 1.0
+while max(need_usd(K, v) for v in SCALE_KEYS) > TARGET_USD:
+    K = round(K - 0.001, 3)
+PEOPLE = [p[:5] + ((scaled(p[5], K) if p[0] in SCALED else p[5]),) + p[6:] for p in PEOPLE]
+for key in SCALE_KEYS:
+    VARIANTS[key] = {n: (scaled(r, K) if not (key.startswith("Doporučení A") and n == "Čoud") else r) for n, r in VARIANTS[key].items()}
+REC = {p[0]: p[5] for p in PEOPLE}
+EXEC_ORIG = sum(sum(ORIG[n]) for n in ("David", "DJ", "Kuba"))  # původní návrhy Jirky a Davida počítají s exekutivou 502,5
+EXEC = sum(sum(REC[n]) for n in ("David", "DJ", "Kuba"))
 GOAL_KC = 1000 * 22.4  # cíl zisku 1 mil. USD v tis. Kč ročně (stejně jako odmeny_pdf_2027.py)
 POOL = 0.05            # pool týmu, dělí se poměrem k fixu (tým včetně Čouda)
 SHARE = {"Jirka": 0.05, "Peko": 0.03, "Mirek": 0.03, "David": 0.03, "DJ": 0.03, "Kuba": 0.03}
@@ -112,7 +144,7 @@ def variants():
     out.append(f"<tr><td>Rozpočet po výjezdu</td>" + "".join(f"<td>{f1(BUDGET[k])}</td>" for k in BUDGET)
                + f"<td>{f1(sum(BUDGET.values()) + EXEC_BUDGET)}</td><td>{f1(base, 2)}</td><td>0</td></tr>")
     for k, v in VARIANTS.items():
-        m = sum(mx(r) for r in v.values()) + EXEC
+        m = sum(mx(r) for r in v.values()) + (EXEC if k in SCALE_KEYS else EXEC_ORIG)
         y = m * 12 / 1000
         out.append(f"<tr><td><b>{k}</b></td>" + "".join(f"<td>{f1(mx(v[n]))}</td>" for n in BUDGET)
                    + f"<td>{f1(m)}</td><td>{f1(y, 2)}</td><td>{f1(y - base, 2)}</td></tr>")
@@ -126,22 +158,22 @@ BASE = (sum(BUDGET.values()) + EXEC_BUDGET) * 12 / 1000
 CA, CB = cost("Doporučení A: Mirek CTO"), cost("Doporučení B: Čoud CTO")
 
 SECTIONS = [
-    ("Shrnutí", """<ul>
-<li><b>Board má variabilní 50 % fixu:</b> CEO 130 + 65 (max 195), David 120 + 60, DJ 110 + 55, Kuba 105 + 52,5. Jirka má nejvíc a k tomu podíl 5 % a rozdělení zisku.</li>
-<li><b>Vedení produkce má jednu cenu role, 100 + 40:</b> CTO, Art Director i produktový ředitel. David drží produktového ředitele v rámci své role ve vedení.</li>
-<li><b>Peko:</b> Art Director 100 + 40 a 40 za spoluzakladatele, max 180, jistých 140. Dnes 187 a firma k tomu platí DPH.</li>
-<li><b>Mirek si vybere:</b> A, CTO 100 + 40 a 50 za spoluzakladatele (max 190), nebo B, senior developer 80 + 10, 50 za spoluzakladatele a 20 dorovnání (max 160). Jistých 150 v obou.</li>
-<li><b>Čoud jako CTO (varianta B):</b> 100 + 40, bez vlastního podílu, podíl z poolu týmu 5 % poměrem k platu.</li>
-<li><b>Nikdo pod boardem nemá za roli víc než nejnižší maximum exekutivy</b> (Kuba 157,5).</li>
-<li><b>Podíl na výsledku je v kaskádě zeleně:</b> při splnění cíle 1 mil. USD Jirka 5 % (cca """ + f1(0.05 * GOAL_KC / 12) + """ měsíčně), board a spoluzakladatelé 3 % (cca """ + f1(0.03 * GOAL_KC / 12) + """), tým z poolu 5 % poměrem k fixu. Vyplácí se jednou ročně po uzávěrce, pod polovinou cíle nic.</li>
-<li><b>Náklad bez podílů:</b> A """ + f1(CA, 2) + """ a B """ + f1(CB, 2) + """ mil. Kč ročně za board, spoluzakladatele a Čouda, o """ + f1(BASE - max(CA, CB), 1) + """ míň než rozpočet po výjezdu.</li>
-</ul>"""),
+    ("Shrnutí", "<ul>" + "".join(f"<li>{t}</li>" for t in [
+        f"<b>Kaskáda je poměrově snížená na {f1(K * 100)} % původního návrhu</b> u boardu, spoluzakladatelů a Čouda jako CTO, aby potřebný příspěvek vyšel nejvýš {f1(TARGET_USD, 2)} mil. USD (A {f1(need_usd(K, SCALE_KEYS[0]), 2)}, B {f1(need_usd(K, SCALE_KEYS[1]), 2)}; s hlavním rozpočtem po výjezdu bylo 2,74). Tým zůstává podle modelu studia, podíly beze změny.",
+        f"<b>Board, variabilní 50 % fixu:</b> CEO {f1(REC['Jirka'][0])} + {f1(REC['Jirka'][1])} (max {f1(mx(REC['Jirka']))}), David {f1(REC['David'][0])} + {f1(REC['David'][1])}, DJ {f1(REC['DJ'][0])} + {f1(REC['DJ'][1])}, Kuba {f1(REC['Kuba'][0])} + {f1(REC['Kuba'][1])}. Jirka má nejvíc a k tomu podíl 5 % a rozdělení zisku.",
+        f"<b>Vedení produkce má jednu cenu role, {f1(REC['Čoud'][0])} + {f1(REC['Čoud'][1])}:</b> CTO, Art Director i produktový ředitel.",
+        f"<b>Peko:</b> Art Director {f1(REC['Peko'][0])} + {f1(REC['Peko'][1])} a {f1(REC['Peko'][2])} za spoluzakladatele, max {f1(mx(REC['Peko']))}, jistých {f1(REC['Peko'][0] + REC['Peko'][2])}. Dnes 187 a firma k tomu platí DPH.",
+        (lambda a, b: f"<b>Mirek si vybere:</b> A, CTO {f1(a[0])} + {f1(a[1])} a {f1(a[2])} za spoluzakladatele (max {f1(mx(a))}, jistých {f1(a[0] + a[2])}), nebo B, senior developer {f1(b[0])} + {f1(b[1])} a {f1(b[2])} za spoluzakladatele včetně dorovnání (max {f1(mx(b))}, jistých {f1(b[0] + b[2])}).")(VARIANTS[SCALE_KEYS[0]]['Mirek'], REC['Mirek']),
+        f"<b>Čoud jako CTO (varianta B):</b> {f1(REC['Čoud'][0])} + {f1(REC['Čoud'][1])}, bez vlastního podílu, podíl z poolu týmu 5 % poměrem k platu.",
+        f"<b>Nikdo pod boardem nemá za roli víc než nejnižší maximum exekutivy</b> (Kuba {f1(mx(REC['Kuba']))}).",
+        f"<b>Podíl na výsledku je v kaskádě zeleně:</b> při splnění cíle 1 mil. USD Jirka 5 % (cca {f1(0.05 * GOAL_KC / 12)} měsíčně), board a spoluzakladatelé 3 % (cca {f1(0.03 * GOAL_KC / 12)}), tým z poolu 5 % poměrem k fixu. Vyplácí se jednou ročně po uzávěrce, pod polovinou cíle nic.",
+        f"<b>Náklad bez podílů:</b> A {f1(CA, 2)} a B {f1(CB, 2)} mil. Kč ročně za board, spoluzakladatele a Čouda, o {f1(BASE - max(CA, CB), 2)} míň než rozpočet po výjezdu (16,45). Provozní náklady firmy cca {f1(PROVOZ_BUDGET - BASE + max(CA, CB), 2)} mil. Kč místo 32,85.",
+    ]) + "</ul>"),
     ("Kaskáda při 100 % plnění", chart() + '<p class="small">Tis. Kč měsíčně. Sloupec = doporučení včetně podílu na výsledku při splnění cíle (přepočteno na měsíc), šedé pásmo = orientační trh pro roli v Brně, červená čárka = dnešní odměna.</p>'),
     ("Varianty pro vedení a spoluzakladatele", variants() + """<ul>
 <li><b>Jirka:</b> CEO 130 + 65 (pravidlo 50 % fixu), Peko 120 + 50, Mirek 110 + 50, Čoud zůstává senior podle modelu (108).</li>
 <li><b>David:</b> Peko 100 + 50 + 40, Mirek CTO 110 + 50 + 30.</li>
-<li><b>Doporučení A:</b> Peko 100 + 40 + 40, Mirek CTO 100 + 40 + 50, Čoud senior podle modelu.</li>
-<li><b>Doporučení B:</b> Peko 100 + 40 + 40, Mirek senior developer 80 + 10 + 50 + 20, Čoud CTO 100 + 40.</li>
+<li><b>Doporučení A a B:</b> původní doporučení (Peko 100 + 40 + 40, Mirek CTO 100 + 40 + 50 nebo senior 80 + 10 + 50 + 20, Čoud CTO 100 + 40) poměrově snížené na """ + f1(K * 100) + """ %. Čoud ve variantě A zůstává senior podle modelu týmu (108).</li>
 </ul>"""),
     ("Celá firma po lidech", table()),
     ("Jak čtu trh", """<ul>
@@ -161,7 +193,7 @@ CSS = PRINT_CSS + """
 body = "".join(f'<section><h2><span class="no">{i}</span>{t}</h2>{b}</section>' for i, (t, b) in enumerate(SECTIONS, 1))
 out = HERE / "kaskada-odmen-2027.html"
 out.write_text(f'<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><title>Kaskáda odměn 2027</title><style>{CSS}</style></head>'
-               f'<body><div class="page"><header><h1>Kaskáda odměn 2027</h1><div class="meta">návrh k jednání, stav 16. 12. 2026 · NOXGAMES · důvěrné</div>'
+               f'<body><div class="page"><header><h1>Kaskáda odměn 2027</h1><div class="meta">návrh k jednání, stav 17. 12. 2026 · NOXGAMES · důvěrné</div>'
                f'<div class="origin"><p>Dnes, model studia, návrhy a doporučení pro všechny ve firmě. Tis. Kč měsíčně, max při 100 % plnění, podíl na výsledku při splnění cíle zvlášť (zeleně).</p></div></header>'
                f'{body}<footer>Důvěrné, jen pro vedení · Zdroj: kaskada_odmen_2027.py</footer></div></body></html>')
 pdf = HERE / "kaskada-odmen-2027.pdf"
