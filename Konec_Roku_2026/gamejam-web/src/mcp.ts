@@ -1,7 +1,7 @@
 import { CONTENT } from './content.generated.ts';
 import {
-  apkFileUrl, createProject, createUploadToken, gallery, getPhase, joinTeam, leaveProject, LIMITS, membersOf, PHASES, playUrl, projectsOf, THEMES, themeLabel, updateSubmission, videoFileUrl,
-  type Project,
+  createProject, createUploadToken, gallery, getPhase, hasPlayable, joinTeam, leaveProject, LIMITS, mediaUrl, membersOf, PHASES, playUrl, projectsOf, RATING_CATS, THEMES, themeLabel,
+  updateSubmission, type MediaKind, type Project, type UploadKind,
 } from './store.ts';
 import { json, sha256, type Env, type User } from './util.ts';
 
@@ -17,16 +17,34 @@ type Args = Record<string, unknown>;
 interface Tool { name: string; description: string; inputSchema: object; run: (env: Env, user: User, a: Args) => Promise<unknown> }
 
 const str = (description: string) => ({ type: 'string', description });
+const UPLOAD_HOURS = 3;
+
+const UPLOADS: { kind: Exclude<UploadKind, 'cover'>; what: string; file: string; small: (url: string) => string }[] = [
+  { kind: 'build', what: 'web build, ZIP obsahu složky <hra>/.nox/web z `nox build web` (hraje se v prohlížeči)', file: '/tmp/build.zip', small: (u) => `cd <hra>/.nox/web && zip -qr /tmp/build.zip . && curl -sS -X PUT --data-binary @/tmp/build.zip "${u}"` },
+  { kind: 'desktop', what: 'desktop build (Windows nebo Mac) jako ZIP ke stažení', file: 'hra-desktop.zip', small: (u) => `curl -sS -X PUT --data-binary @hra-desktop.zip "${u}"` },
+  { kind: 'apk', what: 'Android APK', file: 'hra.apk', small: (u) => `curl -sS -X PUT --data-binary @hra.apk "${u}"` },
+  { kind: 'video', what: 'video hry, MP4, WebM nebo MOV', file: 'video.mp4', small: (u) => `curl -sS -X PUT --data-binary @video.mp4 "${u}?name=video.mp4"` },
+  { kind: 'deck', what: 'prezentace, PDF, PPTX nebo Keynote (u PPTX a Keynote pošli ?name=soubor.pptx)', file: 'pitch.pdf', small: (u) => `curl -sS -X PUT --data-binary @pitch.pdf "${u}?name=pitch.pdf"` },
+];
+
+/** Bash for files over the single-request limit: start, numbered parts of exactly part_size bytes (the last may be shorter), complete. */
+const large = (url: string, file: string) => [
+  `F=${file}; U="${url}"; S=$(stat -f%z "$F" 2>/dev/null || stat -c%s "$F")`,
+  `curl -sS -X POST "$U/start?name=$(basename "$F")&size=$S"`,
+  `split -b ${LIMITS.partMB}m "$F" /tmp/gj_part_ && i=1; for p in /tmp/gj_part_*; do curl -sS -X PUT --data-binary @"$p" "$U/part/$i" || break; i=$((i+1)); done; rm -f /tmp/gj_part_*`,
+  `curl -sS -X POST "$U/complete"`,
+].join('\n');
 
 async function projectView(env: Env, p: Project | null) {
   if (!p) return { project: null, hint: 'Nejsi v žádném projektu. Založ ho (create_project) nebo se přidej do týmu (join_team).' };
   const members = await membersOf(env, p.id);
-  const missing = [!p.onepager && 'jednostránka (onepager)', !p.build_version && !p.apk_key && !p.apk_url && 'hratelná verze: web build (get_build_upload_url) nebo APK (get_apk_upload_url)', !p.video_key && !p.video_url && 'video, doporučené (get_video_upload_url)', !p.cover_key && 'obrázek do galerie (get_cover_upload_url)'].filter(Boolean);
+  const missing = [!p.onepager && 'jednostránka (onepager)', !hasPlayable(p) && 'hratelná verze: web build (get_build_upload_url), desktop ZIP (get_desktop_upload_url), APK (get_apk_upload_url) nebo odkaz build_url', !p.video_key && !p.video_url && 'video, doporučené (get_video_upload_url nebo video_url)', !p.deck_key && !p.deck_url && 'prezentace, volitelné (get_deck_upload_url nebo deck_url)', !p.cover_key && 'obrázek do galerie (get_cover_upload_url)'].filter(Boolean);
+  const file = (k: MediaKind) => (p[`${k}_key`] ? { url: mediaUrl(env, p[`${k}_key`]), bytes: p[`${k}_bytes`] } : null);
   return {
     project: {
       id: p.id, title: p.title, theme: p.theme, theme_label: themeLabel(p.theme), team_code: p.team_code, members: members.map((m) => m.name),
-      onepager: p.onepager, apk_url: p.apk_url, video_url: p.video_url,
-      apk_file: p.apk_key ? { url: apkFileUrl(env, p), bytes: p.apk_bytes } : null, video_file: p.video_key ? { url: videoFileUrl(env, p), bytes: p.video_bytes } : null,
+      onepager: p.onepager, build_url: p.build_url, apk_url: p.apk_url, video_url: p.video_url, deck_url: p.deck_url,
+      apk_file: file('apk'), video_file: file('video'), desktop_file: file('desktop'), deck_file: file('deck'),
       build: p.build_version ? { play_url: playUrl(env, p), files: p.build_files, bytes: p.build_bytes, uploaded_at: p.build_at } : null,
       has_cover: !!p.cover_key, web_url: `${env.PUBLIC_URL}/projekt?project=${p.id}`,
     },
@@ -59,6 +77,8 @@ const TOOLS: Tool[] = [
         teams: `jednotlivci nebo týmy do ${LIMITS.teamSize} lidí`,
         prize: '1. až 3. místo 10, 5 a 3 tis. Kč (tým dělí rovným dílem); kategorie Best Concept, Best Gameplay, Best Execution; cena Jirky (CEO): lahev slivovice; nejlepší hry slot v CPI pipeline v lednu',
         voting: 'pá 18. 12. na vánočním večírku, každý rozdá 3, 2 a 1 bod třem různým hrám, ne vlastní',
+        rating: `navíc hodnocení 1 až 10 v deseti kategoriích (${RATING_CATS.map((c) => c.label).join(', ')}), součet 10 až 100, žebříček všech her bez odměn`,
+        uploads: `soubory do ${LIMITS.uploadMB / 1024} GB (web build, desktop build, APK, video, prezentace); nad ${LIMITS.directMB} MB po částech, návod vrátí get_*_upload_url`,
         web: env.PUBLIC_URL, rules_tool: 'jam_rules', docs_tool: 'engine_docs',
       };
     },
@@ -126,29 +146,29 @@ const TOOLS: Tool[] = [
   },
   {
     name: 'update_submission',
-    description: `Upraví odevzdání: název, téma, jednostránku (Markdown do ${LIMITS.onepager} znaků: co to je, pro koho, jak se hraje, proč v 2027, na co ze strategie navazuje), odkaz na APK nebo video. Posílej jen pole, která měníš.`,
+    description: `Upraví odevzdání: název, téma, jednostránku (Markdown do ${LIMITS.onepager} znaků: co to je, pro koho, jak se hraje, proč v 2027, na co ze strategie navazuje), odkazy na hostovanou hratelnou verzi, APK, video nebo prezentaci. Posílej jen pole, která měníš.`,
     inputSchema: {
       type: 'object',
-      properties: { project_id, title: str('Název hry.'), theme: { type: 'string', enum: THEMES.map((t) => t.id) }, onepager: str('Jednostránka v Markdownu.'), apk_url: str('Odkaz na APK (https).'), video_url: str('Odkaz na video (https).') },
+      properties: { project_id, title: str('Název hry.'), theme: { type: 'string', enum: THEMES.map((t) => t.id) }, onepager: str('Jednostránka v Markdownu.'), build_url: str('Odkaz na hratelnou verzi hostovanou jinde, třeba streamovaná session nebo itch.io (https).'), apk_url: str('Odkaz na APK (https).'), video_url: str('Odkaz na video (https).'), deck_url: str('Odkaz na prezentaci, třeba Google Slides (https).') },
     },
     run: async (env, user, a) => {
       const r = await updateSubmission(env, user, a, String(a.project_id || ''));
       return typeof r === 'string' ? { error: r } : projectView(env, r);
     },
   },
-  {
-    name: 'get_build_upload_url',
-    description: 'Vrátí jednorázovou adresu (platí 30 min) pro nahrání web buildu: ZIP obsahu složky <hra>/.nox/web z `nox build web`. Nahraj přes curl -X PUT --data-binary @build.zip "<url>". Platí poslední nahraná verze.',
+  ...UPLOADS.map((u): Tool => ({
+    name: `get_${u.kind}_upload_url`,
+    description: `Vrátí adresu (platí ${UPLOAD_HOURS} h) pro nahrání: ${u.what}, do ${LIMITS.uploadMB / 1024} GB. Do ${LIMITS.directMB} MB stačí jeden curl PUT, větší soubor po částech podle návodu v odpovědi (large). Nové nahrání nahradí staré.`,
     inputSchema: { type: 'object', properties: { project_id } },
     run: async (env, user, a) => {
-      const r = await createUploadToken(env, user, 'build', String(a.project_id || ''));
+      const r = await createUploadToken(env, user, u.kind, String(a.project_id || ''));
       if (typeof r === 'string') return { error: r };
-      return { ...r, how: `cd <hra>/.nox/web && zip -qr /tmp/build.zip . && curl -sS -X PUT --data-binary @/tmp/build.zip "${r.url}"`, limit_mb: LIMITS.buildZipMB };
+      return { ...r, limit_mb: LIMITS.uploadMB, small: u.small(r.url), large: large(r.url, u.file) };
     },
-  },
+  })),
   {
     name: 'get_cover_upload_url',
-    description: 'Vrátí jednorázovou adresu (30 min) pro obrázek do galerie (PNG, JPG, WebP, GIF do 4 MB, ideálně 16:9). Nahraj: curl -X PUT -H "content-type: image/png" --data-binary @cover.png "<url>".',
+    description: 'Vrátí jednorázovou adresu pro obrázek do galerie (PNG, JPG, WebP, GIF do 4 MB, ideálně 16:9). Nahraj: curl -X PUT -H "content-type: image/png" --data-binary @cover.png "<url>".',
     inputSchema: { type: 'object', properties: { project_id } },
     run: async (env, user, a) => {
       const r = await createUploadToken(env, user, 'cover', String(a.project_id || ''));
@@ -156,28 +176,10 @@ const TOOLS: Tool[] = [
     },
   },
   {
-    name: 'get_apk_upload_url',
-    description: `Vrátí jednorázovou adresu (30 min) pro nahrání Android APK (do ${LIMITS.apkMB} MB). Nahraj: curl -X PUT --data-binary @hra.apk "<url>". Nové APK nahradí staré.`,
-    inputSchema: { type: 'object', properties: { project_id } },
-    run: async (env, user, a) => {
-      const r = await createUploadToken(env, user, 'apk', String(a.project_id || ''));
-      return typeof r === 'string' ? { error: r } : { ...r, how: `curl -sS -X PUT --data-binary @hra.apk "${r.url}"`, limit_mb: LIMITS.apkMB };
-    },
-  },
-  {
-    name: 'get_video_upload_url',
-    description: `Vrátí jednorázovou adresu (30 min) pro nahrání videa hry: MP4, WebM nebo MOV do ${LIMITS.videoMB} MB (stačí 720p). Nahraj: curl -X PUT --data-binary @video.mp4 "<url>". Nové video nahradí staré.`,
-    inputSchema: { type: 'object', properties: { project_id } },
-    run: async (env, user, a) => {
-      const r = await createUploadToken(env, user, 'video', String(a.project_id || ''));
-      return typeof r === 'string' ? { error: r } : { ...r, how: `curl -sS -X PUT --data-binary @video.mp4 "${r.url}"`, limit_mb: LIMITS.videoMB };
-    },
-  },
-  {
     name: 'list_projects',
     description: 'Seznam všech projektů na jamu (název, téma, tým, jestli má build).',
     inputSchema: { type: 'object', properties: {} },
-    run: async (env) => (await gallery(env)).map((p) => ({ title: p.title, theme: themeLabel(p.theme), members: p.members, has_build: !!p.build_version, has_apk: !!(p.apk_key || p.apk_url), has_video: !!(p.video_key || p.video_url), play_url: playUrl(env, p) || null })),
+    run: async (env) => (await gallery(env)).map((p) => ({ title: p.title, theme: themeLabel(p.theme), members: p.members, has_build: !!p.build_version, has_apk: !!(p.apk_key || p.apk_url), has_desktop: !!p.desktop_key, has_video: !!(p.video_key || p.video_url), has_deck: !!(p.deck_key || p.deck_url), play_url: playUrl(env, p) || p.build_url || null })),
   },
 ];
 
@@ -219,7 +221,7 @@ async function dispatch(env: Env, user: User, m: Rpc): Promise<object | null> {
         protocolVersion: String(m.params?.protocolVersion || '2025-06-18'),
         capabilities: { tools: {} },
         serverInfo: { name: 'nox-gamejam', version: '1.0.0' },
-        instructions: 'MCP webu GameJamu NOXGAMES 2026. Začni jam_info, pak my_project. Při více projektech zadej při úpravách a nahrávání project_id. Hra musí běžet v NoxEngine (dokumentace: engine_docs). Odevzdání: update_submission + get_build_upload_url (web) nebo get_apk_upload_url (APK), k tomu get_video_upload_url a get_cover_upload_url.',
+        instructions: 'MCP webu GameJamu NOXGAMES 2026. Začni jam_info, pak my_project. Při více projektech zadej při úpravách a nahrávání project_id. Hra musí běžet v NoxEngine (dokumentace: engine_docs). Odevzdání: update_submission + get_build_upload_url (web), get_desktop_upload_url (desktop ZIP) nebo get_apk_upload_url (APK), případně odkaz build_url; k tomu get_video_upload_url, get_deck_upload_url (prezentace) a get_cover_upload_url. Soubory do 1 GB, nad 95 MB po částech podle pole large.',
       });
     case 'ping':
       return ok({});

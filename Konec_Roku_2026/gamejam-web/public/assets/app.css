@@ -389,3 +389,35 @@ pre { position: relative; }
 
 .project-list { display:flex; flex-wrap:wrap; gap:.625rem; margin:1rem 0 1.5rem; }
 .project-list .btn { max-width:100%; min-height:44px; overflow-wrap:anywhere; white-space:normal; }
+
+/* links block in the submission form */
+.form h3.sub { margin: 12px 0 0; font-size: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+/* rating: 10 categories x 1-10 */
+.rating { margin: 40px 0 0; padding-top: 28px; border-top: 1px solid var(--line-2); }
+.rating h2 { margin: 0 0 6px; font-size: 24px; }
+.rate-form { display: grid; gap: 0; margin-top: 16px; }
+.rate-row { border: 0; margin: 0; padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(200px, 1fr) auto; gap: 10px 24px; align-items: center; }
+.rate-row legend { float: left; padding: 0; display: grid; gap: 2px; }
+.rate-row legend b { font-size: 17px; }
+.rate-scale { display: flex; flex-wrap: wrap; gap: 6px; }
+.rate-scale .pt span:first-of-type { width: 44px; height: 44px; font-size: 16px; }
+.rate-row.picked legend b { color: var(--amber); }
+.rate-sum { margin: 0; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .rate-row { grid-template-columns: 1fr; }
+  .rate-scale { display: grid; grid-template-columns: repeat(5, 44px); }
+}
+.rate-overview { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line-2); }
+.rate-overview h2 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.rate-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 0 32px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.rate-list a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.rating-board table { min-width: 1100px; }
+.rating-board th, .rating-board td { padding-right: 14px; }
+.rating-board th[scope=row] { display: grid; white-space: normal; color: var(--ink); border-bottom: 1px solid var(--line); min-width: 180px; }
+.rating-board th[scope=row] a { color: var(--ink); font-weight: 700; }
+.rating-board .num { text-align: right; }
+.rating-board thead th.num { white-space: normal; vertical-align: bottom; font-size: 13px; max-width: 96px; }
+.rating-board .total b { font: 800 18px var(--head); color: var(--amber); }
+.rate-list .tag, h2 .tag { position: static; }
+.game-vote.top { display: flex; flex-wrap: wrap; gap: 10px; }

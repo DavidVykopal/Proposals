@@ -44,19 +44,86 @@
     f.addEventListener('submit', function (e) { if (!window.confirm(f.getAttribute('data-confirm'))) e.preventDefault(); });
   });
 
+  var fmtMB = function (b) { return (b / 1048576).toFixed(b < 10485760 ? 1 : 0).replace('.', ',') + ' MB'; };
+  var backTo = function (f, kind, msg) {
+    var u = new URL(location.href);
+    u.searchParams.delete('ok'); u.searchParams.delete('err');
+    u.searchParams.set(kind, msg);
+    location.href = u.pathname + u.search;
+  };
+
+  // Files go up in fixed-size parts (R2 multipart), so 1 GB fits under the per-request limit.
+  var chunked = function (f, file, bar, status, b) {
+    var kind = f.dataset.kind, project = f.dataset.project;
+    var fail = function (msg) {
+      status.textContent = msg;
+      bar.hidden = true;
+      if (b) { b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = 'Zkusit znovu'; }
+    };
+    var body = new FormData();
+    body.append('kind', kind); body.append('name', file.name); body.append('size', String(file.size));
+    status.textContent = 'Připravuji nahrání…';
+    fetch('/projekt/nahrat?project=' + encodeURIComponent(project), { method: 'POST', body: body, credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (start) {
+        if (start.error) return fail(start.error);
+        var size = start.part_size, total = start.parts, next = 1, done = 0, sent = {}, failed = false, active = 0;
+        var show = function () {
+          var bytes = 0; Object.keys(sent).forEach(function (k) { bytes += sent[k]; });
+          var pct = Math.min(100, Math.round(bytes / file.size * 100));
+          bar.value = pct;
+          status.textContent = 'Nahráno ' + pct + ' % (' + fmtMB(bytes) + ' z ' + fmtMB(file.size) + ')';
+        };
+        var put = function (n, tries) {
+          active++;
+          var blob = file.slice((n - 1) * size, Math.min(file.size, n * size));
+          var xhr = new XMLHttpRequest();
+          xhr.open('PUT', start.path + '/part/' + n);
+          xhr.upload.onprogress = function (ev) { sent[n] = ev.loaded; show(); };
+          var retry = function (msg) {
+            active--;
+            if (tries < 3) { setTimeout(function () { put(n, tries + 1); }, 1500 * (tries + 1)); return; }
+            failed = true; fail(msg || 'Nahrání se nepovedlo (spojení). Zkus to znovu.');
+          };
+          xhr.onload = function () {
+            if (xhr.status !== 200) {
+              var err = ''; try { err = JSON.parse(xhr.responseText).error; } catch (x) {}
+              return xhr.status >= 500 ? retry(err) : (active--, failed = true, fail(err || 'Nahrání se nepovedlo.'));
+            }
+            active--; done++; sent[n] = blob.size; show();
+            if (done === total) return finish();
+            pump();
+          };
+          xhr.onerror = function () { sent[n] = 0; retry(); };
+          xhr.send(blob);
+        };
+        var pump = function () { while (!failed && active < 3 && next <= total) put(next++, 0); };
+        var finish = function () {
+          status.textContent = kind === 'build' ? 'Nahráno, rozbaluji a ukládám build… (u velkého buildu to může trvat minutu)' : 'Nahráno, ukládám…';
+          fetch(start.path + '/complete', { method: 'POST' })
+            .then(function (r) { return r.json(); })
+            .then(function (r) { if (r.error) return fail(r.error); backTo(f, 'ok', r.message || 'Nahráno.'); }, function () { fail('Dokončení se nepovedlo (spojení). Zkus to znovu.'); });
+        };
+        bar.hidden = false; show(); pump();
+      }, function () { fail('Nahrání se nepovedlo (spojení). Zkus to znovu.'); });
+  };
+
   document.querySelectorAll('form.upload').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       var b = f.querySelector('button[type=submit]');
       var bar = f.querySelector('.up-progress');
       var status = f.querySelector('.up-status');
+      var input = f.querySelector('input[type=file]');
+      var file = input && input.files && input.files[0];
       if (b) { b.setAttribute('aria-busy', 'true'); b.disabled = true; b.textContent = 'Nahrávám…'; }
       if (!window.XMLHttpRequest || !window.FormData || !bar) return;
       e.preventDefault();
-      var text = document.querySelector('form[action="/projekt/upravit"]');
+      var text = document.querySelector('form[action^="/projekt/upravit"]');
       var pre = text && text.dataset.dirty === '1' ? fetch(text.action, { method: 'POST', body: new FormData(text), credentials: 'same-origin' }).then(function () { text.dataset.dirty = '0'; }) : Promise.resolve();
       if (text && text.dataset.dirty === '1') status.textContent = 'Nejdřív ukládám rozepsané odevzdání…';
       pre.then(function () { send(); }, function () { send(); });
       function send() {
+      if (f.dataset.kind && file && window.fetch && file.slice) return chunked(f, file, bar, status, b);
       var xhr = new XMLHttpRequest();
       xhr.open('POST', f.action);
       bar.hidden = false;
@@ -64,7 +131,7 @@
         if (!ev.lengthComputable) return;
         var pct = Math.round(ev.loaded / ev.total * 100);
         bar.value = pct;
-        status.textContent = pct < 100 ? 'Nahráno ' + pct + ' %' : 'Rozbaluji a ukládám build…';
+        status.textContent = pct < 100 ? 'Nahráno ' + pct + ' %' : 'Ukládám…';
       };
       xhr.onload = function () { location.href = xhr.responseURL || '/projekt'; };
       xhr.onerror = function () {
@@ -76,7 +143,7 @@
     });
   });
 
-  var textForm = document.querySelector('form[action="/projekt/upravit"]');
+  var textForm = document.querySelector('form[action^="/projekt/upravit"]');
   if (textForm) {
     textForm.addEventListener('input', function () { textForm.dataset.dirty = '1'; });
     textForm.addEventListener('submit', function () { textForm.dataset.dirty = '0'; });
@@ -185,5 +252,17 @@
     });
     vote.addEventListener('submit', function () { try { sessionStorage.removeItem(KEY); } catch (err) {} });
     update();
+  }
+  var rate = document.querySelector('form.rate-form');
+  if (rate) {
+    var rsum = rate.querySelector('.rate-sum');
+    var rows = rate.querySelectorAll('.rate-row');
+    var recalc = function () {
+      var total = 0, n = 0;
+      rows.forEach(function (row) { var c = row.querySelector('input:checked'); if (c) { total += Number(c.value); n++; } row.classList.toggle('picked', !!c); });
+      rsum.textContent = n === rows.length ? 'Skóre ' + total + ' ze 100' : 'Ohodnoceno ' + n + ' z ' + rows.length + ' kategorií' + (n ? ', zatím ' + total + ' bodů' : '');
+    };
+    rate.addEventListener('change', recalc);
+    recalc();
   }
 })();

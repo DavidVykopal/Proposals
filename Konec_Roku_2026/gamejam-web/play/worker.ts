@@ -1,11 +1,11 @@
-// Public, separate origin for participants' web builds, gallery covers, videos and APKs (keeps uploaded code away from the jam site's cookies).
+// Public, separate origin for participants' web builds, gallery covers, videos, APKs, desktop builds and decks (keeps uploaded code away from the jam site's cookies).
 interface Env { BUCKET: R2Bucket }
 
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     if (req.method !== 'GET' && req.method !== 'HEAD') return new Response(null, { status: 405, headers: { allow: 'GET, HEAD' } });
     let key = decodeURIComponent(new URL(req.url).pathname.slice(1));
-    if (!/^(builds\/[a-z0-9]{10}\/[a-z0-9]+\/|covers\/[a-z0-9]{10}\/|videos\/[a-z0-9]{10}\/[a-z0-9]+\.(mp4|webm|mov)$|apks\/[a-z0-9]{10}\/[a-z0-9]+\.apk$)/.test(key) || key.includes('..')) return new Response('Not found', { status: 404 });
+    if (!/^(builds\/[a-z0-9]{10}\/[a-z0-9]+\/|covers\/[a-z0-9]{10}\/|videos\/[a-z0-9]{10}\/[a-z0-9]+\.(mp4|webm|mov|m4v)$|apks\/[a-z0-9]{10}\/[a-z0-9]+\.apk$|desktops\/[a-z0-9]{10}\/[a-z0-9]+\.zip$|decks\/[a-z0-9]{10}\/[a-z0-9]+\.(pdf|pptx|key|zip)$)/.test(key) || key.includes('..')) return new Response('Not found', { status: 404 });
     if (key.endsWith('/')) key += 'index.html';
     // Safari plays video only with byte ranges (206)
     const ranged = req.headers.has('range');

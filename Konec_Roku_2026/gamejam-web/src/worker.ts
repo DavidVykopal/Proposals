@@ -2,9 +2,9 @@ import { CONTENT } from './content.generated.ts';
 import { handleMcp } from './mcp.ts';
 import { renderMarkdown } from './md.ts';
 import {
-  apkFileUrl, castVotes, CATEGORIES, categoryResults, consumeUploadToken, coverUrl, createProject, editBlock, gallery, getJirkaPrize, getPhase, joinTeam, leaveProject, LIMITS,
-  membersOf, myCategoryVotes, myVotes, PHASES, playUrl, projectById, projectsOf, projectOf, removeMedia, results, setJirkaPrize, setPhase, storeBuild, storeCover, storeMedia, THEMES,
-  themeLabel, updateSubmission, videoFileUrl, type Category, type MediaKind, type Phase, type Project, type UploadKind,
+  castVotes, CATEGORIES, categoryResults, completeMultipart, consumeUploadToken, coverUrl, createProject, createUploadToken, editBlock, gallery, getJirkaPrize, getPhase, hasPlayable, joinTeam,
+  leaveProject, LIMITS, mediaUrl, membersOf, myCategoryVotes, myRatings, myVotes, PHASES, playUrl, projectById, projectsOf, projectOf, RATING_CATS, ratingBoard, rateGame, removeMedia, results,
+  setJirkaPrize, setPhase, startMultipart, storeBuild, storeCover, storeMedia, THEMES, themeLabel, updateSubmission, uploadPart, type Category, type MediaKind, type Phase, type Project, type UploadKind,
 } from './store.ts';
 import {
   cleanText, cookie, esc, hashPassword, json, pragueTime, randomId, readCookie, redirect, same, secretToken, sha256, verifyPassword, type Env, type User,
@@ -32,8 +32,8 @@ export default {
 async function route(req: Request, env: Env, url: URL): Promise<Response> {
   const path = url.pathname.replace(/\/+$/, '') || '/';
   if (path === '/mcp') return handleMcp(req, env);
-  const up = /^\/upload\/(build|cover|video|apk)\/([\w-]+)$/.exec(path);
-  if (up) return upload(req, env, up[1] as UploadKind, up[2]);
+  const up = /^\/upload\/(build|cover|video|apk|deck|desktop)\/([\w-]+)(?:\/(start|complete|part\/(\d+)))?$/.exec(path);
+  if (up) return upload(req, env, url, up[1] as UploadKind, up[2], up[3], up[4] ? Number(up[4]) : 0);
   if (path === '/health') return json({ ok: true });
   if (req.method === 'POST' && !sameOrigin(req, env)) return new Response('Cizí původ formuláře.', { status: 403 });
 
@@ -59,10 +59,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     case '/projekt/odejit': return post ? doLeave(c) : redirect('/projekt');
     case '/projekt/build': return post ? doBuild(c) : redirect('/projekt');
     case '/projekt/obrazek': return post ? doCover(c) : redirect('/projekt');
-    case '/projekt/video': return post ? doMedia(c, 'video') : redirect('/projekt');
-    case '/projekt/apk': return post ? doMedia(c, 'apk') : redirect('/projekt');
-    case '/projekt/video/smazat': return post ? doRemoveMedia(c, 'video') : redirect('/projekt');
-    case '/projekt/apk/smazat': return post ? doRemoveMedia(c, 'apk') : redirect('/projekt');
+    case '/projekt/nahrat': return post ? doStartUpload(c) : redirect('/projekt');
     case '/profil': { const t = takeSecret(c); return t ? clearSecret(await profilePage(c, t)) : profilePage(c); }
     case '/profil/token': return post ? newToken(c) : redirect('/profil');
     case '/profil/token/smazat': return post ? deleteToken(c) : redirect('/profil');
@@ -74,8 +71,12 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     case '/admin/heslo': return c.user.is_admin && post ? resetPassword(c) : notFound(c);
     case '/admin/cena-jirky': return c.user.is_admin && post ? doJirka(c) : notFound(c);
   }
+  const media = /^\/projekt\/(video|apk|deck|desktop)(\/smazat)?$/.exec(path);
+  if (media) return !post ? redirect('/projekt') : media[2] ? doRemoveMedia(c, media[1] as MediaKind) : doMedia(c, media[1] as MediaKind);
   const game = /^\/hry\/([a-z0-9]{10})$/.exec(path);
   if (game) return gamePage(c, game[1]);
+  const rate = /^\/hry\/([a-z0-9]{10})\/hodnotit$/.exec(path);
+  if (rate) return post ? doRate(c, rate[1]) : redirect(`/hry/${rate[1]}`);
   return notFound(c);
 }
 
@@ -175,7 +176,7 @@ function page(c: Ctx, title: string, body: string, opts: { status?: number; wide
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=10"></head>
+<link rel="stylesheet" href="/assets/app.css?v=11"></head>
 <body><a class="skip" href="#main">Přeskočit na obsah</a>
 <header class="top"><div class="bar">
 <a class="brand" href="/" aria-label="GameJam 2026, úvod"><img src="/assets/noxgames-logo.png" alt="NOXGAMES" width="120" height="24"><span>GameJam 2026</span></a>
@@ -184,7 +185,7 @@ function page(c: Ctx, title: string, body: string, opts: { status?: number; wide
 </div></header>
 <main id="main" class="${opts.wide ? 'wide' : ''}">${flash}${body}</main>
 <footer class="foot"><div><span>NOXGAMES GameJam 2026 · 9. až 17. 12., vyhodnocení 18. 12.</span><span>Pomoc: David a Čoud</span></div></footer>
-<script src="/assets/app.js?v=9" defer></script></body></html>`;
+<script src="/assets/app.js?v=10" defer></script></body></html>`;
   return new Response(html, { status: opts.status || 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 }
 
@@ -247,7 +248,7 @@ function home(c: Ctx): Response {
   const nowIdx = c.phase === 'hlasovani' || c.phase === 'vysledky' ? 4 : schedule.reduce((idx, row, i) => (Date.now() >= Date.parse(row[4]) ? i : idx), -1);
   const late = c.phase === 'uzavreno' || c.phase === 'hlasovani' || c.phase === 'vysledky';
   const howTo = late
-    ? `<section class="block"><h2>Jak hlasovat</h2><ol class="steps"><li><b>Projdi hry</b> v <a href="/hry">galerii</a>, každá se dá zahrát v prohlížeči, stáhnout jako APK nebo pustit jako video.</li><li><b>Rozdej body</b> v <a href="/hlasovani">hlasování</a>: 3, 2 a 1 bod třem různým hrám, vlastní hra nejde.</li><li><b>Vyber vítěze kategorií:</b> Best Concept, Best Gameplay a Best Execution.</li><li><b>Hlas můžeš změnit</b>, dokud hlasování běží. Výsledky vyhlásíme na večírku.</li></ol></section>`
+    ? `<section class="block"><h2>Jak hlasovat</h2><ol class="steps"><li><b>Projdi hry</b> v <a href="/hry">galerii</a>, každá se dá zahrát v prohlížeči, stáhnout jako APK nebo pustit jako video.</li><li><b>Rozdej body</b> v <a href="/hlasovani">hlasování</a>: 3, 2 a 1 bod třem různým hrám, vlastní hra nejde.</li><li><b>Vyber vítěze kategorií:</b> Best Concept, Best Gameplay a Best Execution.</li><li><b>Ohodnoť hry 1 až 10</b> v deseti kategoriích na stránce každé hry. Vznikne z toho žebříček všech her, bez odměn.</li><li><b>Hlas můžeš změnit</b>, dokud hlasování běží. Výsledky vyhlásíme na večírku.</li></ol></section>`
     : `<section class="block">
   <h2>Jak na to</h2>
   <ol class="steps">
@@ -255,7 +256,7 @@ function home(c: Ctx): Response {
     <li><b>Založ projekt</b> nebo se přidej do týmu kódem od kolegy.</li>
     <li><b>Rozjeď NoxEngine</b> podle <a href="/engine/quickstart">rychlého startu</a> a připoj ho do Claude Code přes MCP.</li>
     <li><b>Připoj i MCP jamu</b> z <a href="/profil">profilu</a>. Agent pak umí číst pravidla, dokumentaci a odevzdávat.</li>
-    <li><b>Odevzdej do čt 17. 12. 18:00:</b> web build, jednostránku a obrázek do galerie.</li>
+    <li><b>Odevzdej do čt 17. 12. 18:00:</b> web build, desktop build, APK nebo odkaz na hostovanou verzi (soubory do 1 GB), jednostránku, obrázek do galerie, ideálně video a prezentaci.</li>
   </ol>
 </section>`;
   const body = `
@@ -412,8 +413,9 @@ async function projectPage(c: Ctx): Promise<Response> {
   const checklist = [
     ['Název a téma', true],
     ['Jednostránka', !!p.onepager],
-    ['Hratelná verze (web nebo APK)', !!(p.build_version || p.apk_key || p.apk_url)],
+    ['Hratelná verze (web, desktop, APK nebo odkaz)', hasPlayable(p)],
     ['Video', !!(p.video_key || p.video_url)],
+    ['Prezentace (volitelné)', !!(p.deck_key || p.deck_url)],
     ['Obrázek do galerie', !!p.cover_key],
   ] as const;
   const body = `
@@ -435,20 +437,20 @@ async function projectPage(c: Ctx): Promise<Response> {
       <label>Téma<select name="theme"${dis}>${themeOptions(p.theme)}</select></label>
       <label>Jednostránka <span class="hint">Markdown: co to je, pro koho, jak se hraje, proč v 2027, na co ze strategie navazuje, co je nové</span>
         <textarea name="onepager" rows="14" maxlength="${LIMITS.onepager}" placeholder="## Co to je&#10;Jedna věta o hře.&#10;&#10;## Pro koho&#10;&#10;## Jak se hraje&#10;&#10;## Proč v roce 2027&#10;Na co navazuje ze strategie (Hex, strategie, reskin, CPI).&#10;&#10;## Co je nové&#10;Co vzniklo na jamu, z čeho jste vycházeli."${dis}>${esc(p.onepager)}</textarea></label>
-      <label>Odkaz na APK <span class="hint">volitelné, jen když APK nenahráváš vpravo</span><input name="apk_url" type="url" value="${esc(p.apk_url)}" placeholder="https://"${dis}></label>
-      <label>Odkaz na video <span class="hint">volitelné, třeba YouTube, když video nenahráváš vpravo</span><input name="video_url" type="url" value="${esc(p.video_url)}" placeholder="https://"${dis}></label>
+      <h3 class="sub">Odkazy místo nahrání <span class="hint">volitelné, když je soubor jinde nebo hra běží hostovaná</span></h3>
+      <label>Odkaz na hratelnou verzi <span class="hint">hostovaný web build, streamovaná session, itch.io, Drive se zipem</span><input name="build_url" type="url" value="${esc(p.build_url)}" placeholder="https://"${dis}></label>
+      <label>Odkaz na APK <span class="hint">když APK nenahráváš vpravo</span><input name="apk_url" type="url" value="${esc(p.apk_url)}" placeholder="https://"${dis}></label>
+      <label>Odkaz na video <span class="hint">třeba YouTube nebo Drive</span><input name="video_url" type="url" value="${esc(p.video_url)}" placeholder="https://"${dis}></label>
+      <label>Odkaz na prezentaci <span class="hint">Google Slides, Figma, Drive</span><input name="deck_url" type="url" value="${esc(p.deck_url)}" placeholder="https://"${dis}></label>
       <button class="btn" type="submit"${dis}>Uložit</button>
     </form>
 
     <div class="stack">
-      <form method="post" action="/projekt/build?project=${p.id}" enctype="multipart/form-data" class="form panel upload">
-        <h2>Web build</h2>
-        ${p.build_version ? `<p>Nahráno ${esc(pragueTime(p.build_at))}, ${p.build_files} souborů, ${mb(p.build_bytes)}. <a href="${playUrl(c.env, p)}" target="_blank" rel="noopener">Zahrát</a></p>` : '<p class="muted">Zatím nic. ZIP obsahu složky <code>moje_hra/.nox/web</code> z <code>nox build web</code>.</p>'}
-        ${uploadBlock ? `<p class="hint">${esc(uploadBlock)}</p>` : `<label>ZIP s buildem <span class="hint">hraje se přímo v prohlížeči, do ${LIMITS.buildZipMB} MB, platí poslední verze</span><input type="file" name="file" accept=".zip,application/zip" required></label>
-        <button class="btn" type="submit">Nahrát build</button><progress class="up-progress" max="100" value="0" hidden></progress><p class="up-status hint" aria-live="polite"></p>`}
-      </form>
-      ${mediaPanel(c, p, 'apk', uploadBlock)}
-      ${mediaPanel(c, p, 'video', uploadBlock)}
+      ${filePanel(c, p, 'build', uploadBlock)}
+      ${filePanel(c, p, 'desktop', uploadBlock)}
+      ${filePanel(c, p, 'apk', uploadBlock)}
+      ${filePanel(c, p, 'video', uploadBlock)}
+      ${filePanel(c, p, 'deck', uploadBlock)}
       <form method="post" action="/projekt/obrazek?project=${p.id}" enctype="multipart/form-data" class="form panel upload">
         <h2>Obrázek do galerie</h2>
         ${p.cover_key ? `<img class="cover-preview" src="${coverUrl(c.env, p)}" alt="Náhled hry ${esc(p.title)}">` : '<p class="muted">Screenshot nebo key art, ideálně 16:9.</p>'}
@@ -457,7 +459,7 @@ async function projectPage(c: Ctx): Promise<Response> {
       </form>
       <div class="panel">
         <h2>Odevzdání přes agenta</h2>
-        <p class="muted">Při více hrách použij v MCP <code>project_id</code> pro tuto hru <code>${p.id}</code>. S MCP jamu z <a href="/profil">profilu</a> zvládne Claude Code vyplnit jednostránku i nahrát build sám: nástroje <code>update_submission</code>, <code>get_build_upload_url</code>, <code>get_apk_upload_url</code> a <code>get_video_upload_url</code>.</p>
+        <p class="muted">Při více hrách použij v MCP <code>project_id</code> pro tuto hru <code>${p.id}</code>. S MCP jamu z <a href="/profil">profilu</a> zvládne Claude Code vyplnit jednostránku i nahrát build sám: nástroje <code>update_submission</code>, <code>get_build_upload_url</code>, <code>get_desktop_upload_url</code>, <code>get_apk_upload_url</code>, <code>get_video_upload_url</code> a <code>get_deck_upload_url</code>. Soubory nad ${LIMITS.directMB} MB nahraje po částech podle návodu, který nástroj vrátí.</p>
       </div>
       <form method="post" action="/projekt/odejit?project=${p.id}" class="leave" data-confirm="Opravdu odejít z projektu? Pokud jsi poslední člen, projekt i build se smažou.">
         <button class="link danger" type="submit"${dis}>Odejít z projektu</button>
@@ -468,30 +470,42 @@ async function projectPage(c: Ctx): Promise<Response> {
   return page(c, 'Moje projekty', body, { ...fl, wide: true });
 }
 
-const MEDIA: Record<MediaKind, { title: string; empty: string; label: string; accept: string; button: string; limit: number }> = {
-  apk: { title: 'APK pro Android', empty: 'Hratelná verze pro telefon. Hodí se, když hra potřebuje dotyk nebo výkon, nebo když web build nejde.', label: 'Soubor APK', accept: '.apk,application/vnd.android.package-archive', button: 'Nahrát APK', limit: LIMITS.apkMB },
-  video: { title: 'Video', empty: 'Gameplay nebo pitch video, třeba z Remotion. Ukáže se na stránce hry.', label: 'Video MP4, WebM nebo MOV', accept: 'video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov', button: 'Nahrát video', limit: LIMITS.videoMB },
+const GB = `${LIMITS.uploadMB / 1024} GB`;
+type PanelKind = 'build' | MediaKind;
+const PANELS: Record<PanelKind, { title: string; empty: string; label: string; accept: string; button: string; done: string }> = {
+  build: { title: 'Web build', empty: 'Zatím nic. ZIP obsahu složky <code>moje_hra/.nox/web</code> z <code>nox build web</code>. Hraje se přímo v prohlížeči na webu jamu.', label: 'ZIP s web buildem', accept: '.zip,application/zip', button: 'Nahrát build', done: 'Build nahrán' },
+  desktop: { title: 'Desktop build', empty: 'Build pro Windows nebo Mac zabalený do ZIPu ke stažení. Hodí se, když web build nejde nebo je hra velká.', label: 'ZIP s desktop buildem', accept: '.zip,application/zip', button: 'Nahrát desktop build', done: 'Desktop build nahrán' },
+  apk: { title: 'APK pro Android', empty: 'Hratelná verze pro telefon. Hodí se, když hra potřebuje dotyk nebo výkon, nebo když web build nejde.', label: 'Soubor APK', accept: '.apk,application/vnd.android.package-archive', button: 'Nahrát APK', done: 'APK nahráno' },
+  video: { title: 'Video', empty: 'Gameplay nebo pitch video, třeba z Remotion. Přehraje se na stránce hry.', label: 'Video MP4, WebM nebo MOV', accept: 'video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v', button: 'Nahrát video', done: 'Video nahráno' },
+  deck: { title: 'Prezentace', empty: 'Slidy k představení hry: PDF se otevře v prohlížeči, PPTX nebo Keynote se stáhne.', label: 'PDF, PPTX nebo Keynote', accept: '.pdf,.pptx,.key,.zip,application/pdf', button: 'Nahrát prezentaci', done: 'Prezentace nahrána' },
 };
 
-function mediaPanel(c: Ctx, p: Project, kind: MediaKind, uploadBlock: string | null): string {
-  const m = MEDIA[kind];
-  const key = kind === 'video' ? p.video_key : p.apk_key;
-  const bytes = kind === 'video' ? p.video_bytes : p.apk_bytes;
-  const url = kind === 'video' ? videoFileUrl(c.env, p) : apkFileUrl(c.env, p);
-  const current = key
-    ? (kind === 'video' ? `<video class="cover-preview" src="${url}" controls preload="metadata" playsinline></video>` : '') +
-      `<p>Nahráno, ${mb(bytes)}. <a href="${url}"${kind === 'video' ? ' target="_blank" rel="noopener"' : ''}>${kind === 'video' ? 'Otevřít' : 'Stáhnout'}</a>${uploadBlock ? '' : ` · <button class="link danger" type="submit" form="rm-${kind}">Smazat</button>`}</p>`
-    : `<p class="muted">${m.empty}</p>`;
-  return `<form method="post" action="/projekt/${kind}?project=${p.id}" enctype="multipart/form-data" class="form panel upload">
+function filePanel(c: Ctx, p: Project, kind: PanelKind, uploadBlock: string | null): string {
+  const m = PANELS[kind];
+  let current: string;
+  if (kind === 'build') {
+    current = p.build_version ? `<p>Nahráno ${esc(pragueTime(p.build_at))}, ${p.build_files} souborů, ${mb(p.build_bytes)}. <a href="${playUrl(c.env, p)}" target="_blank" rel="noopener">Zahrát</a></p>` : `<p class="muted">${m.empty}</p>`;
+  } else {
+    const key = p[`${kind}_key`];
+    const url = mediaUrl(c.env, key);
+    current = key
+      ? (kind === 'video' ? `<video class="cover-preview" src="${url}" controls preload="metadata" playsinline></video>` : '') +
+        `<p>Nahráno, ${mb(p[`${kind}_bytes`])}. <a href="${url}"${kind === 'video' || kind === 'deck' ? ' target="_blank" rel="noopener"' : ''}>${kind === 'video' || (kind === 'deck' && key.endsWith('.pdf')) ? 'Otevřít' : 'Stáhnout'}</a>${uploadBlock ? '' : ` · <button class="link danger" type="submit" form="rm-${kind}">Smazat</button>`}</p>`
+      : `<p class="muted">${m.empty}</p>`;
+  }
+  const action = kind === 'build' ? 'build' : kind;
+  const rm = kind !== 'build' && p[`${kind}_key`] && !uploadBlock ? `<form id="rm-${kind}" method="post" action="/projekt/${kind}/smazat?project=${p.id}" hidden></form>` : '';
+  return `<form method="post" action="/projekt/${action}?project=${p.id}" enctype="multipart/form-data" class="form panel upload" data-kind="${kind}" data-project="${p.id}" data-done="${m.done}">
         <h2>${m.title}</h2>
         ${current}
-        ${uploadBlock ? '' : `<label>${m.label} <span class="hint">do ${m.limit} MB, nové nahrání nahradí staré</span><input type="file" name="file" accept="${m.accept}" required></label>
-        <button class="btn ghost" type="submit">${m.button}</button><progress class="up-progress" max="100" value="0" hidden></progress><p class="up-status hint" aria-live="polite"></p>`}
-      </form>${key && !uploadBlock ? `<form id="rm-${kind}" method="post" action="/projekt/${kind}/smazat?project=${p.id}" hidden></form>` : ''}`;
+        ${uploadBlock ? (kind === 'build' ? `<p class="hint">${esc(uploadBlock)}</p>` : '') : `<label>${m.label} <span class="hint">do ${GB}, nové nahrání nahradí staré</span><input type="file" name="file" accept="${m.accept}" required></label>
+        <button class="btn${kind === 'build' ? '' : ' ghost'}" type="submit">${m.button}</button><progress class="up-progress" max="100" value="0" hidden></progress><p class="up-status hint" aria-live="polite"></p>`}
+      </form>${rm}`;
 }
 
 const projectId = (c: Ctx) => c.url.searchParams.get('project') || undefined;
 const projectUrl = (id?: string) => id ? `/projekt?project=${encodeURIComponent(id)}` : '/projekt';
+const KIND_WORD: Record<MediaKind, string> = { video: 'Video', apk: 'APK', deck: 'Prezentace', desktop: 'Desktop build' };
 
 async function doMedia(c: Ctx, kind: MediaKind): Promise<Response> {
   const p = await projectOf(c.env, c.user!.id, projectId(c));
@@ -499,9 +513,10 @@ async function doMedia(c: Ctx, kind: MediaKind): Promise<Response> {
   const block = await editBlock(c.env, c.user!, 'upload');
   if (block) return back(projectUrl(projectId(c)), block, 'err');
   const file = (await c.req.formData()).get('file');
-  if (!file || typeof file === 'string') return back(projectUrl(projectId(c)), kind === 'video' ? 'Vyber video.' : 'Vyber APK.', 'err');
-  const r = await storeMedia(c.env, p.id, kind, file as File, (file as File).size);
-  return typeof r === 'string' ? back(projectUrl(projectId(c)), r, 'err') : back(projectUrl(projectId(c)), `${kind === 'video' ? 'Video' : 'APK'} nahráno, ${mb(r.bytes)}.`);
+  if (!file || typeof file === 'string') return back(projectUrl(projectId(c)), 'Vyber soubor.', 'err');
+  const f = file as File;
+  const r = await storeMedia(c.env, p.id, kind, f, f.size, f.name);
+  return typeof r === 'string' ? back(projectUrl(projectId(c)), r, 'err') : back(projectUrl(projectId(c)), `${PANELS[kind].done}, ${mb(r.bytes)}.`);
 }
 
 async function doRemoveMedia(c: Ctx, kind: MediaKind): Promise<Response> {
@@ -510,7 +525,20 @@ async function doRemoveMedia(c: Ctx, kind: MediaKind): Promise<Response> {
   const block = await editBlock(c.env, c.user!, 'upload');
   if (block) return back(projectUrl(projectId(c)), block, 'err');
   await removeMedia(c.env, p.id, kind);
-  return back(projectUrl(projectId(c)), kind === 'video' ? 'Video smazáno.' : 'APK smazáno.');
+  return back(projectUrl(projectId(c)), `${KIND_WORD[kind]}: smazáno.`);
+}
+
+/** Browser chunked upload: one-off token for this project and kind plus an open multipart upload. */
+async function doStartUpload(c: Ctx): Promise<Response> {
+  const f = await c.req.formData();
+  const kind = String(f.get('kind') || '') as UploadKind;
+  if (!['build', 'video', 'apk', 'deck', 'desktop'].includes(kind)) return json({ error: 'Neznámý druh souboru.' }, 400);
+  const t = await createUploadToken(c.env, c.user!, kind, projectId(c));
+  if (typeof t === 'string') return json({ error: t }, 400);
+  const token = t.url.split('/').pop()!;
+  const r = await startMultipart(c.env, token, kind, String(f.get('name') || ''), Number(f.get('size') || 0));
+  if (typeof r === 'string') return json({ error: r }, 400);
+  return json({ path: new URL(t.url).pathname, ...r });
 }
 
 async function doCreate(c: Ctx): Promise<Response> {
@@ -546,7 +574,7 @@ async function doBuild(c: Ctx): Promise<Response> {
   if (block) return back(projectUrl(projectId(c)), block, 'err');
   const file = (await c.req.formData()).get('file');
   if (!file || typeof file === 'string') return back(projectUrl(projectId(c)), 'Vyber ZIP s buildem.', 'err');
-  const r = await storeBuild(c.env, p.id, new Uint8Array(await (file as File).arrayBuffer()));
+  const r = await storeBuild(c.env, p.id, file as File, (file as File).size);
   return typeof r === 'string' ? back(projectUrl(projectId(c)), r, 'err') : back(projectUrl(projectId(c)), `Build nahrán: ${r.files} souborů, ${mb(r.bytes)}.`);
 }
 
@@ -562,29 +590,47 @@ async function doCover(c: Ctx): Promise<Response> {
   return err ? back(projectUrl(projectId(c)), err, 'err') : back(projectUrl(projectId(c)), 'Obrázek nahrán.');
 }
 
-async function upload(req: Request, env: Env, kind: UploadKind, token: string): Promise<Response> {
+async function upload(req: Request, env: Env, url: URL, kind: UploadKind, token: string, action?: string, part = 0): Promise<Response> {
+  const size = Number(req.headers.get('content-length') || 0);
+  if (action === 'start' || action === 'complete') {
+    if (req.method !== 'POST') return json({ error: 'Použij POST.' }, 405, { allow: 'POST' });
+    if (action === 'start') {
+      const r = await startMultipart(env, token, kind, url.searchParams.get('name') || '', Number(url.searchParams.get('size') || 0));
+      if (typeof r === 'string') return json({ error: r }, 400);
+      const base = `${env.PUBLIC_URL}/upload/${kind}/${token}`;
+      return json({ ok: true, ...r, part_url: `${base}/part/{n}`, complete_url: `${base}/complete` });
+    }
+    const r = await completeMultipart(env, token, kind);
+    if (typeof r === 'string') return json({ error: r }, 400);
+    const p = await projectById(env, r.project_id);
+    if (r.build) return json({ ok: true, ...r.build, play_url: p ? playUrl(env, p) : null, message: `${PANELS.build.done}: ${r.build.files} souborů, ${mb(r.build.bytes)}.` });
+    return json({ ok: true, ...r.media, url: p ? mediaUrl(env, p[`${kind as MediaKind}_key`]) : null, message: `${PANELS[kind as MediaKind].done}, ${mb(r.media!.bytes)}.` });
+  }
   if (req.method !== 'PUT' && req.method !== 'POST') return json({ error: 'Použij PUT s obsahem souboru v těle.' }, 405, { allow: 'PUT' });
+  if (action) {
+    if (!req.body || !size) return json({ error: 'Chybí obsah části nebo hlavička content-length.' }, 411);
+    const r = await uploadPart(env, token, kind, part, req.body, size);
+    return typeof r === 'string' ? json({ error: r }, 400) : json({ ok: true, ...r });
+  }
   const t = await consumeUploadToken(env, token, kind);
-  if (!t) return json({ error: 'Adresa pro nahrání neplatí nebo už byla použitá. Vyžádej si novou.' }, 403);
+  if (!t) return json({ error: 'Adresa pro nahrání neplatí, vypršela nebo už byla použitá. Vyžádej si novou.' }, 403);
   const block = await editBlock(env, t.user, 'upload');
   if (block) return json({ error: block }, 403);
-  if (kind === 'video' || kind === 'apk') {
-    const size = Number(req.headers.get('content-length') || 0);
-    if (!req.body || !size) return json({ error: 'Chybí obsah souboru nebo hlavička content-length. Nahraj přes curl -X PUT --data-binary @soubor "<url>".' }, 411);
-    const r = await storeMedia(env, t.project_id, kind, req.body, size);
-    if (typeof r === 'string') return json({ error: r }, 400);
-    const p = await projectById(env, t.project_id);
-    return json({ ok: true, ...r, url: p ? (kind === 'video' ? videoFileUrl(env, p) : apkFileUrl(env, p)) : null });
+  if (kind === 'cover') {
+    const err = await storeCover(env, t.project_id, new Uint8Array(await req.arrayBuffer()), req.headers.get('content-type') || '');
+    return err ? json({ error: err }, 400) : json({ ok: true });
   }
-  const data = new Uint8Array(await req.arrayBuffer());
+  if (!req.body || !size) return json({ error: 'Chybí obsah souboru nebo hlavička content-length. Nahraj přes curl -X PUT --data-binary @soubor "<url>".' }, 411);
   if (kind === 'build') {
-    const r = await storeBuild(env, t.project_id, data);
+    const r = await storeBuild(env, t.project_id, req.body, size);
     if (typeof r === 'string') return json({ error: r }, 400);
     const p = await projectById(env, t.project_id);
     return json({ ok: true, ...r, play_url: p ? playUrl(env, p) : null });
   }
-  const err = await storeCover(env, t.project_id, data, req.headers.get('content-type') || '');
-  return err ? json({ error: err }, 400) : json({ ok: true });
+  const r = await storeMedia(env, t.project_id, kind, req.body, size, url.searchParams.get('name') || '');
+  if (typeof r === 'string') return json({ error: r }, 400);
+  const p = await projectById(env, t.project_id);
+  return json({ ok: true, ...r, url: p ? mediaUrl(env, p[`${kind}_key`]) : null });
 }
 
 /* ---------- profile / MCP tokens ---------- */
@@ -609,8 +655,8 @@ async function profilePage(c: Ctx, fresh: string | null = null): Promise<Respons
     <div><dt><code>jam_info</code>, <code>jam_rules</code>, <code>jam_themes</code></dt><dd>stav jamu, pravidla, témata</dd></div>
     <div><dt><code>engine_docs</code></dt><dd>rychlý start, Engine Guide, Agent Guide, CPI Asset Guide</dd></div>
     <div><dt><code>my_project</code>, <code>create_project</code>, <code>join_team</code></dt><dd>projekt, tým, co ještě chybí</dd></div>
-    <div><dt><code>update_submission</code></dt><dd>název, téma, jednostránka, odkazy</dd></div>
-    <div><dt><code>get_build_upload_url</code>, <code>get_cover_upload_url</code></dt><dd>jednorázová adresa pro nahrání buildu nebo obrázku přes curl</dd></div>
+    <div><dt><code>update_submission</code></dt><dd>název, téma, jednostránka, odkazy na hostovanou hru, APK, video a prezentaci</dd></div>
+    <div><dt><code>get_build_upload_url</code>, <code>get_desktop_upload_url</code>, <code>get_apk_upload_url</code>, <code>get_video_upload_url</code>, <code>get_deck_upload_url</code>, <code>get_cover_upload_url</code></dt><dd>adresa pro nahrání přes curl, soubory do 1 GB (nad ${LIMITS.directMB} MB po částech podle návodu)</dd></div>
     <div><dt><code>list_projects</code></dt><dd>co dělají ostatní</dd></div>
   </dl>
   <p class="muted">Engine má vlastní MCP (přes 170 příkazů), připojení je v <a href="/engine/quickstart">rychlém startu</a>.</p>
@@ -645,32 +691,70 @@ async function galleryPage(c: Ctx): Promise<Response> {
   ${items.length ? `<ul class="gallery">${items.map((p) => `<li><a href="/hry/${p.id}">
     <div class="thumb">${p.cover_key ? `<img src="${coverUrl(c.env, p)}" alt="" loading="lazy">` : `<span>${esc(p.title.slice(0, 1).toUpperCase())}</span>`}</div>
     <b>${esc(p.title)}</b><span class="muted">${esc(themeLabel(p.theme))} · ${esc(p.members || '')}</span>
-    ${p.build_version ? '<span class="tag">hratelné</span>' : voting && p.votable ? '<span class="tag dim">bez webového buildu</span>' : ''}${mine.has(p.id) ? '<span class="tag mine">tvůj projekt</span>' : ''}</a></li>`).join('')}</ul>`
+    ${p.build_version ? '<span class="tag">hratelné v prohlížeči</span>' : hasPlayable(p) ? '<span class="tag">ke stažení nebo odkaz</span>' : voting && p.votable ? '<span class="tag dim">bez hratelné verze</span>' : ''}${mine.has(p.id) ? '<span class="tag mine">tvůj projekt</span>' : ''}</a></li>`).join('')}</ul>`
     : `<p class="empty">Zatím tu žádný projekt není. ${c.phase === 'registrace' || c.phase === 'jam' ? '<a href="/projekt">Založ první.</a>' : ''}</p>`}
 </section>`;
   return page(c, 'Hry', body, { wide: true });
 }
 
-async function gamePage(c: Ctx, id: string): Promise<Response> {
+async function gamePage(c: Ctx, id: string, error = ''): Promise<Response> {
   const p = await projectById(c.env, id);
   if (!p) return notFound(c);
   const members = await membersOf(c.env, p.id);
   const play = playUrl(c.env, p);
   const one = p.onepager ? renderMarkdown(p.onepager).html : '<p class="muted">Jednostránka zatím chybí.</p>';
+  const link = (href: string, label: string, download = false) => `<a class="btn small ghost" href="${esc(href)}"${download ? '' : ' target="_blank" rel="noopener"'}>${label}</a>`;
+  const actions = [
+    play ? `<button class="btn small ghost" type="button" data-fullscreen="player">Celá obrazovka</button>${link(play, 'Nové okno')}` : '',
+    p.build_url ? link(p.build_url, 'Hrát (hostovaná verze)') : '',
+    p.desktop_key ? link(mediaUrl(c.env, p.desktop_key), 'Stáhnout desktop build', true) : '',
+    p.apk_key ? link(mediaUrl(c.env, p.apk_key), 'Stáhnout APK', true) : p.apk_url ? link(p.apk_url, 'APK') : '',
+    !p.video_key && p.video_url ? link(p.video_url, 'Video') : '',
+    p.deck_key ? link(mediaUrl(c.env, p.deck_key), 'Prezentace', !p.deck_key.endsWith('.pdf')) : p.deck_url ? link(p.deck_url, 'Prezentace') : '',
+  ].join('');
+  const mine = (await projectsOf(c.env, c.user!.id)).some((x) => x.id === p.id);
+  const rating = c.phase === 'hlasovani' ? await ratingForm(c, p, mine, error) : '';
   const body = `
 <article class="game">
   <p class="crumbs"><a href="/hry">Hry</a></p>
   <div class="game-head">
     <div><h1>${esc(p.title)}</h1><p class="muted">${esc(themeLabel(p.theme))} · ${members.map((m) => esc(m.name)).join(', ')}</p></div>
-    <div class="game-actions">${play ? `<button class="btn small ghost" type="button" data-fullscreen="player">Celá obrazovka</button><a class="btn small ghost" href="${play}" target="_blank" rel="noopener">Nové okno</a>` : ''}${p.apk_key ? `<a class="btn small ghost" href="${apkFileUrl(c.env, p)}">Stáhnout APK</a>` : p.apk_url ? `<a class="btn small ghost" href="${esc(p.apk_url)}" target="_blank" rel="noopener">APK</a>` : ''}${!p.video_key && p.video_url ? `<a class="btn small ghost" href="${esc(p.video_url)}" target="_blank" rel="noopener">Video</a>` : ''}</div>
+    <div class="game-actions">${actions}</div>
   </div>
-  ${c.phase === 'hlasovani' ? '<p class="game-vote top"><a class="btn small" href="/hlasovani">Dát body v hlasování</a></p>' : ''}
-  ${play ? `<div class="player" id="player" data-src="${play}" data-title="Hra ${esc(p.title)}"><iframe src="${play}" title="Hra ${esc(p.title)}" allow="fullscreen; autoplay; gamepad"></iframe></div>` : p.cover_key ? `<img class="cover" src="${coverUrl(c.env, p)}" alt="Náhled hry ${esc(p.title)}">` : p.video_key ? '' : '<p class="empty">Hra zatím nemá web build.</p>'}
-  ${p.video_key ? `<video class="game-video" src="${videoFileUrl(c.env, p)}" controls preload="metadata" playsinline${p.cover_key ? ` poster="${coverUrl(c.env, p)}"` : ''}></video>` : ''}
+  ${c.phase === 'hlasovani' ? `<p class="game-vote top"><a class="btn small" href="/hlasovani">Dát body v hlasování</a>${mine ? '' : '<a class="btn small ghost" href="#hodnoceni">Ohodnotit hru</a>'}</p>` : ''}
+  ${play ? `<div class="player" id="player" data-src="${play}" data-title="Hra ${esc(p.title)}"><iframe src="${play}" title="Hra ${esc(p.title)}" allow="fullscreen; autoplay; gamepad"></iframe></div>` : p.cover_key ? `<img class="cover" src="${coverUrl(c.env, p)}" alt="Náhled hry ${esc(p.title)}">` : p.video_key ? '' : `<p class="empty">${hasPlayable(p) ? 'Hra nemá web build, zahraj si ji přes tlačítka nahoře.' : 'Hra zatím nemá hratelnou verzi.'}</p>`}
+  ${p.video_key ? `<video class="game-video" src="${mediaUrl(c.env, p.video_key)}" controls preload="metadata" playsinline${p.cover_key ? ` poster="${coverUrl(c.env, p)}"` : ''}></video>` : ''}
   <div class="doc onepager">${one}</div>
+  ${rating}
   ${c.phase === 'hlasovani' ? '<p class="game-vote"><a class="btn" href="/hlasovani">Dát body v hlasování</a></p>' : ''}
 </article>`;
-  return page(c, p.title, body, { wide: true });
+  return page(c, p.title, body, { wide: true, ...(error ? { flash: error, flashKind: 'err' as const } : flashOf(c)) });
+}
+
+async function ratingForm(c: Ctx, p: Project, mine: boolean, error: string): Promise<string> {
+  if (mine) return '<section class="rating" id="hodnoceni"><h2>Hodnocení</h2><p class="muted">Na téhle hře pracuješ, takže ji nehodnotíš.</p></section>';
+  const g = (await gallery(c.env)).find((x) => x.id === p.id);
+  if (!g?.votable) return '';
+  const prev = (await myRatings(c.env, c.user!.id))[p.id] || {};
+  const sent = error ? Object.fromEntries(RATING_CATS.map((cat) => [cat.id, Number(c.url.searchParams.get(cat.id)) || prev[cat.id]])) : prev;
+  const done = RATING_CATS.every((cat) => prev[cat.id]);
+  return `<section class="rating" id="hodnoceni">
+    <h2>Hodnocení v deseti kategoriích</h2>
+    <p class="muted">1 je nejhorší, 10 nejlepší. Součet dá skóre 10 až 100 a z něj je žebříček všech her. Za žebříček nejsou odměny, ceny se dál rozdávají podle bodů v <a href="/hlasovani">hlasování</a>. Hodnocení můžeš měnit, dokud hlasování běží.</p>
+    ${done ? `<p class="flash ok">Hodnocení máš uložené: ${RATING_CATS.reduce((n, cat) => n + prev[cat.id], 0)} ze 100.</p>` : ''}
+    <form method="post" action="/hry/${p.id}/hodnotit" class="rate-form">
+      ${RATING_CATS.map((cat) => `<fieldset class="rate-row"><legend><b>${cat.label}</b><span class="hint">${cat.hint}</span></legend><span class="rate-scale">${Array.from({ length: 10 }, (_, i) => i + 1).map((n) => `<label class="pt"><input type="radio" name="${cat.id}" value="${n}"${sent[cat.id] === n ? ' checked' : ''} required><span>${n}</span><span class="sr"> z 10</span></label>`).join('')}</span></fieldset>`).join('')}
+      <div class="vote-bar"><p class="rate-sum" aria-live="polite"></p><button class="btn" type="submit">${done ? 'Změnit hodnocení' : 'Uložit hodnocení'}</button></div>
+    </form>
+  </section>`;
+}
+
+async function doRate(c: Ctx, id: string): Promise<Response> {
+  const f = await c.req.formData();
+  const scores = Object.fromEntries(RATING_CATS.map((cat) => [cat.id, f.get(cat.id)]));
+  const err = await rateGame(c.env, c.user!, id, scores);
+  if (err) return redirect(`/hry/${id}?err=${encodeURIComponent(err)}#hodnoceni`);
+  return redirect(`/hry/${id}?ok=${encodeURIComponent('Hodnocení uloženo.')}#hodnoceni`);
 }
 
 async function votePage(c: Ctx, error = ''): Promise<Response> {
@@ -682,6 +766,7 @@ async function votePage(c: Ctx, error = ''): Promise<Response> {
   const mine = new Set((await projectsOf(c.env, c.user!.id)).map(p => p.id));
   const votes = await myVotes(c.env, c.user!.id);
   const catVotes = await myCategoryVotes(c.env, c.user!.id);
+  const rated = await myRatings(c.env, c.user!.id);
   if (!items.some((p) => !mine.has(p.id))) return page(c, 'Hlasování', `<section class="narrow"><h1>Hlasování</h1><p class="lead">Zatím není pro co hlasovat: žádná jiná hra nemá jednostránku, build ani video.</p></section>`, fl);
   const options = items.filter((p) => !mine.has(p.id));
   const pts = [3, 2, 1].slice(0, Math.min(3, options.length));
@@ -705,6 +790,11 @@ async function votePage(c: Ctx, error = ''): Promise<Response> {
     </fieldset>
     <div class="vote-bar"><p class="vote-sum" aria-live="polite">Klikni u hry na počet bodů.</p><button class="btn" type="submit">${voted ? 'Změnit hlas' : 'Odevzdat hlas'}</button></div>
   </form>
+  <section class="rate-overview">
+    <h2>Hodnocení her <span class="tag dim">bez odměn</span></h2>
+    <p class="muted">Navíc k bodům můžeš každou hru ohodnotit 1 až 10 v deseti kategoriích (${RATING_CATS.map((cat) => cat.label.toLowerCase()).join(', ')}). Ze součtu vznikne žebříček všech her se skóre 10 až 100. Ohodnoceno ${Object.keys(rated).filter((id) => options.some((o) => o.id === id)).length} z ${options.length}.</p>
+    <ul class="rate-list">${options.map((p) => { const r = rated[p.id]; const total = r ? RATING_CATS.reduce((n, cat) => n + (r[cat.id] || 0), 0) : 0; return `<li><a href="/hry/${p.id}#hodnoceni" target="_blank" rel="noopener"><b>${esc(p.title)}</b><span class="${total ? 'tag' : 'tag dim'}">${total ? `${total} / 100` : 'ohodnotit'}</span></a></li>`; }).join('')}</ul>
+  </section>
 </section>`;
   return page(c, 'Hlasování', body, fl);
 }
@@ -756,7 +846,22 @@ async function awardsBlock(c: Ctx): Promise<string> {
 async function resultsPage(c: Ctx): Promise<Response> {
   if (c.phase !== 'vysledky' && !c.user?.is_admin) return page(c, 'Výsledky', '<section class="narrow"><h1>Výsledky</h1><p class="lead">Výsledky vyhlásíme na večírku 18. 12.</p></section>');
   const banner = c.phase !== 'vysledky' ? '<p class="flash err" role="status">Průběžné výsledky, vidí je jen admin. Nepromítat, dokud nepřepneš fázi na Výsledky.</p>' : '';
-  return page(c, 'Výsledky', `<section class="results-page">${banner}<h1>Výsledky</h1><p class="lead">Při shodě bodů rozhoduje exekutiva.</p>${await resultsTable(c, { hero: true })}${await awardsBlock(c)}</section>`, { wide: true });
+  return page(c, 'Výsledky', `<section class="results-page">${banner}<h1>Výsledky</h1><p class="lead">Při shodě bodů rozhoduje exekutiva.</p>${await resultsTable(c, { hero: true })}${await awardsBlock(c)}${await ratingBlock(c)}</section>`, { wide: true });
+}
+
+const avg1 = (n: number) => n.toFixed(1).replace('.', ',');
+
+async function ratingBlock(c: Ctx): Promise<string> {
+  const { rows, raters } = await ratingBoard(c.env);
+  if (!rows.length) return '';
+  let rank = 0, prev = -1;
+  const body = rows.map((r, i) => {
+    if (r.raters && Math.abs(r.total - prev) > 1e-9) { rank = i + 1; prev = r.total; }
+    return `<tr><td class="num">${r.raters ? `${rank}.` : ''}</td><th scope="row"><a href="/hry/${r.id}">${esc(r.title)}</a><span class="muted">${esc(r.members)}</span></th><td class="num total">${r.raters ? `<b>${avg1(r.total)}</b>` : '<span class="muted">bez hodnocení</span>'}</td><td class="num">${r.raters}</td>${RATING_CATS.map((cat) => `<td class="num">${r.raters && r.cats[cat.id] ? avg1(r.cats[cat.id]) : ''}</td>`).join('')}</tr>`;
+  }).join('');
+  return `<h2>Žebříček hodnocení <span class="tag dim">bez odměn</span></h2>
+  <p class="muted">Průměrný součet deseti kategorií po 1 až 10 bodech, tedy 10 až 100. Hodnotilo ${plural(raters, 'člověk', 'lidé', 'lidí')}, vlastní tým se nepočítá. Na ceny nemá vliv.</p>
+  <div class="table rating-board"><table><thead><tr><th class="num">#</th><th>Hra</th><th class="num">Skóre</th><th class="num">Hodnotilo</th>${RATING_CATS.map((cat) => `<th class="num" title="${esc(cat.hint)}">${cat.label}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 /* ---------- admin ---------- */
@@ -775,7 +880,7 @@ async function adminPage(c: Ctx, notice = ''): Promise<Response> {
   <p class="muted">Start ${esc(pragueTime(c.env.JAM_START))}, uzávěrka ${esc(pragueTime(c.env.JAM_DEADLINE))} (nahrávání se po ní zavře samo, admini mohou dál). Kód jamu je secret JAM_CODE.</p>
   <div class="admin-grid">
     <div><h2>Účastníci (${new Set(users.results.map(u => u.username)).size})</h2><div class="table"><table><thead><tr><th>Jméno</th><th>Login</th><th>Projekt</th><th><span class="sr">Heslo</span></th></tr></thead><tbody>${users.results.map((u) => `<tr><td>${esc(u.name)}</td><td><code>${esc(u.username)}</code></td><td>${u.pid ? `<a href="/hry/${u.pid}">${esc(u.title)}</a>` : '<span class="muted">bez projektu</span>'}</td><td><form method="post" action="/admin/heslo" data-confirm="Vygenerovat nové heslo pro ${esc(u.username)}? Staré přestane platit a uživatel se odhlásí."><input type="hidden" name="username" value="${esc(u.username)}"><button class="link" type="submit">Nové heslo</button></form></td></tr>`).join('')}</tbody></table></div></div>
-    <div><h2>Projekty (${items.length})</h2><div class="table"><table><thead><tr><th>Hra</th><th>Jednostránka</th><th>Build</th><th>APK</th><th>Video</th></tr></thead><tbody>${items.map((p) => `<tr><td><a href="/hry/${p.id}">${esc(p.title)}</a><br><span class="muted">${esc(p.members || '')}</span></td><td>${p.onepager ? 'ano' : '<span class="muted">ne</span>'}</td><td>${p.build_version ? esc(pragueTime(p.build_at)) : '<span class="muted">ne</span>'}</td><td>${p.apk_key ? mb(p.apk_bytes) : p.apk_url ? 'odkaz' : '<span class="muted">ne</span>'}</td><td>${p.video_key ? mb(p.video_bytes) : p.video_url ? 'odkaz' : '<span class="muted">ne</span>'}</td></tr>`).join('')}</tbody></table></div></div>
+    <div><h2>Projekty (${items.length})</h2><div class="table"><table><thead><tr><th>Hra</th><th>Jednostránka</th><th>Build</th><th>Desktop</th><th>APK</th><th>Video</th><th>Prezentace</th></tr></thead><tbody>${items.map((p) => `<tr><td><a href="/hry/${p.id}">${esc(p.title)}</a><br><span class="muted">${esc(p.members || '')}</span></td><td>${p.onepager ? 'ano' : '<span class="muted">ne</span>'}</td><td>${p.build_version ? esc(pragueTime(p.build_at)) : p.build_url ? 'odkaz' : '<span class="muted">ne</span>'}</td><td>${p.desktop_key ? mb(p.desktop_bytes) : '<span class="muted">ne</span>'}</td><td>${p.apk_key ? mb(p.apk_bytes) : p.apk_url ? 'odkaz' : '<span class="muted">ne</span>'}</td><td>${p.video_key ? mb(p.video_bytes) : p.video_url ? 'odkaz' : '<span class="muted">ne</span>'}</td><td>${p.deck_key ? mb(p.deck_bytes) : p.deck_url ? 'odkaz' : '<span class="muted">ne</span>'}</td></tr>`).join('')}</tbody></table></div></div>
   </div>
   <h2>Cena Jirky</h2>
   <form method="post" action="/admin/cena-jirky" class="form inline-form">
@@ -786,6 +891,7 @@ async function adminPage(c: Ctx, notice = ''): Promise<Response> {
   <p class="muted">Vidí je jen admin, dokud nepřepneš fázi na Výsledky. Pro projekci: <a href="/vysledky">stránka Výsledky</a> (otevři ji na projektoru po přepnutí fáze).</p>
   ${await resultsTable(c)}
   ${await awardsBlock(c)}
+  ${await ratingBlock(c)}
 </section>`;
   return page(c, 'Admin', body, { ...(notice ? { flash: notice, flashKind: 'ok' as const } : flashOf(c)), wide: true });
 }

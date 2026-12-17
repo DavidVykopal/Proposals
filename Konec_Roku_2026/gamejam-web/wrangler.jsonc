@@ -16,5 +16,6 @@
     "JAM_DEADLINE": "2026-12-17T17:00:00Z",
     "ADMIN_USERS": "david"
   },
+  "limits": { "cpu_ms": 300000 },
   "observability": { "enabled": true }
 }

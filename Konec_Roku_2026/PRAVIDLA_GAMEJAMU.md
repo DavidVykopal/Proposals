@@ -65,12 +65,13 @@ Na webu jamu (nebo přes MCP, kapitola 8) u svého projektu vyplníš:
 |---|---|---|
 | Název hry a téma | ano | téma z tabulky v kapitole 5 |
 | Jednostránka | ano | Markdown, stačí 10 až 20 řádků |
-| Hratelný build | ano | web build: ZIP složky `.nox/web` z `nox build web` (do 80 MB), web ho rozbalí a hra jde hrát v prohlížeči; nebo nahrané **APK** (do 95 MB), které si kdokoliv stáhne do telefonu |
-| Video | doporučené | nahrané MP4, WebM nebo MOV do 95 MB (stačí 720p), přehraje se na stránce hry; případně odkaz třeba na YouTube |
+| Hratelný build | ano | aspoň jedno z: **web build** (ZIP složky `.nox/web` z `nox build web`, web ho rozbalí a hra jde hrát v prohlížeči), **desktop build** (ZIP pro Windows nebo Mac ke stažení), **APK** pro Android, nebo **odkaz** na hostovanou verzi či streamovanou session. Každý soubor do **1 GB** |
+| Video | doporučené | nahrané MP4, WebM nebo MOV do 1 GB, přehraje se na stránce hry; nebo odkaz třeba na YouTube |
+| Prezentace | volitelné | slidy k představení hry: nahrané PDF, PPTX nebo Keynote do 1 GB, nebo odkaz třeba na Google Slides |
 | Obrázek nebo screenshot | doporučené | náhled v galerii |
 | Pitch video | doporučené | ideálně krátké video udělané v Remotion: co je to za hru, pro koho a proč ji hrát; odkaz vlož do jednostránky |
 
-Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **čt 17. 12. 18:00**.
+Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **čt 17. 12. 18:00**. Velké soubory web nahrává po částech sám, stačí nechat stránku otevřenou. Máš víc her? Každá má vlastní odevzdání, v Moje projekty nejdřív přepni na správnou hru.
 
 ## 7. Hlasování a výhra
 
@@ -79,6 +80,7 @@ Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **�
 - **Pořadí je podle průměru**, ne součtu: body hry se vydělí počtem lidí, kteří hlasovali a pro hru hlasovat mohli (tedy bez jejího týmu). Tým tří lidí tak nepřijde o tři hlasy proti jednotlivci a hlasovat pro sebe pořád nejde. Stejně se počítají kategorie (podíl hlasů od oprávněných hlasujících).
 - K tomu každý vybere jednu hru v každé ze **tří kategorií** (Best Concept, Best Gameplay, Best Execution). Může to být i hra, které dal body, jen ne vlastní.
 - Při hlasování mysli na: **zábavu, napojení na strategii 2027, proveditelnost a potenciál pro CPI test**.
+- **Hodnocení v deseti kategoriích (bez odměn):** na stránce každé hry ji můžeš ohodnotit 1 (nejhorší) až 10 (nejlepší) v kategoriích Vizuál, Hratelnost, Obchodní příležitost, Nápad, Zábava, Provedení, Napojení na strategii 2027, Srozumitelnost, Znovuhratelnost a Prezentace. Součet dá skóre 10 až 100, průměr od všech hodnotitelů (bez týmu hry) tvoří žebříček všech her. Ukážeme ho ve výsledcích, na ceny nemá vliv.
 - **Pořadí podle průměru bodů.** Při shodě rozhoduje exekutiva.
 - **Ceny za umístění:** 1. místo **10 tis. Kč**, 2. místo **5 tis. Kč**, 3. místo **3 tis. Kč**. Tým si cenu dělí rovným dílem.
 - **Tři kategorie:** Best Concept, Best Gameplay, Best Execution. Vyhrává hra s největším podílem hlasů od oprávněných hlasujících, při shodě rozhodne exekutiva. Vyhlásíme je na večírku spolu s pořadím.
