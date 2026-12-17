@@ -5,7 +5,7 @@
 
 ## 1. V kostce
 
-- **Kdy:** od st 9. 12. 10:00 do čt 17. 12. 18:00. Vyhodnocení v pá 18. 12. na vánočním večírku.
+- **Kdy:** od st 9. 12. 10:00 do pá 18. 12. 9:00. Vyhodnocení v pá 18. 12. na vánočním večírku.
 - **Kdo:** celá firma. Můžeš jít sám, nebo v týmu **až 3 lidí**.
 - **Jak pracovat:** jakkoliv a s čímkoliv. AI, asset packy, Blender, papír, cokoliv ti pomůže.
 - **Jediná technická podmínka:** výsledná hra **běží v NoxEngine**.
@@ -20,8 +20,8 @@
 | po 7. 12. 13:00 | ceremonie konce roku: představení jamu, témat a webu |
 | út 8. 12. od 10:00 | den přednášek: State of AI, SharedBackend + NoxEngine, AI workflow; založení účtů, týmy, nastavení MCP |
 | **st 9. 12. 10:00** | **start jamu** |
-| 9. až 17. 12. | vývoj; průběžně můžeš nahrávat verze, platí poslední |
-| **čt 17. 12. 18:00** | **uzávěrka odevzdání**, web pak nové verze nepřijme |
+| 9. až 18. 12. ráno | vývoj; průběžně můžeš nahrávat verze, platí poslední |
+| **pá 18. 12. 9:00** | **uzávěrka odevzdání**, web pak nové verze nepřijme |
 | pá 18. 12. | na začátku dne prezentace roku, hned po ní představení her (3 až 5 min na hru), 2 až 3 hodiny hraní a hlasování, vyhlášení vítězů |
 
 ## 3. Účast a týmy
@@ -71,7 +71,7 @@ Na webu jamu (nebo přes MCP, kapitola 8) u svého projektu vyplníš:
 | Obrázek nebo screenshot | doporučené | náhled v galerii a ve výsledcích: na šířku **16:9**, ideálně 1920 × 1080 (aspoň 1280 × 720), hlavní motiv uprostřed, jiný poměr se ořízne |
 | Pitch video | doporučené | ideálně krátké video udělané v Remotion: co je to za hru, pro koho a proč ji hrát; odkaz vlož do jednostránky |
 
-Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **čt 17. 12. 18:00**. Velké soubory web nahrává po částech sám, stačí nechat stránku otevřenou. Máš víc her? Každá má vlastní odevzdání, v Moje projekty nejdřív přepni na správnou hru.
+Verze můžeš nahrávat průběžně, platí ta poslední před uzávěrkou **pá 18. 12. 9:00**. Velké soubory web nahrává po částech sám, stačí nechat stránku otevřenou. Máš víc her? Každá má vlastní odevzdání, v Moje projekty nejdřív přepni na správnou hru.
 
 ## 7. Hlasování a výhra
 

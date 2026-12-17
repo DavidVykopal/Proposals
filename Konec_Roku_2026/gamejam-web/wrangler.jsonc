@@ -13,7 +13,7 @@
     "PUBLIC_URL": "https://nox-gamejam.studio-0b0.workers.dev",
     "PLAY_ORIGIN": "https://nox-gamejam-play.studio-0b0.workers.dev",
     "JAM_START": "2026-12-09T09:00:00Z",
-    "JAM_DEADLINE": "2026-12-17T17:00:00Z",
+    "JAM_DEADLINE": "2026-12-18T08:00:00Z",
     "ADMIN_USERS": "david"
   },
   "limits": { "cpu_ms": 300000 },

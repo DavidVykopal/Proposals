@@ -72,7 +72,7 @@ const TOOLS: Tool[] = [
       const phase = await getPhase(env);
       return {
         phase, phase_label: PHASES.find((p) => p.id === phase)?.label,
-        start: env.JAM_START, deadline: env.JAM_DEADLINE, deadline_local: 'čt 17. 12. 2026 18:00 (Praha)',
+        start: env.JAM_START, deadline: env.JAM_DEADLINE, deadline_local: 'pá 18. 12. 2026 9:00 (Praha)',
         hard_rule: 'Výsledná hra musí běžet v NoxEngine. Pracovat se smí s čímkoliv (AI, asset packy, cokoliv).',
         teams: `jednotlivci nebo týmy do ${LIMITS.teamSize} lidí`,
         prize: '1. až 3. místo 10, 5 a 3 tis. Kč (tým dělí rovným dílem); kategorie Best Concept, Best Gameplay, Best Execution; cena Jirky (CEO): lahev slivovice; nejlepší hry slot v CPI pipeline v lednu',

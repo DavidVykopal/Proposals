@@ -242,7 +242,7 @@ function home(c: Ctx): Response {
     ['po 7. 12.', '13:00', 'Ceremonie konce roku', 'představení jamu, témat a webu', '2026-12-07T12:00:00Z'],
     ['út 8. 12.', '10:00', 'Den přednášek', 'State of AI, SharedBackend a NoxEngine, účty a týmy', '2026-12-08T09:00:00Z'],
     ['st 9. 12.', '10:00', 'Start jamu', 'od teď se vyvíjí', c.env.JAM_START],
-    ['čt 17. 12.', '18:00', 'Uzávěrka', 'platí poslední nahraná verze', c.env.JAM_DEADLINE],
+    ['pá 18. 12.', '9:00', 'Uzávěrka', 'platí poslední nahraná verze', c.env.JAM_DEADLINE],
     ['pá 18. 12.', 'večírek', 'Ukázky a hlasování', 'vyhlášení vítězů', '2026-12-18T15:00:00Z'],
   ];
   const nowIdx = c.phase === 'hlasovani' || c.phase === 'vysledky' ? 4 : schedule.reduce((idx, row, i) => (Date.now() >= Date.parse(row[4]) ? i : idx), -1);
@@ -256,7 +256,7 @@ function home(c: Ctx): Response {
     <li><b>Založ projekt</b> nebo se přidej do týmu kódem od kolegy.</li>
     <li><b>Rozjeď NoxEngine</b> podle <a href="/engine/quickstart">rychlého startu</a> a připoj ho do Claude Code přes MCP.</li>
     <li><b>Připoj i MCP jamu</b> z <a href="/profil">profilu</a>. Agent pak umí číst pravidla, dokumentaci a odevzdávat.</li>
-    <li><b>Odevzdej do čt 17. 12. 18:00:</b> web build, desktop build, APK nebo odkaz na hostovanou verzi (soubory do 1 GB), jednostránku, obrázek do galerie, ideálně video a prezentaci.</li>
+    <li><b>Odevzdej do pá 18. 12. 9:00:</b> web build, desktop build, APK nebo odkaz na hostovanou verzi (soubory do 1 GB), jednostránku, obrázek do galerie, ideálně video a prezentaci.</li>
   </ol>
 </section>`;
   const body = `

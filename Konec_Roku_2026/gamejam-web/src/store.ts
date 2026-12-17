@@ -87,7 +87,7 @@ export function deadlinePassed(env: Env, now = Date.now()): boolean {
 export async function editBlock(env: Env, user: User, kind: 'text' | 'upload'): Promise<string | null> {
   if (user.is_admin) return null;
   const phase = await getPhase(env);
-  if (phase === 'uzavreno' || phase === 'hlasovani' || phase === 'vysledky' || deadlinePassed(env)) return 'Odevzdání je uzavřené (uzávěrka byla ve čt 17. 12. v 18:00).';
+  if (phase === 'uzavreno' || phase === 'hlasovani' || phase === 'vysledky' || deadlinePassed(env)) return 'Odevzdání je uzavřené (uzávěrka byla v pá 18. 12. v 9:00).';
   if (kind === 'upload' && Date.now() < Date.parse(env.JAM_START)) return 'Build jde nahrát až od startu jamu ve st 9. 12. v 10:00. Jednostránku a název můžeš vyplnit už teď.';
   return null;
 }
