@@ -177,6 +177,7 @@ Mil. Kč za rok 2027, 13 lidí bez foundrů a CEO, bez poolu a podílů na zisku
 
 - **Pasivní složka:** David +7 (vedl projekty, přednášky), Čoud a DJ +2 (vedli projekt). Kuba nic. V hubu doplnit odznaky `speaker` a nové „vedl projekt“, ať to sedí se systémem.
 - **Milan:** hodnota role 80 (3 300 EUR po zkušebce), dohoda 85 tis. (cca 3 510 EUR) od 1. 1., na plánu 89,3 (cca 3 690 EUR), s plným bonusem 93,5 (cca 3 860 EUR). Zápis z 21. 9.: požadavek „4 000 EUR, resp. 90 tis. Kč“. Pod Čoudem zůstává ve fixu i s plným bonusem. Dohoda 85 je zároveň revize z 10. 9. (zmrazit a revidovat za 3 měsíce).
+- **Richi, úprava 17. 12.:** od teď dočasné zvýšení o 10 (89,4). Pro 2027 se zvýšení zahrnuje do návrhu a přidává se: UA lead s vůdčí pozicí, fix 92 a variabilní 25 % (23), max 115. Tabulky výše jsou ještě podle původního modelu, platí kaskáda odměn 2027.
 - **Richi:** dnešek 79,4 = hodiny 59,4 + pravidelná dofakturace 20 tis. měsíčně (v záznamech „J“, „Dofakturace“). Fix drží garance nad hodnotou role 67, při roční evaluaci se dorovnává.
 - **Lidé pod DJ v Operations:** potvrzeno 1. Až Operations poroste (např. happy office), příplatek se posune při roční evaluaci.
 - **Odstup v exekutivě:** s pasivní složkou je David o 12 tis. nad DJ. Bez ní 125,5 / 118,4 / 117.

@@ -44,6 +44,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     case '/pravidla': return docPage(c, 'rules', 'Pravidla');
     case '/odevzdani': return docPage(c, 'submit', 'Jak odevzdat');
     case '/engine': return enginePage(c);
+    case '/ai-tokeny': return aiTokensPage(c);
     case '/registrace': return post ? register(c) : registerPage(c);
     case '/prihlaseni': return post ? login(c) : loginPage(c);
     case '/odhlasit': return post ? logout(c) : redirect('/');
@@ -157,6 +158,7 @@ const NAV: { href: string; label: string; auth?: boolean; when?: (c: Ctx) => boo
   { href: '/pravidla', label: 'Pravidla' },
   { href: '/odevzdani', label: 'Jak odevzdat' },
   { href: '/engine', label: 'Engine' },
+  { href: '/ai-tokeny', label: 'AI tokeny' },
   { href: '/hry', label: 'Hry', auth: true },
   { href: '/hlasovani', label: 'Hlasování', auth: true, when: (c) => c.phase === 'hlasovani' },
   { href: '/vysledky', label: 'Výsledky', auth: true, when: (c) => c.phase === 'vysledky' },
@@ -319,6 +321,35 @@ claude mcp add --transport http noxengine http://127.0.0.1:27500/mcp</code></pre
   <p class="muted">Živý web enginu s buildy, dokumentací a videi: <a href="https://noxengine.studio-0b0.workers.dev" rel="noopener" target="_blank">noxengine.studio-0b0.workers.dev</a>.</p>
 </section>`;
   return page(c, 'Engine', body);
+}
+
+// One-shot reporter bundled from NoxHub (scripts/content.mjs); numbers land on hub.noxgames.com/ai.
+function aiTokensPage(c: Ctx): Response {
+  const file = `${c.env.PUBLIC_URL}/assets/nox-ai-usage.mjs`;
+  const prompt = `Pomoz mi poslat do NoxHubu, kolik AI tokenů jsem spotřeboval během GameJamu. Stáhni ${file} do dočasné složky a přečti si ho, ať víš, co dělá. Spusť ho nejdřív s --dry-run a ukaž mi souhrn. Pak ho spusť bez parametrů na pozadí nebo s dlouhým timeoutem (čeká až 10 minut na potvrzení), pošli mi odkaz a kód, které vypíše, já to potvrdím v prohlížeči. Počkej, až napíše Hotovo, a řekni mi výsledek. Pak stažený soubor smaž.`;
+  const body = `
+<section class="narrow">
+  <h1>Kolik AI tokenů padlo na jam</h1>
+  <p class="lead">Chceme vědět, kolik Claude Code a Codexu GameJam stál, po lidech a projektech. Stačí jednou spustit krátký skript, potvrdit to ve svém NoxHub účtu a je hotovo.</p>
+  <h2>Nech to udělat svou AI</h2>
+  <p>Vlož tohle do Claude Code nebo Codexu:</p>
+  <pre><code>${esc(prompt)}</code></pre>
+  <h2>Nebo sám v terminálu</h2>
+  <p>macOS a Linux (bash, zsh i fish):</p>
+  <pre><code>curl -fsSL ${esc(file)} -o nox-ai-usage.mjs &amp;&amp; node nox-ai-usage.mjs</code></pre>
+  <p>Windows (PowerShell):</p>
+  <pre><code>curl.exe -fsSL ${esc(file)} -o nox-ai-usage.mjs; node nox-ai-usage.mjs</code></pre>
+  <p>Skript vypíše odkaz a kód. Otevři odkaz, přihlas se do NoxHubu a kód potvrď. Pak odešle čísla a přístup počítače zase sám zruší.</p>
+  <h2>Co se odesílá</h2>
+  <ul>
+    <li>Jen počty tokenů po hodinách, model, název složky projektu a git větev. Žádné prompty, kód ani celé cesty.</li>
+    <li>Čte lokální logy v <code>~/.claude</code>, <code>~/.claude-*</code> a <code>~/.codex</code>. Napřed se podívej s <code>--dry-run</code>, nic se tím neodešle.</li>
+    <li>Klientskou nebo soukromou složku vynecháš přes <code>--exclude ~/cesta/ke/slozce</code>. Jen jamové období pošleš přes <code>--since 2026-12-09</code>.</li>
+    <li>Opakované spuštění nic nezdvojí, hub řádky přepíše stejnými čísly.</li>
+  </ul>
+  <p class="muted">Potřebuješ Node 18 nebo novější a účet v NoxHubu. Claude Code maže historii po 30 dnech, tak to pošli brzy. Kdo má aplikaci Nox AI Usage, ten už tokeny posílá a nemusí dělat nic.</p>
+</section>`;
+  return page(c, 'AI tokeny', body);
 }
 
 function docPage(c: Ctx, key: string, title: string): Response {

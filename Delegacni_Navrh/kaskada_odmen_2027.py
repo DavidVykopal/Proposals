@@ -25,7 +25,7 @@ PEOPLE = [
     ("Milan", "Programátor, senior", "Tým", 71.4, (85.0, 93.5), (85, 8.5, 0), (80, 120), "dohoda 85 od 1. 1."),
     ("Aldy", "Game designer, project lead Sector", "Tým", 73.4, (85.0, 97.8), (85, 12.8, 0), (65, 100), ""),
     ("Karlík", "Game designer, project lead Red Command", "Tým", 49.1, (78.6, 90.4), (78.6, 11.8, 0), (65, 100), "narovnání ve dvou krocích"),
-    ("Richi", "UA manager, senior", "Tým", 79.4, (79.4, 87.3), (79.4, 7.9, 0), (65, 100), "garance 12,4"),
+    ("Richi", "UA lead, vůdčí pozice", "Tým", 89.4, (79.4, 87.3), (92, 23, 0), (70, 110), "dnes 79,4 + dočasné zvýšení 10; 2027 fix 92 a variabilní 25 % za vůdčí pozici"),
     ("Hutis", "QA lead, DevOps", "Tým", 45.3, (77.8, 89.5), (77.8, 11.7, 0), (55, 90), "narovnání ve dvou krocích"),
     ("Akimo", "Publishing a LiveOps lead", "Tým", 62.9, (77.6, 89.3), (77.6, 11.7, 0), (60, 95), ""),
     ("Ondra", "Grafik MKT, senior", "Tým", 58.8, (64.5, 70.9), (64.5, 6.4, 0), (50, 75), ""),
