@@ -19,7 +19,7 @@ window.JAM = {
     gameplay: { nazev: '', tym: '', podil: '' },
     execution: { nazev: '', tym: '', podil: '' },
   },
-  jirka: { nazev: '', tym: '', proc: '' },
+  jirka: { nazev: 'ReelGuard: Hold My Ale', tym: 'Jakub B, Richard', proc: '' },
 
   // Pořadí podle průměru bodů od lidí, kteří pro hru hlasovat mohli
   poradi: [
