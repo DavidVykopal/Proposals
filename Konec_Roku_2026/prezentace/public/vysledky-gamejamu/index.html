@@ -71,7 +71,8 @@
 /* gallery: 3 columns up to 9 games, 4 columns above */
 .vj-gallery { grid-auto-rows: auto; gap: 26px 28px; }
 .vj-gallery.many { grid-template-columns: repeat(4, 1fr); }
-.vj-game { display: grid; gap: 12px; min-width: 0; }
+.vj-gallery.six { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px 22px; }
+.vj-game { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
 .vj-game .pic { height: var(--h, 270px); border-radius: 16px; overflow: hidden; }
 .vj-game img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .vj-game .meta { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
@@ -83,6 +84,8 @@
 .vj-gallery.dense .meta { display: block; }
 .vj-gallery.dense b { display: block; font-size: 25px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vj-gallery.dense span { display: block; text-align: left; font-size: 20px; }
+.vj-gallery.six b { font-size: 22px; }
+.vj-gallery.six span { font-size: 18px; }
 .vj-win-cover.has-img { border-left: 0; }
 
 /* categories: rows, revealed one by one */
@@ -100,6 +103,26 @@
 .vj-jirka .won { margin-top: 70px; }
 .vj-jirka .won b { display: block; font: 900 130px/1 Montserrat, sans-serif; letter-spacing: -0.03em; color: var(--amber); overflow-wrap: anywhere; }
 .vj-jirka .won span { display: block; font-size: 34px; color: var(--muted); margin-top: 20px; }
+/* places 3 → 1, full list, categories, rating board */
+.vj-place .vj-win-cover { transform: none; }
+.vj-place .pts { font-size: 84px; }
+.vj-place .pts-note { margin-top: 6px; }
+.vj-list { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(9, auto); grid-auto-flow: column; gap: 0 70px; }
+.vj-list li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 16px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.vj-list i { font: 800 26px Montserrat, sans-serif; color: var(--faint); font-style: normal; grid-row: span 2; }
+.vj-list b { font: 800 27px/1.15 Montserrat, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vj-list span { grid-column: 2; font-size: 19px; color: var(--muted); }
+.vj-list em { grid-column: 3; grid-row: 1 / span 2; align-self: center; font: 900 32px Montserrat, sans-serif; font-style: normal; color: var(--cyan); }
+.vj-list li.top i, .vj-list li.top em { color: var(--amber); }
+.vj-cat3 { margin-top: 56px; display: grid; gap: 22px; max-width: 1500px; }
+.vj-cat3 .r { display: grid; grid-template-columns: 110px 1fr; grid-template-rows: auto auto; column-gap: 26px; align-items: baseline; padding: 24px 34px; border-radius: 20px; border: 1px solid var(--line); background: rgba(0, 77, 153, 0.18); }
+.vj-cat3 i { grid-row: span 2; font: 900 64px/1 Montserrat, sans-serif; font-style: normal; color: var(--faint); }
+.vj-cat3 b { font: 900 60px/1.05 Montserrat, sans-serif; letter-spacing: -0.02em; }
+.vj-cat3 span { grid-column: 2; font-size: 26px; color: var(--muted); margin-top: 8px; }
+.vj-cat3 .r1 { border-color: rgba(255, 189, 74, 0.7); background: rgba(255, 189, 74, 0.1); }
+.vj-cat3 .r1 i, .vj-cat3 .r1 b { color: var(--amber); }
+.vj-cat3 .r2 b, .vj-cat3 .r3 b { font-size: 48px; }
+
 </style>
 <script>window.DECK = { parts: [['A', 'Hry'], ['B', 'Ceny'], ['C', 'Co dál']] };</script>
 </head>
@@ -128,18 +151,7 @@
   <aside class="notes">Krátké připomenutí všech her, ke každé jednu větu. Poděkovat všem, i&nbsp;těm, kdo nevyhrají.</aside>
 </section>
 
-<!-- 4 categories -->
-<section class="slide" data-part="B" data-who="david">
-  <h2>Tři kategorie</h2>
-  <div class="vj-cats">
-    <div class="c"><div><h3>Best Concept</h3><p>nejlepší nápad</p></div><div class="who-won reveal" data-step="1" data-kat="concept"></div></div>
-    <div class="c"><div><h3>Best Gameplay</h3><p>nejlíp se hraje</p></div><div class="who-won reveal" data-step="2" data-kat="gameplay"></div></div>
-    <div class="c"><div><h3>Best Execution</h3><p>nejlíp provedená</p></div><div class="who-won reveal" data-step="3" data-kat="execution"></div></div>
-  </div>
-  <aside class="notes">Šipkou odhalit jednu kategorii po druhé. Procento je podíl hlasů od lidí, kteří pro hru hlasovat mohli.</aside>
-</section>
-
-<!-- 5 Jirka -->
+<!-- 4 Jirka -->
 <section class="slide vj-jirka" data-part="B" data-who="jirka">
   <h2>Cena Jirky</h2>
   <p class="prize">Hra, která se nejvíc líbila Jirkovi, vyhrává lahev slivovice.</p>
@@ -147,26 +159,36 @@
   <aside class="notes">Mluví Jirka: proč právě tahle hra. Šipkou odhalit název a&nbsp;předat lahev.</aside>
 </section>
 
-<!-- 6 podium -->
-<section class="slide" data-part="B" data-who="team">
-  <h2>Pořadí</h2>
-  <div class="vj-podium">
-    <div class="s s2"><div class="slot"><div class="reveal" data-step="2" data-misto="1"></div><span class="q" aria-hidden="true">?</span></div><div class="blk grow-y" style="--i:1">2</div></div>
-    <div class="s s1"><div class="slot"><div class="reveal" data-step="3" data-misto="0"></div><span class="q" aria-hidden="true">?</span></div><div class="blk grow-y" style="--i:2">1</div></div>
-    <div class="s s3"><div class="slot"><div class="reveal" data-step="1" data-misto="2"></div><span class="q" aria-hidden="true">?</span></div><div class="blk grow-y">3</div></div>
-  </div>
-  <aside class="notes">Šipkou postupně třetí (3 tis. Kč), druhé (5 tis. Kč) a&nbsp;první místo (10 tis. Kč), další šipka přejde na vítěze. Tým si cenu dělí rovným dílem.</aside>
+<!-- 5-7 places: 3rd, 2nd, 1st -->
+<section class="slide vj-win vj-place" data-part="B" data-who="david" data-place="2" data-prize="3 tis. Kč">
+  <aside class="notes">Šipkou odhalit třetí místo. Cena 3 tis. Kč, tým si ji dělí rovným dílem.</aside>
+</section>
+<section class="slide vj-win vj-place" data-part="B" data-who="david" data-place="1" data-prize="5 tis. Kč">
+  <aside class="notes">Šipkou odhalit druhé místo. Cena 5 tis. Kč.</aside>
+</section>
+<section class="slide vj-win vj-place" data-part="B" data-who="david" data-place="0" data-prize="10 tis. Kč">
+  <aside class="notes">Šipkou odhalit vítěze. 10 tis. Kč a slot v lednových CPI testech. Nechat tým říct pár vět.</aside>
 </section>
 
-<!-- 7 winner -->
-<section class="slide vj-win" data-part="B" data-who="david">
-  <div class="vj-win-cover" id="vitez-obr"></div>
-  <div class="txt">
-    <span class="kick">Vítěz GameJamu 2026</span>
-    <div id="vitez"></div>
-    <p class="prize">Výhra: <b>10 tis. Kč pro tým</b> a&nbsp;slot v&nbsp;lednových CPI testech.</p>
-  </div>
-  <aside class="notes">Předat cenu, nechat tým říct pár vět. Krátce dodat, proč hra vyhrála a&nbsp;na co ze strategie 2027 navazuje.</aside>
+<!-- 8 full ranking -->
+<section class="slide" data-part="B" data-who="david">
+  <h2>Celé pořadí</h2>
+  <p class="sub" id="poradi-sub"></p>
+  <ol class="vj-list" id="poradi-vse"></ol>
+  <aside class="notes">Průměr = body od lidí, kteří pro hru hlasovat mohli (bez vlastního týmu), dělené jejich počtem. Při shodě rozhoduje celkové hodnocení.</aside>
+</section>
+
+<!-- 9-11 categories, one per slide, 3rd → 1st -->
+<section class="slide vj-catslide" data-part="B" data-who="david" data-kat="concept" data-label="Best Concept" data-hint="nejlepší nápad"><aside class="notes">Šipkou třetí, druhé a první místo. Procento je podíl hlasů od lidí, kteří pro hru hlasovat mohli.</aside></section>
+<section class="slide vj-catslide" data-part="B" data-who="david" data-kat="gameplay" data-label="Best Gameplay" data-hint="nejlíp se hraje"><aside class="notes">Šipkou třetí, druhé a první místo.</aside></section>
+<section class="slide vj-catslide" data-part="B" data-who="david" data-kat="execution" data-label="Best Execution" data-hint="nejlíp provedená"><aside class="notes">Šipkou třetí, druhé a první místo.</aside></section>
+
+<!-- 12 rating leaderboard, revealed from the bottom by five -->
+<section class="slide" data-part="B" data-who="david">
+  <h2>Žebříček hodnocení</h2>
+  <p class="sub" id="hodnoceni-sub"></p>
+  <ol class="vj-list vj-rate" id="hodnoceni"></ol>
+  <aside class="notes">Šipkou odspodu po pěti. Skóre je součet průměrů deseti kategorií (10 až 100), bez hodnocení vlastního týmu. Bez odměn, jen pro zajímavost.</aside>
 </section>
 
 <!-- 8 next -->
@@ -204,31 +226,55 @@
   function name(tag, cls, v) { return el(tag, (cls || '') + (v ? '' : ' vj-tbd'), v || 'Název hry'); }
   document.querySelector('[data-jam="pocet"]').textContent = J.hry.length;
 
-  var g = document.getElementById('galerie'), n = J.hry.length, cols = n > 9 ? 4 : 3, rows = Math.ceil(n / cols);
+  var g = document.getElementById('galerie'), n = J.hry.length, cols = n > 12 ? 6 : n > 9 ? 4 : 3, rows = Math.ceil(n / cols);
+  if (cols === 6) g.classList.add('six');
   if (cols === 4) g.classList.add('many');
   if (rows > 2) g.classList.add('dense');
-  g.style.setProperty('--h', rows > 2 ? '150px' : '270px');
+  g.style.setProperty('--h', cols === 6 ? '160px' : rows > 2 ? '150px' : '270px');
   J.hry.forEach(function (h) {
     var c = el('div', 'vj-game'), p = el('div', 'pic' + (h.obr ? '' : ' vj-ph')), m = el('div', 'meta');
     if (h.obr) { var i = el('img'); i.src = h.obr; i.alt = h.nazev; p.append(i); }
     m.append(el('b', '', h.nazev), el('span', '', h.tym)); c.append(p, m); g.append(c);
   });
 
-  document.querySelectorAll('[data-kat]').forEach(function (e) {
-    var k = J.kategorie[e.dataset.kat];
-    e.append(name('b', '', k.nazev), el('span', '', [k.tym || 'tým', k.podil && k.podil + ' hlasů'].filter(Boolean).join(' · ')));
-  });
   document.getElementById('jirka').append(name('b', '', J.jirka.nazev), el('span', '', [J.jirka.tym || 'tým', J.jirka.proc].filter(Boolean).join(' · ')));
-  document.querySelectorAll('[data-misto]').forEach(function (e) {
-    var p = J.poradi[e.dataset.misto];
-    e.append(name('span', 'name', p.nazev), el('span', 'team', p.tym || 'tým'), el('span', 'pts', 'Ø ' + (p.prumer || '?') + ' b.'));
+  var places = ['1. místo', '2. místo', '3. místo'];
+  document.querySelectorAll('.vj-place').forEach(function (s) {
+    var k = +s.dataset.place, v = J.poradi[k] || {}, o = el('div', 'vj-win-cover reveal'), t = el('div', 'txt');
+    o.dataset.step = '1';
+    if (v.obr) { o.classList.add('has-img'); var i = el('img'); i.src = v.obr; i.alt = v.nazev || ''; o.append(i); } else o.append(el('span', '', 'obrázek hry'));
+    var r = el('div', 'reveal'); r.dataset.step = '1';
+    r.append(name('h2', '', v.nazev), el('p', 'team', v.tym || 'tým'), el('p', 'pts', 'Ø ' + (v.prumer || '?')), el('p', 'team pts-note', 'bodu na hlasujícího · ' + (v.body || '?') + ' bodů celkem'));
+    var pr = el('p', 'prize'); pr.innerHTML = 'Výhra: <b>' + s.dataset.prize + ' pro tým</b>' + (k === 0 ? ' a&nbsp;slot v&nbsp;lednových CPI testech.' : '.');
+    r.append(pr);
+    t.append(el('span', 'kick', k === 0 ? 'Vítěz GameJamu 2026' : places[k]), r);
+    s.prepend(o, t);
+    var h2 = r.querySelector('h2'), longest = Math.max.apply(null, (v.nazev || 'Název hry').split(' ').map(function (w) { return w.length; }));
+    h2.style.fontSize = Math.min(112, Math.floor(900 / longest)) + 'px';
   });
-  var v = J.poradi[0], o = document.getElementById('vitez-obr');
-  document.getElementById('vitez').append(name('h2', '', v.nazev), el('p', 'team', v.tym || 'jména autorů'),
-    el('p', 'team', 'průměr ' + (v.prumer || '?') + ' bodu' + (J.hlasovalo ? ', hlasovalo ' + J.hlasovalo + ' lidí' : '')));
-  var h2 = document.querySelector('#vitez h2'), longest = Math.max.apply(null, (v.nazev || 'Název hry').split(' ').map(function (w) { return w.length; }));
-  h2.style.fontSize = Math.min(120, Math.floor(980 / longest)) + 'px';
-  if (v.obr) { o.classList.add('has-img'); var i = el('img'); i.src = v.obr; i.alt = v.nazev; o.append(i); } else o.append(el('span', '', 'obrázek vítězné hry'));
+  document.getElementById('poradi-sub').textContent = 'Hlasovalo ' + (J.hlasovalo || '?') + ' lidí, každý rozdal 3, 2 a 1 bod.';
+  var all = document.getElementById('poradi-vse');
+  J.poradi.forEach(function (p, i) {
+    var li = el('li', i < 3 ? 'top' : ''); li.append(el('i', '', (i + 1) + '.'), name('b', '', p.nazev), el('span', '', p.tym), el('em', '', 'Ø ' + p.prumer));
+    all.append(li);
+  });
+  document.querySelectorAll('.vj-catslide').forEach(function (s) {
+    var list = J.kategorie[s.dataset.kat] || [], box = el('div', 'vj-cat3');
+    s.prepend(el('h2', '', s.dataset.label), el('p', 'sub', s.dataset.hint), box);
+    [0, 1, 2].forEach(function (k) {
+      var w = list[k] || {}, row = el('div', 'r r' + (k + 1) + ' reveal');
+      row.dataset.step = String(3 - k);
+      row.append(el('i', '', (k + 1) + '.'), name('b', '', w.nazev), el('span', '', [w.tym, w.podil && w.podil + ' hlasů'].filter(Boolean).join(' · ')));
+      box.append(row);
+    });
+  });
+  document.getElementById('hodnoceni-sub').textContent = 'Hodnotilo ' + (J.hodnotilo || '?') + ' lidí. Skóre je součet průměrů v deseti kategoriích, nejvýš 100.';
+  var hl = document.getElementById('hodnoceni'), N = J.hodnoceni.length;
+  J.hodnoceni.forEach(function (h, i) {
+    var li = el('li', 'reveal' + (i < 3 ? ' top' : '')); li.dataset.step = String(Math.ceil((N - i) / 5));
+    li.append(el('i', '', (i + 1) + '.'), name('b', '', h.nazev), el('span', '', h.tym), el('em', '', h.skore));
+    hl.append(li);
+  });
 })();
 </script>
 <script src="/assets/deck.js"></script>
