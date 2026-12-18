@@ -8,7 +8,6 @@ window.JAM = {
   // Galerie: stav přihlášených projektů k 12. 12. (po uzávěrce 17. 12. 18:00 zkontrolovat názvy a doplnit další)
   hry: [
     { nazev: 'Medieval_Runner', tym: 'Ondra, Ruda', obr: '' },
-    { nazev: 'HexaPeg', tym: 'Tomáš', obr: '' },
     { nazev: 'LoremIpsum', tym: 'Kubík, David C., Milan', obr: '' },
     { nazev: 'Era of Ages', tym: 'Peko, Mirek', obr: '' },
     { nazev: 'Gatekeepers', tym: 'Aldy', obr: '' },
