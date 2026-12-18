@@ -427,3 +427,18 @@ pre { position: relative; }
 .rate-list .tag, h2 .tag { position: static; }
 .game-vote.top { display: flex; flex-wrap: wrap; gap: 10px; }
 video.cover-preview { object-fit: contain; background: #000; }
+
+/* comments on a game */
+.comments { margin: 40px 0 0; padding-top: 28px; border-top: 1px solid var(--line-2); }
+.comments h2 { margin: 0 0 16px; font-size: 24px; }
+.comments h2 .muted { font-weight: 600; }
+.comment-list { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 14px; }
+.comment { padding: 14px 18px; border-radius: 14px; background: var(--panel, rgba(0, 77, 153, 0.18)); border: 1px solid var(--line); }
+.comment-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 14px; }
+.comment-meta b { font-size: 16px; }
+.comment-del { margin-left: auto; }
+.comment-del .link { font-size: 14px; color: var(--muted); }
+.comment p { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.comment-form { display: grid; gap: 10px; justify-items: start; }
+.comment-form label { width: 100%; }
+.comment-form textarea { width: 100%; min-height: 96px; resize: vertical; font-size: 16px; }

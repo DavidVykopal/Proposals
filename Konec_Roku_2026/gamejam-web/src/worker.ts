@@ -2,7 +2,7 @@ import { CONTENT } from './content.generated.ts';
 import { handleMcp } from './mcp.ts';
 import { renderMarkdown } from './md.ts';
 import {
-  castVotes, CATEGORIES, categoryResults, completeMultipart, consumeUploadToken, coverUrl, createProject, createUploadToken, editBlock, gallery, getJirkaPrize, getPhase, hasPlayable, joinTeam,
+  addComment, castVotes, CATEGORIES, COMMENT_MAX, commentsOf, deleteComment, categoryResults, completeMultipart, consumeUploadToken, coverUrl, createProject, createUploadToken, editBlock, gallery, getJirkaPrize, getPhase, hasPlayable, joinTeam,
   leaveProject, LIMITS, mediaUrl, membersOf, myCategoryVotes, myRatings, myVotes, PHASES, playUrl, projectById, projectsOf, projectOf, RATING_CATS, ratingBoard, rateGame, removeMedia, results,
   setJirkaPrize, setPhase, startMultipart, storeBuild, storeCover, storeMedia, THEMES, themeLabel, updateSubmission, uploadPart, type Category, type MediaKind, type Phase, type Project, type UploadKind,
 } from './store.ts';
@@ -79,6 +79,8 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
   if (game) return gamePage(c, game[1]);
   const rate = /^\/hry\/([a-z0-9]{10})\/hodnotit$/.exec(path);
   if (rate) return post ? doRate(c, rate[1]) : redirect(`/hry/${rate[1]}`);
+  const com = /^\/hry\/([a-z0-9]{10})\/komentar(?:\/([a-z0-9]{12})\/smazat)?$/.exec(path);
+  if (com) return !post ? redirect(`/hry/${com[1]}#komentare`) : com[2] ? doDeleteComment(c, com[1], com[2]) : doComment(c, com[1]);
   return notFound(c);
 }
 
@@ -763,6 +765,7 @@ async function gamePage(c: Ctx, id: string, error = ''): Promise<Response> {
   <div class="doc onepager">${one}</div>
   ${rating}
   ${c.phase === 'hlasovani' ? '<p class="game-vote"><a class="btn" href="/hlasovani">Dát body v hlasování</a></p>' : ''}
+  ${await commentsBlock(c, p)}
 </article>`;
   return page(c, p.title, body, { wide: true, ...(error ? { flash: error, flashKind: 'err' as const } : flashOf(c)) });
 }
@@ -783,6 +786,35 @@ async function ratingForm(c: Ctx, p: Project, mine: boolean, error: string): Pro
       <div class="vote-bar"><p class="rate-sum" aria-live="polite"></p><button class="btn" type="submit">${done ? 'Změnit hodnocení' : 'Uložit hodnocení'}</button></div>
     </form>
   </section>`;
+}
+
+async function commentsBlock(c: Ctx, p: Project): Promise<string> {
+  const list = await commentsOf(c.env, p.id);
+  const items = list.map((x) => {
+    const own = x.user_id === c.user!.id || c.user!.is_admin;
+    const del = own ? `<form method="post" action="/hry/${p.id}/komentar/${x.id}/smazat" class="comment-del"><button type="submit" class="link">Smazat</button></form>` : '';
+    return `<li class="comment" id="k-${x.id}"><div class="comment-meta"><b>${esc(x.name)}</b><span class="muted">${esc(pragueTime(x.created_at))}</span>${del}</div><p>${esc(x.body)}</p></li>`;
+  }).join('');
+  return `<section class="comments" id="komentare">
+    <h2>Komentáře${list.length ? ` <span class="muted">(${list.length})</span>` : ''}</h2>
+    ${items ? `<ol class="comment-list">${items}</ol>` : '<p class="muted">Zatím žádný komentář. Napiš týmu, co tě bavilo a co bys změnil.</p>'}
+    <form method="post" action="/hry/${p.id}/komentar" class="comment-form">
+      <label><span class="sr">Tvůj komentář</span><textarea name="body" rows="3" maxlength="${COMMENT_MAX}" required placeholder="Co tě bavilo, co nefungovalo, co bys změnil…"></textarea></label>
+      <button class="btn small" type="submit">Přidat komentář</button>
+    </form>
+  </section>`;
+}
+
+async function doComment(c: Ctx, id: string): Promise<Response> {
+  const f = await c.req.formData();
+  const err = await addComment(c.env, c.user!, id, f.get('body'));
+  if (err) return redirect(`/hry/${id}?err=${encodeURIComponent(err)}#komentare`);
+  return redirect(`/hry/${id}?ok=${encodeURIComponent('Komentář přidán.')}#komentare`);
+}
+
+async function doDeleteComment(c: Ctx, id: string, commentId: string): Promise<Response> {
+  const ok = await deleteComment(c.env, c.user!, commentId);
+  return redirect(`/hry/${id}?${ok ? 'ok=' + encodeURIComponent('Komentář smazán.') : 'err=' + encodeURIComponent('Tenhle komentář smazat nemůžeš.')}#komentare`);
 }
 
 async function doRate(c: Ctx, id: string): Promise<Response> {

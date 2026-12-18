@@ -654,3 +654,31 @@ export async function ratingBoard(env: Env): Promise<{ rows: RatingRow[]; raters
   const v = await env.DB.prepare('SELECT COUNT(DISTINCT voter_id) AS n FROM ratings').first<{ n: number }>();
   return { rows, raters: v?.n || 0 };
 }
+
+/* ---------- comments on games ---------- */
+
+export interface Comment { id: string; user_id: string; name: string; body: string; created_at: string }
+export const COMMENT_MAX = 2000;
+
+export async function commentsOf(env: Env, projectId: string): Promise<Comment[]> {
+  const r = await env.DB.prepare(
+    'SELECT c.id, c.user_id, u.name, c.body, c.created_at FROM comments c JOIN users u ON u.id = c.user_id WHERE c.project_id = ? ORDER BY c.created_at, c.rowid',
+  ).bind(projectId).all<Comment>();
+  return r.results;
+}
+
+export async function addComment(env: Env, user: User, projectId: string, body: unknown): Promise<string | null> {
+  const text = cleanText(body, COMMENT_MAX + 1);
+  if (!text) return 'Komentář je prázdný.';
+  if (text.length > COMMENT_MAX) return `Komentář může mít nejvýš ${COMMENT_MAX} znaků.`;
+  if (!(await projectById(env, projectId))) return 'Hra neexistuje.';
+  await env.DB.prepare('INSERT INTO comments (id, project_id, user_id, body) VALUES (?, ?, ?, ?)').bind(randomId(12), projectId, user.id, text).run();
+  return null;
+}
+
+export async function deleteComment(env: Env, user: User, commentId: string): Promise<boolean> {
+  const r = user.is_admin
+    ? await env.DB.prepare('DELETE FROM comments WHERE id = ?').bind(commentId).run()
+    : await env.DB.prepare('DELETE FROM comments WHERE id = ? AND user_id = ?').bind(commentId, user.id).run();
+  return r.meta.changes > 0;
+}

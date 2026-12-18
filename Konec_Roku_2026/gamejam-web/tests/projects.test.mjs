@@ -37,6 +37,7 @@ const [a,b,c,d,e]=['A','B','C','D','E'].map(id=>{
 db.exec("INSERT INTO projects(id,title,team_code,owner_id,build_version) VALUES ('old','Original','ABCDEF','A','v1'); INSERT INTO members(user_id,project_id) VALUES ('A','old')")
 migrate('0003_multiple_projects')
 migrate('0004_large_uploads_ratings')
+migrate('0005_comments')
 const env={PUBLIC_URL:'https://test.invalid',ADMIN_USERS:'',JAM_START:'2001-01-01',JAM_DEADLINE:'2100-01-01',
   DB:{prepare(sql){
     const s=db.prepare(sql)
@@ -230,4 +231,18 @@ test('AI token page links a bundled one-shot reporter that runs',async()=>{
   const {execFileSync}=await import('node:child_process')
   const out=execFileSync(process.execPath,['public/assets/nox-ai-usage.mjs','--help'],{encoding:'utf8'})
   assert.match(out,/--dry-run/)
+})
+
+test('comments: anyone adds, only author or admin deletes',async()=>{
+  db.exec("INSERT INTO projects(id,title,team_code,owner_id) VALUES ('kom0000001','Komentovaná','KOMENT','A')")
+  assert.equal(await store.addComment(env,b,'kom0000001','   '),'Komentář je prázdný.')
+  assert.match(await store.addComment(env,b,'kom0000001','x'.repeat(store.COMMENT_MAX+1)),/nejvýš/)
+  assert.equal(await store.addComment(env,b,'neexistuje','ahoj'),'Hra neexistuje.')
+  assert.equal(await store.addComment(env,b,'kom0000001','Super hra <b>!</b>'),null)
+  const [k]=await store.commentsOf(env,'kom0000001')
+  assert.equal(k.name,'B'); assert.equal(k.body,'Super hra <b>!</b>')
+  assert.equal(await store.deleteComment(env,c,k.id),false)
+  assert.equal(await store.deleteComment(env,{...c,is_admin:1},k.id),true)
+  assert.equal((await store.commentsOf(env,'kom0000001')).length,0)
+  db.exec("DELETE FROM projects WHERE id='kom0000001'")
 })
