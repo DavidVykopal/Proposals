@@ -100,3 +100,12 @@ test('one replaceable ballot excludes all own projects and scores eligible voter
   assert.ok(await store.leaveProject(env,{...a,is_admin:1},'old'))
   assert.equal(db.prepare('pragma foreign_key_check').all().length,0)
 })
+
+test('AI token page links a bundled one-shot reporter that runs',async()=>{
+  const html=await (await page('/ai-tokeny')).text()
+  assert.match(html,/assets\/nox-ai-usage\.mjs -o nox-ai-usage\.mjs &amp;&amp; node nox-ai-usage\.mjs/)
+  assert.match(html,/--dry-run/)
+  const {execFileSync}=await import('node:child_process')
+  const out=execFileSync(process.execPath,['public/assets/nox-ai-usage.mjs','--help'],{encoding:'utf8'})
+  assert.match(out,/--dry-run/)
+})
