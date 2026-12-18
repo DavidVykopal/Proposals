@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hry z GameJamu 2026 · NOXGAMES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root { --navy: #001a33; --cyan: #00d2ff; --amber: #ffbd4a; --muted: #a3c4e4; --faint: #8fb0d2; --line: rgba(0, 210, 255, 0.16); --ease: cubic-bezier(0.16, 1, 0.3, 1); color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000c18; overflow: hidden; cursor: none; }
+body { font-family: Inter, system-ui, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+.stage { width: 1920px; height: 1080px; position: absolute; left: 50%; top: 50%; transform-origin: center; overflow: hidden; background: var(--navy); }
+.bg { position: absolute; inset: -60px; background-size: cover; background-position: center; filter: blur(40px) saturate(1.2) brightness(0.45); transition: opacity 0.8s var(--ease); }
+.bg.off { opacity: 0; }
+.shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 20, 40, 0.94) 0%, rgba(0, 20, 40, 0.75) 48%, rgba(0, 20, 40, 0.25) 100%); }
+.top { position: absolute; top: 56px; left: 120px; right: 120px; display: flex; align-items: center; gap: 28px; font: 700 22px Montserrat, sans-serif; color: var(--faint); }
+.top img { height: 40px; }
+.top .count { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.txt { position: absolute; left: 120px; top: 190px; width: 860px; transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+.txt.out { opacity: 0; transform: translateY(24px); }
+.theme { display: inline-block; font: 800 22px Montserrat, sans-serif; color: var(--navy); background: var(--cyan); padding: 8px 18px; border-radius: 999px; letter-spacing: 0.01em; }
+h1 { font: 900 104px/0.98 Montserrat, sans-serif; letter-spacing: -0.035em; margin: 30px 0 0; text-wrap: balance; }
+.team { font: 700 34px Montserrat, sans-serif; color: var(--amber); margin-top: 26px; }
+.tag { font-size: 34px; line-height: 1.35; color: #e3f1ff; margin-top: 40px; max-width: 820px; text-wrap: pretty; }
+.media { position: absolute; right: 120px; top: 150px; bottom: 150px; width: 760px; display: grid; place-items: center; transition: opacity 0.6s var(--ease); }
+.media.out { opacity: 0; }
+.media video, .media img { max-width: 100%; max-height: 100%; border-radius: 26px; border: 1px solid rgba(0, 210, 255, 0.35); box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55); background: #000; display: block; }
+.qr { position: absolute; left: 120px; bottom: 70px; display: flex; align-items: center; gap: 26px; padding: 18px 30px 18px 18px; border-radius: 22px; background: rgba(0, 26, 51, 0.85); border: 1px solid rgba(255, 189, 74, 0.55); }
+.qr img { width: 170px; height: 170px; border-radius: 10px; display: block; }
+.qr b { display: block; font: 900 40px Montserrat, sans-serif; color: var(--amber); }
+.qr span { display: block; font-size: 24px; color: var(--muted); margin-top: 8px; line-height: 1.35; }
+.bar { position: absolute; left: 0; bottom: 0; height: 8px; width: 100%; background: rgba(255, 255, 255, 0.08); }
+.bar i { display: block; height: 100%; width: 0; background: var(--cyan); }
+@media (prefers-reduced-motion: reduce) { .txt, .media, .bg { transition: none; } }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="bg" id="bgA"></div><div class="bg off" id="bgB"></div>
+  <div class="shade"></div>
+  <div class="top"><img src="/assets/noxgames-logo.png" alt="NOXGAMES"><span>GameJam 2026 · hry týmů</span><span class="count" id="count"></span></div>
+  <div class="txt" id="txt"><span class="theme" id="theme"></span><h1 id="title"></h1><div class="team" id="team"></div><p class="tag" id="tag"></p></div>
+  <div class="media" id="media"></div>
+  <div class="qr"><img src="qr.svg" alt="QR kód na hlasování"><div><b>Hlasuj teď</b><span>Naskenuj, přihlas se<br>a rozdej body hrám.</span></div></div>
+  <div class="bar"><i id="bar"></i></div>
+</div>
+<script>
+const P = 'https://nox-gamejam-play.studio-0b0.workers.dev/';
+// [název, tým, téma, tagline, cover, video]
+const GAMES = [
+  ['Battlegrounds Survivor', 'Hutisaq', 'Strategické hry', 'Idle MOBA do kapsy. Hrdina, dvě cesty a armády, které pochodují samy.', 'covers/eq9iucrm9c/mxrr8cpv.jpg', 'videos/eq9iucrm9c/mxrr8b2m.mp4'],
+  ['Booster Brawl', 'Čoud', 'Low CPI styly', 'Otevři balíček. Postav armádu. Rvi se.', 'covers/t9f7k28p5u/mxroibvx.png', 'videos/t9f7k28p5u/mxrqbmek.mp4'],
+  ['Brick Brawl', 'Jirka', 'Strategické hry', 'Kostičkový draft auto-battler: postav armádu kartu po kartě a nech ji, ať se pobije sama.', 'covers/dnmhnrrsjt/mxs0rpwh.jpg', 'videos/dnmhnrrsjt/mxs0p70z.mp4'],
+  ['Brick Merge', 'Jirka', 'Low CPI styly', 'Idle merge závodění, kde je všechno z kostiček: auta, trať i 50 světových památek.', 'covers/d8223ytgqy/mxrnywy8.jpg', 'videos/d8223ytgqy/mxrmqkdf.mp4'],
+  ['Dropfall: Extraction', 'David Calta', 'Volné', 'Seskoč na planetu plnou roje, přivolej Titana z oběžné dráhy a dostaň tým zpátky na loď.', 'covers/n225jwtnxy/mxroiibn.png', 'videos/n225jwtnxy/mxrojhih.mp4'],
+  ['Era of Ages', 'Peko, Mirec', 'Strategické hry', 'Rychlá PvP strategie: lane battler s historickými armádami, zápas do 5 minut.', 'covers/mjttqg997n/mxrezy4l.jpg', 'videos/mjttqg997n/mxrjmib8.mp4'],
+  ['Fantasy Ludus', 'Karlik', 'Volné', 'Postav cech hrdinů. Pošli je do ligy a na výpravy.', 'covers/gierkxd23w/mxrq6z7a.png', 'videos/gierkxd23w/mxrsfefg.mp4'],
+  ['Fleet Doctrine', 'Karlik', 'Strategické hry', 'Rozmísti flotilu. Přechytrač nepřítele. Sci-fi autobattler s 3D bitvami.', 'covers/eqwjixihdv/mxrmqzmi.png', 'videos/eqwjixihdv/mxrrf5cw.mp4'],
+  ['GateCrasher', 'DJ', 'Reskiny a twisty MF', 'Venku řádíš, XP neseš domů. Čím víc doneseš, tím víc to v chrámu bouchne.', 'covers/hd3ba6tgs9/mxrst7q0.jpg', 'videos/hd3ba6tgs9/mxrsqvsb.mp4'],
+  ['Gatekeepers', 'Aldy', 'Reskiny a twisty MF', 'Forge · Arm · Defend. Tower defense, kde nestavíš věže, ale vedeš dílnu za hradbou.', 'covers/mq7p9qkhb2/mxr9rw7v.jpg', 'videos/mq7p9qkhb2/mxr9nmj9.mp4'],
+  ['HexShot', 'Ondra, Rudolf', 'Strategické hry', 'Veď krále po hexové mapě, každé kolo 1 karta ze 3 a tábory pošlou vojáky na hrad.', 'covers/trkn5gdepr/mxrn0yhz.png', 'videos/trkn5gdepr/mxrmz2t3.mp4'],
+  ['Hexapolis Heroes', 'Čoud', 'Obnova Hexu', 'Pět hrdinů, jedna hexová mapa, žádné kostky: přechytrač soupeře v rychlém tahovém souboji.', 'covers/9g7ixdit7c/mxrqu4ol.png', 'videos/9g7ixdit7c/mxsoxek0.mp4'],
+  ['Medievalley', 'Mirec', 'Volné', 'Pohodová středověká budovatelka: z hospody u cesty vyroste vesnice s pevností.', 'covers/zqxpvs3amq/mxrn6z2s.png', 'videos/zqxpvs3amq/mxrn71un.mp4'],
+  ['Naval Fleet', 'Karlik', 'Strategické hry', 'Postav flotilu z lodí druhé světové a sleduj 3D námořní bitvu.', 'covers/dybifs39ei/mxrklqq2.png', 'videos/dybifs39ei/mxrs4e75.mp4'],
+  ['Naval Salvage', 'Karlik', 'Volné', 'Sešroubuj loď ze šrotu. Potop admirála Reze.', 'covers/b33wkh49ee/mxrm11ra.png', 'videos/b33wkh49ee/mxrr1jko.mp4'],
+  ['ReelGuard: Hold My Ale', 'Jakub B, Richard', 'Strategické hry', 'Roztoč válce, postav armádu, ubraň bránu.', 'covers/xspnage3ba/mxrkw0sl.jpg', 'videos/xspnage3ba/mxrn8nkb.mp4'],
+  ['Short Straw', 'Milan', 'Volné', 'Gather, Build, Defend, Escape. Sci-fi extraction shooter pro jeden palec.', 'covers/254y4mpruv/mxrsys4t.png', 'videos/254y4mpruv/mxrscy7a.mp4'],
+];
+const MIN = 12000, MAX = 22000, NOVIDEO = 12000;
+const $ = (id) => document.getElementById(id);
+const stage = $('stage');
+const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%, -50%) scale(${s})`; };
+addEventListener('resize', fit); fit();
+
+let i = -1, timer = 0, bgFlip = false, started = 0, dur = NOVIDEO, raf = 0;
+const order = GAMES.map((_, k) => k).sort(() => Math.random() - 0.5);
+
+function tick() { $('bar').style.width = Math.min(100, (Date.now() - started) / dur * 100) + '%'; raf = requestAnimationFrame(tick); }
+function schedule(ms) { clearTimeout(timer); dur = ms; started = Date.now(); timer = setTimeout(() => show(i + 1), ms); }
+
+function show(n) {
+  i = (n + GAMES.length) % GAMES.length;
+  const [title, team, theme, tag, cover, video] = GAMES[order[i]];
+  $('txt').classList.add('out'); $('media').classList.add('out');
+  const [on, off] = bgFlip ? [$('bgA'), $('bgB')] : [$('bgB'), $('bgA')]; bgFlip = !bgFlip;
+  on.style.backgroundImage = `url("${P + cover}")`; on.classList.remove('off'); off.classList.add('off');
+  setTimeout(() => {
+    $('theme').textContent = theme; $('title').textContent = title; $('team').textContent = team; $('tag').textContent = tag;
+    $('count').textContent = `${i + 1} / ${GAMES.length}`;
+    const m = $('media'); m.innerHTML = '';
+    const v = document.createElement('video');
+    Object.assign(v, { src: P + video, poster: P + cover, muted: true, autoplay: true, playsInline: true, loop: true, preload: 'auto' });
+    v.addEventListener('loadedmetadata', () => schedule(Math.max(MIN, Math.min(MAX, (v.duration || 0) * 1000 || NOVIDEO))), { once: true });
+    v.addEventListener('error', () => { m.innerHTML = `<img src="${P + cover}" alt="">`; }, { once: true });
+    m.appendChild(v);
+    $('txt').classList.remove('out'); m.classList.remove('out');
+    schedule(NOVIDEO + 4000);
+    const [, , , , nc] = GAMES[order[(i + 1) % GAMES.length]]; new Image().src = P + nc;
+  }, 450);
+}
+addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') show(i + 1);
+  if (e.key === 'ArrowLeft') show(i - 1);
+  if (e.key === 'f') document.documentElement.requestFullscreen?.();
+});
+show(0); tick();
+</script>
+</body>
+</html>
