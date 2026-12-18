@@ -745,7 +745,8 @@ async function gamePage(c: Ctx, id: string, error = ''): Promise<Response> {
     p.desktop_key ? `${link(mediaUrl(c.env, p.desktop_key), 'Stáhnout desktop build', true)} <a href="/odevzdani#jak-pustit-desktop-build">Jak ho pustit</a>` : '',
     p.apk_key ? link(mediaUrl(c.env, p.apk_key), 'Stáhnout APK', true) : p.apk_url ? link(p.apk_url, 'APK') : '',
     !p.video_key && p.video_url ? link(p.video_url, 'Video') : '',
-    p.deck_key ? link(mediaUrl(c.env, p.deck_key), 'Prezentace', !p.deck_key.endsWith('.pdf')) : p.deck_url ? link(p.deck_url, 'Prezentace') : '',
+    p.deck_url ? link(p.deck_url, 'Prezentace') : '',
+    p.deck_key ? link(mediaUrl(c.env, p.deck_key), p.deck_url ? 'Prezentace (soubor)' : 'Prezentace', !p.deck_key.endsWith('.pdf')) : '',
   ].join('');
   const mine = (await projectsOf(c.env, c.user!.id)).some((x) => x.id === p.id);
   const rating = c.phase === 'hlasovani' ? await ratingForm(c, p, mine, error) : '';
