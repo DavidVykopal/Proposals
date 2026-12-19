@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import zlib from 'node:zlib';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -60,13 +61,30 @@ function walk(dir, test, out = []) {
 function lines(file) {
   let buf = fs.readFileSync(file);
   if (file.endsWith('.zst')) {
-    if (!zlib.zstdDecompressSync) return []; // Node < 22.15: finished Codex sessions are skipped
-    buf = zlib.zstdDecompressSync(buf);
+    buf = unzstd(file, buf);
+    if (!buf) return [];
   }
-  const text = buf.toString('utf8');
-  // Only complete lines count (a live file may end mid-write).
-  const end = text.lastIndexOf('\n');
-  return end < 0 ? [] : text.slice(0, end).split('\n');
+  // Only complete lines count (a live file may end mid-write). Chunks: V8 strings cap at ~512 MB.
+  const end = buf.lastIndexOf(10);
+  const out = [];
+  for (let from = 0; from < end; ) {
+    let to = Math.min(from + 64 * 1024 * 1024, end);
+    if (to < end) to = buf.indexOf(10, to);
+    for (const l of buf.toString('utf8', from, to).split('\n')) out.push(l);
+    from = to + 1;
+  }
+  return out;
+}
+
+// Node 22.15+ reads zstd itself; older Node falls back to the zstd CLI. null = cannot read.
+function unzstd(file, buf) {
+  if (zlib.zstdDecompressSync) return zlib.zstdDecompressSync(buf);
+  const r = spawnSync('zstd', ['-dcq', file], { maxBuffer: 2 ** 31 - 1, windowsHide: true });
+  return r.status === 0 ? r.stdout : null;
+}
+
+export function canReadZstd() {
+  return !!zlib.zstdDecompressSync || spawnSync('zstd', ['--version'], { windowsHide: true }).status === 0;
 }
 
 function parse(line) {
@@ -142,11 +160,26 @@ function codexUsage(u) {
   };
 }
 
-export function scanCodex(codexHome, totals, { excludes = [], home = os.homedir(), seen = new Set(), lastTotals = new Map() } = {}) {
-  const files = [
-    ...walk(path.join(codexHome, 'sessions'), (f) => f.endsWith('.jsonl') || f.endsWith('.jsonl.zst')),
-    ...walk(path.join(codexHome, 'archived_sessions'), (f) => f.endsWith('.jsonl') || f.endsWith('.jsonl.zst')),
-  ];
+// One session can be on disk several times: .jsonl next to its .jsonl.zst, or mirrored between Codex
+// homes (Orca accounts). Keep one copy per file name: plain before compressed, then the largest.
+export function codexFiles(homes) {
+  const best = new Map();
+  for (const h of homes) {
+    for (const sub of ['sessions', 'archived_sessions']) {
+      for (const file of walk(path.join(h, sub), (f) => f.endsWith('.jsonl') || f.endsWith('.jsonl.zst'))) {
+        const zst = file.endsWith('.zst');
+        const name = path.basename(file).replace(/\.zst$/, '');
+        const c = { file, zst, size: fs.statSync(file).size };
+        const b = best.get(name);
+        if (!b || (b.zst && !zst) || (b.zst === zst && c.size > b.size)) best.set(name, c);
+      }
+    }
+  }
+  return [...best.values()].map((c) => c.file);
+}
+
+export function scanCodex(codexHomes, totals, { excludes = [], home = os.homedir(), seen = new Set(), lastTotals = new Map() } = {}) {
+  const files = codexFiles([codexHomes].flat());
   for (const file of files) {
     const recs = lines(file).map(parse).filter(Boolean);
     const hasRecords = recs.some((d) => d.type === 'token_usage_record');
@@ -216,7 +249,7 @@ export function scan({ claude = [], codex = [], excludes = [], home = os.homedir
   const totals = new Totals();
   const seen = new Set();
   for (const d of claude) scanClaude(d, totals, { excludes, home, seen });
-  for (const d of codex) scanCodex(d, totals, { excludes, home, seen });
+  scanCodex(codex, totals, { excludes, home, seen });
   return totals.rows();
 }
 
@@ -261,21 +294,26 @@ function main() {
 // The GameJam site serves this file bundled with scan.mjs as /assets/nox-ai-usage.mjs
 // (gamejam-web/scripts/content.mjs). Keep it to node: imports + ./scan.mjs.
 
-const VERSION = 'report-once-1';
+const VERSION = 'report-once-2';
+// GameJam 2026: st 9. 12. až odevzdání pá 18. 12. ráno (místní čas). Kontrola pokrytí, ne filtr.
+const JAM_FROM = new Date(2026, 11, 9);
+const JAM_TO = new Date(2026, 11, 19);
 const BATCH = 1000;
 const HELP = `Jednorázové odeslání spotřeby AI tokenů (Claude Code + Codex) do NoxHubu.
   node nox-ai-usage.mjs                 spočítá, připojí počítač (potvrzení v prohlížeči), odešle, odpojí
   node nox-ai-usage.mjs --dry-run       jen spočítá a vypíše, nic neodešle
-  --since 2026-12-09                    pošle jen hodiny od tohoto data
+  --since 2026-12-09                    pošle jen hodiny od tohoto data (výchozí: celá historie)
+  --allow-partial                       pošle i neúplná data (když nejde přečíst část Codex logů)
   --exclude <cesta>                     složky, které se nepočítají (třeba klientský projekt), lze opakovat
   --no-open                             neotvírat prohlížeč, jen vypsat odkaz`;
 
 function parseArgs(argv) {
-  const o = { dryRun: false, since: null, excludes: [], hub: process.env.NOXHUB_URL || 'https://hub.noxgames.com', noOpen: false };
+  const o = { dryRun: false, since: null, excludes: [], allowPartial: false, hub: process.env.NOXHUB_URL || 'https://hub.noxgames.com', noOpen: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--dry-run') o.dryRun = true;
     else if (a === '--no-open') o.noOpen = true;
+    else if (a === '--allow-partial') o.allowPartial = true;
     else if (a === '--since') o.since = argv[++i];
     else if (a === '--exclude') o.excludes.push(argv[++i]);
     else if (a === '--hub') o.hub = argv[++i];
@@ -284,7 +322,7 @@ function parseArgs(argv) {
   }
   o.hub = o.hub.replace(/\/+$/, '');
   if (o.since) {
-    const d = new Date(o.since);
+    const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(o.since) ? `${o.since}T00:00:00` : o.since); // datum = místní půlnoc
     if (Number.isNaN(d.getTime())) { console.error(`--since: neplatné datum "${o.since}"`); process.exit(2); }
     o.since = d;
   }
@@ -297,27 +335,54 @@ export function sources(home = os.homedir(), env = process.env) {
   const add = (d) => { if (d && fs.existsSync(path.join(d, 'projects'))) claude.add(path.resolve(d)); };
   add(path.join(home, '.claude'));
   add(env.CLAUDE_CONFIG_DIR);
+  add(path.join(home, '.config', 'claude'));
   let entries = [];
   try { entries = fs.readdirSync(home, { withFileTypes: true }); } catch {}
   for (const e of entries) if (e.isDirectory() && e.name.startsWith('.claude-')) add(path.join(home, e.name));
-  const codexDir = env.CODEX_HOME || path.join(home, '.codex');
-  const codex = fs.existsSync(path.join(codexDir, 'sessions')) || fs.existsSync(path.join(codexDir, 'archived_sessions')) ? [codexDir] : [];
-  return { claude: [...claude], codex };
+  // All Codex homes, not just the active one: CODEX_HOME, ~/.codex, ~/.codex-*, Orca accounts. Copies are deduplicated in scan.mjs.
+  const codex = new Set();
+  const addCodex = (d) => {
+    if (d && ['sessions', 'archived_sessions'].some((s) => fs.existsSync(path.join(d, s)))) codex.add(path.resolve(d));
+  };
+  addCodex(env.CODEX_HOME);
+  addCodex(path.join(home, '.codex'));
+  for (const e of entries) if (e.isDirectory() && e.name.startsWith('.codex-')) addCodex(path.join(home, e.name));
+  for (const base of [path.join(home, 'Library', 'Application Support'), env.APPDATA, path.join(home, '.config')]) {
+    if (!base) continue;
+    let apps = [];
+    try { apps = fs.readdirSync(base); } catch {}
+    for (const app of apps) {
+      let accounts = [];
+      try { accounts = fs.readdirSync(path.join(base, app, 'codex-accounts')); } catch {}
+      for (const a of accounts) addCodex(path.join(base, app, 'codex-accounts', a, 'home'));
+    }
+  }
+  return { claude: [...claude], codex: [...codex] };
 }
 
-function countZst(dir) {
-  let n = 0;
-  const walk = (d) => {
-    let es = [];
-    try { es = fs.readdirSync(d, { withFileTypes: true }); } catch { return; }
-    for (const e of es) {
-      if (e.isDirectory()) walk(path.join(d, e.name));
-      else if (e.name.endsWith('.jsonl.zst')) n++;
-    }
-  };
-  walk(path.join(dir, 'sessions'));
-  walk(path.join(dir, 'archived_sessions'));
-  return n;
+const dayKey = (d) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+
+// Den po dni přes celý jam, ať je hned vidět, jestli něco nechybí.
+function printCoverage(rows) {
+  const days = new Map();
+  for (const r of rows) {
+    const k = dayKey(new Date(r.hour));
+    const s = days.get(k) ?? { claude: 0, codex: 0 };
+    s[r.provider] += r.input + r.output + r.cache_write;
+    days.set(k, s);
+  }
+  console.log('\nGameJam den po dni:');
+  const empty = [];
+  for (const d = new Date(JAM_FROM); d < JAM_TO && d <= new Date(); d.setDate(d.getDate() + 1)) {
+    const label = d.toLocaleDateString('cs-CZ', { weekday: 'short', day: 'numeric', month: 'numeric' });
+    const s = days.get(dayKey(d));
+    if (!s) empty.push(label);
+    console.log(`  ${label.padEnd(12)} ${s ? `claude ${fmt(s.claude).padStart(13)}   codex ${fmt(s.codex).padStart(13)}` : 'nic'}`);
+  }
+  if (empty.length) {
+    console.log(`  Bez záznamu: ${empty.join(', ')} Jestli jsi tehdy s AI pracoval(a), data jsou jinde:`);
+    console.log('  na druhém počítači, pod jiným uživatelem, nebo ve WSL. Spusť skript i tam, čísla se sečtou.');
+  }
 }
 
 const fmt = (v) => v.toLocaleString('cs-CZ');
@@ -374,8 +439,13 @@ async function link(hub, noOpen) {
   }
   if (start.status !== 200) throw new Error(`Nepodařilo se začít připojení (HTTP ${start.status} ${start.data?.error ?? ''})`);
   const { device_code, user_code, verify_url, interval = 3, expires_in = 600 } = start.data;
-  console.log(`\nPotvrď v prohlížeči (přihlášený do NoxHubu): ${verify_url}`);
-  console.log(`Kód: ${user_code}   (platí ${Math.round(expires_in / 60)} min)\n`);
+  const bar = '='.repeat(72);
+  console.log(`\n${bar}\nJEŠTĚ NENÍ HOTOVO. Dokonči to v prohlížeči, kde jsi přihlášený(á) do NoxHubu:\n`);
+  console.log(`  1. Otevři odkaz:  ${verify_url}`);
+  console.log(`  2. Zkontroluj kód: ${user_code}`);
+  console.log('  3. Klikni na Připojit a vrať se sem.\n');
+  console.log(`Otevřel se jiný prohlížeč? Zkopíruj odkaz do toho, ve kterém NoxHub používáš.`);
+  console.log(`Platí ${Math.round(expires_in / 60)} minut. Tohle okno nezavírej, čekám na potvrzení...\n${bar}\n`);
   if (!noOpen) openBrowser(verify_url);
   const deadline = Date.now() + expires_in * 1000;
   while (Date.now() < deadline) {
@@ -383,9 +453,9 @@ async function link(hub, noOpen) {
     let r;
     try { r = await call(hub, '/api/ai/link/poll', { body: { device_code } }); } catch { continue; }
     if (r.status === 200 && r.data?.status === 'approved') return r.data;
-    if (r.status === 410) throw new Error(`Připojení skončilo: ${r.data?.status ?? 'expired'}`);
+    if (r.status === 410) throw new Error(`Nic se neodeslalo, připojení skončilo (${r.data?.status ?? 'expired'}). Spusť skript znovu a v prohlížeči klikni na Připojit.`);
   }
-  throw new Error('Kód vypršel, spusť skript znovu.');
+  throw new Error('Nic se neodeslalo: odkaz nikdo nepotvrdil včas. Spusť skript znovu a potvrď ho v prohlížeči.');
 }
 
 async function upload(hub, key, rows) {
@@ -418,9 +488,14 @@ async function run() {
   console.log('Zdroje:');
   for (const d of src.claude) console.log(`  claude  ${d}`);
   for (const d of src.codex) console.log(`  codex   ${d}`);
-  if (src.codex.length && !zlib.zstdDecompressSync) {
-    const n = src.codex.reduce((s, d) => s + countZst(d), 0);
-    if (n) console.log(`  Pozor: Node ${process.versions.node} neumí zstd, ${n} dokončených Codex sezení (.jsonl.zst) přeskočím. Plný součet s Node 22.15+.`);
+  if (src.codex.length && !canReadZstd()) {
+    const zst = codexFiles(src.codex).filter((f) => f.endsWith('.zst'));
+    const jam = zst.filter((f) => fs.statSync(f).mtime >= JAM_FROM).length;
+    if (zst.length) console.log(`\nPozor: Node ${process.versions.node} neumí přečíst ${zst.length} dokončených Codex sezení (.jsonl.zst), z toho ${jam} z doby jamu.`);
+    if (jam && !o.allowPartial) {
+      console.error('Součet by nebyl úplný, proto končím a nic neposílám. Nainstaluj Node 22.15 nebo novější (nodejs.org) a spusť skript znovu.');
+      process.exit(1);
+    }
   }
 
   console.log('\nPočítám tokeny (u velké historie to chvíli trvá)...');
@@ -428,6 +503,8 @@ async function run() {
   if (o.since) rows = rows.filter((r) => new Date(r.hour) >= o.since);
   console.log(`${rows.length} řádků${o.since ? ` od ${o.since.toISOString().slice(0, 10)}` : ''}:`);
   printSummary(rows);
+  printCoverage(rows);
+  if (o.since && o.since > JAM_FROM) console.log('  Pozor: --since začíná až po startu jamu, začátek se neodešle.');
 
   if (o.dryRun) { console.log('\n--dry-run: nic jsem neodeslal.'); return; }
   if (!rows.length) return;
@@ -435,9 +512,10 @@ async function run() {
   const linked = await link(o.hub, o.noOpen);
   console.log(`Připojeno jako ${linked.user?.name ?? linked.user?.email ?? '?'}.`);
   try {
-    await upload(o.hub, linked.key, rows);
+    const sent = await upload(o.hub, linked.key, rows);
+    if (sent !== rows.length) throw new Error(`Hub potvrdil jen ${sent} z ${rows.length} řádků. Spusť skript znovu, nic se nezdvojí.`);
     const me = await call(o.hub, '/api/ai/tokens/me', { method: 'GET', key: linked.key }).catch(() => null);
-    if (me?.status === 200 && me.data?.month) console.log(`Hub teď u tebe eviduje tento měsíc ${fmt(me.data.month.total?.tokens ?? 0)} tokenů.`);
+    if (me?.status === 200 && me.data?.month) console.log(`Hub teď u tebe eviduje za posledních 30 dní ${fmt(me.data.month.total?.tokens ?? 0)} tokenů.`);
   } finally {
     // One-shot: the device key is not needed afterwards.
     await call(o.hub, '/api/ai/link/revoke', { key: linked.key }).catch(() => {});

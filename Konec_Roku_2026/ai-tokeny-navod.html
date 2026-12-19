@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI tokeny z GameJamu: jak je odeslat</title><style>
+:root{--ink:#1d1c1a;--ink-2:#5d5a55;--rule:#c9c4ba;--bg:#fff;--soft:#f5f1ea;--accent:#a8481f}
+@media screen and (prefers-color-scheme:dark){:root{--ink:#ece8df;--ink-2:#b3ada2;--rule:#3a3833;--bg:#1a1916;--soft:#262420;--accent:#e59770}}
+@page{size:A4;margin:14mm 16mm}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:10.4pt/1.45 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:780px;margin:0 auto;padding:32px 16px}
+@media print{main{padding:0;max-width:none}}
+h1{font:normal 23pt/1.12 Georgia,serif;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--ink-2);margin:0 0 14px}
+h2{font:normal 14pt/1.2 Georgia,serif;margin:17px 0 5px;break-after:avoid}
+p{margin:4px 0}ul,ol{margin:4px 0;padding-left:1.35em}li{margin:3px 0}
+a{color:var(--accent);font-weight:600}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:8.6pt}
+pre{background:var(--soft);font-size:7.8pt;padding:7px 10px;margin:4px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.key{background:var(--accent);color:#fff;padding:13px 18px 14px;margin:16px 0;break-inside:avoid}
+.key h2{margin:0 0 5px;font-size:16pt}.key a{color:#fff}
+@media screen and (prefers-color-scheme:dark){.key,.key a{color:#1a1916}}
+footer{margin-top:16px;padding-top:6px;border-top:.75pt solid var(--rule);font-size:8.5pt;color:var(--ink-2)}
+</style></head><body><main>
+<h1>Pošli do NoxHubu své AI tokeny z GameJamu</h1>
+<p class="lead">Chceme vědět, kolik Claude Code a Codexu jam stál. Spustíš skript a potvrdíš ho v prohlížeči. Platí pro každého, kdo při jamu používal Claude Code nebo Codex.</p>
+
+<h2>1. Spusť skript</h2>
+<p>Všechno ke zkopírování je na <a href="https://nox-gamejam.studio-0b0.workers.dev/ai-tokeny">nox-gamejam.studio-0b0.workers.dev/ai-tokeny</a>. Buď vlož připravený text do Claude Code nebo Codexu, nebo spusť v terminálu tyhle dva řádky:</p>
+<p>macOS a Linux</p>
+<pre>curl -fsSL https://nox-gamejam.studio-0b0.workers.dev/assets/nox-ai-usage.mjs -o nox-ai-usage.mjs
+node nox-ai-usage.mjs</pre>
+<p>Windows (PowerShell)</p>
+<pre>curl.exe -fsSL https://nox-gamejam.studio-0b0.workers.dev/assets/nox-ai-usage.mjs -o nox-ai-usage.mjs
+node nox-ai-usage.mjs</pre>
+
+<section class="key"><h2>2. Dokonči to v prohlížeči, jinak se nic neodešle</h2>
+<ol>
+<li>V prohlížeči, kde běžně používáš NoxHub, se přihlas na <a href="https://hub.noxgames.com">hub.noxgames.com</a>.</li>
+<li>Otevři v něm odkaz, který skript vypsal. Pokud se sám otevřel v jiném prohlížeči, zkopíruj ho sem.</li>
+<li>Zkontroluj, že kód na stránce je stejný jako v terminálu.</li>
+<li>Do 10 minut klikni na <strong>Připojit</strong>. Terminál mezitím nech otevřený.</li>
+</ol></section>
+
+<h2>3. Počkej na „Hotovo“</h2>
+<p>Skript po potvrzení odešle čísla a v terminálu napíše <strong>Hotovo</strong>. Svoje čísla pak uvidíš na <a href="https://hub.noxgames.com/ai?range=30d">hub.noxgames.com/ai</a>. Když odkaz vypršel, spusť skript znovu.</p>
+
+<h2>Zkontroluj, že máš všechny dny</h2>
+<ul>
+<li>Skript vypíše tabulku po dnech od 9. 12. Den s „nic“ znamená, že na tomhle počítači pro něj nejsou data.</li>
+<li>Pracoval(a) jsi i na jiném počítači nebo ve WSL? Spusť skript i tam. Čísla se sečtou.</li>
+<li>Claude Code maže historii po 30 dnech, první dny jamu tedy začnou mizet kolem 8. ledna.</li>
+<li><strong>Spustil(a) jsi skript už před tímhle návodem?</strong> Spusť ho prosím znovu. Starší verze uměla některé Codex účty vynechat a jiné započítat dvakrát. Nová čísla ta stará přepíšou.</li>
+</ul>
+
+<h2>Dobré vědět</h2>
+<ul>
+<li>Potřebuješ Node 22.15 nebo novější (<a href="https://nodejs.org">nodejs.org</a>) a účet v NoxHubu.</li>
+<li>Odesílají se jen počty tokenů, model, název složky projektu a git větev. Žádné prompty, kód ani celé cesty.</li>
+<li>Soukromou složku vynecháš přidáním <code>--exclude ~/cesta/ke/slozce</code>. S <code>--dry-run</code> se jen podíváš, nic se neodešle.</li>
+</ul>
+<footer>NOXGAMES, interní návod, 19. 12. 2026</footer>
+</main></body></html>
